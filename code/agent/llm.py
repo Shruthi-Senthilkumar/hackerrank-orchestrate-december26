@@ -123,7 +123,7 @@ def _groq_call(model, messages, json_schema, max_tokens, json_mode=False):
     try:
         fmt = ({"type": "json_object"} if json_mode else
                {"type": "json_schema", "json_schema": {"name": "response", "schema": json_schema, "strict": False}})
-        extra = {"reasoning_effort": "low"} if model.startswith("openai/gpt-oss") else {}
+        extra = {"reasoning_effort": "low"} if model.startswith(config.LOW_EFFORT_PREFIXES) else {}
         r = client.chat.completions.create(model=model, messages=messages, max_tokens=max_tokens,
                                            temperature=0.2, response_format=fmt, **extra)
     except Exception as e:  # noqa: BLE001
@@ -203,11 +203,11 @@ def _cache_put(model, msgs, js, text):
                                             encoding="utf-8", newline=chr(10))
 
 
-def complete_json(purpose, messages, schema, case_id=None, max_tokens=1500, meta=None):
+def complete_json(purpose, messages, schema, case_id=None, max_tokens=1500, meta=None, model=None):
     """Text completion validated against a pydantic schema; falls back across FALLBACK_MODELS.
 
     Identical (model, messages, schema) inputs are served from code/.cache/llm without an API call.
-    meta (optional dict) collects per-call info under meta["calls"].
+    meta (optional dict) collects per-call info under meta["calls"]. model: preferred first model.
     """
     if not (isinstance(schema, type) and issubclass(schema, BaseModel)):
         raise TypeError("schema must be a pydantic BaseModel subclass")
@@ -218,7 +218,8 @@ def complete_json(purpose, messages, schema, case_id=None, max_tokens=1500, meta
         msgs[0] = {"role": "system", "content": SYSTEM_PREAMBLE + chr(10) + msgs[0]["content"]}
     js = schema.model_json_schema()
     errors = []
-    models = list(dict.fromkeys([config.REASONING_MODEL, *config.FALLBACK_MODELS]))
+    models = list(dict.fromkeys([model or config.REASONING_MODEL, config.REASONING_MODEL,
+                                 *config.FALLBACK_MODELS]))
     for idx, model in enumerate(models):
         convo = list(msgs)
         est = _est_tokens(convo, max_tokens)
@@ -263,7 +264,7 @@ def complete_json(purpose, messages, schema, case_id=None, max_tokens=1500, meta
 
 
 def describe_media(path, schema, prompt="Describe this creative.", case_id=None, max_tokens=4096):
-    """Describe one image/video with Gemini (fallback: Groq qwen on frames/images). Path must be in dataset/media."""
+    """Describe one image/video with Gemini (fallback: the Groq reasoning model on frames/images). Path must be in dataset/media."""
     from . import media
     info = media.validate_media(path)
     js = schema.model_json_schema()
@@ -309,7 +310,7 @@ def describe_media(path, schema, prompt="Describe this creative.", case_id=None,
 
 
 def _describe_images_groq(images, schema, prompt, case_id, max_tokens):
-    """Fallback: qwen on up to MAX_IMAGES_PER_REQUEST labelled images per request (JSON object + key template).
+    """Fallback: the reasoning model on up to MAX_IMAGES_PER_REQUEST labelled images per request (JSON object + key template).
 
     Later batches extend the earlier partial result; an empty-shell result is rejected.
     """

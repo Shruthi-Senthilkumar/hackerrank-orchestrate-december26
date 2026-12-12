@@ -12,35 +12,36 @@
   "question_type": "allocation",
   "asks_for": [
    "allocation",
-   "ab_test_proposal"
+   "creative_edit"
   ],
   "per_ad_unit_values": [],
   "min_confirmed_outcomes": null,
   "per_arm_test_cost_usd": null,
   "one_time_fees": [],
   "number_of_arms": null,
-  "result_needed_by": "2026-06-07",
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
   "markets_named": [
    "Boston",
    "Seattle"
   ],
   "ads_named": [],
-  "constraints": [
-   "budget_usd 180",
-   "secondary_metric seven_day_uninstall_rate <=10%",
-   "decision_deadline 2026-06-07"
-  ]
+  "constraints": []
  },
  "parser_drops": [
-  "ad 'Boston cheaper Starbucks video' not in question text",
-  "ad 'Seattle video' not in question text",
-  "ad 'Seattle text ad' not in question text"
+  "ad 'Boston video' not valid",
+  "ad 'Seattle video' not valid",
+  "ad 'Seattle text' not valid"
  ],
  "pack_tokens": 1839,
- "model_view_tokens": 957,
  "pack_sections": [
   "video"
  ],
+ "model_view_tokens": 957,
  "evidence_ids": [
   "ab-test_01",
   "ad-limit_01",
@@ -80,7 +81,105 @@
    "allocation_usd": 55.0
   }
  ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
  "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope_id": "scope_29",
+    "allocation_usd": 110.0
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope_id": "scope_110",
+    "allocation_usd": 55.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_01",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [],
+    "held_fixed": [
+     "Both arms shared copy, CTA label, offer, audience, placement, delivery dates, and total arm spend."
+    ],
+    "finding": "Arm_02 (ad_12, Boston) met the limit with 9 primary outcomes and 4% uninstall rate; Arm_01 (ad_13, Boston) failed the limit despite more outcomes."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_13"
+    ],
+    "varied": [
+     "opening_shot"
+    ],
+    "held_fixed": [],
+    "decision_rule": "If the opening‑shot variant yields a primary outcome cost ≤ $9 per order and a seven‑day uninstall rate ≤ 10%, it would replace the current Seattle allocation."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "request",
+    "detail": "Budget $180, objective cost_per_outcome, secondary limit uninstall ≤10%."
+   },
+   {
+    "source_id": "row_ad_13_scope_29",
+    "detail": "Meets limit true, cap $110, primary outcomes 15, sec 3.33%."
+   },
+   {
+    "source_id": "row_ad_12_scope_110",
+    "detail": "Meets limit true, cap $55, primary outcomes 8, sec 4%."
+   },
+   {
+    "source_id": "video-segment_460",
+    "detail": "Opening shot 00:00‑00:03 shows woman receiving iced green Starbucks drink."
+   }
+  ],
+  "rationale": "The client wants to spend $180 to acquire first‑fulfilled app orders in Boston and Seattle while keeping uninstall ≤10%. The suggested allocations (ad_13‑Seattle $110, ad_12‑Boston $55) meet all caps and limits, using $165 of the budget.",
+  "override_evidence": []
+ },
+ "violations_initial": [
+  {
+   "rule": "cite.unknown_id",
+   "item": "evidence_refs[8]",
+   "message": "request does not exist"
+  },
+  {
+   "rule": "cite.unknown_id",
+   "item": "evidence_refs[9]",
+   "message": "row_ad_13_scope_29 does not exist"
+  },
+  {
+   "rule": "cite.unknown_id",
+   "item": "evidence_refs[10]",
+   "message": "row_ad_12_scope_110 does not exist"
+  },
+  {
+   "rule": "cmp.proposed_incomplete",
+   "item": "comparisons[1]",
+   "message": "proposed test needs non-empty held_fixed"
+  },
+  {
+   "rule": "required.creative",
+   "item": "creative_recommendations",
+   "message": "a creative edit or brief was asked for"
+  }
+ ],
+ "repair_used": true,
+ "fallback_used": false,
+ "auto_cleaned": 3,
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "auto-cleaned 3 unverifiable model-written citation(s)"
+ ],
  "calls": [
   {
    "purpose": "parse_question",
@@ -97,95 +196,20 @@
    "output_tokens": 0,
    "fallback_used": false,
    "cache_hit": true
+  },
+  {
+   "purpose": "repair",
+   "model": "openai/gpt-oss-120b",
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "fallback_used": false,
+   "cache_hit": true
   }
  ],
  "tokens": {
   "input": 0,
   "output": 0
  },
- "raw_plan": {
-  "allocations": [
-   {
-    "ad_variant_id": "ad_13",
-    "scope_id": "scope_29",
-    "allocation_usd": 110.0
-   },
-   {
-    "ad_variant_id": "ad_12",
-    "scope_id": "scope_110",
-    "allocation_usd": 55.0
-   }
-  ],
-  "creative_recommendations": [
-   {
-    "ad_variant_id": "ad_13",
-    "element": "opening_shot",
-    "proposed_change": "Replace the current opening with a close‑up of a steaming latte being placed on a table, then cut to the app screen.",
-    "reference": "00:00-00:04",
-    "reason": "A strong visual hook can improve install rates while staying within the uninstall‑rate limit.",
-    "source_id": "video_segments"
-   }
-  ],
-  "comparisons": [
-   {
-    "status": "analyzed",
-    "comparison_id": "ab-test_01",
-    "arms": [
-     "arm_01",
-     "arm_02"
-    ],
-    "varied": [],
-    "held_fixed": [
-     "copy",
-     "CTA",
-     "offer",
-     "audience",
-     "placement",
-     "delivery dates",
-     "total arm spend"
-    ],
-    "finding": "Arm_01 (ad_13, Boston) 12 outcomes, primary 6/12 confirmed, sec 12% uninstall (fails limit). Arm_02 (ad_12, Boston) 8 outcomes, primary 9/8 confirmed, sec 4% uninstall (meets limit).",
-    "fits_deadline": true
-   },
-   {
-    "status": "proposed",
-    "arms": [],
-    "varied": [
-     "opening_shot"
-    ],
-    "held_fixed": [
-     "copy",
-     "CTA",
-     "audience",
-     "platform"
-    ],
-    "decision_rule": "If the new opening shot reduces cost_per_outcome below 6.0 while keeping uninstall_rate ≤10%, reallocate remaining budget to this variant.",
-    "fits_deadline": true
-   }
-  ],
-  "evidence_refs": [
-   {
-    "source_id": "request",
-    "detail": "Budget $180, secondary limit uninstall ≤10%."
-   },
-   {
-    "source_id": "rows",
-    "detail": "Rows with meets_limit true: ad_12/scope_110 (cap $55) and ad_13/scope_29 (cap $110)."
-   },
-   {
-    "source_id": "ab_tests",
-    "detail": "Boston AB test results showing one arm meets limit, the other does not."
-   },
-   {
-    "source_id": "video_segments",
-    "detail": "Existing video timestamps for ad_13."
-   }
-  ],
-  "rationale": "The client wants to drive first‑fulfilled app orders in Boston and Seattle within a $180 budget and keep seven‑day uninstall ≤10%. Allocations follow the best cost‑per‑outcome rows that meet the limit, using the full caps of $110 (Seattle) and $55 (Boston). The pending Seattle text cannot affect today’s booking because its result is still pending and does not yet meet the limit."
- },
- "clip_notes": [
-  "dropped unknown source_id video_segments on creative recommendation"
- ],
  "final_row": {
   "case_id": "case_01",
   "allocations_json": [
@@ -311,9 +335,10 @@
    {
     "ad_variant_id": "ad_13",
     "element": "opening_shot",
-    "proposed_change": "Replace the current opening with a close‑up of a steaming latte being placed on a table, then cut to the app screen.",
-    "reference": "00:00-00:04",
-    "reason": "A strong visual hook can improve install rates while staying within the uninstall‑rate limit."
+    "proposed_change": "Add a dynamic text overlay highlighting the limited‑time offer",
+    "reference": "video-segment_460",
+    "reason": "Improves clarity of the offer and can boost primary outcome conversion",
+    "source_id": "video-segment_460"
    }
   ],
   "comparisons_json": [
@@ -326,31 +351,22 @@
     ],
     "varied": [],
     "held_fixed": [
-     "copy",
-     "CTA",
-     "offer",
-     "audience",
-     "placement",
-     "delivery dates",
-     "total arm spend"
+     "Both arms shared copy, CTA label, offer, audience, placement, delivery dates, and total arm spend."
     ],
-    "finding": "Arm_01 (ad_13, Boston) 12 outcomes, primary 6/12 confirmed, sec 12% uninstall (fails limit). Arm_02 (ad_12, Boston) 8 outcomes, primary 9/8 confirmed, sec 4% uninstall (meets limit).",
-    "fits_deadline": true
+    "finding": "Arm_02 (ad_12, Boston) met the limit with 9 primary outcomes and 4% uninstall rate; Arm_01 (ad_13, Boston) failed the limit despite more outcomes."
    },
    {
     "status": "proposed",
-    "arms": [],
+    "arms": [
+     "ad_13"
+    ],
     "varied": [
      "opening_shot"
     ],
     "held_fixed": [
-     "copy",
-     "CTA",
-     "audience",
-     "platform"
+     "Both arms share the same audience, placement, budget cap, and overall creative theme."
     ],
-    "decision_rule": "If the new opening shot reduces cost_per_outcome below 6.0 while keeping uninstall_rate ≤10%, reallocate remaining budget to this variant.",
-    "fits_deadline": true
+    "decision_rule": "If the opening‑shot variant yields a primary outcome cost ≤ $9 per order and a seven‑day uninstall rate ≤ 10%, it would replace the current Seattle allocation."
    }
   ],
   "evidence_refs_json": [
@@ -385,9 +401,13 @@
    {
     "source_id": "ad-limit_01",
     "detail": "Ad limit for ad_12 in scope_110: cap $55 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "video-segment_460",
+    "detail": "Opening shot 00:00‑00:03 shows woman receiving iced green Starbucks drink."
    }
   ],
-  "rationale": "The client wants to drive first‑fulfilled app orders in Boston and Seattle within a $180 budget and keep seven‑day uninstall ≤10%. Allocations follow the best cost‑per‑outcome rows that meet the limit, using the full caps of $110 (Seattle) and $55 (Boston). The pending Seattle text cannot affect today’s booking because its result is still pending and does not yet meet the limit."
+  "rationale": "The client wants to spend $180 to acquire first‑fulfilled app orders in Boston and Seattle while keeping uninstall ≤10%. The suggested allocations (ad_13‑Seattle $110, ad_12‑Boston $55) meet all caps and limits, using $165 of the budget."
  },
  "seconds": 0.0
 }

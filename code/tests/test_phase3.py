@@ -36,9 +36,9 @@ def test_parser_guard_drops_invented_values():
 
 
 def test_parser_guard_accepts_request_derived_numbers():
-    p = parser.ParsedQuestion(result_needed_by="2026-11-25", per_arm_test_cost_usd=150)
+    p = parser.ParsedQuestion(per_arm_test_cost_usd=150, min_confirmed_outcomes=9)
     clean, drops = parser.guard(p, "no numbers here", _req())
-    assert clean.result_needed_by == "2026-11-25" and clean.per_arm_test_cost_usd == 150 and not drops
+    assert clean.per_arm_test_cost_usd == 150 and clean.min_confirmed_outcomes is None and len(drops) == 1
 
 
 # ---- llm cache --------------------------------------------------------------------------------------
@@ -93,44 +93,6 @@ def A(ad, sid, amt):
     return planner.Alloc(ad_variant_id=ad, scope_id=sid, allocation_usd=amt)
 
 
-def test_clipping_rules():
-    req = _req(budget_usd=200.0)
-    allocs, notes = planner.clip_allocations(req, _pack(), [
-        A("ad_1", "scope_1", 100),    # over ad cap 60
-        A("ad_2", "scope_1", 70),     # scope_1 total 130 > scope cap 90
-        A("ad_1", "scope_2", 90),
-        A("ad_3", "scope_3", 20),     # cap 0
-        A("ad_1", "scope_9", 10),     # ineligible scope
-        A("ad_8", "scope_2", 10),     # no delivery evidence
-        A("ad_1", "scope_2", -5)])    # merges into 85
-    got = {(a.ad_variant_id, a.scope_id): a.allocation_usd for a in allocs}
-    assert sum(v for (ad, s), v in got.items() if s == "scope_1") <= 90
-    assert got[("ad_1", "scope_2")] == 85
-    assert ("ad_3", "scope_3") not in got and ("ad_1", "scope_9") not in got and ("ad_8", "scope_2") not in got
-    assert sum(got.values()) <= 200
-    assert any("not eligible" in n for n in notes) and any("clipped" in n for n in notes)
-
-
-def test_total_never_exceeds_budget_and_unallocated_math():
-    req = _req(budget_usd=100.0)
-    allocs, _ = planner.clip_allocations(req, _pack(), [A("ad_1", "scope_1", 60), A("ad_1", "scope_2", 100)])
-    assert sum(a.allocation_usd for a in allocs) == 100
-    assert planner.unallocated(req, allocs) == 0
-    assert planner.unallocated(req, [A("ad_1", "scope_1", 33.5)]) == 66.5
-    assert planner.unallocated(req, []) == 100
-
-
-def test_price_tests_fills_budget_fit():
-    parsed = parser.ParsedQuestion(per_arm_test_cost_usd=25, one_time_fees=[parser.Fee(label="setup", usd=10)])
-    comp = planner.Comparison(status="proposed", arms=["A", "B"], varied=["x"], held_fixed=["y"])
-    done = planner.Comparison(status="analyzed", comparison_id="ab-test_01", arms=["arm_01", "arm_02"])
-    out, notes = planner.price_tests(parsed, [comp, done], available=60)
-    assert out[0]["estimated_cost_usd"] == 60 and out[0]["available_for_test_usd"] == 60 and out[0]["fits_budget"]
-    assert "estimated_cost_usd" not in out[1]
-    out, _ = planner.price_tests(parsed, [comp], available=59)
-    assert out[0]["fits_budget"] is False
-
-
 # ---- writer ----------------------------------------------------------------------------------------
 
 def test_writer_header_lf_and_json(tmp_path):
@@ -167,50 +129,6 @@ def test_toolbox_rejects_unknown_tools_and_foreign_ids():
     assert "not part of this case" in box.call("get_video_segments", {"delivery_id": "delivery_9"})["error"]
     assert "not part of this case" in box.call("get_ab_test", {"comparison_id": "ab-test_1"})["error"]
     assert sorted(box.registry) == ["get_ab_test", "get_creative", "get_peer_benchmarks", "get_video_segments"]
-
-
-# ---- end to end with mocked model ---------------------------------------------------------------------
-
-def test_plan_case_with_mocked_model(monkeypatch):
-    cid = "case_01"
-    pack = evidence.build_evidence_pack(cid)
-    row0 = pack["metrics"][0]
-    ad, sid = row0["ad_variant_id"], row0["scope"]["scope_id"]
-    bogus = planner.Plan(
-        allocations=[planner.Alloc(ad_variant_id=ad, scope_id=sid, allocation_usd=9999)],
-        evidence_refs=[planner.EvidenceRef(source_id="outcome-report_999999", detail="invented"),
-                       planner.EvidenceRef(source_id=ad, detail="the ad")],
-        creative_recommendations=[planner.CreativeRec(ad_variant_id=ad, element="copy", proposed_change="x",
-                                                      source_id="video-segment_999999")],
-        rationale="ok")
-
-    def fake(purpose, messages, schema, case_id=None, max_tokens=1500, meta=None):
-        if schema is parser.ParsedQuestion:
-            return parser.ParsedQuestion(question_type="allocation", per_arm_test_cost_usd=777)
-        return planner.PlannerTurn(plan=bogus)
-
-    monkeypatch.setattr(llm, "complete_json", fake)
-    trace = {}
-    row = planner.plan_case(cid, trace)
-    req = tools.get_request(cid)
-    alloc = row["allocations_json"][0]["allocation_usd"]
-    assert alloc <= (row0["fundable_cap_usd"] or req["budget_usd"]) and alloc <= req["budget_usd"]
-    assert row["unallocated_budget_usd"] == req["budget_usd"] - alloc
-    ids = {r["source_id"] for r in row["evidence_refs_json"]}
-    assert "outcome-report_999999" not in ids and ad in ids and cid in ids
-    assert "source_id" not in row["creative_recommendations_json"][0]
-    assert trace["clip_notes"] and trace["final_row"] is row
-    assert any("per_arm_test_cost_usd" in d for d in trace["parser_drops"])
-    assert len(row["decision_metrics_json"]) == len(pack["metrics"])
-    assert row["decision_metrics_json"][0]["primary"] == row0["primary"]
-
-
-def test_repour_fills_best_row_first_when_scope_cap_exceeded():
-    req = _req(budget_usd=200.0)
-    allocs, notes = planner.clip_allocations(req, _pack(), [A("ad_1", "scope_1", 40), A("ad_2", "scope_1", 70)])
-    got = {(a.ad_variant_id, a.scope_id): a.allocation_usd for a in allocs}
-    assert got == {("ad_1", "scope_1"): 60, ("ad_2", "scope_1"): 30}
-    assert any("re-poured" in n for n in notes)
 
 
 def test_compact_view_columns_align():

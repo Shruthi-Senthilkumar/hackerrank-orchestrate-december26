@@ -12,7 +12,7 @@ from agent import evidence  # noqa: E402
 def close(a, b):
     if a is None or b is None:
         return a is b
-    return abs(a - b) < 0.011
+    return abs(a - b) < 1e-9
 
 
 def main(limit_lines=30):

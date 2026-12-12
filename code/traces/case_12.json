@@ -10,26 +10,26 @@
  },
  "parsed": {
   "question_type": "net_value",
-  "asks_for": [
-   "allocation"
-  ],
+  "asks_for": [],
   "per_ad_unit_values": [],
   "min_confirmed_outcomes": null,
   "per_arm_test_cost_usd": null,
   "one_time_fees": [],
   "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
   "result_needed_by": null,
-  "markets_named": [
-   "Northeast",
-   "Midwest"
-  ],
+  "markets_named": [],
   "ads_named": [],
   "constraints": []
  },
  "parser_drops": [],
  "pack_tokens": 3196,
- "model_view_tokens": 1250,
  "pack_sections": [],
+ "model_view_tokens": 1250,
  "evidence_ids": [
   "ad_50",
   "ad_51",
@@ -101,7 +101,48 @@
    "allocation_usd": 50.0
   }
  ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
  "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_53",
+    "scope_id": "scope_101",
+    "allocation_usd": 75.0
+   },
+   {
+    "ad_variant_id": "ad_53",
+    "scope_id": "scope_46",
+    "allocation_usd": 50.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_53",
+    "detail": "Net value calculation based on outcome_value_usd 26.0 and confirmed outcomes (15 in Midwest, 16 in Northeast)."
+   },
+   {
+    "source_id": "scope_101",
+    "detail": "Meets secondary limit: playset_return_rate 6.25% <= 13%."
+   },
+   {
+    "source_id": "scope_46",
+    "detail": "Meets secondary limit: playset_return_rate 5.88% <= 13%."
+   }
+  ],
+  "rationale": "Barnes & Noble aims to maximize net value with a $125 budget while keeping playset return rate ≤13%. ad_53 in Midwest (scope_101) and Northeast (scope_46) both meet the limit; allocating the full $75 cap to Midwest and the remaining $50 to Northeast uses the entire budget and yields the highest net value.",
+  "override_evidence": []
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "auto_cleaned": 0,
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
  "calls": [
   {
    "purpose": "parse_question",
@@ -124,30 +165,6 @@
   "input": 0,
   "output": 0
  },
- "raw_plan": {
-  "allocations": [
-   {
-    "ad_variant_id": "ad_53",
-    "scope_id": "scope_101",
-    "allocation_usd": 75.0
-   },
-   {
-    "ad_variant_id": "ad_53",
-    "scope_id": "scope_46",
-    "allocation_usd": 50.0
-   }
-  ],
-  "creative_recommendations": [],
-  "comparisons": [],
-  "evidence_refs": [
-   {
-    "source_id": "evidence_pack",
-    "detail": "Rows for ad_53 in Midwest (scope_101) and Northeast (scope_46) meet the secondary limit (playset_return_rate <=13%) and are eligible with caps 75 and 89 USD respectively."
-   }
-  ],
-  "rationale": "Client goal: maximize net value of retained playset orders. Budget: $125. Secondary limit: return rate ≤13% satisfied by both selected rows."
- },
- "clip_notes": [],
  "final_row": {
   "case_id": "case_12",
   "allocations_json": [
@@ -599,9 +616,13 @@
    {
     "source_id": "secondary-report_207",
     "detail": "playset_return_rate for ad_53 in scope_46: 1 of 17 (5.88%), status confirmed."
+   },
+   {
+    "source_id": "ad_53",
+    "detail": "Net value calculation based on outcome_value_usd 26.0 and confirmed outcomes (15 in Midwest, 16 in Northeast)."
    }
   ],
-  "rationale": "Client goal: maximize net value of retained playset orders. Budget: $125. Secondary limit: return rate ≤13% satisfied by both selected rows."
+  "rationale": "Barnes & Noble aims to maximize net value with a $125 budget while keeping playset return rate ≤13%. ad_53 in Midwest (scope_101) and Northeast (scope_46) both meet the limit; allocating the full $75 cap to Midwest and the remaining $50 to Northeast uses the entire budget and yields the highest net value."
  },
  "seconds": 0.0
 }

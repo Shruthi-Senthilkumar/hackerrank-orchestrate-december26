@@ -2,12 +2,13 @@
 import argparse
 import csv
 import json
+import re
 import statistics
 import sys
 import time
 from pathlib import Path
 
-from agent import config, evidence, llm, planner, writer
+from agent import config, evidence, llm, parser, planner, tools, writer
 
 
 def parse_args(argv=None):
@@ -48,10 +49,24 @@ def load_trace(case_id):
     return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else None
 
 
+ASK_PROXY = re.compile(r"test|experiment|arms?|a/b|edit|rewrite|change|creative|brief|timestamp|playback|segment|"
+                       r"opening|benchmark|peer|diagnos|why |compar|lift|caused|claim|repeat|revise|follow-up", re.I)
+
+
 def dry_run(ids):
-    sizes = [evidence.pack_tokens(evidence.build_evidence_pack(cid, sections=())) for cid in ids]
-    print(f"dry run: {len(ids)} packs, tokens min={min(sizes)} median={int(statistics.median(sizes))} "
-          f"max={max(sizes)}")
+    """Build packs only (no model calls); report pack sizes and the lite-path share."""
+    sizes, code_ok, proxy_ok = [], 0, 0
+    only_alloc = parser.ParsedQuestion(asks_for=["allocation"])
+    for cid in ids:
+        req = tools.get_request(cid)
+        pack = evidence.build_evidence_pack(cid, sections=())
+        sizes.append(evidence.pack_tokens(pack))
+        ok, _ = planner.lite_decision(req, pack, only_alloc, planner.suggest_allocation(req, pack))
+        code_ok += ok
+        proxy_ok += ok and not ASK_PROXY.search(req["question"])
+    print(f"dry run: {len(ids)} packs, tokens min={min(sizes)} median={int(statistics.median(sizes))} max={max(sizes)}")
+    print(f"lite path: {code_ok}/{len(ids)} pass the code-side checks; about {proxy_ok}/{len(ids)} if asks_for were "
+          f"allocation-only by a keyword proxy (the real share depends on the parser's asks_for)")
     return 0
 
 
@@ -85,6 +100,13 @@ def run(ids, args):
     if tokens:
         print(f"cases run={len(tokens)} failed={len(failures)} avg tokens/case={sum(tokens) // len(tokens)} "
               f"total tokens={sum(tokens)}")
+        stats = [t for t in (load_trace(c) for c in ids) if t and "violations_initial" in t]
+        if stats:
+            print(f"paths: lite={sum(t['path'] == 'lite' for t in stats)} full={sum(t['path'] == 'full' for t in stats)}; "
+                  f"violations before repair={sum(len(t['violations_initial']) for t in stats)} "
+                  f"after repair={sum(len(t['violations_after_repair']) for t in stats)} "
+                  f"final={sum(len(t['violations_final']) for t in stats)}; "
+                  f"repair turns={sum(t['repair_used'] for t in stats)} fallbacks={sum(t['fallback_used'] for t in stats)}")
     print(f"wrote {len(rows)} rows to {args.output}")
     return 1 if failures else 0
 

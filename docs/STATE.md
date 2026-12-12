@@ -1,13 +1,13 @@
 # STATE
 
-## Phases 0-3 done (setup, data layer, LLM client + creatives, agent core)
-- Phase 3 added: parser.py (LLM parse + number guard), planner.py (tools allow-list, compact model view, code-built suggested allocation, clip/re-pour, test pricing, refs), writer.py, traces, main.py CLI, llm response cache (code/.cache/llm), scripts/{compare_samples,check_suggest,media_gaps}.py.
-- Media gaps: 0 of 500 scored cases involve an un-inspected ad (84 cache entries; 4 of 88 files unused by scored cases or duplicates).
-- 5 sample cases (case_19,12,636,34,01) with openai/gpt-oss-120b: allocation 5/5 exact, unallocated 5/5, metrics 100%, comparison statuses 4/5 (case_19 has an extra creative rec).
-- Deterministic suggest_allocation matches 37/37 sample allocations offline (ranks by cost / outcomes / net value per dollar, pours best-first within caps).
-- Tokens per case: plan ~3.3K + parse ~1.2K = ~4.6K uncached (500 cases ~ 2.3M tokens). Groq limits: 8K TPM and ~200K tokens/day per model, so expect several days or a paid tier; reduce by skipping the model where code is sure.
-- Tests: 35 pass (mocked models only). Today REASONING_MODEL=openai/gpt-oss-120b (qwen quota was spent).
-- Open: verifier (phase 4: re-check plan vs rules, fix missing proposed test after creative edit, fits_deadline), full run, evaluator, usage report/cost, README, packaging.
-- Use `.venv/Scripts/python`; use Write/Edit for code containing backslash-n (shell heredocs mangle it).
+## Phases 0-4 done (setup, data layer, LLM client/creatives, agent core, verifier + repair + lite path)
+- Phase 4 added: verifier.py (6 rule groups, typed violations), feasibility.py (cost, budget fit, result date from signed quote terms), allocation authority (code suggestion unless a cited, verified override), repair turn then safe fallback, citation auto-clean, parser re-ask + consistency checks, lite path (LITE_MODEL slim call), config-only model names.
+- 8 sample cases (gpt-oss-120b): allocations 8/8 exact, unallocated 8/8, metrics exact (rounding fixed to Python round), comparison statuses 8/8; violations before repair 13 -> after 4 -> final 0; repair turns 5, fallbacks 1.
+- Tokens: about 6K per case on the full path (parse ~1.6K + plan ~3.4K + repair ~1.6K on ~60% of cases); lite path ~2.5K. 500 cases ~3M tokens full path.
+- Lite share (dry run, no model): 316/500 pass the code-side checks; ~92/500 under a pessimistic keyword proxy for asks_for. Real share depends on the parser.
+- Quotas: Groq 8K tokens/min and ~200K tokens/day per model (qwen spent earlier; gpt-oss separate); Gemini free 20 requests/day per model. Full run needs paid tier or several days.
+- Tests: 47 pass (mocked models only). No case IDs or model names in agent code (test enforces).
+- Open: full 500-case run, evaluator (code/evaluation), usage report and cost, README, packaging, scored traces. Parser asks_for is weak at times (sometimes empty); verifier + template fallback cover missing tests.
+- Use `.venv/Scripts/python`; use Write/Edit for code containing backslash-n.
 
-## Next: Phase 4 (verifier + evaluator + full run)
+## Next: Phase 5 (full run, evaluator, usage report, README, packaging)

@@ -19,18 +19,20 @@
   "per_arm_test_cost_usd": null,
   "one_time_fees": [],
   "number_of_arms": null,
-  "result_needed_by": "2026-07-10",
-  "markets_named": [
-   "Chicago",
-   "Atlanta"
-  ],
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
   "ads_named": [],
   "constraints": []
  },
  "parser_drops": [],
  "pack_tokens": 3183,
- "model_view_tokens": 1250,
  "pack_sections": [],
+ "model_view_tokens": 1250,
  "evidence_ids": [
   "ad_81",
   "ad_82",
@@ -97,7 +99,43 @@
    "allocation_usd": 81.0
   }
  ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
  "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope_id": "scope_74",
+    "allocation_usd": 81.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "case_19",
+    "detail": "Request for allocation with budget $182 and secondary limit substitution_rate <= 7.0%"
+   },
+   {
+    "source_id": "ad_82",
+    "detail": "Row meets limit with confirmed outcomes and cap $81"
+   },
+   {
+    "source_id": "scope_74",
+    "detail": "Eligible scope with max spend $81"
+   }
+  ],
+  "rationale": "The client aims to fund first‑time Amazon Grocery orders within a $182 budget while keeping substitution rate ≤7%. The only eligible row that meets the secondary limit is ad_82 in Atlanta (scope_74) with a cap of $81, which we allocate fully. No other eligible rows satisfy the limit, so the remaining budget stays unallocated.",
+  "override_evidence": []
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "auto_cleaned": 0,
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
  "calls": [
   {
    "purpose": "parse_question",
@@ -120,40 +158,6 @@
   "input": 0,
   "output": 0
  },
- "raw_plan": {
-  "allocations": [
-   {
-    "ad_variant_id": "ad_82",
-    "scope_id": "scope_74",
-    "allocation_usd": 81.0
-   },
-   {
-    "ad_variant_id": "ad_83",
-    "scope_id": "scope_74",
-    "allocation_usd": 81.0
-   }
-  ],
-  "creative_recommendations": [
-   {
-    "ad_variant_id": "ad_84",
-    "element": "pending_candidate",
-    "proposed_change": "Reevaluate once substitution rate clears; if rate <=7% allocate up to its cap of 81 USD.",
-    "reason": "Pending row could meet secondary limit and increase outcomes.",
-    "source_id": "case_19"
-   }
-  ],
-  "comparisons": [],
-  "evidence_refs": [
-   {
-    "source_id": "case_19",
-    "detail": "Rows with meets_limit true and eligible scope_74 were selected; budget 182 USD, secondary limit substitution_rate <=7% satisfied."
-   }
-  ],
-  "rationale": "Client aims to minimize cost per outcome with a $182 budget while keeping substitution_rate ≤7%. Eligible rows ad_82 and ad_83 in Atlanta (scope_74) meet the limit; they are funded first up to their $81 caps."
- },
- "clip_notes": [
-  "re-poured ad_83@scope_74: 81 -> 0 (scope max_spend)"
- ],
  "final_row": {
   "case_id": "case_19",
   "allocations_json": [
@@ -568,15 +572,7 @@
     }
    }
   ],
-  "creative_recommendations_json": [
-   {
-    "ad_variant_id": "ad_84",
-    "element": "pending_candidate",
-    "proposed_change": "Reevaluate once substitution rate clears; if rate <=7% allocate up to its cap of 81 USD.",
-    "reason": "Pending row could meet secondary limit and increase outcomes.",
-    "source_id": "case_19"
-   }
-  ],
+  "creative_recommendations_json": [],
   "comparisons_json": [],
   "evidence_refs_json": [
    {
@@ -594,9 +590,13 @@
    {
     "source_id": "secondary-report_337",
     "detail": "substitution_rate for ad_82 in scope_74: 1 of 21 (4.76%), status confirmed."
+   },
+   {
+    "source_id": "ad_82",
+    "detail": "Row meets limit with confirmed outcomes and cap $81"
    }
   ],
-  "rationale": "Client aims to minimize cost per outcome with a $182 budget while keeping substitution_rate ≤7%. Eligible rows ad_82 and ad_83 in Atlanta (scope_74) meet the limit; they are funded first up to their $81 caps."
+  "rationale": "The client aims to fund first‑time Amazon Grocery orders within a $182 budget while keeping substitution rate ≤7%. The only eligible row that meets the secondary limit is ad_82 in Atlanta (scope_74) with a cap of $81, which we allocate fully. No other eligible rows satisfy the limit, so the remaining budget stays unallocated."
  },
- "seconds": 0.1
+ "seconds": 0.0
 }

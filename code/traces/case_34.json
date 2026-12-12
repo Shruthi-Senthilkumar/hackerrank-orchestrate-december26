@@ -11,13 +11,19 @@
  "parsed": {
   "question_type": "creative_edit",
   "asks_for": [
-   "creative_edit"
+   "creative_edit",
+   "completed_test_analysis"
   ],
   "per_ad_unit_values": [],
   "min_confirmed_outcomes": null,
   "per_arm_test_cost_usd": null,
   "one_time_fees": [],
   "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
   "result_needed_by": null,
   "markets_named": [],
   "ads_named": [],
@@ -25,10 +31,10 @@
  },
  "parser_drops": [],
  "pack_tokens": 839,
- "model_view_tokens": 594,
  "pack_sections": [
   "video"
  ],
+ "model_view_tokens": 594,
  "evidence_ids": [
   "ad_13",
   "case_34",
@@ -42,7 +48,61 @@
   "video-segment_499"
  ],
  "suggested_allocations": [],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
  "tool_calls": [],
+ "raw_plan": {
+  "allocations": [],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "opening scene",
+    "proposed_change": "Replace the initial 7‑second opening with a faster visual of the Starbucks app UI showing the order flow and pickup‑time selector.",
+    "reference": "00:00-00:07",
+    "reason": "A quicker, app‑focused hook should raise CTA clicks per 100 playbacks while keeping uninstall risk low.",
+    "source_id": "ad_13"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [],
+    "varied": [
+     "opening scene"
+    ],
+    "held_fixed": [
+     "cta text",
+     "video length"
+    ],
+    "decision_rule": "If the edited opening raises CTA clicks per 100 playbacks and keeps seven_day_uninstall_rate ≤ 10%, adopt the edit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_13",
+    "detail": "Current opening runs 0:00‑0:07 with copy \"On a tight break? Order in the Starbucks app…\" and yields 7.14 CTA clicks per 100 playbacks."
+   },
+   {
+    "source_id": "video-segment_460",
+    "detail": "Segment 0‑3000 ms shows the opening woman receiving a drink; used as reference for timing."
+   }
+  ],
+  "rationale": "Client aims to lower cost per first fulfilled order; budget is $0 (no spend allowed) and the secondary limit is seven_day_uninstall_rate ≤ 10%. Allocation is omitted; a creative edit is recommended to improve CTA efficiency.",
+  "override_evidence": []
+ },
+ "violations_initial": [
+  {
+   "rule": "cmp.proposed_incomplete",
+   "item": "comparisons[0]",
+   "message": "proposed test needs non-empty arms"
+  }
+ ],
+ "repair_used": true,
+ "fallback_used": false,
+ "auto_cleaned": 0,
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
  "calls": [
   {
    "purpose": "parse_question",
@@ -59,51 +119,20 @@
    "output_tokens": 0,
    "fallback_used": false,
    "cache_hit": true
+  },
+  {
+   "purpose": "repair",
+   "model": "openai/gpt-oss-120b",
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "fallback_used": false,
+   "cache_hit": true
   }
  ],
  "tokens": {
   "input": 0,
   "output": 0
  },
- "raw_plan": {
-  "allocations": [],
-  "creative_recommendations": [
-   {
-    "ad_variant_id": "ad_13",
-    "element": "cta_at",
-    "proposed_change": "Move CTA timestamp from 00:07 to 00:04 to capture viewers before drop-off.",
-    "reference": "00:04-00:07.8",
-    "reason": "Early CTA aligns with higher CTA click rate observed at start of video and avoids later playback decline.",
-    "source_id": "ad_13"
-   }
-  ],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_13_original",
-     "ad_13_early_cta"
-    ],
-    "varied": [
-     "cta_at"
-    ],
-    "held_fixed": [
-     "copy",
-     "video_content"
-    ],
-    "decision_rule": "If early-CTA version achieves lower cost_per_outcome (first_fulfilled_attributed_app_order) while keeping seven_day_uninstall_rate ≤ 10%, adopt the edit.",
-    "fits_deadline": true
-   }
-  ],
-  "evidence_refs": [
-   {
-    "source_id": "ad_13",
-    "detail": "CTA currently at 00:07 with copy \"Install Now\"; video segments show engagement peaks early (0‑3s) with 0.621 CTR."
-   }
-  ],
-  "rationale": "Client aims to lower cost per first fulfilled order within a $0 allocation (budget already spent). The early CTA edit targets higher early‑playback click rates while respecting the 10% uninstall limit."
- },
- "clip_notes": [],
  "final_row": {
   "case_id": "case_34",
   "allocations_json": [],
@@ -138,10 +167,10 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_13",
-    "element": "cta_at",
-    "proposed_change": "Move CTA timestamp from 00:07 to 00:04 to capture viewers before drop-off.",
-    "reference": "00:04-00:07.8",
-    "reason": "Early CTA aligns with higher CTA click rate observed at start of video and avoids later playback decline.",
+    "element": "opening scene",
+    "proposed_change": "Replace the initial 7‑second opening with a faster visual of the Starbucks app UI showing the order flow and pickup‑time selector.",
+    "reference": "00:00-00:07",
+    "reason": "A quicker, app‑focused hook should raise CTA clicks per 100 playbacks while keeping uninstall risk low.",
     "source_id": "ad_13"
    }
   ],
@@ -149,18 +178,16 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_13_original",
-     "ad_13_early_cta"
+     "ad_13"
     ],
     "varied": [
-     "cta_at"
+     "opening scene"
     ],
     "held_fixed": [
-     "copy",
-     "video_content"
+     "cta text",
+     "video length"
     ],
-    "decision_rule": "If early-CTA version achieves lower cost_per_outcome (first_fulfilled_attributed_app_order) while keeping seven_day_uninstall_rate ≤ 10%, adopt the edit.",
-    "fits_deadline": true
+    "decision_rule": "If the edited opening raises CTA clicks per 100 playbacks and keeps seven_day_uninstall_rate ≤ 10%, adopt the edit."
    }
   ],
   "evidence_refs_json": [
@@ -170,10 +197,14 @@
    },
    {
     "source_id": "ad_13",
-    "detail": "CTA currently at 00:07 with copy \"Install Now\"; video segments show engagement peaks early (0‑3s) with 0.621 CTR."
+    "detail": "Current opening runs 0:00‑0:07 with copy \"On a tight break? Order in the Starbucks app…\" and yields 7.14 CTA clicks per 100 playbacks."
+   },
+   {
+    "source_id": "video-segment_460",
+    "detail": "Segment 0‑3000 ms shows the opening woman receiving a drink; used as reference for timing."
    }
   ],
-  "rationale": "Client aims to lower cost per first fulfilled order within a $0 allocation (budget already spent). The early CTA edit targets higher early‑playback click rates while respecting the 10% uninstall limit."
+  "rationale": "Client aims to lower cost per first fulfilled order; budget is $0 (no spend allowed) and the secondary limit is seven_day_uninstall_rate ≤ 10%. Allocation is omitted; a creative edit is recommended to improve CTA efficiency."
  },
  "seconds": 0.0
 }

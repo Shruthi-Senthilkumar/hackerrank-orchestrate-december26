@@ -74,3 +74,10 @@
 - A/B: summaries pool each arm's deliveries with the request's success_event/secondary metric; isolates_element needs held_fixed text mentioning audience, placement/channel and offer.
 - Creative descriptions live in code/creative_cache/creatives.json keyed by sha256 (reproducible; do not regenerate unless media change).
 - Gemini and Groq both answer JSON-schema calls (qwen/qwen3.8-27b, gpt-oss-120b/20b, gemini-3.8-flash verified live); Gemini video calls take ~15-40 s each.
+
+## Phase 4 notes
+- Rounding: the worked samples round with Python round(x, 2) on floats (6.625 -> 6.62), not half-up; check_samples is now an exact match (270/270).
+- Test terms live in ad_limits.reason notes of the case's scopes ("signed placement clearance ... test slot is January 28 ... $22 for each arm, $6 setup once ... 15 recipients per arm, 34 available, 18 per day ... two days after delivery"). The parser reads them as QUOTE text (untrusted); superseded/provisional quotes exist, so the signed/current one wins.
+- fits_deadline rule (stated in the notes themselves): result date = test start date (day zero) + ceil(required per arm / daily capacity per arm) delivery days + review days. It is only computed when the question text gives a result deadline (e.g. "by January 31", year taken from as_of); the decision_deadline column is not a test-result deadline (the worked samples omit fits_deadline).
+- Test cost = per-arm media x arms + one-time setup; available_for_test_usd = budget - rollout allocations; fits_budget compares them (testing allowance in the brief is not used by the worked samples).
+- Citations: IDs are checked against the dataset by prefix (case_, scope_, ad_, delivery_, outcome-report_, secondary-report_, ad-limit_, ab-test_, video-segment_, media paths) and their reported/effective dates against as_of. Bad refs are cleaned without a model turn (the code adds the report refs itself).

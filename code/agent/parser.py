@@ -1,10 +1,11 @@
-"""Question parser: one small LLM call extracts structured terms; a deterministic guard drops invented values."""
+"""Question parser: one small LLM call extracts structured terms; deterministic checks drop invented values."""
+import datetime
 import re
 from typing import List, Literal, Optional
 
 from pydantic import BaseModel, Field
 
-from . import llm
+from . import db, llm, tools
 
 QUESTION_TYPES = ("allocation", "claim_check", "test_followup", "creative_edit", "benchmark_check", "net_value",
                   "ab_test_design", "video_segment", "capacity_check", "other")
@@ -15,6 +16,14 @@ TypeName = Literal["allocation", "claim_check", "test_followup", "creative_edit"
                    "ab_test_design", "video_segment", "capacity_check", "other"]
 AskName = Literal["allocation", "creative_edit", "new_creative_brief", "ab_test_proposal",
                   "completed_test_analysis", "benchmark_check", "diagnosis"]
+
+TYPE_DOC = ("allocation: where/how much to commit; claim_check: what can be claimed or repeated; test_followup: "
+            "commit now and decide the test; creative_edit: keep or change an element; benchmark_check: is a peer "
+            "result usable; net_value: rank products by signed contribution; ab_test_design: design an experiment; "
+            "video_segment: timestamps/playbacks/segments; capacity_check: room under caps or ceilings; other.")
+ASK_DOC = ("allocation: commit budget; creative_edit: edit/rewrite/change an element; new_creative_brief: make a new "
+           "creative; ab_test_proposal: experiment, controlled or follow-up test; completed_test_analysis: finished "
+           "test, observed difference; benchmark_check: peer comparison; diagnosis: why a result happened.")
 
 
 class UnitValue(BaseModel):
@@ -28,53 +37,93 @@ class Fee(BaseModel):
 
 
 class ParsedQuestion(BaseModel):
-    question_type: TypeName = "other"
-    asks_for: List[AskName] = Field(default_factory=list)
+    question_type: TypeName = Field("other", description="one type; definitions are in the instructions")
+    asks_for: List[AskName] = Field(default_factory=list, description="every ask in the request; definitions are in the instructions")
     per_ad_unit_values: List[UnitValue] = Field(default_factory=list)
-    min_confirmed_outcomes: Optional[float] = None
-    per_arm_test_cost_usd: Optional[float] = None
+    min_confirmed_outcomes: Optional[float] = Field(None)
+    per_arm_test_cost_usd: Optional[float] = Field(None)
     one_time_fees: List[Fee] = Field(default_factory=list)
     number_of_arms: Optional[int] = None
-    result_needed_by: Optional[str] = None
+    test_start_date: Optional[str] = Field(None)
+    required_per_arm: Optional[float] = Field(None)
+    available_per_arm: Optional[float] = Field(None)
+    daily_capacity_per_arm: Optional[float] = Field(None)
+    review_days: Optional[float] = Field(None)
+    result_needed_by: Optional[str] = Field(None)
     markets_named: List[str] = Field(default_factory=list)
     ads_named: List[str] = Field(default_factory=list)
     constraints: List[str] = Field(default_factory=list)
 
 
 PARSER_SYSTEM = (
-    "Extract structured terms from one client marketing request. Fill a field only when the text states it, "
-    "else null or []. Never compute or guess numbers. Judge question_type and asks_for from what is ASKED "
-    "(usually the last sentences):\n"
-    "question_type: allocation (where/how much to commit), claim_check (what can be claimed/repeated), "
-    "test_followup (commit now and decide the test), creative_edit (keep or change an element), benchmark_check "
-    "(peer result usable?), net_value (rank products by signed contribution), ab_test_design (design an "
-    "experiment/controlled test), video_segment (timestamps, playbacks, segment), capacity_check (room under "
-    "caps/ceilings), other.\n"
-    "asks_for (any): allocation; creative_edit (edit/rewrite/change an element); new_creative_brief (make a new "
-    "creative); ab_test_proposal (experiment, controlled test, follow-up test, what to test); "
-    "completed_test_analysis (finished test, observed difference); benchmark_check; diagnosis (why a result happened).\n"
-    "Also: per_ad_unit_values (USD per unit per ad id), min_confirmed_outcomes, per_arm_test_cost_usd, "
-    "one_time_fees, number_of_arms, result_needed_by (YYYY-MM-DD), markets_named, ads_named, constraints (max 5 short)."
+    "Extract structured terms from one client marketing request. Fill a field only when the REQUEST or QUOTE text "
+    "states it, else null or []. Never compute or guess numbers. Judge question_type and asks_for from what is "
+    "ASKED (usually the last sentences). Dates are ISO (YYYY-MM-DD); take the year from as_of. "
+    "When several QUOTE texts appear, use the signed/current one, not a provisional or superseded one.\n"
+    "question_type: " + TYPE_DOC + "\nasks_for (any): " + ASK_DOC + "\n"
+    "Examples (rules, not answers):\n"
+    "- 'Divide the budget using the completed comparison... then propose a single opening-shot test' -> "
+    "asks_for allocation, completed_test_analysis, ab_test_proposal, creative_edit.\n"
+    "- 'Where would the next spend be backed by the most efficient qualified delivery?' -> asks_for allocation only.\n"
+    "- 'Use the signed quote to price the test and decide whether both arms can report by January 31' -> "
+    "ab_test_proposal; result_needed_by = that date; test terms (media per arm, setup, start date, people per arm, "
+    "per-day capacity, review days) come from the QUOTE text."
 )
+
+_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
+          "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
+          "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50,
+          "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90, "hundred": 100}
+_MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+           "november", "december"]
 
 
 def _numbers(text):
-    """All numeric tokens in the text as floats ('$1,250.50' -> 1250.5)."""
+    """All numeric tokens in the text as floats: digits ('$1,250.50' -> 1250.5) and number words ('two' -> 2)."""
     out = set()
     for m in re.finditer(r"\d[\d,]*(?:\.\d+)?", text):
         try:
             out.add(float(m.group(0).replace(",", "")))
         except ValueError:
             pass
+    for w, v in _WORDS.items():
+        if re.search(rf"\b{w}\b", text, re.I):
+            out.add(float(v))
     return out
 
 
-def guard(parsed, question, req):
-    """Drop every parsed value that is not in the question text or derivable from the request columns.
+def _date_ok(iso, corpus, as_of):
+    """ISO date, on/after as_of, and visible in the text (ISO string or month + day)."""
+    try:
+        d = datetime.date.fromisoformat(iso)
+    except (TypeError, ValueError):
+        return False, "is not an ISO date"
+    if as_of and iso < as_of:
+        return False, "is before as_of"
+    if iso in corpus:
+        return True, ""
+    month, day = _MONTHS[d.month - 1], d.day
+    low = corpus.lower()
+    pats = (rf"\b{month}\s+0?{day}\b", rf"\b{month[:3]}\.?\s+0?{day}\b", rf"\b0?{day}\s+{month}\b",
+            rf"\b0?{day}\s+{month[:3]}\b")
+    if any(re.search(p, low) for p in pats):
+        return True, ""
+    return False, "is not in the text"
+
+
+def campaign_ad_ids(campaign_id):
+    rows = db.query("ads", "select ad_id from ads where campaign_id=? and ad_source='campaign'", (campaign_id,))
+    return {r["ad_id"] for r in rows}
+
+
+def guard(parsed, question, req, extra_text="", valid_ad_ids=None):
+    """Drop every parsed value that is not in the request/quote text or derivable from the request columns,
+    plus values that fail consistency checks (unknown ad ids, non-ISO or past dates).
 
     Returns (clean ParsedQuestion, list of drop notes).
     """
-    nums = _numbers(question)
+    corpus = question + "\n" + extra_text
+    nums = _numbers(corpus)
     derived = {v for v in (req.get("budget_usd"), req.get("outcome_value_usd"), req.get("incentive_cost_usd"),
                            req.get("secondary_limit_pct")) if v is not None}
     ok_num = nums | derived
@@ -86,42 +135,71 @@ def guard(parsed, question, req):
             return None
         if float(v) in ok_num:
             return v
-        drops.append(f"{label}={v} not in question text")
+        drops.append(f"{label}={v} not in text")
         return None
 
     p.min_confirmed_outcomes = num_ok(p.min_confirmed_outcomes, "min_confirmed_outcomes")
     p.per_arm_test_cost_usd = num_ok(p.per_arm_test_cost_usd, "per_arm_test_cost_usd")
-    if p.number_of_arms is not None and p.number_of_arms not in (2, 3) and float(p.number_of_arms) not in nums:
-        drops.append(f"number_of_arms={p.number_of_arms} not in question text")
+    for f in ("required_per_arm", "available_per_arm", "daily_capacity_per_arm", "review_days"):
+        setattr(p, f, num_ok(getattr(p, f), f))
+    if p.number_of_arms is not None and p.number_of_arms != 2 and float(p.number_of_arms) not in nums:
+        drops.append(f"number_of_arms={p.number_of_arms} not in text")
         p.number_of_arms = None
     p.one_time_fees = [f for f in p.one_time_fees if num_ok(f.usd, "one_time_fee") is not None]
     keep = []
-    q_lower = question.lower()
     for u in p.per_ad_unit_values:
-        if not re.fullmatch(r"ad_\d+", u.ad_id) or u.ad_id.lower() not in q_lower:
-            drops.append(f"unit value ad {u.ad_id} not in question text")
+        if valid_ad_ids is not None and u.ad_id not in valid_ad_ids:
+            drops.append(f"unit value ad {u.ad_id} is not a campaign ad")
+        elif u.ad_id.lower() not in corpus.lower():
+            drops.append(f"unit value ad {u.ad_id} not in text")
         elif num_ok(u.usd_per_unit, f"unit_value[{u.ad_id}]") is not None:
             keep.append(u)
     p.per_ad_unit_values = keep
-    if p.result_needed_by and p.result_needed_by not in question and p.result_needed_by != req.get("decision_deadline"):
-        drops.append(f"result_needed_by={p.result_needed_by} not in question or request")
-        p.result_needed_by = None
+    for field in ("test_start_date", "result_needed_by"):
+        v = getattr(p, field)
+        if v:
+            ok, why = _date_ok(v, corpus, req.get("as_of"))
+            if not ok:
+                drops.append(f"{field}={v} {why}")
+                setattr(p, field, None)
+    low = corpus.lower()
     for field, label in (("ads_named", "ad"), ("markets_named", "market")):
         vals = getattr(p, field)
-        good = [v for v in vals if v.lower() in q_lower]
-        drops += [f"{label} '{v}' not in question text" for v in vals if v.lower() not in q_lower]
+        good = [v for v in vals if v.lower() in low and (field != "ads_named" or valid_ad_ids is None or v in valid_ad_ids)]
+        drops += [f"{label} '{v}' not valid" for v in vals if v not in good]
         setattr(p, field, good)
     p.constraints = p.constraints[:5]
     return p, drops
 
 
-def parse_question(req, case_id=None, meta=None):
-    """Run the parser call and the deterministic guard; returns (ParsedQuestion, drop notes)."""
-    user = (f"Request fields: objective={req['objective']}, secondary_metric={req['secondary_metric']} "
-            f"{req['secondary_operator']} {req['secondary_limit_pct']}%, budget_usd={req['budget_usd']}, "
-            f"as_of={req['as_of']}, decision_deadline={req['decision_deadline']}.\n"
-            + llm.data_block("question", req["question"]))
-    parsed = llm.complete_json("parse_question", [{"role": "system", "content": PARSER_SYSTEM},
-                                                  {"role": "user", "content": user}],
-                               ParsedQuestion, case_id=case_id, max_tokens=600, meta=meta)
-    return guard(parsed, req["question"], req)
+def _quote_block(texts):
+    return chr(10).join(f"[{t['limit_id']} effective {t['effective_on']}, ad {t['ad_id']}, scope {t['scope_id']}] "
+                        f"{t['text'][:650]}" for t in texts)
+
+
+def parse_question(req, case_id=None, meta=None, quote_texts=None):
+    """Parser call + deterministic guard; one re-ask when the guard drops values, then drop for good.
+
+    Returns (ParsedQuestion, drop notes).
+    """
+    texts = tools.get_test_term_texts(req["case_id"], req["as_of"]) if quote_texts is None else quote_texts
+    user = (f"Request fields: objective={req['objective']}, success_event={req['success_event']}, "
+            f"secondary_metric={req['secondary_metric']} {req['secondary_operator']} {req['secondary_limit_pct']}%, "
+            f"budget_usd={req['budget_usd']}, as_of={req['as_of']}.\n"
+            + llm.data_block("REQUEST", req["question"])
+            + (("\n" + llm.data_block("QUOTE texts (signed test terms)", _quote_block(texts))) if texts else ""))
+    msgs = [{"role": "system", "content": PARSER_SYSTEM}, {"role": "user", "content": user}]
+    extra = chr(10).join(t["text"] for t in texts)
+    valid = campaign_ad_ids(req["campaign_id"])
+    parsed = llm.complete_json("parse_question", msgs, ParsedQuestion, case_id=case_id, max_tokens=700, meta=meta)
+    clean, drops = guard(parsed, req["question"], req, extra, valid)
+    hard = [d for d in drops if not d.startswith(("ad '", "market '"))]   # name drops are harmless: no re-ask
+    if hard:
+        again = msgs + [{"role": "assistant", "content": parsed.model_dump_json(exclude_defaults=True)[:1500]},
+                        {"role": "user", "content": "These values were rejected: " + "; ".join(hard[:8])
+                         + ". Return corrected JSON; use null for anything the text does not state."}]
+        parsed2 = llm.complete_json("parse_question/reask", again, ParsedQuestion, case_id=case_id, max_tokens=700,
+                                    meta=meta)
+        clean, drops2 = guard(parsed2, req["question"], req, extra, valid)
+        drops = drops + ["after re-ask: " + d for d in drops2]
+    return clean, drops

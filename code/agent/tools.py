@@ -294,3 +294,62 @@ def get_creative(ad_id, as_of):
             ("image" if ad["media_paths"] else None), "description": desc, "descriptions": descs,
             "segments": segments,
             "source_id": ad_id}
+
+
+_SOURCE_TABLES = {
+    "scope_": ("case_scopes", "scope_id", None, None),
+    "ad_": ("ads", "ad_id", None, None),
+    "delivery_": ("delivery_report", "delivery_id", "delivery_date", None),
+    "outcome-report_": ("outcome_reports", "report_id", "reported_on", None),
+    "secondary-report_": ("secondary_reports", "report_id", "reported_on", None),
+    "ad-limit_": ("ad_limits", "limit_id", "reported_on", "effective_on"),
+    "ab-test_": ("ab_tests", "comparison_id", "reported_on", None),
+    "video-segment_": ("video_segment_metrics", "segment_report_id", "reported_on", None),
+}
+
+
+def source_status(source_id, as_of):
+    """'ok', 'future' (exists but reported/effective after as_of) or 'unknown' for a citation ID."""
+    sid = str(source_id or "")
+    if sid.startswith("case_"):
+        try:
+            get_request(sid)
+            return "ok"
+        except KeyError:
+            return "unknown"
+    if sid.startswith("media/"):
+        rows = db.query("ads", "select 1 from ads where media_path like ?", ("%" + sid + "%",))
+        return "ok" if rows else "unknown"
+    for prefix, (table, col, date_col, eff_col) in _SOURCE_TABLES.items():
+        if sid.startswith(prefix):
+            date_cols = [c for c in (date_col, eff_col) if c]
+            rows = db.query(table, f"select {', '.join(date_cols) or '1 as x'} from {table} where {col}=?", (sid,))
+            if not rows:
+                return "unknown"
+            for r in rows:
+                if any(r[c] is not None and r[c] > as_of for c in date_cols):
+                    return "future"
+            return "ok"
+    return "unknown"
+
+
+def get_test_term_texts(case_id, as_of, limit=3):
+    """Signed test quotes/terms from ad-limit notes of the case's scopes (untrusted text, newest first)."""
+    scopes = [s["scope_id"] for s in get_case_scopes(case_id)]
+    if not scopes:
+        return []
+    rows = db.query("ad_limits",
+                    f"select limit_id, scope_id, ad_id, effective_on, reason from ad_limits "
+                    f"where scope_id in ({db.marks(scopes)}) and effective_on<=? and reported_on<=? "
+                    "and (reason like '%arm%' or reason like '%quote%') order by effective_on desc, limit_id",
+                    (*scopes, as_of, as_of))
+    seen, out = set(), []
+    for r in rows:
+        key = " ".join(r["reason"].split())
+        if key not in seen:
+            seen.add(key)
+            out.append({"limit_id": r["limit_id"], "scope_id": r["scope_id"], "ad_id": r["ad_id"],
+                        "effective_on": r["effective_on"], "text": key})
+        if len(out) >= limit:
+            break
+    return out

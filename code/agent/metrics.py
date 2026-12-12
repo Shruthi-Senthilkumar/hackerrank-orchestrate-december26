@@ -1,15 +1,14 @@
 """Exact metric math: cost per outcome, rates, net value, status, secondary-limit checks."""
 import math
-from decimal import ROUND_HALF_UP, Decimal
 
 STATUSES = ("confirmed", "pending", "unavailable", "partial_window", "projected")
 
 
 def r2(x):
-    """Round half up to 2 decimals; None stays None."""
+    """Round to 2 decimals the way the worked samples do (Python round: 6.625 -> 6.62); None stays None."""
     if x is None:
         return None
-    return float(Decimal(str(x)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+    return round(float(x), 2)
 
 
 def cost_per_outcome(spend, outcomes):
