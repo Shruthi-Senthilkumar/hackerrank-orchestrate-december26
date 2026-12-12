@@ -11,19 +11,6 @@ DEFAULT_INPUT = DATASET / "marketing_requests.csv"
 DEFAULT_OUTPUT = ROOT / "output.csv"
 
 
-def _load_env_file(path):
-    if not path.is_file():
-        return
-    for line in path.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if line and not line.startswith("#") and "=" in line:
-            k, v = line.split("=", 1)
-            os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
-
-
-_load_env_file(CODE_DIR / ".env")
-
-
 def _env(name, default=""):
     return os.environ.get(name, default)
 
@@ -34,7 +21,7 @@ def _env_list(name, default):
 
 REASONING_MODEL = _env("REASONING_MODEL", "qwen/qwen3.8-27b")  # parsing, planning, judging
 FALLBACK_MODELS = _env_list("FALLBACK_MODELS", "openai/gpt-oss-120b,openai/gpt-oss-20b")  # error/rate limit only
-VISION_MODEL = _env("VISION_MODEL")  # exact Gemini flash id, set in env
+VISION_MODEL = _env("VISION_MODEL", "gemini-3.8-flash")
 
 MAX_STEPS_PER_CASE = int(_env("MAX_STEPS_PER_CASE", "12"))
 MAX_TOKENS_PER_CASE = int(_env("MAX_TOKENS_PER_CASE", "60000"))

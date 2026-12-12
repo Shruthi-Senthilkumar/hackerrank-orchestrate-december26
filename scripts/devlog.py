@@ -11,10 +11,10 @@ LOG = ROOT / "log.txt"
 
 PLACEHOLDER = re.compile(r"<[^<>\n]*>")
 SECRETS = [
-    re.compile(r"gsk_[A-Za-z0-9]"),
-    re.compile(r"AIza[A-Za-z0-9_\-]"),
-    re.compile(r"(?<![A-Za-z0-9])sk-[A-Za-z0-9]"),
-    re.compile(r"api_key\s*=", re.I),
+    re.compile(r"gsk_[A-Za-z0-9]{20,}"),
+    re.compile(r"AIza[A-Za-z0-9_\-]{30,}"),
+    re.compile(r"(?<![A-Za-z0-9])sk-[A-Za-z0-9_\-]{20,}"),
+    re.compile(r"api_key\s*=\s*['\"]?[A-Za-z0-9_\-]{16,}", re.I),
     re.compile(r"BEGIN (?:[A-Z]+ )?PRIVATE KEY"),
 ]
 

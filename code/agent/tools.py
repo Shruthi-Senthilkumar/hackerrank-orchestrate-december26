@@ -1,1 +1,239 @@
-"""Retrieval tools exposed to the planner (brief, scopes, reports, tests, creatives)."""
+"""Retrieval tools: every call is as_of-bounded and returns the source IDs used for citations."""
+import csv
+import re
+
+from . import config, db
+
+_REQ_CACHE = {}
+_BRIEFS = {}
+
+
+def _num(v):
+    return float(v) if v not in (None, "") else None
+
+
+def get_request(case_id):
+    """Return the scored or sample request row with numeric fields parsed."""
+    if not _REQ_CACHE:
+        for name, scored in (("marketing_requests", True), ("sample_marketing_requests", False)):
+            with open(config.DATASET / f"{name}.csv", encoding="utf-8", newline="") as f:
+                for row in csv.DictReader(f):
+                    row["scored"] = scored
+                    _REQ_CACHE[row["case_id"]] = row
+    r = dict(_REQ_CACHE[case_id])
+    for k in ("budget_usd", "outcome_value_usd", "incentive_cost_usd", "secondary_limit_pct"):
+        r[k] = _num(r.get(k))
+    r["source_id"] = case_id
+    return r
+
+
+def _parse_brief(text):
+    out = {"title": "", "sections": {}}
+    sec = None
+    for line in text.splitlines():
+        if line.startswith("# "):
+            out["title"] = line[2:].strip()
+        elif line.startswith("## "):
+            sec = out["sections"].setdefault(line[3:].strip(), {"text": "", "bullets": {}})
+        elif line.startswith("- **"):
+            m = re.match(r"- \*\*(.+?)\*\*\s*(.*)", line)
+            target = sec if sec else out["sections"].setdefault("header", {"text": "", "bullets": {}})
+            target["bullets"][m.group(1)] = m.group(2).strip("` ")
+        elif line.strip() and sec:
+            sec["text"] = (sec["text"] + " " + line.strip()).strip()
+    return out
+
+
+def get_brief(campaign_id):
+    """Find the brief by its 'Campaign ID' line (never by file name)."""
+    if not _BRIEFS:
+        for p in sorted((config.DATASET / "campaign_briefs").glob("*.md")):
+            text = p.read_text(encoding="utf-8")
+            m = re.search(r"\*\*Campaign ID\*\*\s*`([^`]+)`", text)
+            if m:
+                b = _parse_brief(text)
+                b["campaign_id"] = m.group(1)
+                b["source_id"] = m.group(1)
+                _BRIEFS[m.group(1)] = b
+    return _BRIEFS[campaign_id]
+
+
+def get_case_scopes(case_id, as_of=None):
+    """Scopes of a case with eligibility and spend cap (scopes carry no dates)."""
+    rows = db.query("case_scopes", "select * from case_scopes where case_id=? order by scope_id", (case_id,))
+    for r in rows:
+        r["eligible"] = None if r["eligible"] is None else bool(r["eligible"])
+        r["source_id"] = r["scope_id"]
+    return rows
+
+
+def get_peer_scopes(campaign_id, as_of):
+    """Peer ads of the campaign with their deliveries and scopes (case_id NULL scopes)."""
+    ads = db.query("ads", "select * from ads where campaign_id=? and ad_source='peer'", (campaign_id,))
+    if not ads:
+        return []
+    ids = [a["ad_id"] for a in ads]
+    dels = db.query("delivery_report",
+                    f"select * from delivery_report where ad_id in ({db.marks(ids)}) and delivery_date<=?",
+                    (*ids, as_of))
+    scopes = {}
+    if dels:
+        sids = sorted({d["scope_id"] for d in dels})
+        for s in db.query("case_scopes", f"select * from case_scopes where scope_id in ({db.marks(sids)})", sids):
+            scopes[s["scope_id"]] = s
+    return [{"ad": a, "deliveries": [d for d in dels if d["ad_id"] == a["ad_id"]], "scopes": scopes}
+            for a in ads]
+
+
+def get_peer_reports(delivery_ids, as_of):
+    """Outcome-stage and secondary rows (latest per delivery+event/metric) for peer deliveries."""
+    delivery_ids = list(delivery_ids)
+    if not delivery_ids:
+        return {"outcomes": [], "secondary": []}
+    m = db.marks(delivery_ids)
+    res = {}
+    for key, sql, k in (
+        ("outcomes", f"select * from outcome_reports where stage='outcome' and delivery_id in ({m})", "event"),
+        ("secondary", f"select * from secondary_reports where delivery_id in ({m})", "metric"),
+    ):
+        best = {}
+        for r in db.query("outcome_reports" if key == "outcomes" else "secondary_reports", sql, delivery_ids):
+            if r["reported_on"] > as_of:
+                continue
+            cur = best.get((r["delivery_id"], r[k]))
+            if cur is None or (r["reported_on"], r["report_id"]) > (cur["reported_on"], cur["report_id"]):
+                best[(r["delivery_id"], r[k])] = r
+        res[key] = [dict(v, source_id=v["report_id"]) for v in best.values()]
+    return res
+
+
+def get_deliveries(scope_ids, as_of):
+    """Deliveries in the scopes that ran on or before as_of."""
+    scope_ids = list(scope_ids)
+    if not scope_ids:
+        return []
+    rows = db.query("delivery_report",
+                    f"select * from delivery_report where scope_id in ({db.marks(scope_ids)}) "
+                    "and delivery_date<=? order by scope_id, ad_id, delivery_date, delivery_id",
+                    (*scope_ids, as_of))
+    for r in rows:
+        r["source_id"] = r["delivery_id"]
+    return rows
+
+
+def _latest(rows, as_of):
+    """Latest snapshot per delivery among rows reported on or before as_of."""
+    best = {}
+    for r in rows:
+        if r["reported_on"] > as_of:
+            continue
+        cur = best.get(r["delivery_id"])
+        if cur is None or (r["reported_on"], r["report_id"]) > (cur["reported_on"], cur["report_id"]):
+            best[r["delivery_id"]] = r
+    return best
+
+
+def get_outcomes(delivery_ids, event, as_of):
+    """Latest outcome snapshot per delivery for the event; NULL count with settles_on => pending."""
+    delivery_ids = list(delivery_ids)
+    if not delivery_ids:
+        return {}
+    rows = db.query("outcome_reports",
+                    f"select * from outcome_reports where event=? and delivery_id in ({db.marks(delivery_ids)})",
+                    (event, *delivery_ids))
+    out = {}
+    for did, r in _latest(rows, as_of).items():
+        if r["count"] is None:
+            status = "pending" if r["settles_on"] else "unavailable"
+        elif r["settles_on"] and r["settles_on"] > as_of:
+            status = "partial_window"
+        else:
+            status = "confirmed"
+        out[did] = {"delivery_id": did, "event": event, "stage": r["stage"], "count": r["count"],
+                    "status": status, "reported_on": r["reported_on"], "settles_on": r["settles_on"],
+                    "measurement_definition": r["measurement_definition"], "source_id": r["report_id"]}
+    return out
+
+
+def get_secondary(delivery_ids, metric, as_of):
+    """Latest secondary snapshot per delivery; NULL numerator => pending; zero denominator => unavailable."""
+    delivery_ids = list(delivery_ids)
+    if not delivery_ids:
+        return {}
+    rows = db.query("secondary_reports",
+                    f"select * from secondary_reports where metric=? and delivery_id in ({db.marks(delivery_ids)})",
+                    (metric, *delivery_ids))
+    out = {}
+    for did, r in _latest(rows, as_of).items():
+        if r["numerator"] is None:
+            status = "pending" if r["settles_on"] else "unavailable"
+        elif not r["denominator"]:
+            status = "unavailable"
+        elif r["settles_on"] and r["settles_on"] > as_of:
+            status = "partial_window"
+        else:
+            status = "confirmed"
+        out[did] = {"delivery_id": did, "metric": metric, "numerator": r["numerator"],
+                    "denominator": r["denominator"], "window_days": r["window_days"], "status": status,
+                    "reported_on": r["reported_on"], "settles_on": r["settles_on"],
+                    "source_id": r["report_id"]}
+    return out
+
+
+def get_ad_limits(scope_id, ad_id, as_of):
+    """Limits effective and reported by as_of; 'current' is the latest effective one."""
+    rows = db.query("ad_limits",
+                    "select * from ad_limits where scope_id=? and ad_id=? and effective_on<=? and reported_on<=? "
+                    "order by effective_on, reported_on, limit_id", (scope_id, ad_id, as_of, as_of))
+    for r in rows:
+        r["source_id"] = r["limit_id"]
+    return {"scope_id": scope_id, "ad_id": ad_id, "current": rows[-1] if rows else None, "history": rows}
+
+
+def get_ab_tests(delivery_ids, as_of):
+    """Completed comparisons (all arms reported by as_of) that include any of the deliveries."""
+    delivery_ids = list(delivery_ids)
+    if not delivery_ids:
+        return []
+    ids = [r["comparison_id"] for r in db.query(
+        "ab_tests", f"select distinct comparison_id from ab_tests where delivery_id in ({db.marks(delivery_ids)})",
+        delivery_ids)]
+    if not ids:
+        return []
+    rows = db.query("ab_tests", f"select * from ab_tests where comparison_id in ({db.marks(ids)}) "
+                    "order by comparison_id, arm_id", ids)
+    tests = {}
+    for r in rows:
+        tests.setdefault(r["comparison_id"], []).append(r)
+    return [{"comparison_id": cid, "source_id": cid, "arms": arms}
+            for cid, arms in tests.items() if all(a["reported_on"] <= as_of for a in arms)]
+
+
+def get_video_segments(delivery_id, as_of):
+    """Segment engagement rows for a delivery reported by as_of."""
+    rows = db.query("video_segment_metrics",
+                    "select * from video_segment_metrics where delivery_id=? and reported_on<=? "
+                    "order by segment_start_ms", (delivery_id, as_of))
+    for r in rows:
+        r["source_id"] = r["segment_report_id"]
+    return rows
+
+
+def resolve_media(media_path):
+    """Resolve a catalog media path; reject anything outside dataset/media."""
+    base = config.MEDIA_DIR.resolve()
+    full = (config.DATASET / media_path).resolve()
+    if base != full and base not in full.parents:
+        raise ValueError(f"media path escapes dataset/media: {media_path}")
+    return str(full)
+
+
+def get_ad(ad_id):
+    """Ad row; the media path must resolve inside dataset/media or the call is rejected."""
+    rows = db.query("ads", "select * from ads where ad_id=?", (ad_id,))
+    if not rows:
+        raise KeyError(ad_id)
+    ad = rows[0]
+    ad["media_file"] = resolve_media(ad["media_path"]) if ad["media_path"] else None
+    ad["source_id"] = ad_id
+    return ad
