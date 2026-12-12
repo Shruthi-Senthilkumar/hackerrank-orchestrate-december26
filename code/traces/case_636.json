@@ -1,0 +1,251 @@
+{
+ "case_id": "case_636",
+ "input": "sample_marketing_requests.csv",
+ "model_config": {
+  "reasoning": "openai/gpt-oss-120b",
+  "fallbacks": [
+   "openai/gpt-oss-120b",
+   "openai/gpt-oss-20b"
+  ]
+ },
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": 25.0,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "result_needed_by": "2026-11-25",
+  "markets_named": [
+   "Northeast"
+  ],
+  "ads_named": [
+   "Copilot"
+  ],
+  "constraints": []
+ },
+ "parser_drops": [
+  "unit value ad Copilot not in question text"
+ ],
+ "pack_tokens": 957,
+ "model_view_tokens": 618,
+ "pack_sections": [],
+ "evidence_ids": [
+  "ad-limit_69",
+  "ad_139",
+  "ad_142",
+  "case_636",
+  "delivery_810",
+  "delivery_811",
+  "outcome-report_1620",
+  "outcome-report_1622",
+  "scope_327",
+  "secondary-report_879",
+  "secondary-report_880"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_139",
+   "scope_id": "scope_327",
+   "allocation_usd": 90.0
+  }
+ ],
+ "tool_calls": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "model": "openai/gpt-oss-120b",
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "model": "openai/gpt-oss-120b",
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "fallback_used": false,
+   "cache_hit": true
+  }
+ ],
+ "tokens": {
+  "input": 0,
+  "output": 0
+ },
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope_id": "scope_327",
+    "allocation_usd": 90.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_139",
+    "element": "copy",
+    "proposed_change": "Add the sentence \"Verify your workflow to unlock premium features.\" after the first line.",
+    "reference": "Copy line: \"Try the release-notes workflow in the GitHub Copilot app...\"",
+    "reason": "Highlights verification goal and creates a clear call to action for the secondary metric.",
+    "source_id": "ad_139"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_139_original",
+     "ad_139_modified"
+    ],
+    "varied": [
+     "copy"
+    ],
+    "held_fixed": [
+     "cta",
+     "platform"
+    ],
+    "decision_rule": "If the modified copy reduces cost_per_outcome below the current best (4.21) while keeping workflow_verification_failure_rate ≤ 6.0%, adopt the edit.",
+    "fits_deadline": true
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_139",
+    "detail": "Row shows spend 80 USD, 19 outcomes, primary cost 4.21, secondary failure rate 5.0 % (meets limit)."
+   }
+  ],
+  "rationale": "The client aims to lower cost per verified workflow install within a $150 budget and keep verification failure ≤ 6 %. Row ad_139 meets the limit and can be funded up to its $90 cap, leaving $60 unspent for future tests."
+ },
+ "clip_notes": [
+  "priced proposed test: 2 arms x 25.0 + fees 0 = 50.0"
+ ],
+ "final_row": {
+  "case_id": "case_636",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_327"
+    },
+    "allocation_usd": 90
+   }
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_327"
+    },
+    "spend_usd": 80.0,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.21,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "unit": "percent",
+     "value": 5.0,
+     "status": "confirmed",
+     "numerator": 1,
+     "denominator": 20,
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_142",
+    "scope": {
+     "scope_id": "scope_327"
+    },
+    "spend_usd": 80.0,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.64,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "unit": "percent",
+     "value": 8.33,
+     "status": "confirmed",
+     "numerator": 2,
+     "denominator": 24,
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "element": "copy",
+    "proposed_change": "Add the sentence \"Verify your workflow to unlock premium features.\" after the first line.",
+    "reference": "Copy line: \"Try the release-notes workflow in the GitHub Copilot app...\"",
+    "reason": "Highlights verification goal and creates a clear call to action for the secondary metric.",
+    "source_id": "ad_139"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_139_original",
+     "ad_139_modified"
+    ],
+    "varied": [
+     "copy"
+    ],
+    "held_fixed": [
+     "cta",
+     "platform"
+    ],
+    "decision_rule": "If the modified copy reduces cost_per_outcome below the current best (4.21) while keeping workflow_verification_failure_rate ≤ 6.0%, adopt the edit.",
+    "fits_deadline": true,
+    "estimated_cost_usd": 50,
+    "available_for_test_usd": 60,
+    "fits_budget": true
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_636",
+    "detail": "Request: cost_per_outcome with $150 budget, secondary workflow_verification_failure_rate <= 6%, evidence cutoff 2026-11-22."
+   },
+   {
+    "source_id": "scope_327",
+    "detail": "Eligible placement in Northeast. Spend cap $150."
+   },
+   {
+    "source_id": "outcome-report_1620",
+    "detail": "Qualifying outcome report for ad_139 in scope_327: 19 outcomes."
+   },
+   {
+    "source_id": "secondary-report_879",
+    "detail": "workflow_verification_failure_rate for ad_139 in scope_327: 1 of 20 (5.0%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_69",
+    "detail": "Ad limit for ad_139 in scope_327: cap $90 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_139",
+    "detail": "Row shows spend 80 USD, 19 outcomes, primary cost 4.21, secondary failure rate 5.0 % (meets limit)."
+   }
+  ],
+  "rationale": "The client aims to lower cost per verified workflow install within a $150 budget and keep verification failure ≤ 6 %. Row ad_139 meets the limit and can be funded up to its $90 cap, leaving $60 unspent for future tests."
+ },
+ "seconds": 0.0
+}

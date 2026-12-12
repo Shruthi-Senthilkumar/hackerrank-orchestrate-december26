@@ -1,4 +1,5 @@
 """Model clients: Groq reasoning with fallbacks, Gemini vision, throttling, retries, usage ledger."""
+import hashlib
 import json
 import random
 import re
@@ -72,6 +73,7 @@ _THROTTLES = {}
 _GEMINI_DISABLED = set()  # Gemini models whose daily quota error was seen
 _GROQ_VISION_DISABLED = False
 LAST_VISION_MODEL = None  # model that produced the most recent describe_media result
+LAST_CALL = {}  # info about the most recent text call: model, tokens, fallback/cache flags
 
 
 def _throttle(family):
@@ -121,8 +123,9 @@ def _groq_call(model, messages, json_schema, max_tokens, json_mode=False):
     try:
         fmt = ({"type": "json_object"} if json_mode else
                {"type": "json_schema", "json_schema": {"name": "response", "schema": json_schema, "strict": False}})
+        extra = {"reasoning_effort": "low"} if model.startswith("openai/gpt-oss") else {}
         r = client.chat.completions.create(model=model, messages=messages, max_tokens=max_tokens,
-                                           temperature=0.2, response_format=fmt)
+                                           temperature=0.2, response_format=fmt, **extra)
     except Exception as e:  # noqa: BLE001
         raise _classify(e) from None
     u = r.usage
@@ -170,6 +173,9 @@ def _with_retries(family, call, est, purpose, model, case_id, primary):
         _throttle(family).settle(est, tin + tout)
         _ledger(provider=family, model=model, purpose=purpose, case_id=case_id, input_tokens=tin,
                 output_tokens=tout, latency_s=round(time.monotonic() - t0, 2), fallback_used=not primary)
+        LAST_CALL.clear()
+        LAST_CALL.update(model=model, input_tokens=tin, output_tokens=tout, fallback_used=not primary,
+                         cache_hit=False)
         return text
     raise LLMError(f"{model}: retries exhausted ({last})")
 
@@ -178,37 +184,81 @@ def _validate(schema, text):
     return schema.model_validate_json(text)
 
 
-def complete_json(purpose, messages, schema, case_id=None, max_tokens=1500):
-    """Text completion validated against a pydantic schema; falls back across FALLBACK_MODELS."""
+def _cache_file(model, msgs, js):
+    key = hashlib.sha256(json.dumps([model, msgs, js], sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+    return config.LLM_CACHE_DIR / f"{key}.json"
+
+
+def _cache_get(model, msgs, js):
+    f = _cache_file(model, msgs, js)
+    try:
+        return json.loads(f.read_text(encoding="utf-8"))["text"]
+    except (OSError, ValueError, KeyError):
+        return None
+
+
+def _cache_put(model, msgs, js, text):
+    config.LLM_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    _cache_file(model, msgs, js).write_text(json.dumps({"model": model, "text": text}, ensure_ascii=False),
+                                            encoding="utf-8", newline=chr(10))
+
+
+def complete_json(purpose, messages, schema, case_id=None, max_tokens=1500, meta=None):
+    """Text completion validated against a pydantic schema; falls back across FALLBACK_MODELS.
+
+    Identical (model, messages, schema) inputs are served from code/.cache/llm without an API call.
+    meta (optional dict) collects per-call info under meta["calls"].
+    """
     if not (isinstance(schema, type) and issubclass(schema, BaseModel)):
         raise TypeError("schema must be a pydantic BaseModel subclass")
     msgs = list(messages)
     if not msgs or msgs[0]["role"] != "system":
         msgs.insert(0, {"role": "system", "content": SYSTEM_PREAMBLE})
     else:
-        msgs[0] = {"role": "system", "content": SYSTEM_PREAMBLE + "\n" + msgs[0]["content"]}
+        msgs[0] = {"role": "system", "content": SYSTEM_PREAMBLE + chr(10) + msgs[0]["content"]}
     js = schema.model_json_schema()
     errors = []
-    models = [config.REASONING_MODEL, *config.FALLBACK_MODELS]
+    models = list(dict.fromkeys([config.REASONING_MODEL, *config.FALLBACK_MODELS]))
     for idx, model in enumerate(models):
         convo = list(msgs)
         est = _est_tokens(convo, max_tokens)
         for repair in (False, True):
+            cached = _cache_get(model, convo, js)
+            if cached is not None:
+                try:
+                    result = _validate(schema, cached)
+                except (ValidationError, ValueError):
+                    cached = None
+                else:
+                    _ledger(provider="groq", model=model, purpose=purpose, case_id=case_id, input_tokens=0,
+                            output_tokens=0, latency_s=0, fallback_used=idx > 0, cache_hit=True)
+                    if meta is not None:
+                        meta.setdefault("calls", []).append(
+                            {"purpose": purpose, "model": model, "input_tokens": 0, "output_tokens": 0,
+                             "fallback_used": idx > 0, "cache_hit": True})
+                    return result
             try:
                 text = _with_retries("groq", lambda: _groq_call(model, convo, js, max_tokens), est,
                                      purpose + ("/repair" if repair else ""), model, case_id, idx == 0)
             except LLMError as e:
                 errors.append(str(e))
                 break
+            if meta is not None:
+                meta.setdefault("calls", []).append({"purpose": purpose + ("/repair" if repair else ""),
+                                                     **{k: LAST_CALL.get(k) for k in
+                                                        ("model", "input_tokens", "output_tokens",
+                                                         "fallback_used", "cache_hit")}})
             try:
-                return _validate(schema, text)
+                result = _validate(schema, text)
+                _cache_put(model, convo, js, text)
+                return result
             except (ValidationError, ValueError) as e:
                 errors.append(f"{model}: invalid output")
                 if repair:
                     break
                 convo = [*msgs, {"role": "assistant", "content": text[:3000]},
                          {"role": "user", "content": "Your reply failed validation: " + str(e)[:600]
-                          + "\nReturn corrected JSON only."}]
+                          + chr(10) + "Return corrected JSON only."}]
     raise LLMError("all models failed: " + " | ".join(errors[-4:]))
 
 

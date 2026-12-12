@@ -48,3 +48,5 @@ MAX_IMAGES_PER_REQUEST = 3
 MAX_MEDIA_BYTES = 20 * 1024 * 1024
 USAGE_LEDGER = CACHE_DIR / "usage.jsonl"
 CREATIVE_CACHE = CODE_DIR / "creative_cache" / "creatives.json"
+LLM_CACHE_DIR = CACHE_DIR / "llm"
+TRACES_DIR = CODE_DIR / "traces"

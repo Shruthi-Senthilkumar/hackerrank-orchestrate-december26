@@ -1,5 +1,6 @@
 """Evidence pack: compact, as_of-bounded facts for one request with citation source IDs."""
 import json
+import re
 
 from . import metrics, tools
 
@@ -108,6 +109,9 @@ def creative_summary(c):
     d = c["description"] or {}
     out = {"ad": c["ad_id"], "src": c["ad_source"], "copy": _clip(c["ad_copy"], 140), "cta": c["cta"],
            "kind": c["kind"]}
+    if c["kind"] and not c["description"]:
+        out["not_inspected"] = "media not described yet (vision quota); use copy, CTA and metrics only"
+        return {k: v for k, v in out.items() if v not in (None, "", [])}
     if c["kind"] == "video":
         out["hook"] = _clip(d.get("opening_hook"), 90)
         out["product_at"] = d.get("product_first_seen") or None
@@ -138,27 +142,13 @@ def _brief_essentials(brief):
     return {"title": brief["title"], "sections": keep}
 
 
-def build_evidence_pack(case_id, verbose=False):
-    """Compact JSON-able evidence for one case; prints an estimated token size when verbose."""
-    req = tools.get_request(case_id)
-    as_of = req["as_of"]
-    scopes = tools.get_case_scopes(case_id, as_of)
-    rows = compute_metrics(case_id)
-    dels = tools.get_deliveries([s["scope_id"] for s in scopes], as_of)
-    ad_ids = sorted({d["ad_id"] for d in dels})
-    creatives = {a: tools.get_creative(a, as_of) for a in ad_ids}
-    video = {}
-    for a, c in creatives.items():
-        if c["segments"]:
-            first = c["segments"][0]["delivery_id"]
-            video[a] = [[g["start_ms"], g["end_ms"], g["retention"], g["cta_clicks"],
-                         _clip("; ".join(x["visual"] for x in g["on_screen"]), 70), g["source_id"]]
-                        for g in c["segments"] if g["delivery_id"] == first]
+def peer_benchmarks(req, max_ads=3, per_ad=2):
+    """Peer ad results with comparability flags (event, secondary metric) against the client request."""
     peers = []
-    for p in tools.get_peer_scopes(req["campaign_id"], as_of)[:3]:
+    for p in tools.get_peer_scopes(req["campaign_id"], req["as_of"])[:max_ads]:
         a = p["ad"]
-        rep = tools.get_peer_reports([d["delivery_id"] for d in p["deliveries"]], as_of)
-        for d in p["deliveries"][:2]:
+        rep = tools.get_peer_reports([d["delivery_id"] for d in p["deliveries"]], req["as_of"])
+        for d in p["deliveries"][:per_ad]:
             sc = p["scopes"][d["scope_id"]]
             outs = [{"event": o["event"], "count": o["count"], "def": _clip(o["measurement_definition"], 90),
                      "src": o["source_id"]} for o in rep["outcomes"] if o["delivery_id"] == d["delivery_id"]]
@@ -172,6 +162,28 @@ def build_evidence_pack(case_id, verbose=False):
                 "outcomes": outs, "secondary": secs,
                 "same_event_as_client": any(o["event"] == req["success_event"] for o in outs),
                 "same_secondary_as_client": any(x["metric"] == req["secondary_metric"] for x in secs)})
+    return peers
+
+
+def build_evidence_pack(case_id, verbose=False, unit_values=None, sections=("video", "peers")):
+    """Compact JSON-able evidence for one case; prints an estimated token size when verbose.
+
+    sections: optional parts to include ("video" segment table, "peers" benchmarks); the rest is always present.
+    """
+    req = tools.get_request(case_id)
+    as_of = req["as_of"]
+    scopes = tools.get_case_scopes(case_id, as_of)
+    rows = compute_metrics(case_id, unit_values)
+    dels = tools.get_deliveries([s["scope_id"] for s in scopes], as_of)
+    ad_ids = sorted({d["ad_id"] for d in dels})
+    creatives = {a: tools.get_creative(a, as_of) for a in ad_ids}
+    video = {}
+    for a, c in creatives.items():
+        if c["segments"]:
+            first = c["segments"][0]["delivery_id"]
+            video[a] = [[g["start_ms"], g["end_ms"], g["retention"], g["cta_clicks"],
+                         _clip("; ".join(x["visual"] for x in g["on_screen"]), 70), g["source_id"]]
+                        for g in c["segments"] if g["delivery_id"] == first]
     pack = {
         "request": {k: req[k] for k in ("case_id", "campaign_id", "question", "as_of", "decision_deadline",
                                         "budget_usd", "objective", "success_event", "outcome_value_usd",
@@ -183,8 +195,12 @@ def build_evidence_pack(case_id, verbose=False):
                    for s in scopes],
         "metrics": [{**{k: v for k, v in r.items() if k != "sources"}, "src": r["sources"]} for r in rows],
         "ads": [creative_summary(c) for c in creatives.values()],
-        "ab_tests": ab_summaries(case_id), "video_segments": video, "peers": peers,
+        "ab_tests": ab_summaries(case_id),
     }
+    if "video" in sections and video:
+        pack["video_segments"] = video
+    if "peers" in sections:
+        pack["peers"] = peer_benchmarks(req)
     if verbose:
         print(f"{case_id}: ~{len(json.dumps(pack, ensure_ascii=False)) // 4} tokens")
     return pack
@@ -192,3 +208,67 @@ def build_evidence_pack(case_id, verbose=False):
 
 def pack_tokens(pack):
     return len(json.dumps(pack, ensure_ascii=False, separators=(",", ":"))) // 4
+
+
+_ID = re.compile(r"^(case_\d+|scope_\d+|ad_\d+|delivery_\d+|outcome-report_\d+|secondary-report_\d+|ad-limit_\d+"
+                 r"|ab-test_\d+|video-segment_\d+|arm_\d+)$")
+
+
+def known_source_ids(obj):
+    """All citable source IDs (strings shaped like case_N, scope_N, ad_N, ...) found anywhere in obj."""
+    found = set()
+
+    def walk(x):
+        if isinstance(x, dict):
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, (list, tuple)):
+            for v in x:
+                walk(v)
+        elif isinstance(x, str) and _ID.match(x):
+            found.add(x)
+
+    walk(obj)
+    return found
+
+
+_CAP_SHORT = {"scope_max_spend": "scope", "ad_limit_max_spend": "ad_limit", "remaining_capacity_x_cost": "remaining",
+              "ineligible_scope": "ineligible", "none": "none"}
+ROW_COLS = ["ad", "scope", "spend", "outcomes", "primary", "primary_status", "sec_num", "sec_den", "sec_pct",
+            "sec_status", "meets_limit", "cap_usd", "cap_by"]
+ARM_COLS = ["arm", "ad", "scope", "spend", "outcomes", "primary", "primary_status", "sec_num", "sec_den", "sec_pct",
+            "sec_status", "meets_limit"]
+
+
+def _metric_cells(r):
+    p, s = r["primary"], r["secondary"]
+    return [r["spend_usd"], r["qualifying_outcomes"], p["value"], p["status"], s["numerator"], s["denominator"],
+            s["value"], s["status"], s["meets_limit"]]
+
+
+def compact_view(pack):
+    """Model-facing, token-lean version of the pack (rows as arrays; source IDs stay with the code)."""
+    req = pack["request"]
+    out = {
+        "request": {k: v for k, v in req.items() if k not in ("campaign_id", "secondary_metric", "secondary_operator",
+                                                               "secondary_limit_pct")},
+        "secondary_limit": f"{req['secondary_metric']} {req['secondary_operator']} {req['secondary_limit_pct']}%",
+        "brief": {n: (s.get("text") or s.get("bullets")) for n, s in pack["brief"]["sections"].items()
+                  if n in ("What the campaign is about", "Budget")},
+        "scopes": [{k: v for k, v in s.items() if k not in ("country", "age_band")} for s in pack["scopes"]],
+        "rows_cols": ROW_COLS,
+        "rows": [[r["ad_variant_id"], r["scope"]["scope_id"], *_metric_cells(r), r["fundable_cap_usd"],
+                  _CAP_SHORT.get(r["cap_binding"], r["cap_binding"])] for r in pack["metrics"]],
+        "ads": pack["ads"],
+    }
+    if pack["ab_tests"]:
+        out["ab_tests"] = [{"id": t["comparison_id"], "isolates_element": t["isolates_element"],
+                            "held_fixed": t["held_fixed"], "arms_cols": ARM_COLS,
+                            "arms": [[a["arm_id"], a["ad_variant_id"], a["scope_id"], *_metric_cells(a)]
+                                     for a in t["arms"]],
+                            "changed": [_clip(a["changed_element"], 130) for a in t["arms"]]}
+                           for t in pack["ab_tests"]]
+    for k in ("video_segments", "peers"):
+        if pack.get(k):
+            out[k] = pack[k]
+    return out

@@ -16,6 +16,7 @@ def fake_env(monkeypatch, tmp_path):
     monkeypatch.setattr(llm.time, "sleep", lambda s: sleeps.append(s))
     monkeypatch.setattr(config, "CACHE_DIR", tmp_path)
     monkeypatch.setattr(config, "USAGE_LEDGER", tmp_path / "usage.jsonl")
+    monkeypatch.setattr(config, "LLM_CACHE_DIR", tmp_path / "llm")
     monkeypatch.setattr(config, "MAX_RETRIES", 2)
     monkeypatch.setattr(config, "REASONING_MODEL", "primary")
     monkeypatch.setattr(config, "FALLBACK_MODELS", ["fb1", "fb2"])
