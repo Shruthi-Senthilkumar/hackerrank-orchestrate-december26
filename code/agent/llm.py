@@ -35,6 +35,10 @@ class AuthError(LLMError):
     """401: the key is wrong. Never fall back silently to another provider; the run must stop."""
 
 
+class SpendCapError(LLMError):
+    """The run's spend cap is reached and no unpriced model is left in the chain: stop, do not degrade every case."""
+
+
 class BadResponse(LLMError):
     """A refusal or a response cut off by length / content filter. The call was paid for, so it carries its usage."""
 
@@ -155,6 +159,12 @@ class Spend:
             return False
         return case_id is None or (self.per_case.get(case_id, 0.0) + self.reserved_case.get(case_id, 0.0)
                                    + est_cost <= config.CASE_CAP_USD)
+
+    def run_blocked(self, est_cost):
+        """True when the RUN cap (not the per-case cap) is what stops a call of est_cost."""
+        with self.lock:
+            self._load()
+            return self.total + self.reserved + est_cost > config.SPEND_CAP_USD
 
     def reserve(self, case_id, est_cost):
         """Atomically check the caps and hold est_cost, so concurrent workers cannot overshoot together."""
@@ -387,7 +397,7 @@ def complete_json(purpose, messages, schema, case_id=None, max_tokens=1500, meta
     entries = config.available_chain(chain)
     if not entries:
         raise LLMError(f"no provider with a key for chain {chain!r}: {config.chain(chain)}")
-    errors = []
+    errors, run_capped = [], False
     for idx, (provider, model) in enumerate(entries):
         convo = list(msgs)
         est = _est_tokens(convo, max_tokens)
@@ -411,6 +421,7 @@ def complete_json(purpose, messages, schema, case_id=None, max_tokens=1500, meta
             reserved = _est_cost(model, est, max_tokens)
             if not SPEND.reserve(case_id, reserved):
                 errors.append(f"{provider}:{model}: spend cap")
+                run_capped = run_capped or SPEND.run_blocked(reserved)
                 break
             try:
                 text, info = _with_retries(provider, model, lambda: _chat_call(provider, model, convo, js, max_tokens),
@@ -435,6 +446,8 @@ def complete_json(purpose, messages, schema, case_id=None, max_tokens=1500, meta
                 convo = [*msgs, {"role": "assistant", "content": text[:3000]},
                          {"role": "user", "content": "Your reply failed validation: " + str(e)[:600]
                           + chr(10) + "Return corrected JSON only."}]
+    if run_capped and errors and all(e.endswith("spend cap") for e in errors):
+        raise SpendCapError("run spend cap reached and no unpriced model is available: " + " | ".join(errors[-3:]))
     raise LLMError("all models failed: " + " | ".join(errors[-4:]))
 
 

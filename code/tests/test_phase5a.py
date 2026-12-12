@@ -191,13 +191,15 @@ def test_workers_checkpoint_order_and_failures(env, monkeypatch, tmp_path):
     out = tmp_path / "o.csv"
     args = Namespace(input=str(config.DATASET / "sample_marketing_requests.csv"), output=str(out), cases=",".join(ids),
                      limit=None, resume=False, dry_run=False, workers=4, run_id=None)
-    assert cli.run(ids, args) == 1                                          # one failure -> exit code 1
+    assert cli.run(ids, args) == 0                                          # complete output: the failure became a degraded row
     with open(out, encoding="utf-8", newline="") as f:
         written = [r["case_id"] for r in csv.DictReader(f)]
-    assert written == [c for c in ids if c != "case_03"]                    # input order, failed case omitted
-    assert json.loads((env / "progress_run-test.json").read_text(encoding="utf-8"))["failed"] == ["case_03"]
+    assert written == ids                                                   # input order, one row per case
+    progress = json.loads((env / "progress_run-test.json").read_text(encoding="utf-8"))
+    assert progress["failed"] == [] and progress["degraded"] == ["case_03"]
     assert len(list((tmp_path / "traces").glob("*.json"))) == 8
-    assert "error" in json.loads((tmp_path / "traces" / "case_03.json").read_text(encoding="utf-8"))
+    t3 = json.loads((tmp_path / "traces" / "case_03.json").read_text(encoding="utf-8"))
+    assert "error" in t3 and t3["path"] == "degraded"
     # resume reuses good traces and a failed retry never overwrites a good checkpoint
     calls = []
 

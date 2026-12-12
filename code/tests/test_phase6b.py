@@ -322,9 +322,9 @@ def test_crashed_case_is_reported_and_retried_not_skipped(env, monkeypatch, tmp_
         return trace["final_row"]
 
     monkeypatch.setattr(planner, "plan_case", plan)
-    assert cli.run(ids, _args(tmp_path, ids)) == 1                           # one failure, the other two still done
+    assert cli.run(ids, _args(tmp_path, ids)) == 0                           # the crash became a degraded row, the rest finished
     t = json.loads((tmp_path / "traces" / "case_02.json").read_text(encoding="utf-8"))
-    assert "KeyError" in t["error"] and "final_row" not in t
+    assert "KeyError" in t["error"] and t["path"] == "degraded" and t["error_class"] == "KeyError"
     ran = []
     monkeypatch.setattr(planner, "plan_case", lambda cid, trace: (ran.append(cid), plan_ok(cid, trace))[1])
 
@@ -357,7 +357,8 @@ def test_progress_and_traces_leave_no_temp_files(env, monkeypatch, tmp_path):
     monkeypatch.setattr(planner, "plan_case", lambda cid, trace: (_ for _ in ()).throw(llm.LLMError("x")))
     cli.run(["case_01"], _args(tmp_path, ["case_01"]))
     assert not list(tmp_path.rglob("*.tmp"))
-    assert json.loads((tmp_path / "progress_run-6b.json").read_text(encoding="utf-8"))["failed"] == ["case_01"]
+    progress = json.loads((tmp_path / "progress_run-6b.json").read_text(encoding="utf-8"))
+    assert progress["failed"] == [] and progress["degraded"] == ["case_01"]
 
 
 # ---------------------------------------------------------------- secrets

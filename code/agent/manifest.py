@@ -90,7 +90,7 @@ def write(manifest, path=None):
         target.write_text(text, encoding="utf-8", newline=chr(10))
 
 
-def finish(manifest, done, failed, path=None):
+def finish(manifest, done, failed, path=None, degraded=0):
     manifest["finished_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    manifest["cases_done"], manifest["cases_failed"] = done, failed
+    manifest["cases_done"], manifest["cases_failed"], manifest["cases_degraded"] = done, failed, degraded
     write(manifest, path)

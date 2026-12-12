@@ -126,6 +126,9 @@ def evaluate_case(req, row, trace):
     add = lambda g, n, s, d="": steps.append(Step(g, n, s, d))   # noqa: E731
     ctx, parsed = build_context(req, trace)
 
+    if trace and trace.get("path") == "degraded":
+        add("decision", "degraded_row", "warn",
+            f"model step failed ({trace.get('error_class', 'unknown')}); this is the rule-based plan, not a model plan")
     # ---- Evidence
     try:
         tools.get_brief(req["campaign_id"])
@@ -310,8 +313,8 @@ def main(argv=None):
             except llm.OfflineError:
                 print("judge skipped: OFFLINE=1", file=sys.stderr)
                 args.judge = False
-            except llm.AuthError:
-                raise                     # a wrong key must stop the evaluator too
+            except (llm.AuthError, llm.SpendCapError):
+                raise                     # a wrong key or an exhausted cap must stop the evaluator too
             except llm.LLMError as e:
                 print(f"judge failed for {row['case_id']}: {str(e)[:80]}", file=sys.stderr)
         v, _ = verdict(steps, score)

@@ -27,6 +27,10 @@ macOS/Linux:  .venv/bin/python code/main.py --workers 6 --run-id final
 It reads `dataset/marketing_requests.csv` and writes `output.csv` at the root (500 rows, UTF-8, LF, compact JSON).
 Useful flags: `--cases case_a,case_b`, `--limit N`, `--resume` (reuse finished per-case traces in `code/traces/`),
 `--dry-run` (builds evidence packs and prints sizes and the lite-path share, no model calls), `--input`, `--output`.
+A case whose model step fails after retries still gets its row: the pipeline writes a degraded row (the rule-based suggestion if it
+verifies, with decision metrics from the evidence and a rationale that says the model step failed and why), marks the trace `path: degraded`, logs it in
+`run.log` and counts it in the final summary and `usage_report.md`; the evaluator gives it WARN. `--resume` retries degraded cases. A wrong key (401), the run spend
+cap or `OFFLINE=1` stop the run instead. `--finalize` writes the output from finished traces plus degraded rows for the rest, with no model calls.
 Every run writes `code/run_manifest.json` (code version, prompt and dataset hashes, model chains, flags, timing).
 
 ## Run the evaluator

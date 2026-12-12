@@ -671,7 +671,7 @@ def finalize_plan(ctx, plan, trace, meta, chain_name="planner", repair_fn=None):
                                  for a in allocs]
             row2 = assemble(ctx, plan2, allocs, notes)
             viol2 = verifier.verify(row2, ctx)
-        except (llm.OfflineError, llm.AuthError):
+        except (llm.OfflineError, llm.AuthError, llm.SpendCapError):
             raise
         except llm.LLMError as e:
             notes.append(f"repair failed: {str(e)[:120]}")
@@ -701,6 +701,47 @@ def finalize_plan(ctx, plan, trace, meta, chain_name="planner", repair_fn=None):
                        "output": sum(c.get("output_tokens") or 0 for c in trace["calls"]),
                        "cost_usd": round(sum(c.get("cost_usd") or 0 for c in trace["calls"]), 6)}
     trace["final_row"] = row
+    return row
+
+
+def degraded_rationale(req, error_class, allocs, why_empty=""):
+    """Plain statement that the model step failed and what the row is instead (no model involved)."""
+    spent = sum(a.allocation_usd for a in allocs)
+    plan = (f"it funds {len(allocs)} placement(s) totalling ${_whole(spent)} of the ${_whole(req['budget_usd'])} budget"
+            if allocs else f"nothing is allocated of the ${_whole(req['budget_usd'])} budget{why_empty}")
+    return (f"The model step failed for this case ({error_class}), so no model-written plan exists. This row is the "
+            f"rule-based suggestion produced by the pipeline: {plan}, using only eligible placements and campaign ads within "
+            f"their caps, and only rows whose {req['secondary_metric'].replace('_', ' ')} is "
+            f"{req['secondary_operator']} {_whole(req['secondary_limit_pct'])}%. ${unallocated(req, allocs)} is left "
+            f"unallocated. No creative recommendation or test is proposed.")
+
+
+def degraded_row(case_id, error_class, trace):
+    """Rule-based row for a case whose model step failed: the code's suggestion if it verifies, else no allocation.
+
+    No model is called. Fills `trace` (path "degraded") and returns the row.
+    """
+    req = tools.get_request(case_id)
+    pack = evidence.build_evidence_pack(case_id, sections=())
+    suggestion = suggest_allocation(req, pack)
+    parsed = parser.ParsedQuestion()
+    ctx = build_ctx(req, parsed, pack, suggestion)
+    allocs, why = list(suggestion), ""
+    bad = verifier.check_allocations(_alloc_dicts(allocs), unallocated(req, allocs), ctx)
+    if bad:
+        allocs, why = [], f" (the suggestion failed verification: {bad[0].message})"
+    notes = [f"degraded row: model step failed ({error_class})"]
+    plan = Plan(allocations=allocs, rationale=degraded_rationale(req, error_class, allocs, why))
+    row = assemble(ctx, plan, allocs, notes)
+    viol = verifier.verify(row, ctx)
+    trace.update(
+        case_id=case_id, path="degraded", degraded=True, error_class=error_class, lite_reason="", parsed=parsed.model_dump(),
+        parser_drops=[], pack_sections=[], pack_tokens=evidence.pack_tokens(pack),
+        evidence_ids=sorted(evidence.known_source_ids(pack)), suggested_allocations=[a.model_dump() for a in suggestion],
+        tool_calls=[], calls=[], tokens={"input": 0, "output": 0, "cost_usd": 0.0}, notes=notes,
+        violations_initial=[v.to_dict() for v in viol], violations_after_repair=[], violations_final=[v.to_dict() for v in viol],
+        repair_used=False, fallback_used=False, template_test_used=False, auto_cleaned=0, citations_dropped=[],
+        risk_notes=[], flip_thresholds=[], final_row=row)
     return row
 
 
