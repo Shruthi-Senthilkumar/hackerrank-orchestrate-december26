@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from agent import config, evidence, llm, parser, planner, tools, writer
+from agent import config, evidence, llm, manifest, parser, planner, tools, writer
 from evaluation import check_output, usage_report
 from evaluation import main as evaluator
 
@@ -27,6 +27,7 @@ def env(monkeypatch, tmp_path):
     monkeypatch.setattr(config, "LLM_CACHE_DIR", tmp_path / "llm")
     monkeypatch.setattr(config, "MAX_RETRIES", 1)
     monkeypatch.setenv("RUN_ID", "run-test")
+    monkeypatch.setattr(manifest, "MANIFEST", tmp_path / "run_manifest.json")      # tests never write into code/
     monkeypatch.delenv("OFFLINE", raising=False)
     for k in ("OPENAI_API_KEY", "GROQ_API_KEY", "CEREBRAS_API_KEY", "MISTRAL_API_KEY"):
         monkeypatch.delenv(k, raising=False)
