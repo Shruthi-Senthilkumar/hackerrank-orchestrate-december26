@@ -316,7 +316,13 @@ def main(argv=None):
         results.append({"case_id": row["case_id"], "verdict": v, "steps": steps, "judge": score})
     sample_path = config.DATASET / "sample_output.csv"
     calib = calibration(rows, sample_path) if sample_path.is_file() else None
+    from evaluation import redteam
+    old = Path(args.out).read_text(encoding="utf-8") if Path(args.out).is_file() else ""
     counts = write_report(args.out, results, calib, args)
+    kept = redteam.extract_section(old)          # the red-team section is produced by redteam.py: keep it
+    if kept:
+        new = Path(args.out).read_text(encoding="utf-8")
+        Path(args.out).write_text(redteam.replace_section(new, kept), encoding="utf-8", newline=chr(10))
     print(f"{len(results)} cases: {counts} -> {args.out}")
     return 0
 

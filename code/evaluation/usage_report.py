@@ -60,7 +60,15 @@ def table(per, tot):
     return lines
 
 
-def build(rows, run_id, requests=None):
+def _manifest_line(manifest, run_id):
+    if manifest and manifest.get("run_id") == run_id:
+        return (f"Reproducibility record: `code/run_manifest.json` (git commit `{str(manifest.get('git_commit'))[:10]}`, "
+                f"started {manifest.get('started_at')}, finished {manifest.get('finished_at')}, workers "
+                f"{manifest.get('workers')}, chains {manifest.get('chains')}).")
+    return f"Reproducibility record: `code/run_manifest.json` (no manifest was written for run id `{run_id}`)."
+
+
+def build(rows, run_id, requests=None, manifest=None):
     main_rows = [r for r in rows if not str(r.get("purpose", "")).startswith("judge")]
     judge_rows = [r for r in rows if str(r.get("purpose", "")).startswith("judge")]
     n = requests or len({r.get("case_id") for r in main_rows if r.get("case_id")}) or 1
@@ -68,7 +76,8 @@ def build(rows, run_id, requests=None):
     all_tokens = tot["input"] + tot["output"]
     lines = ["# Token usage and cost", "",
              f"Run id: `{run_id}`. Requests in the run: {n}. Source: the usage ledger (`code/.cache/usage.jsonl`), one line "
-             "per model call; cache hits are listed separately and cost nothing.", "",
+             "per model call; cache hits are listed separately and cost nothing.",
+             _manifest_line(manifest, run_id), "",
              "## Models used (agent run)", ""]
     lines += table(per, tot)
     lines += ["", "## Totals", "",

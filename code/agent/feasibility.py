@@ -23,7 +23,28 @@ def result_date(parsed):
                    "review_days": _whole(parsed.review_days), "result_ready_on": ready.isoformat()}
 
 
-def fields(req, parsed, rollout_total, n_arms):
+Z_ALPHA_2, Z_POWER = 1.959964, 0.841621     # two-sided alpha 0.05, power 0.8
+
+
+def power(test):
+    """Per-arm sample size to detect the observed difference in outcomes per click (two-proportion test).
+
+    test: an A/B summary with two arms carrying clicks and qualifying_outcomes. Returns {} when the data cannot
+    support it (missing counts, equal or degenerate rates).
+    """
+    arms = [a for a in (test or {}).get("arms", []) if a.get("clicks") and a.get("qualifying_outcomes") is not None]
+    if len(arms) < 2:
+        return {}
+    p1, p2 = (arms[0]["qualifying_outcomes"] / arms[0]["clicks"], arms[1]["qualifying_outcomes"] / arms[1]["clicks"])
+    d = abs(p1 - p2)
+    if d == 0 or not (0 < p1 < 1) or not (0 < p2 < 1):
+        return {}
+    n = math.ceil((Z_ALPHA_2 + Z_POWER) ** 2 * (p1 * (1 - p1) + p2 * (1 - p2)) / d ** 2)
+    return {"sample_size_per_arm": n, "power_basis": f"two-proportion test on outcomes per click (observed {p1:.3f} vs "
+                                                   f"{p2:.3f}), alpha 0.05, power 0.8"}
+
+
+def fields(req, parsed, rollout_total, n_arms, power_info=None):
     """Feasibility fields for one proposed comparison; returns (dict, notes). Empty dict when nothing is priced."""
     out, notes = {}, []
     per_arm = parsed.per_arm_test_cost_usd
@@ -35,6 +56,10 @@ def fields(req, parsed, rollout_total, n_arms):
         out.update(estimated_cost_usd=_whole(cost), available_for_test_usd=_whole(available),
                    fits_budget=cost <= available + 1e-9)
         notes.append(f"test cost: {arms} arms x {per_arm} + fees {fees} = {cost} vs available {available}")
+    if power_info:
+        out.update(power_info)
+        if parsed.available_per_arm is not None:
+            out["powered"] = parsed.available_per_arm >= power_info["sample_size_per_arm"]
     if parsed.required_per_arm is not None and parsed.available_per_arm is not None:
         out.update(required_per_arm=_whole(parsed.required_per_arm), available_per_arm=_whole(parsed.available_per_arm),
                    enough_sample=parsed.required_per_arm <= parsed.available_per_arm)

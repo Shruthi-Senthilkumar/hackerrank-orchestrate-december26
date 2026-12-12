@@ -1,6 +1,7 @@
 # Token usage and cost
 
 Run id: `legacy`. Requests in the run: 8. Source: the usage ledger (`code/.cache/usage.jsonl`), one line per model call; cache hits are listed separately and cost nothing.
+Reproducibility record: `code/run_manifest.json` (no manifest was written for run id `legacy`).
 
 ## Models used (agent run)
 

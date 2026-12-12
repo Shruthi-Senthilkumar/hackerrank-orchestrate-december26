@@ -35,7 +35,21 @@ def _pooled(req, ds, outcomes, secondary, unit_value=None):
     else:
         pv, pname, unit = oc, "max_confirmed_outcomes", "count"
     pstat = out["status"] if pv is not None or out["status"] != "confirmed" else "unavailable"
+    interval = {"primary": None, "secondary": None}
+    if oc is not None and obj == "cost_per_outcome" and pv is not None:
+        lo, hi = metrics.cpo_interval(spend, oc)
+        interval["primary"] = {"low": lo, "high": hi, "method": "poisson on the outcome count"}
+    elif oc is not None and obj == "max_confirmed_outcomes":
+        lo, hi = metrics.poisson_interval(oc)
+        interval["primary"] = {"low": metrics.r2(lo), "high": metrics.r2(hi), "method": "poisson"}
+    if num is not None and den:
+        lo, hi = metrics.wilson(num, den)
+        interval["secondary"] = {"low": lo, "high": hi, "method": "wilson 95%"}
+    pending = sorted({x["settles_on"] for x in [outcomes.get(d["delivery_id"]) for d in ds] + sparts
+                      if x and x.get("status") == "pending" and x.get("settles_on")})
     return {
+        "interval": interval, "pending_until": pending[-1] if pending else None,
+        "clicks": sum(d["clicks"] or 0 for d in ds), "impressions": sum(d["impressions"] or 0 for d in ds),
         "spend_usd": spend, "qualifying_outcomes": oc,
         "primary": {"name": pname, "unit": unit, "value": pv, "status": pstat},
         "secondary": {"name": req["secondary_metric"], "unit": "percent", "value": sval, "status": sstat,

@@ -21,15 +21,7 @@ EXCLUDE_DIRS = {".cache", "__pycache__", ".venv", "node_modules", ".pytest_cache
                 "submission-stage", "failed"}
 EXCLUDE_SUFFIX = {".pyc", ".pyo", ".zip", ".tmp", ".log"}
 BINARY_SUFFIX = {".jpg", ".jpeg", ".png", ".mp4", ".zip", ".sqlite", ".gif", ".webp"}
-SECRET_PATTERNS = [
-    ("groq key", re.compile(r"gsk_[A-Za-z0-9]{20,}")),
-    ("google key", re.compile(r"AIza[A-Za-z0-9_\-]{30,}")),
-    ("openai-style key", re.compile(r"(?<![A-Za-z0-9])sk-[A-Za-z0-9_\-]{20,}")),
-    ("cerebras key", re.compile(r"(?<![A-Za-z0-9])csk-[A-Za-z0-9]{20,}")),
-    ("assigned key", re.compile(r"(?i)(?:api[_-]?key|secret|token)\s*[=:]\s*['\"]?[A-Za-z0-9_\-]{24,}")),
-    ("bearer token", re.compile(r"Bearer\s+[A-Za-z0-9_\-\.]{30,}")),
-    ("private key", re.compile(r"BEGIN (?:[A-Z]+ )?PRIVATE KEY-----[\s\\n]*[A-Za-z0-9+/=]{40,}")),
-]
+from agent.config import SECRET_PATTERNS  # noqa: E402
 
 
 def scored_ids():
@@ -96,7 +88,8 @@ def main(argv=None):
     scored = scored_ids()
     code_dir = ROOT / "code"
     files = code_files(code_dir, scored)
-    rels = {p.relative_to(code_dir).as_posix() for p in files}
+    extras = [(ROOT / "docs" / "SECURITY.md", "SECURITY.md")]          # shipped at the archive root beside the README
+    rels = {p.relative_to(code_dir).as_posix() for p in files} | {rel for src, rel in extras if src.is_file()}
     print(f"== code.zip: {len(files)} files, {human(sum(p.stat().st_size for p in files))}")
     by_top = {}
     for p in files:
@@ -106,14 +99,15 @@ def main(argv=None):
         s[1] += p.stat().st_size
     for top, (n, size) in sorted(by_top.items()):
         print(f"   {top:18} {n:4} files {human(size):>10}")
-    for required in ("main.py", "README.md", "requirements.txt", "evaluation/evaluation.md", "evaluation/usage_report.md",
+    for required in ("main.py", "README.md", "SECURITY.md", "requirements.txt", "evaluation/evaluation.md", "evaluation/usage_report.md",
                      "creative_cache/creatives.json", "agent/config.py"):
-        if required not in rels or (code_dir / required).stat().st_size == 0:
+        src = code_dir / required if (code_dir / required).is_file() else dict((r, p) for p, r in extras).get(required)
+        if required not in rels or src is None or Path(src).stat().st_size == 0:
             problems.append(f"code.zip is missing or has an empty {required}")
     missing_traces = sorted(scored - {Path(r).stem for r in rels if r.startswith("traces/")})
     if missing_traces:
         problems.append(f"{len(missing_traces)} scored traces missing, e.g. {missing_traces[:3]}")
-    hits = scan_secrets(files)
+    hits = scan_secrets(files + [src for src, _ in extras if src.is_file()])
     for p, label in hits:
         problems.append(f"SECRET SCAN: {label} pattern in code/{p.relative_to(code_dir).as_posix()}")
 
@@ -159,6 +153,9 @@ def main(argv=None):
         dest = stage / p.relative_to(code_dir)
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(p, dest)
+    for src, rel in extras:
+        if src.is_file():
+            shutil.copy2(src, stage / rel)
     staged = sorted(p for p in stage.rglob("*") if p.is_file())
     build_zip(ROOT / "code.zip", staged, stage)
     print(f"wrote code.zip ({len(staged)} files)")

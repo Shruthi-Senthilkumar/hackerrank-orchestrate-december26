@@ -96,3 +96,25 @@ def isolates_element(held_fixed_text):
     t = (held_fixed_text or "").lower()
     return all(any(w in t for w in group) for group in
                (("audience",), ("placement", "channel", "platform"), ("offer",)))
+
+
+def poisson_interval(k, z=1.959964):
+    """95% interval for a Poisson count k (Garwood form with Wilson-Hilferty chi-square quantiles, no scipy)."""
+    if k is None or k < 0:
+        return None
+
+    def chi2(df, zq):
+        a = 2.0 / (9.0 * df)
+        return df * (1 - a + zq * math.sqrt(a)) ** 3
+
+    lo = 0.0 if k == 0 else chi2(2 * k, -z) / 2
+    hi = 3.689 if k == 0 else chi2(2 * k + 2, z) / 2
+    return lo, hi
+
+
+def cpo_interval(spend, outcomes):
+    """95% interval for cost per outcome treating the outcome count as Poisson; (low, high or None)."""
+    if spend is None or not outcomes:
+        return None
+    lo_n, hi_n = poisson_interval(outcomes)
+    return r2(spend / hi_n), (r2(spend / lo_n) if lo_n > 0 else None)

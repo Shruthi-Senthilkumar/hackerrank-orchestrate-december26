@@ -14,6 +14,18 @@ def header():
         return next(csv.reader(f))
 
 
+class UnsafeCellError(ValueError):
+    """A text cell would be read as a formula by a spreadsheet (starts with = + - @ or a control character)."""
+
+
+FORMULA_START = ("=", "+", "-", "@", chr(9), chr(13))
+
+
+def is_formula_like(text):
+    t = str(text).lstrip(" ")
+    return bool(t) and t.startswith(FORMULA_START)
+
+
 def compact(value):
     return json.dumps(value, separators=(",", ":"), ensure_ascii=False)
 
@@ -29,6 +41,8 @@ def format_row(row, columns):
             v = compact(v)
         elif col == "unallocated_budget_usd":
             v = int(v) if float(v) == int(v) else round(float(v), 2)
+        elif isinstance(v, str) and is_formula_like(v):
+            raise UnsafeCellError(f"{col} of {row.get('case_id')} starts with a formula character")
         out.append(v)
     return out
 

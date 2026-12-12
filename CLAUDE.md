@@ -33,3 +33,5 @@ Code lives in `code/`; entry point `code/main.py`; evaluator in `code/evaluation
 - End every turn with `scripts/devlog.py` (log.txt is never committed; see AGENTS.md format).
 - End every phase by updating `docs/STATE.md` (max 15 lines).
 - Use `.venv`; on Windows run `.venv/Scripts/python`.
+
+- Offline phases: `export OFFLINE=1` (PowerShell: `$env:OFFLINE="1"`) for the whole session; a run without it calls real models on a cache miss.

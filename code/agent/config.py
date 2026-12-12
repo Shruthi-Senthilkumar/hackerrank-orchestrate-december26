@@ -1,5 +1,6 @@
 """Central configuration: paths, provider chains, prices, limits and per-case caps (all from env)."""
 import os
+import re
 import time
 from pathlib import Path
 
@@ -135,3 +136,40 @@ USAGE_LEDGER = CACHE_DIR / "usage.jsonl"
 CREATIVE_CACHE = CODE_DIR / "creative_cache" / "creatives.json"
 LLM_CACHE_DIR = CACHE_DIR / "llm"
 TRACES_DIR = CODE_DIR / "traces"
+
+
+# ---------------------------------------------------------------- secrets: patterns and redaction
+SECRET_PATTERNS = [
+    ("groq key", re.compile(r"gsk_[A-Za-z0-9]{20,}")),
+    ("google key", re.compile(r"AIza[A-Za-z0-9_\-]{30,}")),
+    ("openai-style key", re.compile(r"(?<![A-Za-z0-9])sk-[A-Za-z0-9_\-]{20,}")),
+    ("cerebras key", re.compile(r"(?<![A-Za-z0-9])csk-[A-Za-z0-9]{20,}")),
+    ("assigned key", re.compile(r"(?i)(?:api[_-]?key|secret|token)\s*[=:]\s*['\"]?[A-Za-z0-9_\-]{24,}")),
+    ("bearer token", re.compile(r"Bearer\s+[A-Za-z0-9_\-\.]{30,}")),
+    ("private key", re.compile(r"BEGIN (?:[A-Z]+ )?PRIVATE KEY-----(?:[\s\\]|n)*[A-Za-z0-9+/=]{40,}")),
+]
+
+
+def secret_label(text):
+    """Name of the first key-like pattern found in text (or an env key value), else None."""
+    s = str(text)
+    for prov in PROVIDERS.values():
+        val = os.environ.get(prov["key_env"])
+        if val and len(val) >= 8 and val in s:
+            return "env key value"
+    for label, pat in SECRET_PATTERNS:
+        if pat.search(s):
+            return label
+    return None
+
+
+def redact(text):
+    """Replace env key values and key-like strings, so errors and traces never carry a credential."""
+    s = str(text)
+    for prov in PROVIDERS.values():
+        val = os.environ.get(prov["key_env"])
+        if val and len(val) >= 8:
+            s = s.replace(val, "[redacted]")
+    for _, pat in SECRET_PATTERNS:
+        s = pat.sub("[redacted]", s)
+    return s

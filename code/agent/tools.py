@@ -330,7 +330,7 @@ def source_status(source_id, as_of):
         except KeyError:
             return "unknown"
     if sid.startswith("media/"):
-        rows = db.query("ads", "select 1 from ads where media_path like ?", ("%" + sid + "%",))
+        rows = db.query("ads", "select 1 from ads where instr(media_path, ?) > 0", (sid,))   # no LIKE wildcards
         return "ok" if rows else "unknown"
     for prefix, (table, col, date_col, eff_col) in _SOURCE_TABLES.items():
         if sid.startswith(prefix):

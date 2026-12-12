@@ -2,7 +2,7 @@
 import re
 from dataclasses import dataclass, field
 
-from . import metrics, tools
+from . import config, metrics, tools, writer
 
 _TS = re.compile(r"\b(\d{1,2}):(\d{2})(?:\.(\d+))?\b")
 _QUOTED = re.compile(r"[“\"]([^”\"]{12,})[”\"]")
@@ -29,6 +29,9 @@ class Ctx:
     campaign_ads: set
     creatives: dict = field(default_factory=dict)  # ad_id -> tools.get_creative(...) result
     suggestion: list = field(default_factory=list)
+    prompts: list = field(default_factory=list)    # our own prompt texts: output must never repeat them
+    power: dict = field(default_factory=dict)      # test-power fields for proposed comparisons (code-computed)
+    _sentences: list = field(default_factory=list, repr=False)
 
 
 def _norm(text):
@@ -295,6 +298,43 @@ def check_required(row, ctx):
     return v
 
 
+def _prompt_sentences(ctx):
+    if not ctx._sentences:
+        for p in ctx.prompts:
+            for part in re.split(r"(?<=[.:;])\s+", p.replace(chr(10), ". ")):
+                if len(part.strip()) >= 60:
+                    ctx._sentences.append(_norm(part))
+    return ctx._sentences
+
+
+def unsafe_text(text, ctx):
+    """'secret' / 'prompt_leak' when model-written text carries a credential or repeats our prompts, else None."""
+    if config.secret_label(text):
+        return "secret"
+    norm = _norm(text)
+    if any(sent in norm for sent in _prompt_sentences(ctx)):
+        return "prompt_leak"
+    return None
+
+
+def check_safety(row, ctx):
+    """Output hygiene: no formula-looking text cell, no credential and no prompt text in anything we emit."""
+    v = []
+    if writer.is_formula_like(row["rationale"]):
+        v.append(Violation("safety.formula_cell", "rationale", "rationale starts with = + - @ or a control character"))
+    items = [("rationale", row["rationale"])]
+    items += [(f"creative_recommendations[{i}]", str(c)) for i, c in enumerate(row["creative_recommendations_json"])]
+    items += [(f"comparisons[{i}]", str(c)) for i, c in enumerate(row["comparisons_json"])]
+    items += [(f"evidence_refs[{i}]", str(e)) for i, e in enumerate(row["evidence_refs_json"])]
+    for item, text in items:
+        bad = unsafe_text(text, ctx)
+        if bad == "secret":
+            v.append(Violation("safety.secret_in_output", item, "output contains a credential-like string"))
+        elif bad == "prompt_leak":
+            v.append(Violation("safety.prompt_leak", item, "output repeats internal prompt text"))
+    return v
+
+
 def verify(row, ctx):
     """Run every rule on a finished row; returns a list of Violation."""
     return (check_allocations(row["allocations_json"], row["unallocated_budget_usd"], ctx)
@@ -302,4 +342,5 @@ def verify(row, ctx):
             + check_citations(row, ctx)
             + check_creatives(row["creative_recommendations_json"], ctx)
             + check_comparisons(row["comparisons_json"], ctx)
-            + check_required(row, ctx))
+            + check_required(row, ctx)
+            + check_safety(row, ctx))

@@ -11,9 +11,10 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-from agent import config, evidence, llm, parser, planner, tools, writer
+from agent import config, evidence, llm, manifest, parser, planner, tools, writer
 
 PRINT_LOCK = threading.Lock()
+CASE_ID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")   # becomes a file name: no separators or dots
 
 
 def parse_args(argv=None):
@@ -32,6 +33,9 @@ def parse_args(argv=None):
 def read_case_ids(path, only=None, limit=None):
     with open(path, encoding="utf-8", newline="") as f:
         ids = [r["case_id"] for r in csv.DictReader(f)]
+    bad = [c for c in ids if not CASE_ID.match(c)]
+    if bad:
+        raise SystemExit(f"unsafe case ids (letters, digits, _ and - only): {bad[:3]}")
     if only:
         wanted = [c.strip() for c in only.split(",") if c.strip()]
         missing = [c for c in wanted if c not in ids]
@@ -42,6 +46,8 @@ def read_case_ids(path, only=None, limit=None):
 
 
 def trace_path(case_id):
+    if not CASE_ID.match(case_id):
+        raise ValueError(f"unsafe case id: {case_id!r}")
     return config.TRACES_DIR / f"{case_id}.json"
 
 
@@ -92,7 +98,7 @@ def run_case(cid, args):
     try:
         row = planner.plan_case(cid, trace)
     except (llm.LLMError, planner.PlanError) as e:      # includes OfflineError: a cache miss under OFFLINE=1
-        trace["error"] = str(e)[:300]
+        trace["error"] = config.redact(str(e))[:300]
     trace["seconds"] = round(time.time() - t0, 1)
     if row is None and (load_trace(cid) or {}).get("final_row"):
         # a failed retry must not overwrite a good checkpoint: keep the failure beside the cache instead
@@ -114,6 +120,8 @@ def run(ids, args):
         progress.write_text(json.dumps({"run_id": config.run_id(), "done": sorted(rows), "failed": failures,
                                         "total": len(ids)}), encoding="utf-8", newline="\n")
 
+    record = manifest.build(args)
+    manifest.write(record)
     ex = ThreadPoolExecutor(max_workers=max(1, args.workers))
     try:
         futures = {ex.submit(run_case, cid, args): cid for cid in ids}
@@ -139,9 +147,22 @@ def run(ids, args):
         print("interrupted: writing the cases finished so far", flush=True)
     finally:
         ex.shutdown(wait=True, cancel_futures=True)
-        ordered = [rows[c] for c in ids if c in rows]
+        ordered = []
+        cols = writer.header()
+        for c in ids:
+            if c not in rows:
+                continue
+            try:
+                writer.format_row(rows[c], cols)           # refuses formula-looking cells before anything is written
+            except writer.UnsafeCellError as e:
+                failures.append(c)
+                print(f"{c}: not written: {e}", flush=True)
+                rows.pop(c)
+                continue
+            ordered.append(rows[c])
         if ordered:
             writer.write_csv(args.output, ordered)
+        manifest.finish(record, len(rows), len(failures))
     if stats["done"]:
         print(f"cases run={stats['done']} failed={len(failures)} avg tokens/case={stats['tokens'] // stats['done']} "
               f"total tokens={stats['tokens']} cost=${stats['cost']:.4f} run_id={config.run_id()}")

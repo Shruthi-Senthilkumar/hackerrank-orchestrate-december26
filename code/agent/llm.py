@@ -165,7 +165,7 @@ def _classify(exc):
         return LLMError(f"rate limit wait too long ({retry_after:.0f}s, not retried)")
     if status == 429 or (isinstance(status, int) and status >= 500) or "Timeout" in name or "Connection" in name:
         return Retryable(f"{name} {status}", retry_after)
-    return LLMError(f"{name}: {str(exc)[:200]}")
+    return LLMError(f"{name}: {config.redact(str(exc))[:200]}")
 
 
 def _strip_reasoning(text):
