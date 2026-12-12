@@ -1,11 +1,14 @@
 """Read-only, parameterised SQLite access with cached connections."""
 import sqlite3
+import threading
 
 from . import config
 
 NAMES = ("ab_tests", "ad_limits", "ads", "case_scopes", "delivery_report",
          "outcome_reports", "secondary_reports", "video_segment_metrics")
-_CONNS = {}
+_LOCAL = threading.local()   # one read-only connection per thread and database
+_ALL = []
+_ALL_LOCK = threading.Lock()
 
 
 def _dict_factory(cursor, row):
@@ -13,16 +16,19 @@ def _dict_factory(cursor, row):
 
 
 def connect(name):
-    """Return a cached read-only connection to dataset/<name>.sqlite."""
+    """Return this thread's cached read-only connection to dataset/<name>.sqlite."""
     if name not in NAMES:
         raise ValueError(f"unknown database: {name}")
-    if name not in _CONNS:
+    conns = _LOCAL.__dict__.setdefault("conns", {})
+    if name not in conns:
         path = (config.DATASET / f"{name}.sqlite").resolve()
-        con = sqlite3.connect(f"{path.as_uri()}?mode=ro", uri=True, check_same_thread=False)
+        con = sqlite3.connect(f"{path.as_uri()}?mode=ro", uri=True)
         con.row_factory = _dict_factory
         con.execute("pragma query_only=on")
-        _CONNS[name] = con
-    return _CONNS[name]
+        conns[name] = con
+        with _ALL_LOCK:
+            _ALL.append(con)
+    return conns[name]
 
 
 def query(name, sql, params=()):
@@ -36,6 +42,11 @@ def marks(values):
 
 
 def close_all():
-    for con in _CONNS.values():
-        con.close()
-    _CONNS.clear()
+    with _ALL_LOCK:
+        for con in _ALL:
+            try:
+                con.close()
+            except sqlite3.Error:
+                pass
+        _ALL.clear()
+    _LOCAL.__dict__.pop("conns", None)

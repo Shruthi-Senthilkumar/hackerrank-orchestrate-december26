@@ -18,9 +18,12 @@ def fake_env(monkeypatch, tmp_path):
     monkeypatch.setattr(config, "USAGE_LEDGER", tmp_path / "usage.jsonl")
     monkeypatch.setattr(config, "LLM_CACHE_DIR", tmp_path / "llm")
     monkeypatch.setattr(config, "MAX_RETRIES", 2)
-    monkeypatch.setattr(config, "REASONING_MODEL", "primary")
-    monkeypatch.setattr(config, "FALLBACK_MODELS", ["fb1", "fb2"])
+    monkeypatch.setenv("PLANNER_CHAIN", "openai:primary,groq:fb1,groq:fb2")
+    monkeypatch.setenv("OPENAI_API_KEY", "test-openai-key")
+    monkeypatch.setenv("GROQ_API_KEY", "test-groq-key")
+    monkeypatch.delenv("OFFLINE", raising=False)
     llm._THROTTLES.clear()
+    llm.SPEND.reset()
     return sleeps
 
 
@@ -31,13 +34,13 @@ def _ledger(tmp_path):
 def test_429_retries_then_falls_back(fake_env, monkeypatch, tmp_path):
     calls = []
 
-    def fake(model, messages, js, max_tokens):
+    def fake(provider, model, messages, js, max_tokens, json_mode=False):
         calls.append(model)
         if model == "primary":
             raise llm.Retryable("429", retry_after=3)
-        return '{"ok": true}', 10, 5
+        return '{"ok": true}', 10, 5, 0
 
-    monkeypatch.setattr(llm, "_groq_call", fake)
+    monkeypatch.setattr(llm, "_chat_call", fake)
     res = llm.complete_json("t", [{"role": "user", "content": "x"}], Out, case_id="case_x")
     assert res.ok is True
     assert calls == ["primary"] * 3 + ["fb1"]
@@ -50,11 +53,11 @@ def test_429_retries_then_falls_back(fake_env, monkeypatch, tmp_path):
 def test_schema_repair_then_success(fake_env, monkeypatch, tmp_path):
     seen = []
 
-    def fake(model, messages, js, max_tokens):
+    def fake(provider, model, messages, js, max_tokens, json_mode=False):
         seen.append(messages)
-        return ('not json', 1, 1) if len(seen) == 1 else ('{"ok": false}', 1, 1)
+        return ('not json', 1, 1, 0) if len(seen) == 1 else ('{"ok": false}', 1, 1, 0)
 
-    monkeypatch.setattr(llm, "_groq_call", fake)
+    monkeypatch.setattr(llm, "_chat_call", fake)
     res = llm.complete_json("t", [{"role": "user", "content": "x"}], Out)
     assert res.ok is False and len(seen) == 2
     assert "failed validation" in seen[1][-1]["content"]
@@ -62,7 +65,7 @@ def test_schema_repair_then_success(fake_env, monkeypatch, tmp_path):
 
 
 def test_all_models_fail_raises(fake_env, monkeypatch):
-    monkeypatch.setattr(llm, "_groq_call", lambda *a: ("{}", 1, 1))
+    monkeypatch.setattr(llm, "_chat_call", lambda *a, **k: ("{}", 1, 1, 0))
     with pytest.raises(llm.LLMError):
         llm.complete_json("t", [{"role": "user", "content": "x"}], Out)
 

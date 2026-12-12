@@ -99,6 +99,9 @@ def check_metrics(metric_rows, ctx):
         if ref is None:
             v.append(Violation("metrics.unknown_row", item, f"{key} is not in the evidence pack"))
             continue
+        for k in ("spend_usd", "qualifying_outcomes"):
+            if m.get(k) != ref.get(k):
+                v.append(Violation("metrics.mismatch", item, f"{k} {m.get(k)} != pack {ref.get(k)}"))
         for side in ("primary", "secondary"):
             a, b = m[side], ref[side]
             for k in ("name", "value", "status", "unit"):

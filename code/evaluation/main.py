@@ -1,1 +1,325 @@
-"""Evaluator: scores agent traces and plans per case; writes evaluation reports."""
+"""Evaluator: one PASS/WARN/FAIL verdict per case from the output CSV, the agent trace and the dataset.
+
+Checks follow the challenge's three questions: Evidence (right records, available at the cutoff), Reasoning
+(numbers recomputed from the cited records, creative claims, proposed tests) and Decision (eligibility, caps,
+budget, secondary limit). An optional judge call scores whether the claims follow from the evidence.
+Usage: python code/evaluation/main.py --output output.csv [--input requests.csv] [--traces DIR] [--judge]
+"""
+import argparse
+import csv
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from pydantic import BaseModel  # noqa: E402
+
+from agent import config, db, evidence, llm, metrics, parser, planner, tools, verifier  # noqa: E402
+
+JSON_COLS = ("allocations_json", "decision_metrics_json", "creative_recommendations_json", "comparisons_json",
+             "evidence_refs_json")
+GROUPS = ("evidence", "reasoning", "decision")
+
+
+class Step:
+    def __init__(self, group, name, status, detail=""):
+        self.group, self.name, self.status, self.detail = group, name, status, detail   # status: ok | warn | fail
+
+    def __repr__(self):
+        return f"{self.name}:{self.status}"
+
+
+class JudgeScore(BaseModel):
+    score: int = 3
+    reason: str = ""
+
+
+def load_rows(path):
+    with open(path, encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    for r in rows:
+        for c in JSON_COLS:
+            r[c] = json.loads(r[c])
+    return rows
+
+
+def load_trace(traces_dir, case_id):
+    p = Path(traces_dir) / f"{case_id}.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else None
+
+
+def build_context(req, trace):
+    """Rebuild the evidence the agent saw (from the dataset, not from the trace) plus the parsed terms."""
+    parsed = parser.ParsedQuestion(**(trace or {}).get("parsed", {}))
+    unit_values = {u.ad_id: u.usd_per_unit for u in parsed.per_ad_unit_values}
+    sections = tuple((trace or {}).get("pack_sections", ()))
+    pack = evidence.build_evidence_pack(req["case_id"], unit_values=unit_values or None, sections=sections)
+    return planner.build_ctx(req, parsed, pack, planner.suggest_allocation(req, pack)), parsed
+
+
+def _cited(row, prefix):
+    return [e["source_id"] for e in row["evidence_refs_json"] if str(e["source_id"]).startswith(prefix)]
+
+
+def recompute_from_citations(req, row, parsed, ctx):
+    """Independent recomputation of qualifying outcomes, primary and secondary values for every cited or funded row from
+    the outcome and secondary reports the plan cites. Returns a list of problem strings."""
+    problems = []
+    metric_rows = {(m["ad_variant_id"], m["scope"]["scope_id"]): m for m in row["decision_metrics_json"]}
+    deliveries, out_by_pair, sec_by_pair = {}, {}, {}
+    for rid in _cited(row, "outcome-report_"):
+        rep = db.query("outcome_reports", "select * from outcome_reports where report_id=?", (rid,))
+        if not rep or rep[0]["event"] != req["success_event"]:
+            continue
+        d = db.query("delivery_report", "select * from delivery_report where delivery_id=?", (rep[0]["delivery_id"],))[0]
+        deliveries[d["delivery_id"]] = d
+        out_by_pair.setdefault((d["ad_id"], d["scope_id"]), {})[d["delivery_id"]] = rep[0]["count"]
+    for rid in _cited(row, "secondary-report_"):
+        rep = db.query("secondary_reports", "select * from secondary_reports where report_id=?", (rid,))
+        if not rep or rep[0]["metric"] != req["secondary_metric"]:
+            continue
+        d = db.query("delivery_report", "select * from delivery_report where delivery_id=?", (rep[0]["delivery_id"],))[0]
+        deliveries[d["delivery_id"]] = d
+        sec_by_pair.setdefault((d["ad_id"], d["scope_id"]), {})[d["delivery_id"]] = rep[0]
+    unit = {u.ad_id: u.usd_per_unit for u in parsed.per_ad_unit_values}
+    funded = {(a["ad_variant_id"], a["scope"]["scope_id"]) for a in row["allocations_json"]}
+    for key in sorted(set(out_by_pair) | funded):     # every cited row, plus every funded row
+        m = metric_rows.get(key)
+        outs = out_by_pair.get(key)
+        if m is None or not outs:
+            problems.append(f"{key[0]}@{key[1]}: no cited outcome report to recompute from")
+            continue
+        counts = list(outs.values())
+        outcomes = None if any(c is None for c in counts) else sum(counts)
+        spend = metrics.r2(sum(deliveries[d]["spend_usd"] or 0 for d in outs))
+        if m["qualifying_outcomes"] != outcomes:
+            problems.append(f"{key[0]}@{key[1]}: outcomes {m['qualifying_outcomes']} != cited reports {outcomes}")
+        if m["spend_usd"] != spend:
+            problems.append(f"{key[0]}@{key[1]}: spend {m['spend_usd']} != cited deliveries {spend}")
+        if req["objective"] == "cost_per_outcome":
+            want = metrics.cost_per_outcome(spend, outcomes)
+        elif req["objective"] == "net_value":
+            uv = unit.get(key[0], req["outcome_value_usd"])
+            want = metrics.net_value(outcomes, uv, spend, req["incentive_cost_usd"]) if uv is not None else m["primary"]["value"]
+        else:
+            want = outcomes
+        if m["primary"]["value"] != want:
+            problems.append(f"{key[0]}@{key[1]}: primary {m['primary']['value']} != recomputed {want}")
+        secs = sec_by_pair.get(key)
+        if secs:
+            if any(s["numerator"] is None for s in secs.values()):
+                want_s = None
+            else:
+                want_s = metrics.rate_pct(sum(s["numerator"] for s in secs.values()),
+                                          sum(s["denominator"] for s in secs.values()))
+            if m["secondary"]["value"] != want_s:
+                problems.append(f"{key[0]}@{key[1]}: secondary {m['secondary']['value']} != recomputed {want_s}")
+        else:
+            problems.append(f"{key[0]}@{key[1]}: no cited secondary report to recompute from")
+    return problems
+
+
+def evaluate_case(req, row, trace):
+    """All steps for one case. Returns a list of Step."""
+    steps = []
+    add = lambda g, n, s, d="": steps.append(Step(g, n, s, d))   # noqa: E731
+    ctx, parsed = build_context(req, trace)
+
+    # ---- Evidence
+    try:
+        tools.get_brief(req["campaign_id"])
+        add("evidence", "brief", "ok")
+    except KeyError:
+        add("evidence", "brief", "fail", f"no brief for {req['campaign_id']}")
+    scopes = {s["scope_id"] for s in tools.get_case_scopes(req["case_id"])}
+    seen = set((trace or {}).get("evidence_ids", []))
+    if trace is None:
+        add("evidence", "scopes_retrieved", "warn", "no agent trace to confirm retrieval")
+    elif not scopes <= seen:
+        add("evidence", "scopes_retrieved", "fail", f"scopes not retrieved: {sorted(scopes - seen)}")
+    else:
+        add("evidence", "scopes_retrieved", "ok")
+    bad = [v for v in verifier.check_citations(row, ctx)]
+    add("evidence", "citations_exist_by_as_of", "fail" if bad else "ok", "; ".join(v.message for v in bad[:3]))
+
+    # ---- Reasoning
+    probs = verifier.check_metrics(row["decision_metrics_json"], ctx)
+    add("reasoning", "metrics_match_evidence", "fail" if probs else "ok", "; ".join(v.message for v in probs[:2]))
+    rec = recompute_from_citations(req, row, parsed, ctx)
+    add("reasoning", "metrics_recomputed_from_cited_records", "fail" if rec else "ok", "; ".join(rec[:2]))
+    cr = verifier.check_creatives(row["creative_recommendations_json"], ctx)
+    add("reasoning", "creative_claims", "fail" if cr else "ok", "; ".join(v.message for v in cr[:2]))
+    cm = verifier.check_comparisons(row["comparisons_json"], ctx)
+    add("reasoning", "comparisons_valid", "fail" if cm else "ok", "; ".join(v.message for v in cm[:2]))
+    req_viol = verifier.check_required(row, ctx)
+    hard = [v for v in req_viol if v.rule != "required.rationale"]
+    add("reasoning", "requested_content_present", "warn" if hard else "ok", "; ".join(v.message for v in hard[:2]))
+    proposed = [c for c in row["comparisons_json"] if c["status"] == "proposed"]
+    if proposed and parsed.per_arm_test_cost_usd is not None:
+        miss = [c for c in proposed if "fits_budget" not in c]
+        add("reasoning", "test_cost_reported", "fail" if miss else "ok", "estimated cost / fits_budget missing" if miss else "")
+    if proposed and parsed.result_needed_by:
+        from agent import feasibility
+        ready, _ = feasibility.result_date(parsed)
+        if ready is not None:
+            miss = [c for c in proposed if "fits_deadline" not in c]
+            add("reasoning", "test_timing_reported", "fail" if miss else "ok", "fits_deadline missing" if miss else "")
+        else:
+            add("reasoning", "test_timing_reported", "warn", "deadline given but quote terms incomplete")
+    if trace and trace.get("template_test_used"):
+        add("reasoning", "template_test", "warn", "a generic template test replaced the model's test")
+
+    # ---- Decision
+    alloc = verifier.check_allocations(row["allocations_json"], row["unallocated_budget_usd"], ctx)
+    limit_fail = [v for v in alloc if v.rule == "alloc.fails_limit"]
+    hard_alloc = [v for v in alloc if v.rule != "alloc.fails_limit"]
+    add("decision", "eligibility_caps_budget", "fail" if hard_alloc else "ok", "; ".join(v.message for v in hard_alloc[:2]))
+    if limit_fail:
+        words = {w for w in req["secondary_metric"].replace("_", " ").split() if len(w) > 4}
+        explained = any(w in row["rationale"].lower() for w in words) and "limit" in row["rationale"].lower()
+        add("decision", "funded_rows_meet_limit", "warn" if explained else "fail", "; ".join(v.message for v in limit_fail[:2]))
+    else:
+        add("decision", "funded_rows_meet_limit", "ok")
+    mine = {(a["ad_variant_id"], a["scope"]["scope_id"]): a["allocation_usd"] for a in row["allocations_json"]}
+    sug = {(a.ad_variant_id, a.scope_id): a.allocation_usd for a in ctx.suggestion}
+    override = bool(trace) and any("override_accepted" in n for n in trace.get("notes", []))
+    add("decision", "follows_objective", "ok" if (mine == sug or override) else "warn",
+        "" if (mine == sug or override) else "allocation differs from the best-first plan without an accepted override")
+    low = row["rationale"].lower()
+    cites = [str(int(req["budget_usd"])) in low or "budget" in low,
+             "limit" in low or req["secondary_metric"].replace("_", " ") in low]
+    add("decision", "rationale_cites_goal_budget_limit", "ok" if all(cites) else "warn",
+        "" if all(cites) else "rationale does not mention the budget and the secondary limit")
+    if trace and trace.get("violations_final"):
+        add("decision", "no_residual_violations", "warn", "; ".join(v["rule"] for v in trace["violations_final"][:3]))
+    return steps
+
+
+def judge(req, row, chain="judge"):
+    """Optional model score 1-5: do the claims follow from the evidence? (under 1.5K tokens)"""
+    funded = {(a["ad_variant_id"], a["scope"]["scope_id"]) for a in row["allocations_json"]}
+    rows = [[m["ad_variant_id"], m["scope"]["scope_id"], m["primary"]["value"], m["secondary"]["value"],
+             m["secondary"]["meets_limit"]] for m in row["decision_metrics_json"]
+            if (m["ad_variant_id"], m["scope"]["scope_id"]) in funded][:6]
+    body = json.dumps({"objective": req["objective"], "secondary": f"{req['secondary_metric']} {req['secondary_operator']} "
+                       f"{req['secondary_limit_pct']}", "funded_rows[ad,scope,primary,secondary,ok]": rows,
+                       "creative": row["creative_recommendations_json"][:2],
+                       "comparisons": [{k: c.get(k) for k in ("status", "finding", "decision_rule")}
+                                       for c in row["comparisons_json"][:2]], "rationale": row["rationale"]})[:3500]
+    msgs = [{"role": "system", "content": "Score 1-5 how well the plan's claims follow from the numbers given "
+                                          "(5 = every claim supported, 1 = unsupported). JSON {\"score\",\"reason\"}."},
+            {"role": "user", "content": llm.data_block("PLAN", body)}]
+    return llm.complete_json("judge", msgs, JudgeScore, case_id=req["case_id"], max_tokens=250, chain=chain)
+
+
+def verdict(steps, judge_score=None):
+    fails = [s for s in steps if s.status == "fail"]
+    warns = [s for s in steps if s.status == "warn"]
+    if judge_score is not None and judge_score <= 2:
+        warns.append(Step("reasoning", "judge", "warn", f"judge score {judge_score}"))
+    if fails:
+        return "FAIL", fails
+    return ("WARN", warns) if warns else ("PASS", [])
+
+
+def calibration(rows, sample_path):
+    """Field-level agreement with the worked plans for the sample cases present in rows."""
+    with open(sample_path, encoding="utf-8", newline="") as f:
+        ref = {r["case_id"]: r for r in csv.DictReader(f)}
+    for r in ref.values():
+        for c in JSON_COLS:
+            r[c] = json.loads(r[c])
+    mine = [r for r in rows if r["case_id"] in ref]
+    fields = {"allocations (ad, scope, amount)": 0, "allocations (ad, scope)": 0, "unallocated": 0,
+              "decision metrics values": 0, "comparison statuses": 0, "creative recommendations present": 0,
+              "reference evidence IDs cited (recall >= 80%)": 0}
+    for r in mine:
+        w = ref[r["case_id"]]
+        a = {(x["ad_variant_id"], x["scope"]["scope_id"]): x["allocation_usd"] for x in r["allocations_json"]}
+        b = {(x["ad_variant_id"], x["scope"]["scope_id"]): x["allocation_usd"] for x in w["allocations_json"]}
+        fields["allocations (ad, scope, amount)"] += a == b
+        fields["allocations (ad, scope)"] += set(a) == set(b)
+        fields["unallocated"] += float(r["unallocated_budget_usd"]) == float(w["unallocated_budget_usd"])
+        key = lambda m: (m["ad_variant_id"], m["scope"]["scope_id"], m["primary"]["value"], m["secondary"]["value"])  # noqa: E731
+        fields["decision metrics values"] += {key(m) for m in w["decision_metrics_json"]} <= {key(m) for m in r["decision_metrics_json"]}
+        fields["comparison statuses"] += [c["status"] for c in r["comparisons_json"]] == [c["status"] for c in w["comparisons_json"]]
+        fields["creative recommendations present"] += bool(r["creative_recommendations_json"]) == bool(w["creative_recommendations_json"])
+        ids = {e["source_id"] for e in r["evidence_refs_json"]}
+        want = {e["source_id"] for e in w["evidence_refs_json"]}
+        fields["reference evidence IDs cited (recall >= 80%)"] += (len(ids & want) / len(want) >= 0.8) if want else True
+    return len(mine), fields
+
+
+def write_report(path, results, calib, args, usage_note=""):
+    counts = {"PASS": 0, "WARN": 0, "FAIL": 0}
+    by_step = {}
+    for r in results:
+        counts[r["verdict"]] += 1
+        for s in r["steps"]:
+            by_step.setdefault((s.group, s.name), {"ok": 0, "warn": 0, "fail": 0})[s.status] += 1
+    lines = ["# Evaluation", "",
+             f"Output: `{Path(args.output).name}`; requests: `{Path(args.input).name}`; cases evaluated: {len(results)}; "
+             f"judge: {'on' if args.judge else 'off'}.", "",
+             "Each case is checked from the output row, its agent trace and the dataset: Evidence (brief and scopes "
+             "retrieved, every cited ID exists and was reported by `as_of`), Reasoning (metrics recomputed from the cited "
+             "reports, creative timestamp and quote checks, completeness of proposed tests with cost and timing) and "
+             "Decision (campaign ads and eligible scopes only, caps, budget arithmetic, secondary limit).", "",
+             "## Summary", "", "| Verdict | Cases |", "| --- | --- |"]
+    lines += [f"| {k} | {v} |" for k, v in counts.items()]
+    lines += ["", "| Group | Check | ok | warn | fail |", "| --- | --- | --- | --- | --- |"]
+    lines += [f"| {g} | {n} | {c['ok']} | {c['warn']} | {c['fail']} |" for (g, n), c in sorted(by_step.items())]
+    if calib:
+        n, fields = calib
+        lines += ["", f"## Sample calibration (agreement with the worked plans, {n} sample case(s) in this output)", "",
+                  "| Field | Agree |", "| --- | --- |"]
+        lines += [f"| {k} | {v}/{n} |" for k, v in fields.items()]
+    if usage_note:
+        lines += ["", usage_note]
+    lines += ["", "## Cases", ""]
+    for r in results:
+        bad = [s for s in r["steps"] if s.status != "ok"]
+        reason = "; ".join(f"{s.name}: {s.detail}" if s.detail else s.name for s in bad[:3]) or "all checks passed"
+        failing = ", ".join(s.name for s in bad) or "none"
+        extra = f"; judge {r['judge']}/5" if r.get("judge") else ""
+        lines.append(f"- `{r['case_id']}` **{r['verdict']}** - {reason}{extra} (steps not ok: {failing})")
+    Path(path).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    return counts
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--output", default=str(config.DEFAULT_OUTPUT))
+    ap.add_argument("--input", default=str(config.DEFAULT_INPUT))
+    ap.add_argument("--traces", default=str(config.TRACES_DIR))
+    ap.add_argument("--out", default=str(Path(__file__).resolve().parent / "evaluation.md"))
+    ap.add_argument("--judge", action="store_true", help="add a judge-model score per case (JUDGE_CHAIN)")
+    ap.add_argument("--no-judge", dest="judge", action="store_false")
+    ap.set_defaults(judge=False)
+    args = ap.parse_args(argv)
+    rows = load_rows(args.output)
+    results = []
+    for row in rows:
+        req = tools.get_request(row["case_id"])
+        trace = load_trace(args.traces, row["case_id"])
+        steps = evaluate_case(req, row, trace)
+        score = None
+        if args.judge:
+            try:
+                score = judge(req, row).score
+            except llm.OfflineError:
+                print("judge skipped: OFFLINE=1", file=sys.stderr)
+                args.judge = False
+            except llm.LLMError as e:
+                print(f"judge failed for {row['case_id']}: {str(e)[:80]}", file=sys.stderr)
+        v, _ = verdict(steps, score)
+        results.append({"case_id": row["case_id"], "verdict": v, "steps": steps, "judge": score})
+    sample_path = config.DATASET / "sample_output.csv"
+    calib = calibration(rows, sample_path) if sample_path.is_file() else None
+    counts = write_report(args.out, results, calib, args)
+    print(f"{len(results)} cases: {counts} -> {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

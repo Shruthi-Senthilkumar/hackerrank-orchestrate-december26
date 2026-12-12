@@ -81,3 +81,8 @@
 - fits_deadline rule (stated in the notes themselves): result date = test start date (day zero) + ceil(required per arm / daily capacity per arm) delivery days + review days. It is only computed when the question text gives a result deadline (e.g. "by January 31", year taken from as_of); the decision_deadline column is not a test-result deadline (the worked samples omit fits_deadline).
 - Test cost = per-arm media x arms + one-time setup; available_for_test_usd = budget - rollout allocations; fits_budget compares them (testing allowance in the brief is not used by the worked samples).
 - Citations: IDs are checked against the dataset by prefix (case_, scope_, ad_, delivery_, outcome-report_, secondary-report_, ad-limit_, ab-test_, video-segment_, media paths) and their reported/effective dates against as_of. Bad refs are cleaned without a model turn (the code adds the report refs itself).
+
+## Phase 5a notes
+- Providers' free-tier limits seen so far: Groq 8K tokens/min and ~200K tokens/day per model; Gemini 20 requests/day per model. The router throttles per provider (per model for Groq) from config.limits().
+- The worked sample file dataset/sample_output.csv contains CR characters; our writer emits LF only (the submission contract).
+- Reference plans cite outcome/secondary reports (and often deliveries) for every reported row, so evidence_refs now cover every decision_metrics row, not only funded ones.

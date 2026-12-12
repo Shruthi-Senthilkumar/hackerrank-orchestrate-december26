@@ -1,14 +1,19 @@
-"""CLI entry point: reads requests, runs the agent per case, writes output.csv."""
+"""CLI entry point: reads requests, runs the agent per case (parallel workers), writes output.csv."""
 import argparse
 import csv
 import json
+import os
 import re
 import statistics
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from agent import config, evidence, llm, parser, planner, tools, writer
+
+PRINT_LOCK = threading.Lock()
 
 
 def parse_args(argv=None):
@@ -19,6 +24,8 @@ def parse_args(argv=None):
     p.add_argument("--limit", type=int, help="run only the first N cases")
     p.add_argument("--resume", action="store_true", help="reuse rows from existing traces")
     p.add_argument("--dry-run", action="store_true", help="build evidence packs only, make no model calls")
+    p.add_argument("--workers", type=int, default=6, help="cases processed in parallel (default 6)")
+    p.add_argument("--run-id", help="id stamped on the usage ledger (default: start time)")
     return p.parse_args(argv)
 
 
@@ -39,9 +46,12 @@ def trace_path(case_id):
 
 
 def save_trace(case_id, trace):
+    """Write the per-case trace (one file per case, so workers never share a file); atomic replace."""
     config.TRACES_DIR.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(trace, ensure_ascii=False, indent=1, default=str) + "\n"
-    trace_path(case_id).write_text(text, encoding="utf-8", newline="\n")
+    target = trace_path(case_id)
+    tmp = target.with_name(f"{target.name}.{threading.get_ident()}.tmp")
+    tmp.write_text(json.dumps(trace, ensure_ascii=False, indent=1, default=str) + "\n", encoding="utf-8", newline="\n")
+    os.replace(tmp, target)
 
 
 def load_trace(case_id):
@@ -49,7 +59,7 @@ def load_trace(case_id):
     return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else None
 
 
-ASK_PROXY = re.compile(r"test|experiment|arms?|a/b|edit|rewrite|change|creative|brief|timestamp|playback|segment|"
+ASK_PROXY = re.compile(r"test|experiment|\barms?\b|a/b|edit|rewrite|change|creative|brief|timestamp|playback|segment|"
                        r"opening|benchmark|peer|diagnos|why |compar|lift|caused|claim|repeat|revise|follow-up", re.I)
 
 
@@ -70,49 +80,88 @@ def dry_run(ids):
     return 0
 
 
-def run(ids, args):
-    rows, failures, tokens = [], [], []
+def run_case(cid, args):
+    """Plan one case and checkpoint its trace. Returns (case_id, row or None, trace)."""
+    old = load_trace(cid) if args.resume else None
+    if old and old.get("final_row"):
+        return cid, old["final_row"], old
+    trace = {"case_id": cid, "input": Path(args.input).name, "run_id": config.run_id(),
+             "model_config": {n: [f"{p}:{m}" for p, m in config.chain(n)] for n in ("planner", "lite")}}
+    t0 = time.time()
+    row = None
     try:
-        for cid in ids:
-            old = load_trace(cid) if args.resume else None
-            if old and old.get("final_row"):
-                rows.append(old["final_row"])
-                continue
-            trace = {"case_id": cid, "input": Path(args.input).name,
-                     "model_config": {"reasoning": config.REASONING_MODEL, "fallbacks": config.FALLBACK_MODELS}}
-            t0 = time.time()
-            try:
-                rows.append(planner.plan_case(cid, trace))
-            except (llm.LLMError, planner.PlanError) as e:
-                trace["error"] = str(e)[:300]
-                failures.append(cid)
-            trace["seconds"] = round(time.time() - t0, 1)
-            save_trace(cid, trace)
-            tok = trace.get("tokens", {})
-            total = (tok.get("input") or 0) + (tok.get("output") or 0)
-            tokens.append(total)
-            status = "FAILED " + trace["error"][:80] if cid in failures else "ok"
-            n_alloc = len(trace.get("final_row", {}).get("allocations_json", []))
-            print(f"{cid}: {status} tokens={total} allocs={n_alloc} {trace['seconds']}s", flush=True)
+        row = planner.plan_case(cid, trace)
+    except (llm.LLMError, planner.PlanError) as e:      # includes OfflineError: a cache miss under OFFLINE=1
+        trace["error"] = str(e)[:300]
+    trace["seconds"] = round(time.time() - t0, 1)
+    if row is None and (load_trace(cid) or {}).get("final_row"):
+        # a failed retry must not overwrite a good checkpoint: keep the failure beside the cache instead
+        failed = config.CACHE_DIR / "failed"
+        failed.mkdir(parents=True, exist_ok=True)
+        (failed / f"{cid}.json").write_text(json.dumps(trace, default=str), encoding="utf-8", newline=chr(10))
+    else:
+        save_trace(cid, trace)
+    return cid, row, trace
+
+
+def run(ids, args):
+    rows, failures = {}, []
+    stats = {"tokens": 0, "cost": 0.0, "done": 0}
+    progress = config.CACHE_DIR / f"progress_{config.run_id()}.json"
+    config.CACHE_DIR.mkdir(parents=True, exist_ok=True)
+
+    def checkpoint():
+        progress.write_text(json.dumps({"run_id": config.run_id(), "done": sorted(rows), "failed": failures,
+                                        "total": len(ids)}), encoding="utf-8", newline="\n")
+
+    ex = ThreadPoolExecutor(max_workers=max(1, args.workers))
+    try:
+        futures = {ex.submit(run_case, cid, args): cid for cid in ids}
+        for fut in as_completed(futures):
+            cid, row, trace = fut.result()
+            with PRINT_LOCK:
+                if row is not None:
+                    rows[cid] = row
+                else:
+                    failures.append(cid)
+                tok = trace.get("tokens", {})
+                total = (tok.get("input") or 0) + (tok.get("output") or 0)
+                stats["tokens"] += total
+                stats["cost"] += tok.get("cost_usd") or 0
+                stats["done"] += 1
+                status = "FAILED " + trace["error"][:80] if row is None else "ok"
+                n_alloc = len((row or {}).get("allocations_json", []))
+                print(f"{cid}: {status} tokens={total} path={trace.get('path', '-')} allocs={n_alloc} "
+                      f"{trace.get('seconds', 0)}s", flush=True)
+                checkpoint()
+    except KeyboardInterrupt:
+        ex.shutdown(wait=False, cancel_futures=True)
+        print("interrupted: writing the cases finished so far", flush=True)
     finally:
-        if rows:
-            writer.write_csv(args.output, rows)
-    if tokens:
-        print(f"cases run={len(tokens)} failed={len(failures)} avg tokens/case={sum(tokens) // len(tokens)} "
-              f"total tokens={sum(tokens)}")
-        stats = [t for t in (load_trace(c) for c in ids) if t and "violations_initial" in t]
-        if stats:
-            print(f"paths: lite={sum(t['path'] == 'lite' for t in stats)} full={sum(t['path'] == 'full' for t in stats)}; "
-                  f"violations before repair={sum(len(t['violations_initial']) for t in stats)} "
-                  f"after repair={sum(len(t['violations_after_repair']) for t in stats)} "
-                  f"final={sum(len(t['violations_final']) for t in stats)}; "
-                  f"repair turns={sum(t['repair_used'] for t in stats)} fallbacks={sum(t['fallback_used'] for t in stats)}")
+        ex.shutdown(wait=True, cancel_futures=True)
+        ordered = [rows[c] for c in ids if c in rows]
+        if ordered:
+            writer.write_csv(args.output, ordered)
+    if stats["done"]:
+        print(f"cases run={stats['done']} failed={len(failures)} avg tokens/case={stats['tokens'] // stats['done']} "
+              f"total tokens={stats['tokens']} cost=${stats['cost']:.4f} run_id={config.run_id()}")
+        traces = [t for t in (load_trace(c) for c in ids) if t and "violations_initial" in t]
+        if traces:
+            print(f"paths: lite={sum(t['path'] == 'lite' for t in traces)} full={sum(t['path'] == 'full' for t in traces)}; "
+                  f"violations before repair={sum(len(t['violations_initial']) for t in traces)} "
+                  f"after repair={sum(len(t['violations_after_repair']) for t in traces)} "
+                  f"final={sum(len(t['violations_final']) for t in traces)}; "
+                  f"repair turns={sum(t['repair_used'] for t in traces)} fallbacks={sum(t['fallback_used'] for t in traces)} "
+                  f"template tests={sum(t.get('template_test_used', False) for t in traces)} "
+                  f"citations dropped={sum(len(t.get('citations_dropped', [])) for t in traces)}")
     print(f"wrote {len(rows)} rows to {args.output}")
     return 1 if failures else 0
 
 
 def main(argv=None):
     args = parse_args(argv)
+    if args.run_id:
+        os.environ["RUN_ID"] = args.run_id
     ids = read_case_ids(args.input, args.cases, args.limit)
     if args.dry_run:
         return dry_run(ids)

@@ -1,10 +1,11 @@
-"""Central configuration: repo-relative paths, model ids and per-case limits from env."""
+"""Central configuration: paths, provider chains, prices, limits and per-case caps (all from env)."""
 import os
+import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-CODE_DIR = ROOT / "code"
-DATASET = ROOT / "dataset"
+CODE_DIR = Path(__file__).resolve().parents[1]
+ROOT = CODE_DIR.parent if CODE_DIR.name == "code" else CODE_DIR
+DATASET = Path(os.environ["DATASET_DIR"]).resolve() if os.environ.get("DATASET_DIR") else ROOT / "dataset"
 MEDIA_DIR = DATASET / "media"
 CACHE_DIR = CODE_DIR / ".cache"
 DEFAULT_INPUT = DATASET / "marketing_requests.csv"
@@ -19,32 +20,113 @@ def _env_list(name, default):
     return [m.strip() for m in _env(name, default).split(",") if m.strip()]
 
 
-REASONING_MODEL = _env("REASONING_MODEL", "qwen/qwen3.8-27b")  # parsing, planning, judging
-FALLBACK_MODELS = _env_list("FALLBACK_MODELS", "openai/gpt-oss-120b,openai/gpt-oss-20b")  # error/rate limit only
-LITE_MODEL = _env("LITE_MODEL", "openai/gpt-oss-20b")  # slim rationale-only calls on the lite path
+# ---------------------------------------------------------------- run identity and switches
+_DEFAULT_RUN_ID = time.strftime("%Y%m%d-%H%M%S")
+
+
+def run_id():
+    """Id stamped on every ledger line (env RUN_ID, else the process start time)."""
+    return _env("RUN_ID") or _DEFAULT_RUN_ID
+
+
+def offline():
+    """OFFLINE=1 makes any non-cached model call raise (replays and tests only)."""
+    return _env("OFFLINE") == "1"
+
+
+# ---------------------------------------------------------------- providers and chains
+# All text providers speak the OpenAI chat API (openai SDK with a per-provider base_url); gemini is vision only.
+PROVIDERS = {
+    "openai": {"base_url": None, "key_env": "OPENAI_API_KEY"},
+    "groq": {"base_url": "https://api.groq.com/openai/v1", "key_env": "GROQ_API_KEY"},
+    "cerebras": {"base_url": "https://api.cerebras.ai/v1", "key_env": "CEREBRAS_API_KEY"},
+    "mistral": {"base_url": "https://api.mistral.ai/v1", "key_env": "MISTRAL_API_KEY"},
+    "gemini": {"base_url": None, "key_env": "GEMINI_API_KEY"},
+}
+
+# chain name -> "provider:model,provider:model" (first available entry is tried first, the rest are fallbacks)
+CHAIN_DEFAULTS = {
+    "planner": "openai:gpt-6.2-sol,groq:openai/gpt-oss-120b",
+    "lite": "openai:gpt-6-luna,groq:openai/gpt-oss-20b",
+    "judge": "openai:gpt-6-luna,groq:openai/gpt-oss-20b",
+    "vision": ("gemini:gemini-3.8-flash,gemini:gemini-3.7-flash,gemini:gemini-3.6-flash,gemini:gemini-3.5-flash,"
+               "gemini:gemini-3.5-flash-lite,gemini:gemini-3.1-flash-lite,groq:qwen/qwen3.8-27b"),
+}
+
+
+def parse_chain(text):
+    """'openai:gpt-x,groq:openai/gpt-oss-120b' -> [('openai', 'gpt-x'), ('groq', 'openai/gpt-oss-120b')]."""
+    out = []
+    for item in [t.strip() for t in text.split(",") if t.strip()]:
+        provider, _, model = item.partition(":")
+        if provider not in PROVIDERS or not model:
+            raise ValueError(f"bad chain entry {item!r}; expected provider:model with provider in {sorted(PROVIDERS)}")
+        out.append((provider, model))
+    return out
+
+
+def chain(name):
+    """The configured chain for planner / lite / judge / vision (env NAME_CHAIN overrides the default)."""
+    return parse_chain(_env(f"{name.upper()}_CHAIN", CHAIN_DEFAULTS[name]))
+
+
+def provider_available(provider):
+    return bool(os.environ.get(PROVIDERS[provider]["key_env"]))
+
+
+def available_chain(name):
+    """The chain without providers that have no key in the environment."""
+    return [(p, m) for p, m in chain(name) if provider_available(p)]
+
+
+def get_api_key(provider):
+    """Return the provider's key from env; never print or log it."""
+    env = PROVIDERS[provider]["key_env"]
+    key = os.environ.get(env)
+    if not key:
+        raise RuntimeError(f"{env} is not set in the environment")
+    return key
+
+
 # model-id prefixes that accept reasoning_effort="low" (hidden reasoning tokens are costly)
 LOW_EFFORT_PREFIXES = tuple(_env_list("LOW_EFFORT_PREFIXES", "openai/gpt-oss"))
-VISION_MODEL = _env("VISION_MODEL", "gemini-3.8-flash")
-# sibling Gemini flash models tried when VISION_MODEL hits its (free-tier) daily quota
-VISION_FALLBACK_MODELS = _env_list("VISION_FALLBACK_MODELS", "gemini-3.7-flash,gemini-3.6-flash,gemini-3.5-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite")
+
+# ---------------------------------------------------------------- prices and spend caps
+# USD per 1M tokens: (input, cached input, output). Reasoning tokens are billed as output. Absent = free tier.
+PRICES = {
+    "gpt-6.2-sol": (2.00, 0.10, 10.00),
+    "gpt-6-luna": (0.10, 0.01, 0.50),
+}
+SPEND_CAP_USD = float(_env("SPEND_CAP_USD", "30"))
+CASE_CAP_USD = float(_env("CASE_CAP_USD", "0.25"))
+
+
+def price_of(model):
+    return PRICES.get(model)
+
+
+def call_cost(model, tokens_in, tokens_cached, tokens_out):
+    """USD cost of one call; 0 for models without a price (free tier)."""
+    p = price_of(model)
+    if not p:
+        return 0.0
+    cached = min(tokens_cached or 0, tokens_in)
+    return ((tokens_in - cached) * p[0] + cached * p[1] + (tokens_out or 0) * p[2]) / 1_000_000
+
+
+# ---------------------------------------------------------------- limits and per-case caps
+_LIMIT_DEFAULTS = {"openai": (500, 400_000), "groq": (30, 8_000), "cerebras": (30, 60_000),
+                   "mistral": (60, 100_000), "gemini": (10, 250_000)}
+
+
+def limits(provider):
+    """(requests per minute, tokens per minute) for a provider; env RPM_<PROVIDER> / TPM_<PROVIDER> override."""
+    rpm, tpm = _LIMIT_DEFAULTS[provider]
+    return int(_env(f"RPM_{provider.upper()}", str(rpm))), int(_env(f"TPM_{provider.upper()}", str(tpm)))
+
 
 MAX_STEPS_PER_CASE = int(_env("MAX_STEPS_PER_CASE", "12"))
 MAX_TOKENS_PER_CASE = int(_env("MAX_TOKENS_PER_CASE", "60000"))
-MAX_COST_USD_PER_CASE = float(_env("MAX_COST_USD_PER_CASE", "0.05"))
-
-
-def get_api_key(name):
-    """Return the key from env (GROQ_API_KEY / GEMINI_API_KEY); never print or log it."""
-    key = os.environ.get(name)
-    if not key:
-        raise RuntimeError(f"{name} is not set in the environment")
-    return key
-
-# LLM client limits (per model family); keep below provider free-tier ceilings.
-GROQ_RPM = int(_env("GROQ_RPM", "30"))
-GROQ_TPM = int(_env("GROQ_TPM", "8000"))
-GEMINI_RPM = int(_env("GEMINI_RPM", "10"))
-GEMINI_TPM = int(_env("GEMINI_TPM", "250000"))
 CALL_TIMEOUT_S = float(_env("CALL_TIMEOUT_S", "90"))
 MAX_RETRIES = int(_env("MAX_RETRIES", "4"))
 MAX_IMAGES_PER_REQUEST = 3

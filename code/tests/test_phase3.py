@@ -51,16 +51,18 @@ def test_llm_cache_hit_makes_no_call(monkeypatch, tmp_path):
     monkeypatch.setattr(config, "LLM_CACHE_DIR", tmp_path / "llm")
     monkeypatch.setattr(config, "CACHE_DIR", tmp_path)
     monkeypatch.setattr(config, "USAGE_LEDGER", tmp_path / "usage.jsonl")
-    monkeypatch.setattr(config, "REASONING_MODEL", "m1")
-    monkeypatch.setattr(config, "FALLBACK_MODELS", [])
+    monkeypatch.setenv("PLANNER_CHAIN", "groq:m1")
+    monkeypatch.setenv("GROQ_API_KEY", "test-groq-key")
+    monkeypatch.delenv("OFFLINE", raising=False)
     llm._THROTTLES.clear()
+    llm.SPEND.reset()
     calls = []
 
-    def fake(model, messages, js, max_tokens):
+    def fake(provider, model, messages, js, max_tokens, json_mode=False):
         calls.append(model)
-        return '{"ok": true}', 7, 3
+        return '{"ok": true}', 7, 3, 0
 
-    monkeypatch.setattr(llm, "_groq_call", fake)
+    monkeypatch.setattr(llm, "_chat_call", fake)
     msgs = [{"role": "user", "content": "hello"}]
     meta = {}
     assert llm.complete_json("t", msgs, Out, meta=meta).ok

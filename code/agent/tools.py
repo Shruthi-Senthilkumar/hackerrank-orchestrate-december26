@@ -1,11 +1,13 @@
 """Retrieval tools: every call is as_of-bounded and returns the source IDs used for citations."""
 import csv
 import re
+import threading
 
 from . import config, db, media
 
 _REQ_CACHE = {}
 _BRIEFS = {}
+_INIT_LOCK = threading.Lock()
 
 
 def _num(v):
@@ -14,17 +16,22 @@ def _num(v):
 
 def get_request(case_id):
     """Return the scored or sample request row with numeric fields parsed."""
+    with _INIT_LOCK:
+        _load_requests()
+    r = dict(_REQ_CACHE[case_id])
+    for k in ("budget_usd", "outcome_value_usd", "incentive_cost_usd", "secondary_limit_pct"):
+        r[k] = _num(r.get(k))
+    r["source_id"] = case_id
+    return r
+
+
+def _load_requests():
     if not _REQ_CACHE:
         for name, scored in (("marketing_requests", True), ("sample_marketing_requests", False)):
             with open(config.DATASET / f"{name}.csv", encoding="utf-8", newline="") as f:
                 for row in csv.DictReader(f):
                     row["scored"] = scored
                     _REQ_CACHE[row["case_id"]] = row
-    r = dict(_REQ_CACHE[case_id])
-    for k in ("budget_usd", "outcome_value_usd", "incentive_cost_usd", "secondary_limit_pct"):
-        r[k] = _num(r.get(k))
-    r["source_id"] = case_id
-    return r
 
 
 def _parse_brief(text):
@@ -46,6 +53,12 @@ def _parse_brief(text):
 
 def get_brief(campaign_id):
     """Find the brief by its 'Campaign ID' line (never by file name)."""
+    with _INIT_LOCK:
+        _load_briefs()
+    return _BRIEFS[campaign_id]
+
+
+def _load_briefs():
     if not _BRIEFS:
         for p in sorted((config.DATASET / "campaign_briefs").glob("*.md")):
             text = p.read_text(encoding="utf-8")
@@ -55,7 +68,6 @@ def get_brief(campaign_id):
                 b["campaign_id"] = m.group(1)
                 b["source_id"] = m.group(1)
                 _BRIEFS[m.group(1)] = b
-    return _BRIEFS[campaign_id]
 
 
 def get_case_scopes(case_id, as_of=None):

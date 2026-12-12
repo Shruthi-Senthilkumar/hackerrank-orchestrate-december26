@@ -16,7 +16,7 @@ def test_paths_are_repo_relative():
 
 def test_devlog_refuses_secret_and_placeholder():
     for bad in ("key gsk_" + "a1" * 12, "AIza" + "b2" * 18, "x sk-" + "c3" * 12, "api_key=" + "d4" * 10,
-                "-----BEGIN RSA PRIVATE KEY-----", "<...>"):
+                "-----BEGIN RSA " + "PRIVATE KEY-----", "<...>"):
         try:
             devlog.check(bad)
         except ValueError:

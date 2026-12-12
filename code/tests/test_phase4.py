@@ -263,7 +263,7 @@ def test_parser_consistency_checks():
 def test_parser_reask_then_drop(monkeypatch):
     calls = []
 
-    def fake(purpose, messages, schema, case_id=None, max_tokens=1500, meta=None, model=None):
+    def fake(purpose, messages, schema, case_id=None, max_tokens=1500, meta=None, chain="planner"):
         calls.append(purpose)
         if purpose == "parse_question":
             return parser.ParsedQuestion(per_arm_test_cost_usd=999, asks_for=["allocation"])
@@ -283,7 +283,7 @@ def _mock_plan_case(monkeypatch, plans, parsed=None):
     seen = []
     it = iter(plans)
 
-    def fake(purpose, messages, schema, case_id=None, max_tokens=1500, meta=None, model=None):
+    def fake(purpose, messages, schema, case_id=None, max_tokens=1500, meta=None, chain="planner"):
         seen.append(purpose)
         if schema is parser.ParsedQuestion:
             return parsed or parser.ParsedQuestion(asks_for=["allocation", "ab_test_proposal"], question_type="allocation")

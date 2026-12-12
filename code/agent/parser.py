@@ -194,9 +194,10 @@ def parse_question(req, case_id=None, meta=None, quote_texts=None):
     parsed = llm.complete_json("parse_question", msgs, ParsedQuestion, case_id=case_id, max_tokens=700, meta=meta)
     clean, drops = guard(parsed, req["question"], req, extra, valid)
     hard = [d for d in drops if not d.startswith(("ad '", "market '"))]   # name drops are harmless: no re-ask
-    if hard:
+    reasons = hard + ([] if clean.asks_for else ["asks_for is empty: list every ask the request makes"])
+    if reasons:
         again = msgs + [{"role": "assistant", "content": parsed.model_dump_json(exclude_defaults=True)[:1500]},
-                        {"role": "user", "content": "These values were rejected: " + "; ".join(hard[:8])
+                        {"role": "user", "content": "Fix before answering: " + "; ".join(reasons[:8])
                          + ". Return corrected JSON; use null for anything the text does not state."}]
         parsed2 = llm.complete_json("parse_question/reask", again, ParsedQuestion, case_id=case_id, max_tokens=700,
                                     meta=meta)
