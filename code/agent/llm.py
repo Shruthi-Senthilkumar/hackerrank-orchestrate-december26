@@ -31,6 +31,18 @@ class OfflineError(LLMError):
     """OFFLINE=1: a model call that was not served from the cache."""
 
 
+class AuthError(LLMError):
+    """401: the key is wrong. Never fall back silently to another provider; the run must stop."""
+
+
+class BadResponse(LLMError):
+    """A refusal or a response cut off by length / content filter. The call was paid for, so it carries its usage."""
+
+    def __init__(self, msg, usage=(0, 0, 0)):
+        super().__init__(msg)
+        self.usage = usage
+
+
 class Retryable(Exception):
     """Rate limit, timeout or 5xx; carries an optional retry-after in seconds."""
 
@@ -50,7 +62,8 @@ class Throttle:
 
     def __init__(self, rpm, tpm):
         self.rpm, self.tpm = rpm, tpm
-        self.events = deque()  # (timestamp, tokens)
+        self.events = deque()  # (timestamp, tokens, id)
+        self._seq = 0
         self.lock = threading.Lock()
 
     def wait(self, est_tokens):
@@ -59,21 +72,22 @@ class Throttle:
                 now = time.monotonic()
                 while self.events and now - self.events[0][0] >= 60:
                     self.events.popleft()
-                used = sum(t for _, t in self.events)
+                used = sum(t for _, t, _ in self.events)
                 need_req = len(self.events) >= self.rpm
                 need_tok = self.events and used + est_tokens > self.tpm
                 if not need_req and not need_tok:
-                    self.events.append((now, est_tokens))
-                    return len(self.events) - 1
+                    self._seq += 1
+                    self.events.append((now, est_tokens, self._seq))
+                    return self._seq
                 delay = 60 - (now - self.events[0][0]) + 0.05
             time.sleep(max(delay, 0.05))
 
-    def settle(self, est_tokens, actual_tokens):
-        """Replace the estimate of the most recent matching event with the real token count."""
+    def settle(self, token, actual_tokens):
+        """Replace the estimate of the event `token` (returned by wait) with the real token count."""
         with self.lock:
-            for i in range(len(self.events) - 1, -1, -1):
-                if self.events[i][1] == est_tokens:
-                    self.events[i] = (self.events[i][0], actual_tokens)
+            for i, (ts, _, eid) in enumerate(self.events):
+                if eid == token:
+                    self.events[i] = (ts, actual_tokens, eid)
                     return
 
 
@@ -113,6 +127,7 @@ class Spend:
 
     def reset(self):
         self.total, self.per_case, self.loaded_for = 0.0, {}, None
+        self.reserved, self.reserved_case = 0.0, {}
 
     def _load(self):
         rid = config.run_id()
@@ -130,12 +145,31 @@ class Spend:
             pass
 
     def allowed(self, case_id, est_cost):
-        """False when this call would push the run or the case over its cap."""
+        """False when this call would push the run or the case over its cap (no reservation)."""
         with self.lock:
             self._load()
-            if self.total + est_cost > config.SPEND_CAP_USD:
+            return self._fits(case_id, est_cost)
+
+    def _fits(self, case_id, est_cost):
+        if self.total + self.reserved + est_cost > config.SPEND_CAP_USD:
+            return False
+        return case_id is None or (self.per_case.get(case_id, 0.0) + self.reserved_case.get(case_id, 0.0)
+                                   + est_cost <= config.CASE_CAP_USD)
+
+    def reserve(self, case_id, est_cost):
+        """Atomically check the caps and hold est_cost, so concurrent workers cannot overshoot together."""
+        with self.lock:
+            self._load()
+            if not self._fits(case_id, est_cost):
                 return False
-            return case_id is None or self.per_case.get(case_id, 0.0) + est_cost <= config.CASE_CAP_USD
+            self.reserved += est_cost
+            self.reserved_case[case_id] = self.reserved_case.get(case_id, 0.0) + est_cost
+            return True
+
+    def release(self, case_id, est_cost):
+        with self.lock:
+            self.reserved = max(0.0, self.reserved - est_cost)
+            self.reserved_case[case_id] = max(0.0, self.reserved_case.get(case_id, 0.0) - est_cost)
 
     def add(self, case_id, cost):
         with self.lock:
@@ -159,7 +193,9 @@ def _classify(exc):
     except (TypeError, ValueError):
         retry_after = None
     name = type(exc).__name__
-    if status == 429 and re.search(r"per ?day|\(TPD\)|\(RPD\)", str(exc), re.I):
+    if status == 401 or "AuthenticationError" in name:
+        return AuthError(f"authentication failed (401): {config.redact(str(exc))[:160]}")
+    if status == 429 and re.search(r"per ?day|\(TPD\)|\(RPD\)|insufficient_quota", str(exc), re.I):
         return LLMError("daily quota exhausted (not retried)")
     if status == 429 and retry_after is not None and retry_after > MAX_WAIT_S:
         return LLMError(f"rate limit wait too long ({retry_after:.0f}s, not retried)")
@@ -230,7 +266,13 @@ def _chat_call(provider, model, messages, json_schema, max_tokens, json_mode=Fal
         raise _classify(e) from None
     u = r.usage
     cached = getattr(getattr(u, "prompt_tokens_details", None), "cached_tokens", 0) or 0
-    return _strip_reasoning(r.choices[0].message.content), u.prompt_tokens, u.completion_tokens, cached
+    choice = r.choices[0]
+    usage = (u.prompt_tokens, u.completion_tokens, cached)       # completion_tokens already includes reasoning tokens
+    if getattr(choice.message, "refusal", None):
+        raise BadResponse("model refused the request", usage)
+    if choice.finish_reason in ("length", "content_filter"):
+        raise BadResponse(f"response ended early ({choice.finish_reason})", usage)
+    return _strip_reasoning(choice.message.content), usage[0], usage[1], cached
 
 
 def _gemini_call(model, parts, json_schema, max_tokens):
@@ -267,17 +309,26 @@ def _with_retries(provider, model, call, est, purpose, case_id, fallback):
     last = None
     for attempt in range(config.MAX_RETRIES + 1):
         th = _throttle(provider, model)
-        th.wait(est)
+        token = th.wait(est)
         t0 = time.monotonic()
         try:
             text, tin, tout, cached = call()
+        except BadResponse as e:
+            tin, tout, cached = e.usage
+            th.settle(token, tin + tout)
+            cost = round(config.call_cost(model, tin, cached, tout), 6)
+            SPEND.add(case_id, cost)
+            _ledger(provider=provider, model=model, purpose=purpose + "/bad", case_id=case_id, input_tokens=tin,
+                    cached_tokens=cached, output_tokens=tout, cost_usd=cost, latency_s=round(time.monotonic() - t0, 2),
+                    fallback_used=fallback, cache_hit=False)
+            raise
         except Retryable as e:
             last = e
-            th.settle(est, 0)
+            th.settle(token, 0)
             delay = e.retry_after if e.retry_after is not None else min(60.0, 2.0 * 2 ** attempt)
             time.sleep(delay + random.uniform(0, 1.0))
             continue
-        th.settle(est, tin + tout)
+        th.settle(token, tin + tout)
         cost = round(config.call_cost(model, tin, cached, tout), 6)
         SPEND.add(case_id, cost)
         _ledger(provider=provider, model=model, purpose=purpose, case_id=case_id, input_tokens=tin,
@@ -357,17 +408,20 @@ def complete_json(purpose, messages, schema, case_id=None, max_tokens=1500, meta
                              "cached_tokens": 0, "output_tokens": 0, "cost_usd": 0.0, "fallback_used": idx > 0,
                              "cache_hit": True})
                     return result
-            if not SPEND.allowed(case_id, _est_cost(model, est, max_tokens)):
+            reserved = _est_cost(model, est, max_tokens)
+            if not SPEND.reserve(case_id, reserved):
                 errors.append(f"{provider}:{model}: spend cap")
                 break
             try:
                 text, info = _with_retries(provider, model, lambda: _chat_call(provider, model, convo, js, max_tokens),
                                            est, purpose + ("/repair" if repair else ""), case_id, idx > 0)
-            except OfflineError:
+            except (OfflineError, AuthError):
                 raise
             except LLMError as e:
                 errors.append(str(e))
                 break
+            finally:
+                SPEND.release(case_id, reserved)
             if meta is not None:
                 meta.setdefault("calls", []).append({"purpose": purpose + ("/repair" if repair else ""), **info})
             try:
@@ -418,7 +472,7 @@ def describe_media(path, schema, prompt="Describe this creative.", case_id=None,
                     result = _describe_images_chat(provider, model, frames, schema, prompt, case_id, max_tokens)
                     LAST_VISION_MODEL = model
                     return result
-        except OfflineError:
+        except (OfflineError, AuthError):
             raise
         except (LLMError, ValidationError, ValueError) as e:
             errors.append(f"{key}: {str(e)[:100]}")

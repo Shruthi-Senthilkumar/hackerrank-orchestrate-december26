@@ -1,6 +1,7 @@
 """Serialises verified plans to output.csv rows (UTF-8, LF, compact JSON, exact header)."""
 import csv
 import json
+import os
 
 from . import config
 
@@ -27,7 +28,11 @@ def is_formula_like(text):
 
 
 def compact(value):
-    return json.dumps(value, separators=(",", ":"), ensure_ascii=False)
+    """Compact single-line JSON; characters that line-based readers treat as line breaks are escaped."""
+    text = json.dumps(value, separators=(",", ":"), ensure_ascii=False)
+    for code in (0x2028, 0x2029, 0x85):
+        text = text.replace(chr(code), chr(92) + "u%04x" % code)
+    return text
 
 
 def format_row(row, columns):
@@ -50,8 +55,15 @@ def format_row(row, columns):
 def write_csv(path, rows):
     """Write rows (dicts) with the template header; csv quoting, LF line endings, UTF-8."""
     cols = header()
-    with open(path, "w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f, lineterminator="\n")
-        w.writerow(cols)
-        for row in rows:
-            w.writerow(format_row(row, cols))
+    path = os.fspath(path)
+    tmp = f"{path}.{os.getpid()}.tmp"
+    try:
+        with open(tmp, "w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(cols)
+            for row in rows:
+                w.writerow(format_row(row, cols))
+        os.replace(tmp, path)            # the previous complete file stays until the new one is complete
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)

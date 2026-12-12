@@ -81,7 +81,7 @@ _MONTHS = ["january", "february", "march", "april", "may", "june", "july", "augu
 def _numbers(text):
     """All numeric tokens in the text as floats: digits ('$1,250.50' -> 1250.5) and number words ('two' -> 2)."""
     out = set()
-    for m in re.finditer(r"\d[\d,]*(?:\.\d+)?", text):
+    for m in re.finditer(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?", text):
         try:
             out.add(float(m.group(0).replace(",", "")))
         except ValueError:
@@ -93,22 +93,33 @@ def _numbers(text):
 
 
 def _date_ok(iso, corpus, as_of):
-    """ISO date, on/after as_of, and visible in the text (ISO string or month + day)."""
+    """ISO date, on/after as_of, and visible in the text (ISO string or month + day).
+
+    Returns (ok, reason, normalised ISO date). A month-day mention without a year that falls before as_of in the
+    model's year ("January 31" with as_of in December) means the next year, so the date is moved forward.
+    """
     try:
         d = datetime.date.fromisoformat(iso)
     except (TypeError, ValueError):
-        return False, "is not an ISO date"
-    if as_of and iso < as_of:
-        return False, "is before as_of"
-    if iso in corpus:
-        return True, ""
+        return False, "is not an ISO date", iso
+    if iso in corpus:                                   # written out in full: take it as it is
+        return (True, "", iso) if (not as_of or iso >= as_of) else (False, "is before as_of", iso)
     month, day = _MONTHS[d.month - 1], d.day
     low = corpus.lower()
     pats = (rf"\b{month}\s+0?{day}\b", rf"\b{month[:3]}\.?\s+0?{day}\b", rf"\b0?{day}\s+{month}\b",
             rf"\b0?{day}\s+{month[:3]}\b")
-    if any(re.search(p, low) for p in pats):
-        return True, ""
-    return False, "is not in the text"
+    if not any(re.search(p, low) for p in pats):
+        return False, "is not in the text", iso
+    if as_of and iso < as_of:
+        try:
+            nxt = d.replace(year=d.year + 1).isoformat()
+        except ValueError:                              # 29 February
+            return False, "is before as_of", iso
+        horizon = (datetime.date.fromisoformat(nxt) - datetime.date.fromisoformat(as_of)).days
+        if 0 <= horizon <= 120:                         # a test deadline is weeks away, never most of a year
+            return True, "", nxt
+        return False, "is before as_of", iso
+    return True, "", iso
 
 
 def campaign_ad_ids(campaign_id):
@@ -158,10 +169,12 @@ def guard(parsed, question, req, extra_text="", valid_ad_ids=None):
     for field in ("test_start_date", "result_needed_by"):
         v = getattr(p, field)
         if v:
-            ok, why = _date_ok(v, corpus, req.get("as_of"))
+            ok, why, fixed = _date_ok(v, corpus, req.get("as_of"))
             if not ok:
                 drops.append(f"{field}={v} {why}")
                 setattr(p, field, None)
+            elif fixed != v:
+                setattr(p, field, fixed)
     low = corpus.lower()
     for field, label in (("ads_named", "ad"), ("markets_named", "market")):
         vals = getattr(p, field)

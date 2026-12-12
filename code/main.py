@@ -45,6 +45,26 @@ def read_case_ids(path, only=None, limit=None):
     return ids[:limit] if limit else ids
 
 
+def atomic_write(path, text):
+    """Write text to path through a temp file and os.replace, so a crash never leaves a half-written file."""
+    path = Path(path)
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+    tmp.write_text(text, encoding="utf-8", newline=chr(10))
+    os.replace(tmp, path)
+
+
+def resolve_run_id(args):
+    """Run id for this process: explicit --run-id, else (with --resume) the id of the last run's manifest."""
+    if args.run_id:
+        return args.run_id
+    if args.resume and manifest.MANIFEST.is_file():
+        try:
+            return json.loads(manifest.MANIFEST.read_text(encoding="utf-8")).get("run_id") or None
+        except ValueError:
+            return None
+    return None
+
+
 def trace_path(case_id):
     if not CASE_ID.match(case_id):
         raise ValueError(f"unsafe case id: {case_id!r}")
@@ -54,10 +74,7 @@ def trace_path(case_id):
 def save_trace(case_id, trace):
     """Write the per-case trace (one file per case, so workers never share a file); atomic replace."""
     config.TRACES_DIR.mkdir(parents=True, exist_ok=True)
-    target = trace_path(case_id)
-    tmp = target.with_name(f"{target.name}.{threading.get_ident()}.tmp")
-    tmp.write_text(json.dumps(trace, ensure_ascii=False, indent=1, default=str) + "\n", encoding="utf-8", newline="\n")
-    os.replace(tmp, target)
+    atomic_write(trace_path(case_id), json.dumps(trace, ensure_ascii=False, indent=1, default=str) + chr(10))
 
 
 def load_trace(case_id):
@@ -97,28 +114,33 @@ def run_case(cid, args):
     row = None
     try:
         row = planner.plan_case(cid, trace)
+    except llm.AuthError:
+        raise                                           # a wrong key must stop the run, not fail case after case
     except (llm.LLMError, planner.PlanError) as e:      # includes OfflineError: a cache miss under OFFLINE=1
         trace["error"] = config.redact(str(e))[:300]
+    except Exception as e:  # noqa: BLE001  one buggy case must not take the other cases down; --resume retries it
+        trace["error"] = f"{type(e).__name__}: {config.redact(str(e))[:250]}"
+        trace["crashed"] = True
     trace["seconds"] = round(time.time() - t0, 1)
     if row is None and (load_trace(cid) or {}).get("final_row"):
         # a failed retry must not overwrite a good checkpoint: keep the failure beside the cache instead
         failed = config.CACHE_DIR / "failed"
         failed.mkdir(parents=True, exist_ok=True)
-        (failed / f"{cid}.json").write_text(json.dumps(trace, default=str), encoding="utf-8", newline=chr(10))
+        atomic_write(failed / f"{cid}.json", json.dumps(trace, default=str))
     else:
         save_trace(cid, trace)
     return cid, row, trace
 
 
 def run(ids, args):
-    rows, failures = {}, []
+    rows, failures, fatal = {}, [], None
     stats = {"tokens": 0, "cost": 0.0, "done": 0}
     progress = config.CACHE_DIR / f"progress_{config.run_id()}.json"
     config.CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
     def checkpoint():
-        progress.write_text(json.dumps({"run_id": config.run_id(), "done": sorted(rows), "failed": failures,
-                                        "total": len(ids)}), encoding="utf-8", newline="\n")
+        atomic_write(progress, json.dumps({"run_id": config.run_id(), "done": sorted(rows), "failed": failures,
+                                           "total": len(ids)}))
 
     record = manifest.build(args)
     manifest.write(record)
@@ -126,7 +148,13 @@ def run(ids, args):
     try:
         futures = {ex.submit(run_case, cid, args): cid for cid in ids}
         for fut in as_completed(futures):
-            cid, row, trace = fut.result()
+            try:
+                cid, row, trace = fut.result()
+            except llm.AuthError as e:
+                fatal = str(e)
+                print(f"FATAL: {fatal}. Fix the key and rerun with --resume; stopping now.", flush=True)
+                ex.shutdown(wait=False, cancel_futures=True)
+                break
             with PRINT_LOCK:
                 if row is not None:
                     rows[cid] = row
@@ -176,13 +204,18 @@ def run(ids, args):
                   f"template tests={sum(t.get('template_test_used', False) for t in traces)} "
                   f"citations dropped={sum(len(t.get('citations_dropped', [])) for t in traces)}")
     print(f"wrote {len(rows)} rows to {args.output}")
+    if fatal:
+        return 2
     return 1 if failures else 0
 
 
 def main(argv=None):
     args = parse_args(argv)
-    if args.run_id:
-        os.environ["RUN_ID"] = args.run_id
+    rid = resolve_run_id(args)
+    if rid:
+        os.environ["RUN_ID"] = rid
+        if args.resume and not args.run_id:
+            print(f"resuming run id {rid}")
     ids = read_case_ids(args.input, args.cases, args.limit)
     if args.dry_run:
         return dry_run(ids)

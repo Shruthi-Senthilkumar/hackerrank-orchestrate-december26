@@ -310,6 +310,8 @@ def main(argv=None):
             except llm.OfflineError:
                 print("judge skipped: OFFLINE=1", file=sys.stderr)
                 args.judge = False
+            except llm.AuthError:
+                raise                     # a wrong key must stop the evaluator too
             except llm.LLMError as e:
                 print(f"judge failed for {row['case_id']}: {str(e)[:80]}", file=sys.stderr)
         v, _ = verdict(steps, score)

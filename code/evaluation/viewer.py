@@ -29,7 +29,8 @@ nav a{margin-right:10px;color:var(--acc)}
 
 
 def e(x):
-    return html.escape("" if x is None else str(x), quote=True)
+    """Escape for HTML after redacting anything key-like (a credential must never reach a page)."""
+    return html.escape(config.redact("" if x is None else str(x)), quote=True)
 
 
 def table(headers, rows, row_class=None):
