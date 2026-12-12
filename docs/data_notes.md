@@ -67,3 +67,10 @@
 - A/B tests: free-text assignment_method/changed_element/held_fixed; treat as untrusted data. A test counts only if all arms are reported by as_of.
 - Peer ads: 14 ads, 10 campaigns, 45 deliveries; peer events and secondary metrics differ from the client's, so flag comparability (same event/metric, audience, window).
 - Evidence pack: median ~1.2K tokens, max ~2.3K over all 500 scored cases (target < 4K).
+
+## Phase 2 notes
+- Catalog media_path may hold several whitespace-separated files (6 carousel ads: 3 or 8 images); 240 refs -> 88 unique files (60 jpg, 28 mp4, all < 20 MB).
+- fundable_cap_usd per ad x scope = min(scope max_spend, current ad-limit max_spend, remaining_capacity x pooled cost per outcome); ineligible => 0. Scope max_spend also caps the SUM over ads in that scope (optimizer must enforce).
+- A/B: summaries pool each arm's deliveries with the request's success_event/secondary metric; isolates_element needs held_fixed text mentioning audience, placement/channel and offer.
+- Creative descriptions live in code/creative_cache/creatives.json keyed by sha256 (reproducible; do not regenerate unless media change).
+- Gemini and Groq both answer JSON-schema calls (qwen/qwen3.8-27b, gpt-oss-120b/20b, gemini-3.8-flash verified live); Gemini video calls take ~15-40 s each.

@@ -70,3 +70,30 @@ def pool(parts):
     if status != "confirmed":
         return {"value": None, "status": status}
     return {"value": sum(p["value"] for p in parts), "status": "confirmed"}
+
+
+def fundable_cap(scope, limit, cost_per_outcome_value=None):
+    """Cap (USD) for one ad x scope = min(scope max_spend, ad limit max_spend, remaining units x cost per outcome).
+
+    Returns (cap or None when uncapped, binding constraint label). Ineligible scopes cap at 0.
+    """
+    if scope.get("eligible") is False:
+        return 0.0, "ineligible_scope"
+    cands = []
+    if scope.get("max_spend_usd") is not None:
+        cands.append((float(scope["max_spend_usd"]), "scope_max_spend"))
+    if limit:
+        if limit.get("max_spend_usd") is not None:
+            cands.append((float(limit["max_spend_usd"]), "ad_limit_max_spend"))
+        if limit.get("remaining_capacity") is not None and cost_per_outcome_value:
+            cands.append((r2(limit["remaining_capacity"] * cost_per_outcome_value), "remaining_capacity_x_cost"))
+    if not cands:
+        return None, "none"
+    return min(cands, key=lambda c: c[0])
+
+
+def isolates_element(held_fixed_text):
+    """True only when the held-fixed text covers audience, placement and offer."""
+    t = (held_fixed_text or "").lower()
+    return all(any(w in t for w in group) for group in
+               (("audience",), ("placement", "channel", "platform"), ("offer",)))

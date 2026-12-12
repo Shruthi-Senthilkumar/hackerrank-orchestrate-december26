@@ -2,7 +2,7 @@
 import csv
 import re
 
-from . import config, db
+from . import config, db, media
 
 _REQ_CACHE = {}
 _BRIEFS = {}
@@ -121,6 +121,19 @@ def get_deliveries(scope_ids, as_of):
     return rows
 
 
+def get_deliveries_by_id(delivery_ids, as_of):
+    """Deliveries by id that ran on or before as_of."""
+    delivery_ids = list(delivery_ids)
+    if not delivery_ids:
+        return []
+    rows = db.query("delivery_report",
+                    f"select * from delivery_report where delivery_id in ({db.marks(delivery_ids)}) "
+                    "and delivery_date<=? order by delivery_id", (*delivery_ids, as_of))
+    for r in rows:
+        r["source_id"] = r["delivery_id"]
+    return rows
+
+
 def _latest(rows, as_of):
     """Latest snapshot per delivery among rows reported on or before as_of."""
     best = {}
@@ -234,6 +247,50 @@ def get_ad(ad_id):
     if not rows:
         raise KeyError(ad_id)
     ad = rows[0]
-    ad["media_file"] = resolve_media(ad["media_path"]) if ad["media_path"] else None
+    ad["media_paths"] = media.split_paths(ad["media_path"])
+    ad["media_files"] = [resolve_media(p) for p in ad["media_paths"]]
+    ad["media_file"] = ad["media_files"][0] if ad["media_files"] else None
     ad["source_id"] = ad_id
     return ad
+
+
+def _mmss_ms(text):
+    try:
+        m, s = str(text).split(":")[-2:]
+        return (int(m) * 60 + int(s)) * 1000
+    except (ValueError, TypeError):
+        return None
+
+
+def get_creative(ad_id, as_of):
+    """Ad copy, CTA, cached creative description and (videos) what is on screen per engagement segment."""
+    ad = get_ad(ad_id)
+    cache = media.load_cache()
+    descs = [media.cached_description(p, cache) for p in ad["media_paths"]]
+    desc = descs[0] if descs else None
+    is_video = bool(ad["media_paths"] and ad["media_paths"][0].lower().endswith(".mp4"))
+    segments = []
+    if is_video:
+        dels = db.query("delivery_report", "select delivery_id from delivery_report where ad_id=? "
+                        "and delivery_date<=? order by delivery_date", (ad_id, as_of))
+        timeline = []
+        for t in (desc or {}).get("timeline", []):
+            timeline.append((_mmss_ms(t.get("start")), _mmss_ms(t.get("end")), t))
+        for d in dels:
+            for s in get_video_segments(d["delivery_id"], as_of):
+                on = [t for a, b, t in timeline if a is not None and b is not None
+                      and a < s["segment_end_ms"] and b > s["segment_start_ms"]]
+                segments.append({
+                    "delivery_id": d["delivery_id"], "start_ms": s["segment_start_ms"], "end_ms": s["segment_end_ms"],
+                    "playbacks_at_start": s["playbacks_at_start"], "playbacks_at_end": s["playbacks_at_end"],
+                    "retention": (round(s["playbacks_at_end"] / s["playbacks_at_start"], 3)
+                                  if s["playbacks_at_start"] else None),
+                    "cta_clicks": s["cta_clicks"],
+                    "on_screen": [{"visual": t.get("visual", ""), "text": t.get("on_screen_text", ""),
+                                   "audio": t.get("audio_or_voiceover", "")} for t in on],
+                    "source_id": s["source_id"]})
+    return {"ad_id": ad_id, "ad_copy": ad["ad_copy"], "cta": ad["cta"], "ad_source": ad["ad_source"],
+            "brand": ad["brand"], "media_paths": ad["media_paths"], "kind": "video" if is_video else
+            ("image" if ad["media_paths"] else None), "description": desc, "descriptions": descs,
+            "segments": segments,
+            "source_id": ad_id}
