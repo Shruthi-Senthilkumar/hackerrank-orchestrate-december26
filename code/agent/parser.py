@@ -190,6 +190,59 @@ def _quote_block(texts):
                         f"{t['text'][:config.QUOTE_TEXT_CHARS]}" for t in texts)
 
 
+_CLEARANCE_START = re.compile(r"clearance[^.]*?\bbegins (?:on )?(\d{4}-\d{2}-\d{2})", re.IGNORECASE)
+_SLOT = re.compile(r"\b([A-Z][a-z]+) costs \$([0-9]+(?:\.[0-9]+)?) total,([^.]*)\.")
+
+
+def _slot_terms(text):
+    """[(name, total_usd, needs_per_arm, delivers_per_day, available_per_arm)] from 'X costs $N total, needs ...' sentences."""
+    out = []
+    for m in _SLOT.finditer(text):
+        body = m.group(3)
+        need = re.search(r"needs (\d+)", body)
+        rate = re.search(r"deliver(?:s)? (\d+) per arm per day", body)
+        avail = re.search(r"has (\d+) (?:available|approved)", body)
+        if need and rate and avail:
+            out.append((m.group(1), float(m.group(2)), int(need.group(1)), int(rate.group(1)), int(avail.group(1))))
+    return out
+
+
+def fill_test_terms_from_notes(parsed, texts):
+    """Fill test terms the parser left empty from signed notes (code, deterministic; never overrides a parsed value).
+
+    - test_start_date from "... clearance ... begins YYYY-MM-DD" (the test cannot start before the clearance)
+    - a choice between quote slots ("Standard costs $28 total, needs 24 ... per arm, ... delivers 12 per arm per day,
+      ... has 30 available ..."): the largest slot that fits its availability and settles by result_needed_by, else
+      the largest slot (so fits_deadline is computed and reported as false)."""
+    notes = [t.get("text", "") for t in (texts or [])]
+    updates = {}
+    if parsed.test_start_date is None and parsed.result_needed_by:
+        for n in notes:
+            m = _CLEARANCE_START.search(n)
+            if m:
+                updates["test_start_date"] = m.group(1)
+                break
+    start = updates.get("test_start_date", parsed.test_start_date)
+    if parsed.required_per_arm is None and parsed.result_needed_by and start and parsed.review_days is not None:
+        slots = [s for n in notes for s in _slot_terms(n)]
+        if len(slots) >= 2:
+            begin = datetime.date.fromisoformat(start)
+            deadline = datetime.date.fromisoformat(parsed.result_needed_by)
+
+            def ready(s):
+                return begin + datetime.timedelta(days=-(-s[2] // s[3]) + int(-(-parsed.review_days // 1)))
+            ok = [s for s in slots if s[4] >= s[2] and ready(s) <= deadline]
+            pick = max(ok or slots, key=lambda s: s[2])
+            arms = parsed.number_of_arms or 2
+            updates.update(required_per_arm=float(pick[2]), daily_capacity_per_arm=float(pick[3]),
+                           available_per_arm=float(pick[4]))
+            if parsed.per_arm_test_cost_usd is None:
+                updates["per_arm_test_cost_usd"] = round(pick[1] / arms, 2)
+            if parsed.number_of_arms is None:
+                updates["number_of_arms"] = arms
+    return parsed.model_copy(update=updates) if updates else parsed
+
+
 def parse_question(req, case_id=None, meta=None, quote_texts=None):
     """Parser call + deterministic guard; one re-ask when the guard drops values, then drop for good.
 
@@ -216,4 +269,4 @@ def parse_question(req, case_id=None, meta=None, quote_texts=None):
                                     meta=meta)
         clean, drops2 = guard(parsed2, req["question"], req, extra, valid)
         drops = drops + ["after re-ask: " + d for d in drops2]
-    return clean, drops
+    return fill_test_terms_from_notes(clean, texts), drops
