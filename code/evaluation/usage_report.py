@@ -72,6 +72,7 @@ def _manifest_line(manifest, run_id):
 
 
 def build(rows, run_id, requests=None, manifest=None, degraded=None):
+    """Markdown usage report: per-model calls, tokens and cost for the agent run ids, then the judge usage."""
     main_rows = [r for r in rows if not str(r.get("purpose", "")).startswith("judge")]
     judge_rows = [r for r in rows if str(r.get("purpose", "")).startswith("judge")]
     n = requests or len({r.get("case_id") for r in main_rows if r.get("case_id")}) or 1

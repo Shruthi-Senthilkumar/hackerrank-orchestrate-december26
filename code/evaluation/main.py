@@ -305,78 +305,89 @@ def calibration(rows, sample_path):
     return len(mine), fields
 
 
-def write_report(path, results, calib, args, usage_note=""):
+# The evaluator's own change history, printed in every report (kept in one place so the report builder stays short).
+EVALUATOR_CHANGES = (
+    "These changes are to the evaluator only. The plans were not changed to pass them.",
+    "- Judge `max_tokens` went from 250 to 1000. At 250 the judge model stopped early on 33 of 37 sample calls.",
+    "- Judge input was widened. At first the judge saw only up to 6 funded metric rows and the rationale. "
+    "It now also sees the budget, `as_of`, the decision deadline, the allocations, the unallocated amount, "
+    "the intervals and the test-cost fields of the proposed comparisons. Before, it scored 216 of 500 plans "
+    "2/5, mostly for claims about figures it was never shown. After the change WARNs fell from 233 to 43.",
+    "- The secondary-recompute check now accepts a null secondary when no report of the requested metric "
+    "exists for the pair at `as_of`. This removed 10 false FAILs.",
+    "- The limit-citation check now accepts the limit number or a limit word such as ceiling or minimum, "
+    "not only the word \"limit\". This removed 20 false WARNs.",
+    "- Phase 8 audit: 12 cases cited video-segment engagement from deliveries in other cases' markets. "
+    "This was a pipeline defect, fixed in `tools.get_creative`. Those 12 cases were rerun, and 2 cases "
+    "with residual violations were also fixed by reruns.",
+    "- Phase 8b: two agent-verifier checks were too strict. A new-creative brief split into Scene / Copy / "
+    "CTA items failed because element names were ignored. A quote from the cited source ad (a peer or "
+    "test-arm ad) was checked only against the funded ad. Both are fixed. case_170, 176, 283, 384 and 528 "
+    "were rerun with the response cache bypassed (`--fresh`, run id `5b-full-8b`).",
+    "- Phase 9: the agent-verifier rule `cmp.element_not_isolated` flagged a completed test with a single "
+    "`varied` entry even when that entry said the full ad changed. The fallback then dropped the model's "
+    "analyzed comparison. The rule now accepts full-ad wording. The 11 affected cases (case_52, 58, 107, 161, "
+    "219, 355, 412, 449, 457, 565, 579) were rerun with `--fresh` as run id `5b-full-9b`. All now carry "
+    "the analyzed comparison, and their allocations are unchanged.",
+    "- Phase 10: the planner prompt no longer asks for a proposed test unless the request asks for one. "
+    "In the 37 worked plans, a test appears exactly when it is asked for. On two fresh sample runs each, "
+    "comparison accuracy went from 17-18/36 to 36/36 with no other field worse (case_09 excluded as "
+    "ambiguous). The 188 submitted cases whose row carried an unrequested test were rerun with `--fresh` as "
+    "run id `tune-500`. This is a planner change, not an evaluator change.",
+    "- Phase 11 (both changes reverted, no rows rerun): (a) a creative edit would need a test only when "
+    "a test is asked for; (b) a new-creative brief written as an edit of an existing ad would count. Both "
+    "failed the sample acceptance rule on creative presence, 33-34/36 against 35-36/36 for the baseline. "
+    "A control run with only (b), which no sample question exercises, varied the same way (33/36). The "
+    "creative field moves by about 3 cases between fresh runs, so two runs cannot show that these "
+    "changes are safe.",
+    "- Phase 14 (from `review/redteam.md`): 10 net-value requests had signed contribution terms in "
+    "ad-limit notes that never reached the parser. The agent now reads them, keyed by scope and ad, and "
+    "applies the request's projection: floor(reservation x historical outcomes per dollar) x (contribution "
+    "- incentive) - reservation, with status `projected`. The secondary recompute check recomputes "
+    "projected rows the same way. The 10 cases were rerun as `fix14-nv`: 9 now fund the formula's best "
+    "booking and case_470 still holds. The writer now emits `\"comparison_id\": null` and "
+    "`\"ad_variant_id\": null` as in the worked plans; that is serialization only, applied on `--finalize`.")
+
+
+def _header_lines(results, args):
+    return ["# Evaluation", "",
+            f"Output: `{Path(args.output).name}`; requests: `{Path(args.input).name}`; cases evaluated: {len(results)}; "
+            + (f"judge: on, run id `{config.run_id()}` (calls and cost per judge run: `usage_report.md`)."
+               if args.judge else "judge: off."), "",
+            "Each case is checked from the output row, its agent trace and the dataset: Evidence (brief and scopes "
+            "retrieved, every cited ID exists and was reported by `as_of`), Reasoning (metrics recomputed from the cited "
+            "reports, creative timestamp and quote checks, completeness of proposed tests with cost and timing) and "
+            "Decision (campaign ads and eligible scopes only, caps, budget arithmetic, secondary limit).", ""]
+
+
+def _summary_lines(results):
+    """Verdict counts and per-check ok/warn/fail table; returns (lines, counts)."""
     counts = {"PASS": 0, "WARN": 0, "FAIL": 0}
     by_step = {}
     for r in results:
         counts[r["verdict"]] += 1
         for s in r["steps"]:
             by_step.setdefault((s.group, s.name), {"ok": 0, "warn": 0, "fail": 0})[s.status] += 1
-    lines = ["# Evaluation", "",
-             f"Output: `{Path(args.output).name}`; requests: `{Path(args.input).name}`; cases evaluated: {len(results)}; "
-             + (f"judge: on, run id `{config.run_id()}` (calls and cost per judge run: `usage_report.md`)."
-              if args.judge else "judge: off."), "",
-             "Each case is checked from the output row, its agent trace and the dataset: Evidence (brief and scopes "
-             "retrieved, every cited ID exists and was reported by `as_of`), Reasoning (metrics recomputed from the cited "
-             "reports, creative timestamp and quote checks, completeness of proposed tests with cost and timing) and "
-             "Decision (campaign ads and eligible scopes only, caps, budget arithmetic, secondary limit).", "",
-             "## Summary", "", "| Verdict | Cases |", "| --- | --- |"]
+    lines = ["## Summary", "", "| Verdict | Cases |", "| --- | --- |"]
     lines += [f"| {k} | {v} |" for k, v in counts.items()]
     lines += ["", "| Group | Check | ok | warn | fail |", "| --- | --- | --- | --- | --- |"]
     lines += [f"| {g} | {n} | {c['ok']} | {c['warn']} | {c['fail']} |" for (g, n), c in sorted(by_step.items())]
+    return lines, counts
+
+
+def _calibration_lines(calib):
     if calib and calib[0]:
         n, fields = calib
-        lines += ["", f"## Sample calibration (agreement with the worked plans, {n} sample case(s) in this output)", "",
-                  "| Field | Agree |", "| --- | --- |"]
-        lines += [f"| {k} | {v}/{n} |" for k, v in fields.items()]
-    else:
-        lines += ["", "Sample accuracy against the 37 worked plans is in `accuracy.md` (this output has no sample cases)."]
-    if usage_note:
-        lines += ["", usage_note]
-    lines += ["", "## Evaluator changes after the first full pass", "",
-              "These changes are to the evaluator only. The plans were not changed to pass them.",
-              "- Judge `max_tokens` went from 250 to 1000. At 250 the judge model stopped early on 33 of 37 sample calls.",
-              "- Judge input was widened. At first the judge saw only up to 6 funded metric rows and the rationale. "
-              "It now also sees the budget, `as_of`, the decision deadline, the allocations, the unallocated amount, "
-              "the intervals and the test-cost fields of the proposed comparisons. Before, it scored 216 of 500 plans "
-              "2/5, mostly for claims about figures it was never shown. After the change WARNs fell from 233 to 43.",
-              "- The secondary-recompute check now accepts a null secondary when no report of the requested metric "
-              "exists for the pair at `as_of`. This removed 10 false FAILs.",
-              "- The limit-citation check now accepts the limit number or a limit word such as ceiling or minimum, "
-              "not only the word \"limit\". This removed 20 false WARNs.",
-              "- Phase 8 audit: 12 cases cited video-segment engagement from deliveries in other cases' markets. "
-              "This was a pipeline defect, fixed in `tools.get_creative`. Those 12 cases were rerun, and 2 cases "
-              "with residual violations were also fixed by reruns.",
-              "- Phase 8b: two agent-verifier checks were too strict. A new-creative brief split into Scene / Copy / "
-              "CTA items failed because element names were ignored. A quote from the cited source ad (a peer or "
-              "test-arm ad) was checked only against the funded ad. Both are fixed. case_170, 176, 283, 384 and 528 "
-              "were rerun with the response cache bypassed (`--fresh`, run id `5b-full-8b`).",
-              "- Phase 9: the agent-verifier rule `cmp.element_not_isolated` flagged a completed test with a single "
-              "`varied` entry even when that entry said the full ad changed. The fallback then dropped the model's "
-              "analyzed comparison. The rule now accepts full-ad wording. The 11 affected cases (case_52, 58, 107, 161, "
-              "219, 355, 412, 449, 457, 565, 579) were rerun with `--fresh` as run id `5b-full-9b`. All now carry "
-              "the analyzed comparison, and their allocations are unchanged.",
-              "- Phase 10: the planner prompt no longer asks for a proposed test unless the request asks for one. "
-              "In the 37 worked plans, a test appears exactly when it is asked for. On two fresh sample runs each, "
-              "comparison accuracy went from 17-18/36 to 36/36 with no other field worse (case_09 excluded as "
-              "ambiguous). The 188 submitted cases whose row carried an unrequested test were rerun with `--fresh` as "
-              "run id `tune-500`. This is a planner change, not an evaluator change.",
-              "- Phase 11 (both changes reverted, no rows rerun): (a) a creative edit would need a test only when "
-              "a test is asked for; (b) a new-creative brief written as an edit of an existing ad would count. Both "
-              "failed the sample acceptance rule on creative presence, 33-34/36 against 35-36/36 for the baseline. "
-              "A control run with only (b), which no sample question exercises, varied the same way (33/36). The "
-              "creative field moves by about 3 cases between fresh runs, so two runs cannot show that these "
-              "changes are safe.",
-              "- Phase 14 (from `review/redteam.md`): 10 net-value requests had signed contribution terms in "
-              "ad-limit notes that never reached the parser. The agent now reads them, keyed by scope and ad, and "
-              "applies the request's projection: floor(reservation x historical outcomes per dollar) x (contribution "
-              "- incentive) - reservation, with status `projected`. The secondary recompute check recomputes "
-              "projected rows the same way. The 10 cases were rerun as `fix14-nv`: 9 now fund the formula's best "
-              "booking and case_470 still holds. The writer now emits `\"comparison_id\": null` and "
-              "`\"ad_variant_id\": null` as in the worked plans; that is serialization only, applied on `--finalize`."]
-    lines += ["", "## WARN triage", "",
-              "WARN cases are grouped by the checks that were not ok. A group named \"judge only\" passed every "
-              "deterministic check, and only the judge model scored it 2/5 or lower.", ""]
+        return (["", f"## Sample calibration (agreement with the worked plans, {n} sample case(s) in this output)", "",
+                 "| Field | Agree |", "| --- | --- |"] + [f"| {k} | {v}/{n} |" for k, v in fields.items()])
+    return ["", "Sample accuracy against the 37 worked plans is in `accuracy.md` (this output has no sample cases)."]
+
+
+def _triage_lines(results):
+    """WARN cases grouped by the checks that were not ok, with the known cause of each group."""
+    lines = ["", "## WARN triage", "",
+             "WARN cases are grouped by the checks that were not ok. A group named \"judge only\" passed every "
+             "deterministic check, and only the judge model scored it 2/5 or lower.", ""]
     groups = {}
     for r in results:
         if r["verdict"] != "WARN":
@@ -386,13 +397,28 @@ def write_report(path, results, calib, args, usage_note=""):
         groups.setdefault(key, []).append(r["case_id"])
     for key, ids in sorted(groups.items(), key=lambda kv: -len(kv[1])):
         lines.append(f"- {key} ({len(ids)}): {', '.join(ids)}. {WARN_NOTES.get(key, '')}".rstrip())
-    lines += ["", "## Cases", ""]
+    return lines
+
+
+def _case_lines(results):
+    lines = ["", "## Cases", ""]
     for r in results:
         bad = [s for s in r["steps"] if s.status != "ok"]
         reason = "; ".join(f"{s.name}: {s.detail}" if s.detail else s.name for s in bad[:3]) or "all checks passed"
         failing = ", ".join(s.name for s in bad) or "none"
         extra = f"; judge {r['judge']}/5" if r.get("judge") else ""
         lines.append(f"- `{r['case_id']}` **{r['verdict']}** - {reason}{extra} (steps not ok: {failing})")
+    return lines
+
+
+def write_report(path, results, calib, args, usage_note=""):
+    """Write evaluation.md: header, summary, calibration pointer, change history, WARN triage, one line per case."""
+    summary, counts = _summary_lines(results)
+    lines = _header_lines(results, args) + summary + _calibration_lines(calib)
+    if usage_note:
+        lines += ["", usage_note]
+    lines += ["", "## Evaluator changes after the first full pass", ""] + list(EVALUATOR_CHANGES)
+    lines += _triage_lines(results) + _case_lines(results)
     Path(path).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     return counts
 

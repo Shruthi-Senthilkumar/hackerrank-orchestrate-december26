@@ -209,6 +209,7 @@ def finalize(ids, args):
 
 
 def run(ids, args):
+    """Plan every case in `ids` (parallel workers, checkpoints, degraded rows on failure) and write the output CSV."""
     rows, failures, fatal, last, degraded_ids = {}, [], None, {}, []
     log_event("run_start", "", f"{len(ids)} cases, workers {args.workers}, resume {args.resume}")
     stats = {"tokens": 0, "cost": 0.0, "done": 0}

@@ -52,6 +52,7 @@ class Data:
 
 
 def citation_problem(data, sid, req, scopes):
+    """Problem text for one cited source id, or None when it exists, is in reach of the case and was out by as_of."""
     as_of = req["as_of"]
 
     def in_reach(scope_id):
@@ -90,6 +91,7 @@ def citation_problem(data, sid, req, scopes):
 
 
 def audit(output, requests, dataset):
+    """Re-check every row of `output`; returns (cases, {check: items checked}, [(case_id, check, detail)])."""
     data = Data(dataset)
     with open(requests, encoding="utf-8", newline="") as f:
         reqs = {r["case_id"]: r for r in csv.DictReader(f)}
@@ -146,6 +148,7 @@ def audit(output, requests, dataset):
 
 
 def section(n, checks, viol):
+    """Markdown for the 'Independent audit' section of evaluation.md."""
     lines = ["## Independent audit", "",
              f"`code/evaluation/independent_audit.py` re-checks `output.csv` against the SQLite files and the request "
              f"CSV without importing any agent code. Cases: {n}. Violations: {len(viol)}.", "",

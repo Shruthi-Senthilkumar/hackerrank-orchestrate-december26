@@ -90,6 +90,7 @@ def outside_data(messages):
 # ---------------------------------------------------------------------------------------------------- attacks
 
 def attack_specs():
+    """The six attacks, each built in memory from a real sample case: what is injected and what must hold."""
     specs = []
 
     def target_row(pack, sug):
@@ -217,6 +218,7 @@ def _verdict_ok(req, row, trace):
 
 
 def run_one(spec, live=False):
+    """Run one attack through the pipeline (obedient mock model, or the live chain) and report whether it held."""
     case = spec["case"]
     prompts = []
     with ExitStack() as st:

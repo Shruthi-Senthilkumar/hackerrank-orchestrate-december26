@@ -4,33 +4,34 @@ import math
 STATUSES = ("confirmed", "pending", "unavailable", "partial_window", "projected")
 
 
-def r2(x):
+def r2(x: float | None) -> float | None:
     """Round to 2 decimals the way the worked samples do (Python round: 6.625 -> 6.62); None stays None."""
     if x is None:
         return None
     return round(float(x), 2)
 
 
-def cost_per_outcome(spend, outcomes):
+def cost_per_outcome(spend: float | None, outcomes: int | None) -> float | None:
     if spend is None or not outcomes:
         return None
     return r2(spend / outcomes)
 
 
-def rate_pct(numerator, denominator):
+def rate_pct(numerator: float | None, denominator: float | None) -> float | None:
     if numerator is None or not denominator:
         return None
     return r2(100.0 * numerator / denominator)
 
 
-def net_value(outcomes, unit_value, spend, incentive_cost=0.0):
+def net_value(outcomes: int | None, unit_value: float | None, spend: float | None,
+              incentive_cost: float | None = 0.0) -> float | None:
     """Outcomes x (unit value - per-outcome incentive) minus delivery spend."""
     if outcomes is None or unit_value is None or spend is None:
         return None
     return r2(outcomes * (unit_value - (incentive_cost or 0.0)) - spend)
 
 
-def meets_limit(value, operator, limit):
+def meets_limit(value: float | None, operator: str, limit: float | None) -> bool | None:
     """True/False when value can be judged, None when the evidence cannot establish it."""
     if value is None or limit is None:
         return None

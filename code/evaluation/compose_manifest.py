@@ -43,6 +43,7 @@ def ledger_runs(run_ids):
 
 
 def main(argv=None):
+    """Build run_manifest.json from the ledger, the traces and the --rerun groups given on the command line."""
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--input", default=str(config.DEFAULT_INPUT))
     ap.add_argument("--run", required=True, help="run id of the full run")

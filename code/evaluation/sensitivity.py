@@ -71,6 +71,7 @@ def case_sensitivity(objective, metric_rows, allocs, eligible):
 
 
 def run(traces, requests, dataset):
+    """Per case: (objective, funded rows ranked, one-sided changes, two-sided changes, details, rows already behind)."""
     with open(requests, encoding="utf-8", newline="") as f:
         reqs = {r["case_id"]: r for r in csv.DictReader(f)}
     con = sqlite3.connect(f"{(Path(dataset) / 'case_scopes.sqlite').resolve().as_uri()}?mode=ro", uri=True)
@@ -89,6 +90,7 @@ def run(traces, requests, dataset):
 
 
 def section(res):
+    """Markdown for the 'Sensitivity' section of evaluation.md."""
     by_obj = {}
     for obj, ranked, one, two, _, behind in res.values():
         s = by_obj.setdefault(obj, [0, 0, 0, 0, 0, 0])
