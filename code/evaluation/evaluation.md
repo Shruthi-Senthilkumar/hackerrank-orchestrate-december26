@@ -8,8 +8,8 @@ Each case is checked from the output row, its agent trace and the dataset: Evide
 
 | Verdict | Cases |
 | --- | --- |
-| PASS | 460 |
-| WARN | 40 |
+| PASS | 463 |
+| WARN | 37 |
 | FAIL | 0 |
 
 | Group | Check | ok | warn | fail |
@@ -17,7 +17,7 @@ Each case is checked from the output row, its agent trace and the dataset: Evide
 | decision | eligibility_caps_budget | 500 | 0 | 0 |
 | decision | follows_objective | 500 | 0 | 0 |
 | decision | funded_rows_meet_limit | 500 | 0 | 0 |
-| decision | no_residual_violations | 0 | 5 | 0 |
+| decision | no_residual_violations | 0 | 1 | 0 |
 | decision | rationale_cites_goal_budget_limit | 500 | 0 | 0 |
 | evidence | brief | 500 | 0 | 0 |
 | evidence | citations_exist_by_as_of | 500 | 0 | 0 |
@@ -26,7 +26,7 @@ Each case is checked from the output row, its agent trace and the dataset: Evide
 | reasoning | creative_claims | 500 | 0 | 0 |
 | reasoning | metrics_match_evidence | 500 | 0 | 0 |
 | reasoning | metrics_recomputed_from_cited_records | 500 | 0 | 0 |
-| reasoning | requested_content_present | 495 | 5 | 0 |
+| reasoning | requested_content_present | 499 | 1 | 0 |
 | reasoning | test_cost_reported | 18 | 0 | 0 |
 | reasoning | test_timing_reported | 2 | 4 | 0 |
 
@@ -50,6 +50,7 @@ These changes are to the evaluator only. The plans were not changed to pass them
 - The secondary-recompute check now accepts a null secondary when no report of the requested metric exists for the pair at `as_of`. This removed 10 false FAILs.
 - The limit-citation check now accepts the limit number or a limit word such as ceiling or minimum, not only the word "limit". This removed 20 false WARNs.
 - Phase 8 audit: 12 cases cited video-segment engagement from deliveries in other cases' markets. This was a pipeline defect, fixed in `tools.get_creative`. Those 12 cases were rerun, and 2 cases with residual violations were also fixed by reruns.
+- Phase 8b: two agent-verifier checks were too strict. A new-creative brief split into Scene / Copy / CTA items failed because element names were ignored. A quote from the cited source ad (a peer or test-arm ad) was checked only against the funded ad. Both are fixed. case_170, 176, 283, 384 and 528 were rerun with the response cache bypassed (`--fresh`, run id `5b-full-8b`).
 
 ## Cases
 
@@ -161,7 +162,7 @@ These changes are to the evaluator only. The plans were not changed to pass them
 - `case_172` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_173` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_175` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
-- `case_176` **WARN** - requested_content_present: a new-creative brief needs scene, copy and CTA; no_residual_violations: required.brief_parts; judge 5/5 (steps not ok: requested_content_present, no_residual_violations)
+- `case_176` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_177` **WARN** - all checks passed; judge 2/5 (steps not ok: none)
 - `case_178` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_179` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
@@ -247,7 +248,7 @@ These changes are to the evaluator only. The plans were not changed to pass them
 - `case_277` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_281` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_282` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
-- `case_283` **WARN** - requested_content_present: a new-creative brief needs scene, copy and CTA; no_residual_violations: required.brief_parts; judge 3/5 (steps not ok: requested_content_present, no_residual_violations)
+- `case_283` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_285` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_287` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_288` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
@@ -330,7 +331,7 @@ These changes are to the evaluator only. The plans were not changed to pass them
 - `case_380` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_382` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_383` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
-- `case_384` **WARN** - requested_content_present: a creative edit or brief was asked for; a new-creative brief needs scene, copy and CTA; no_residual_violations: required.creative; required.brief_parts; judge 4/5 (steps not ok: requested_content_present, no_residual_violations)
+- `case_384` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_385` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_386` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_387` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
@@ -368,7 +369,7 @@ These changes are to the evaluator only. The plans were not changed to pass them
 - `case_423` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_424` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_425` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
-- `case_426` **WARN** - test_timing_reported: deadline given but quote terms incomplete; judge 5/5 (steps not ok: test_timing_reported)
+- `case_426` **WARN** - test_timing_reported: deadline given but quote terms incomplete; judge 3/5 (steps not ok: test_timing_reported)
 - `case_427` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_429` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_430` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
@@ -454,7 +455,7 @@ These changes are to the evaluator only. The plans were not changed to pass them
 - `case_523` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_525` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_526` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
-- `case_528` **WARN** - requested_content_present: a creative edit or brief was asked for; no_residual_violations: required.creative; judge 4/5 (steps not ok: requested_content_present, no_residual_violations)
+- `case_528` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_529` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_531` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_532` **WARN** - all checks passed; judge 2/5 (steps not ok: none)
@@ -497,7 +498,7 @@ These changes are to the evaluator only. The plans were not changed to pass them
 - `case_576` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_577` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_578` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
-- `case_579` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
+- `case_579` **WARN** - all checks passed; judge 2/5 (steps not ok: none)
 - `case_580` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_581` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_582` **PASS** - all checks passed; judge 3/5 (steps not ok: none)

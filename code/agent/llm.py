@@ -358,6 +358,11 @@ def _cache_file(model, msgs, js):
     return config.LLM_CACHE_DIR / f"{key}.json"
 
 
+def _cache_bypassed(case_id):
+    """NO_CACHE_CASES (set by main.py --fresh): cases whose calls must not be served from the response cache."""
+    return bool(case_id) and case_id in {c.strip() for c in os.environ.get("NO_CACHE_CASES", "").split(",")}
+
+
 def _cache_get(model, msgs, js):
     try:
         return json.loads(_cache_file(model, msgs, js).read_text(encoding="utf-8"))["text"]
@@ -402,7 +407,7 @@ def complete_json(purpose, messages, schema, case_id=None, max_tokens=1500, meta
         convo = list(msgs)
         est = _est_tokens(convo, max_tokens)
         for repair in (False, True):
-            cached = _cache_get(model, convo, js)
+            cached = None if _cache_bypassed(case_id) else _cache_get(model, convo, js)
             if cached is not None:
                 try:
                     result = _validate(schema, cached)

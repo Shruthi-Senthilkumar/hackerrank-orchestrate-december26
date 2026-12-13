@@ -31,6 +31,8 @@ def parse_args(argv=None):
     p.add_argument("--finalize", action="store_true",
                    help="no model calls: write the output from finished traces and degraded rows for the rest")
     p.add_argument("--run-id", help="id stamped on the usage ledger (default: start time)")
+    p.add_argument("--fresh", action="store_true",
+                   help="skip response-cache reads for the cases in this run (new answers are still cached)")
     return p.parse_args(argv)
 
 
@@ -292,6 +294,8 @@ def main(argv=None):
         if args.resume and not args.run_id:
             print(f"resuming run id {rid}")
     ids = read_case_ids(args.input, args.cases, args.limit)
+    if args.fresh:
+        os.environ["NO_CACHE_CASES"] = ",".join(ids)
     if args.dry_run:
         return dry_run(ids)
     if args.finalize:

@@ -55,3 +55,49 @@ def test_safe_fallback_never_leaves_an_empty_rationale():
     plan = _good_plan()[0].model_copy(update={"rationale": "  "})
     out = planner.safe_fallback(ctx, plan, [], [])
     assert out.rationale.strip() and "budget" in out.rationale.lower()
+
+
+def _ctx(case_id, asks):
+    from agent import evidence, parser, planner, tools
+    req = tools.get_request(case_id)
+    pack = evidence.build_evidence_pack(case_id, sections=())
+    parsed = parser.ParsedQuestion(asks_for=asks, question_type="allocation")
+    return planner.build_ctx(req, parsed, pack, planner.suggest_allocation(req, pack))
+
+
+def test_brief_split_into_scene_copy_cta_items_is_complete():
+    # case_176 (live): the brief came as three items whose element names carry scene / copy / CTA
+    from agent import verifier
+    ctx = _ctx("case_176", ["allocation", "new_creative_brief"])
+    split = [{"element": "Scene", "proposed_change": "Open on a familiar group chat as friends make weekend plans."},
+             {"element": "Copy", "proposed_change": "“New phone. Same group chat.”"},
+             {"element": "CTA", "proposed_change": "Learn More"}]
+    one = [{"element": "Opening copy", "proposed_change": "Open on a merchant previewing the link. Lead with “See it "
+            "first.” Keep the “Sign Up” CTA."}]
+    for recs in (split, one):
+        row = {"creative_recommendations_json": recs, "comparisons_json": [], "rationale": "x"}
+        assert not [v for v in verifier.check_required(row, ctx) if v.rule == "required.brief_parts"]
+    row = {"creative_recommendations_json": [{"element": "Copy", "proposed_change": "New headline only"}],
+           "comparisons_json": [], "rationale": "x"}
+    assert [v for v in verifier.check_required(row, ctx) if v.rule == "required.brief_parts"]
+
+
+def test_quote_from_the_cited_source_ad_is_checked_against_that_ad():
+    # case_528 (live): the edit to ad_97 quotes ad_174's opening line and cites ad_174 as its source
+    from agent import verifier
+    ctx = _ctx("case_528", ["creative_edit"])
+    rec = {"ad_variant_id": "ad_97", "element": "Caption opening line", "proposed_change": "Use ad_174's opening line.",
+           "reference": "ad_174 opening line: “Check the PUMA app for products you can order during the drop.”",
+           "reason": "r", "source_id": "ad_174"}
+    assert not [v for v in verifier.check_creatives([rec], ctx) if v.rule == "creative.quote_not_found"]
+    fake = dict(rec, reference="ad_174 opening line: “This sentence is in no ad at all.”")
+    assert [v for v in verifier.check_creatives([fake], ctx) if v.rule == "creative.quote_not_found"]
+
+
+def test_fresh_bypasses_the_cache_only_for_the_named_cases(monkeypatch):
+    from agent import llm
+    monkeypatch.setenv("NO_CACHE_CASES", "case_170,case_528")
+    assert llm._cache_bypassed("case_170") and llm._cache_bypassed("case_528")
+    assert not llm._cache_bypassed("case_171") and not llm._cache_bypassed(None)
+    monkeypatch.delenv("NO_CACHE_CASES")
+    assert not llm._cache_bypassed("case_170")

@@ -181,6 +181,14 @@ def _video_windows(cr):
     return dur, wins
 
 
+def _other_ad_creative(ad_id, ctx):
+    """Copy and cached description of an ad outside the case's own creatives (a peer or a test-arm ad), or None."""
+    try:
+        return tools.get_creative(ad_id, ctx.req["as_of"], [])
+    except (KeyError, IndexError, ValueError):
+        return None
+
+
 def check_creatives(recs, ctx):
     """Rule 4: timestamps inside the video, quoted copy verbatim, no visual claims on un-inspected media."""
     v = []
@@ -211,6 +219,11 @@ def check_creatives(recs, ctx):
                         v.append(Violation("creative.timestamp_not_in_window", item,
                                            f"{m.group(0)} is outside every cached timeline/segment window"))
         texts = _ad_texts(cr)
+        src = str(c.get("source_id") or "")
+        if src.startswith("ad_") and src != ad:      # the reference quotes another ad (peer or test arm): its text counts
+            src_cr = ctx.creatives.get(src) or _other_ad_creative(src, ctx)
+            if src_cr:
+                texts += " " + _ad_texts(src_cr)
         quotes = [q.group(1) for q in _QUOTED.finditer(ref)]
         if not quotes and not stamps and _COPY_ELEMENT.search(c.get("element", "")) and len(ref) > 25:
             quotes = [ref]
@@ -289,9 +302,11 @@ def check_required(row, ctx):
                 v.append(Violation("required.feasibility", f"comparisons[{i}]", "missing estimated_cost_usd/available_for_test_usd/fits_budget"))
     if "new_creative_brief" in asks:
         briefs = [r for r in recs if not r.get("ad_variant_id")]
-        text = " ".join((r.get("proposed_change") or "") for r in briefs).lower()
-        if not briefs or not (re.search(r"scene|shot|image|video|visual", text) and re.search(r"copy|headline|text|line", text)
-                              and re.search(r"cta|call to action|button", text)):
+        # a brief may be one item or split into Scene / Copy / CTA items: read the element names too
+        text = " ".join(f"{r.get('element') or ''} {r.get('proposed_change') or ''}" for r in briefs).lower()
+        if not briefs or not (re.search(r"scene|shot|image|video|visual|photo|frame|open(s|ing)? (on|with)", text)
+                              and re.search(r"copy|headline|text|line|lead with", text)
+                              and re.search(r"cta|call[ -]to[ -]action|button", text)):
             v.append(Violation("required.brief_parts", "creative_recommendations", "a new-creative brief needs scene, copy and CTA"))
     if not row["rationale"].strip():
         v.append(Violation("required.rationale", "rationale", "rationale is empty"))

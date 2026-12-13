@@ -1,7 +1,7 @@
 {
  "case_id": "case_384",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "5b-full-8b",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -80,10 +80,10 @@
   ],
   "creative_recommendations": [
    {
-    "element": "Delivery eligibility in ad copy",
-    "proposed_change": "Keep ad_92’s studio sneaker photo and “Shop Now” CTA. Keep the existing body copy and append: “Delivery is available in eligible areas.”",
-    "reference": "New Balance copy: “Valid in participating stores now through December 28, 2026.”",
-    "reason": "Adapt the peer’s explicit availability qualifier to delivery eligibility without borrowing its discount or deadline. Test whether setting that expectation lowers the cost of retained orders.",
+    "element": "Opening copy",
+    "proposed_change": "Use a clean studio product shot of the Nike Air Monarch IV on a plain background. Lead with “Check available Nike Air Monarch IV sizes.” Keep the CTA “Shop Now.”",
+    "reference": "New Balance copy: “Take up to 40% off select styles.”",
+    "reason": "Borrow the benefit-first structure, not the discount: lead with size availability so shoppers immediately know what they can check.",
     "source_id": "ad_95"
    }
   ],
@@ -91,58 +91,54 @@
    {
     "status": "proposed",
     "arms": [
-     "Control: ad_92 with current copy",
-     "Challenger: ad_92 with delivery eligibility line"
+     "Control: ad_92 with existing copy",
+     "Challenger: ad_92 with size-availability-first copy"
     ],
     "varied": [
-     "Presence of the delivery eligibility line"
+     "Primary copy: everyday-use lead versus size-availability lead"
     ],
     "held_fixed": [
-     "Studio sneaker image",
-     "Existing body copy",
+     "Product image",
      "Shop Now CTA",
-     "California Facebook Feed iOS audience",
-     "Test window and order-counting rules"
+     "scope_1271 audience and placement",
+     "Delivery window",
+     "Order eligibility and return-window measurement"
     ],
-    "decision_rule": "Switch to the challenger only if its confirmed cost per retained eligible Air Monarch IV order is lower than the control’s and its confirmed eligible Air Monarch IV return rate is at or below 10.0%. Count orders only after payment, fulfillment, and the close of the return window."
+    "decision_rule": "Switch to the challenger only if its confirmed cost per retained eligible Air Monarch IV order is lower than the control's and its confirmed eligible Air Monarch IV return rate is at or below 10.0%. Count only paid, fulfilled orders kept through the return window; engagement alone does not trigger a switch."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ad_92",
-    "detail": "Lowest confirmed cost per retained order among eligible rows: $4.72, with a 6.25% return rate in California."
+    "detail": "Using delivery_2225 as the requested review reference, fund the supported California row: $4.72 per retained eligible order and a 6.25% eligible return rate."
    },
    {
     "source_id": "ad_93",
-    "detail": "The California fallback costs $6.43 per retained order with a 7.35% return rate."
-   },
-   {
-    "source_id": "scope_1271",
-    "detail": "Eligible California scope with a $125 spending cap."
+    "detail": "California fallback: $6.43 per retained eligible order and a 7.35% eligible return rate."
    },
    {
     "source_id": "scope_1272",
-    "detail": "The New York scope is ineligible for funding."
+    "detail": "New York is ineligible for funding."
    },
    {
     "source_id": "ad_95",
-    "detail": "Not comparable: the supplied New Balance results measure verified in-store sales and 7-day returns among adults near participating stores, not engagement or retained eligible Air Monarch IV orders after the return window. The participating-store qualifier is useful as copy inspiration only."
+    "detail": "Not comparable for an engagement target: no engagement metric is reported, and the peer measures in-store sales and 7-day returns for adults near participating stores, not retained eligible Air Monarch IV orders for size-checking shoppers."
    }
   ],
-  "rationale": "Put the full $125 into California ad_92: it has the lowest eligible confirmed cost per retained order at $4.72 and a 6.25% return rate, below the 10.0% limit. Do not use New Balance to set an engagement target: the requested delivery_2225 extract is missing, and the supplied peer results are not comparable. Reconsider funding if ad_92’s return rate exceeds 10.0%, or shift to ad_93 if ad_92’s cost rises above $6.43 and ad_93 still meets the limit.",
+  "rationale": "To minimize cost per paid, fulfilled Air Monarch IV order kept through the return window, commit the full $125 to ad_92 in California at $4.72 per retained eligible order and a 6.25% return rate, below the 10.0% limit. New Balance does not provide a comparable engagement target. Shift funding to ad_93 in California if ad_92’s cost rises above $6.43 or its return rate exceeds 10.0%, provided ad_93 still meets the limit.",
   "override_evidence": [],
   "asks_for": [
-   "benchmark_check",
    "allocation",
+   "benchmark_check",
    "new_creative_brief"
   ]
  },
  "asks_declared_by_planner": false,
  "parsed": {
-  "question_type": "benchmark_check",
+  "question_type": "allocation",
   "asks_for": [
-   "benchmark_check",
    "allocation",
+   "benchmark_check",
    "new_creative_brief"
   ],
   "per_ad_unit_values": [],
@@ -161,85 +157,46 @@
   "constraints": [
    "Use delivery_2225 as the reference extract for the review.",
    "Suggest one idea from the peer creative and cite the detail that inspired it.",
-   "Count an Air Monarch IV order only once it is paid for, fulfilled, and kept through the return window."
+   "An Air Monarch IV order counts only once it is paid for, fulfilled, and kept through the return window."
   ]
  },
- "violations_initial": [
-  {
-   "rule": "required.brief_parts",
-   "item": "creative_recommendations",
-   "message": "a new-creative brief needs scene, copy and CTA"
-  }
- ],
- "repair_used": true,
- "fallback_used": true,
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
  "citations_dropped": [],
- "violations_after_repair": [
-  {
-   "rule": "creative.quote_not_found",
-   "item": "creative_recommendations[0]",
-   "message": "quoted text not found in ad copy or on-screen text: Valid in participating stores now through December 28, 2026."
-  },
-  {
-   "rule": "required.brief_parts",
-   "item": "creative_recommendations",
-   "message": "a new-creative brief needs scene, copy and CTA"
-  }
- ],
- "violations_final": [
-  {
-   "rule": "required.creative",
-   "item": "creative_recommendations",
-   "message": "a creative edit or brief was asked for"
-  },
-  {
-   "rule": "required.brief_parts",
-   "item": "creative_recommendations",
-   "message": "a new-creative brief needs scene, copy and CTA"
-  }
- ],
+ "violations_after_repair": [],
+ "violations_final": [],
  "notes": [],
  "calls": [
   {
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
+   "input_tokens": 1144,
    "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "output_tokens": 406,
+   "cost_usd": 0.006348,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
-   "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "input_tokens": 2973,
+   "cached_tokens": 1709,
+   "output_tokens": 740,
+   "cost_usd": 0.010099,
    "fallback_used": false,
-   "cache_hit": true
-  },
-  {
-   "purpose": "repair",
-   "provider": "openai",
-   "model": "gpt-6.2-sol",
-   "input_tokens": 0,
-   "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
-   "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 0,
-  "output": 0,
-  "cost_usd": 0
+  "input": 4117,
+  "output": 1146,
+  "cost_usd": 0.016447
  },
  "final_row": {
   "case_id": "case_384",
@@ -366,25 +323,33 @@
     }
    }
   ],
-  "creative_recommendations_json": [],
+  "creative_recommendations_json": [
+   {
+    "element": "Opening copy",
+    "proposed_change": "Use a clean studio product shot of the Nike Air Monarch IV on a plain background. Lead with “Check available Nike Air Monarch IV sizes.” Keep the CTA “Shop Now.”",
+    "reference": "New Balance copy: “Take up to 40% off select styles.”",
+    "reason": "Borrow the benefit-first structure, not the discount: lead with size availability so shoppers immediately know what they can check.",
+    "source_id": "ad_95"
+   }
+  ],
   "comparisons_json": [
    {
     "status": "proposed",
     "arms": [
-     "Control: ad_92 with current copy",
-     "Challenger: ad_92 with delivery eligibility line"
+     "Control: ad_92 with existing copy",
+     "Challenger: ad_92 with size-availability-first copy"
     ],
     "varied": [
-     "Presence of the delivery eligibility line"
+     "Primary copy: everyday-use lead versus size-availability lead"
     ],
     "held_fixed": [
-     "Studio sneaker image",
-     "Existing body copy",
+     "Product image",
      "Shop Now CTA",
-     "California Facebook Feed iOS audience",
-     "Test window and order-counting rules"
+     "scope_1271 audience and placement",
+     "Delivery window",
+     "Order eligibility and return-window measurement"
     ],
-    "decision_rule": "Switch to the challenger only if its confirmed cost per retained eligible Air Monarch IV order is lower than the control’s and its confirmed eligible Air Monarch IV return rate is at or below 10.0%. Count orders only after payment, fulfillment, and the close of the return window."
+    "decision_rule": "Switch to the challenger only if its confirmed cost per retained eligible Air Monarch IV order is lower than the control's and its confirmed eligible Air Monarch IV return rate is at or below 10.0%. Count only paid, fulfilled orders kept through the return window; engagement alone does not trigger a switch."
    }
   ],
   "evidence_refs_json": [
@@ -438,18 +403,18 @@
    },
    {
     "source_id": "ad_92",
-    "detail": "Lowest confirmed cost per retained order among eligible rows: $4.72, with a 6.25% return rate in California."
+    "detail": "Using delivery_2225 as the requested review reference, fund the supported California row: $4.72 per retained eligible order and a 6.25% eligible return rate."
    },
    {
     "source_id": "ad_93",
-    "detail": "The California fallback costs $6.43 per retained order with a 7.35% return rate."
+    "detail": "California fallback: $6.43 per retained eligible order and a 7.35% eligible return rate."
    },
    {
     "source_id": "ad_95",
-    "detail": "Not comparable: the supplied New Balance results measure verified in-store sales and 7-day returns among adults near participating stores, not engagement or retained eligible Air Monarch IV orders after the return window. The participating-store qualifier is useful as copy inspiration only."
+    "detail": "Not comparable for an engagement target: no engagement metric is reported, and the peer measures in-store sales and 7-day returns for adults near participating stores, not retained eligible Air Monarch IV orders for size-checking shoppers."
    }
   ],
-  "rationale": "Put the full $125 into California ad_92: it has the lowest eligible confirmed cost per retained order at $4.72 and a 6.25% return rate, below the 10.0% limit. Do not use New Balance to set an engagement target: the requested delivery_2225 extract is missing, and the supplied peer results are not comparable. Reconsider funding if ad_92’s return rate exceeds 10.0%, or shift to ad_93 if ad_92’s cost rises above $6.43 and ad_93 still meets the limit. Note: 1 model-written item(s) failed verification and were removed."
+  "rationale": "To minimize cost per paid, fulfilled Air Monarch IV order kept through the return window, commit the full $125 to ad_92 in California at $4.72 per retained eligible order and a 6.25% return rate, below the 10.0% limit. New Balance does not provide a comparable engagement target. Shift funding to ad_93 in California if ad_92’s cost rises above $6.43 or its return rate exceeds 10.0%, provided ad_93 still meets the limit."
  },
- "seconds": 0.2
+ "seconds": 19.4
 }

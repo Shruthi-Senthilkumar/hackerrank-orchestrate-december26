@@ -324,7 +324,11 @@ def write_report(path, results, calib, args, usage_note=""):
               "not only the word \"limit\". This removed 20 false WARNs.",
               "- Phase 8 audit: 12 cases cited video-segment engagement from deliveries in other cases' markets. "
               "This was a pipeline defect, fixed in `tools.get_creative`. Those 12 cases were rerun, and 2 cases "
-              "with residual violations were also fixed by reruns."]
+              "with residual violations were also fixed by reruns.",
+              "- Phase 8b: two agent-verifier checks were too strict. A new-creative brief split into Scene / Copy / "
+              "CTA items failed because element names were ignored. A quote from the cited source ad (a peer or "
+              "test-arm ad) was checked only against the funded ad. Both are fixed. case_170, 176, 283, 384 and 528 "
+              "were rerun with the response cache bypassed (`--fresh`, run id `5b-full-8b`)."]
     lines += ["", "## Cases", ""]
     for r in results:
         bad = [s for s in r["steps"] if s.status != "ok"]

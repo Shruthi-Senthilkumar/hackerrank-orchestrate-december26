@@ -49,7 +49,7 @@ python code/evaluation/viewer.py                                # static HTML tr
 OFFLINE=1 python -m pytest code/tests -q        # PowerShell: $env:OFFLINE="1"; python -m pytest code/tests -q
 ```
 
-160 tests, offline (no model calls; the response cache and mocks stand in). A few tests exercise repository tooling in
+163 tests, offline (no model calls; the response cache and mocks stand in). A few tests exercise repository tooling in
 `scripts/` (devlog, packaging); they are skipped when the solution is run from `code.zip` alone.
 
 ## Architecture
@@ -103,10 +103,10 @@ free-tier models are $0. `SPEND_CAP_USD` (30) and `CASE_CAP_USD` (0.25) stop pai
 the submitted run are in `evaluation/usage_report.md`. The creative descriptions are cached in `creative_cache/creatives.json`, so
 no vision call is needed to reproduce the run.
 
-Submitted run (`--run-id 5b-full`, 500 requests, plus 19 case reruns in the same run id after the phase 8 audit):
+Submitted run (`--run-id 5b-full`, 500 requests). It also includes 19 case reruns under the same run id after the phase 8 audit, and 5 reruns as `5b-full-8b` with `--fresh`, which skips cached responses for those cases. `code/evaluation/compose_manifest.py` lists the reruns and their reasons in `run_manifest.json`:
 planner `openai:gpt-6.2-sol`, lite `openai:gpt-6-luna`, Groq `gpt-oss-120b` / `gpt-oss-20b` as fallbacks
-(23 fallback calls). The run made 1,015 model calls, with 213 more served from the cache, and used 2.41M tokens
-(about 4,818 per request). It cost about $6.30 (about $0.0126 per request). The evaluator judge (`gpt-6-luna`) adds
+The run made 1,027 model calls, with 213 more served from the cache, and used 2.44M tokens (about 4,885 per
+request). It cost about $6.40 (about $0.0128 per request). The evaluator judge (`gpt-6-luna`) adds
 roughly $0.2 for 500 cases. Full figures are in `evaluation/usage_report.md`.
 
 ## Nondeterminism and reproducibility

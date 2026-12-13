@@ -18,7 +18,7 @@ def load(ledger, run_id):
         for line in f:
             r = json.loads(line)
             rid = r.get("run_id")
-            if run_id == "all" or rid == run_id or (run_id == "legacy" and rid is None):
+            if run_id == "all" or rid in run_id.split(",") or (run_id == "legacy" and rid is None):
                 rows.append(r)
     return rows
 
@@ -61,10 +61,13 @@ def table(per, tot):
 
 
 def _manifest_line(manifest, run_id):
-    if manifest and manifest.get("run_id") == run_id:
-        return (f"Reproducibility record: `code/run_manifest.json` (git commit `{str(manifest.get('git_commit'))[:10]}`, "
+    if manifest and manifest.get("run_id") in run_id.split(","):
+        line = (f"Reproducibility record: `code/run_manifest.json` (git commit `{str(manifest.get('git_commit'))[:10]}`, "
                 f"started {manifest.get('started_at')}, finished {manifest.get('finished_at')}, workers "
                 f"{manifest.get('workers')}, chains {manifest.get('chains')}).")
+        for g in manifest.get("reruns") or []:
+            line += f"\n- Rerun under `{g['run_id']}`: {', '.join(g['cases'])}. Reason: {g['reason']}."
+        return line
     return f"Reproducibility record: `code/run_manifest.json` (no manifest was written for run id `{run_id}`)."
 
 
@@ -108,7 +111,7 @@ def count_degraded(traces_dir, run_id):
             t = json.loads(p.read_text(encoding="utf-8"))
         except ValueError:
             continue
-        if t.get("path") == "degraded" and (run_id in ("all", "legacy") or t.get("run_id") == run_id):
+        if t.get("path") == "degraded" and (run_id in ("all", "legacy") or t.get("run_id") in run_id.split(",")):
             n += 1
     return n
 

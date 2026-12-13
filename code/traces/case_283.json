@@ -1,7 +1,7 @@
 {
  "case_id": "case_283",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "5b-full-8b",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -12,7 +12,9 @@
    "groq:openai/gpt-oss-20b"
   ]
  },
- "parser_drops": [],
+ "parser_drops": [
+  "ad 'Google Pixel' not valid"
+ ],
  "pack_tokens": 1613,
  "pack_sections": [
   "peers"
@@ -82,11 +84,10 @@
   ],
   "creative_recommendations": [
    {
-    "ad_variant_id": "ad_41",
     "element": "Opening copy",
-    "proposed_change": "Scene: Keep the therapist-session opening and existing footage. Copy: “Switch phones, not group chats. See how your conversations carry over to Galaxy Z Fold8.” CTA: “Learn More.”",
-    "reference": "Google Pixel copy: “Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp 🔦”",
-    "reason": "Pixel leads with a benefit for the people you message before naming the feature. Test that same framing for Fold8 without using Pixel's results as a performance target.",
+    "proposed_change": "Scene: Keep ad_41’s therapist-session opener. Copy: “Switching phones? See how your group chat carries over to Galaxy Z Fold8.” CTA: “Learn More.”",
+    "reference": "Google Pixel ad_44 copy: “Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp 🔦”",
+    "reason": "Pixel’s “inner circle” line makes messaging personal. Borrow that idea by leading with the group chat people want to keep, not by borrowing Pixel’s performance as a target.",
     "source_id": "ad_44"
    }
   ],
@@ -94,45 +95,49 @@
    {
     "status": "proposed",
     "arms": [
-     "Control: ad_41 with its current group-chat question",
-     "Challenger: ad_41 with the “Switch phones, not group chats” opening copy"
+     "Control: ad_41 with current opening copy",
+     "Challenger: ad_41 with the group-chat-first opening copy"
     ],
     "varied": [
-     "Opening copy"
+     "Opening copy only"
     ],
     "held_fixed": [
-     "Video footage and timing",
+     "Video and edit",
      "Learn More CTA",
-     "Landing page and offer",
-     "Eligible California Facebook Feed audience",
-     "Attribution and return-window measurement"
+     "California Facebook Feed iOS audience in scope_1210",
+     "Attribution and return windows",
+     "Count one paid, fulfilled Fold8 switcher order per eligible household only if kept through the return window"
     ],
-    "decision_rule": "Switch to the challenger only if its confirmed cost per retained eligible Fold8 switcher order is lower than the control's and its confirmed eligible Fold8 return rate is at or below 10.0%. Count at most one paid, fulfilled order per eligible household, and only after it is kept through the return window."
+    "decision_rule": "Switch to the challenger if its confirmed cost per retained eligible Fold8 switcher order is lower than the control’s and its confirmed eligible Fold8 return rate is at or below 10.0% after the return window closes."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ad_41",
-    "detail": "California's lowest confirmed cost per retained eligible Fold8 switcher order is $6.92, with a 7.69% eligible Fold8 return rate."
+    "detail": "In eligible California delivery, ad_41 recorded 195 confirmed retained orders at $6.92 each and a 7.69% return rate. The requested delivery_2143 extract is not included, so the review uses the supplied ad summary and performance row."
    },
    {
     "source_id": "ad_42",
-    "detail": "The California fallback costs $9.44 per retained eligible order and has a 7.94% return rate; its lower-cost Texas row is ineligible."
+    "detail": "The California fallback recorded 143 confirmed retained orders at $9.44 each and a 7.94% return rate."
    },
    {
     "source_id": "scope_1210",
-    "detail": "Eligible California Facebook Feed scope with a $160 spend cap."
+    "detail": "Eligible California scope capped at $160."
+   },
+   {
+    "source_id": "scope_1211",
+    "detail": "Texas is ineligible for this allocation."
    },
    {
     "source_id": "ad_44",
-    "detail": "Google Pixel is not a comparable engagement benchmark: it measures messaging-demo completions and demo errors, not retained orders and returns. Its Android feature-explorer audience differs, and its demo-error window does not establish comparability with the client's return window. The pack includes delivery_728 and delivery_729, not the requested delivery_2143; use the supplied Pixel copy for inspiration only."
+    "detail": "Not comparable for setting an engagement target: Pixel measured completed messaging demos and demo errors over a 3-day window among Android feature explorers, not retained Fold8 orders and returns among eligible switchers."
    }
   ],
-  "rationale": "To minimize cost per retained eligible Fold8 switcher order, put the full $160 into ad_41 in California at $6.92 per order. Its 7.69% return rate passes the 10.0% cap, but the 95% interval of 5.68–10.34% crosses it. Move spend to California ad_42 if ad_41 exceeds the return cap or its cost rises above $9.44 per retained order, provided ad_42 still meets the cap.",
+  "rationale": "Commit the $160 budget to ad_41 in California, the lowest-cost eligible option at $6.92 per retained Fold8 switcher order. Its 7.69% return rate passes the 10.0% limit, but the 95% interval of 5.68%–10.34% crosses it. Use Pixel for creative inspiration, not as an engagement benchmark. Move funding to ad_42 if ad_41’s return rate exceeds 10.0% or its cost per retained order rises above $9.44, provided ad_42 still meets the return-rate limit.",
   "override_evidence": [],
   "asks_for": [
-   "benchmark_check",
    "allocation",
+   "benchmark_check",
    "new_creative_brief"
   ]
  },
@@ -140,8 +145,8 @@
  "parsed": {
   "question_type": "allocation",
   "asks_for": [
-   "benchmark_check",
    "allocation",
+   "benchmark_check",
    "new_creative_brief"
   ],
   "per_ad_unit_values": [],
@@ -158,82 +163,48 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Use delivery_2143 as the reference extract for the review.",
+   "Use delivery_2143 as the reference extract.",
    "Suggest one idea from the peer creative and cite the detail that inspired it.",
    "Count one paid and fulfilled Fold8 switcher order per eligible household only if the order is kept through the return window."
   ]
  },
- "violations_initial": [
-  {
-   "rule": "creative.quote_not_found",
-   "item": "creative_recommendations[0]",
-   "message": "quoted text not found in ad copy or on-screen text: Your inner circle just got brighter. HiLight now glows with "
-  },
-  {
-   "rule": "required.brief_parts",
-   "item": "creative_recommendations",
-   "message": "a new-creative brief needs scene, copy and CTA"
-  }
- ],
- "repair_used": true,
- "fallback_used": true,
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
  "citations_dropped": [],
- "violations_after_repair": [
-  {
-   "rule": "required.brief_parts",
-   "item": "creative_recommendations",
-   "message": "a new-creative brief needs scene, copy and CTA"
-  }
- ],
- "violations_final": [
-  {
-   "rule": "required.brief_parts",
-   "item": "creative_recommendations",
-   "message": "a new-creative brief needs scene, copy and CTA"
-  }
- ],
+ "violations_after_repair": [],
+ "violations_final": [],
  "notes": [],
  "calls": [
   {
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
+   "input_tokens": 1144,
    "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "output_tokens": 427,
+   "cost_usd": 0.006558,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
-   "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "input_tokens": 3064,
+   "cached_tokens": 1709,
+   "output_tokens": 955,
+   "cost_usd": 0.012431,
    "fallback_used": false,
-   "cache_hit": true
-  },
-  {
-   "purpose": "repair",
-   "provider": "openai",
-   "model": "gpt-6.2-sol",
-   "input_tokens": 0,
-   "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
-   "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 0,
-  "output": 0,
-  "cost_usd": 0
+  "input": 4208,
+  "output": 1382,
+  "cost_usd": 0.018989
  },
  "final_row": {
   "case_id": "case_283",
@@ -362,43 +333,31 @@
   ],
   "creative_recommendations_json": [
    {
-    "ad_variant_id": "ad_41",
-    "element": "Copy",
-    "proposed_change": "Switch phones, not group chats. See how your conversations carry over to Galaxy Z Fold8.",
-    "reason": "Pixel leads with a benefit for the people you message before naming the feature. Test that same framing for Fold8 without using Pixel's results as a performance target.",
+    "element": "Opening copy",
+    "proposed_change": "Scene: Keep ad_41’s therapist-session opener. Copy: “Switching phones? See how your group chat carries over to Galaxy Z Fold8.” CTA: “Learn More.”",
+    "reference": "Google Pixel ad_44 copy: “Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp 🔦”",
+    "reason": "Pixel’s “inner circle” line makes messaging personal. Borrow that idea by leading with the group chat people want to keep, not by borrowing Pixel’s performance as a target.",
     "source_id": "ad_44"
-   },
-   {
-    "ad_variant_id": "ad_41",
-    "element": "Scene",
-    "proposed_change": "Keep the therapist-session opening and existing footage.",
-    "source_id": "ad_41"
-   },
-   {
-    "ad_variant_id": "ad_41",
-    "element": "CTA",
-    "proposed_change": "Keep the existing Learn More CTA.",
-    "source_id": "ad_41"
    }
   ],
   "comparisons_json": [
    {
     "status": "proposed",
     "arms": [
-     "Control: ad_41 with its current group-chat question",
-     "Challenger: ad_41 with the “Switch phones, not group chats” opening copy"
+     "Control: ad_41 with current opening copy",
+     "Challenger: ad_41 with the group-chat-first opening copy"
     ],
     "varied": [
-     "Opening copy"
+     "Opening copy only"
     ],
     "held_fixed": [
-     "Video footage and timing",
+     "Video and edit",
      "Learn More CTA",
-     "Landing page and offer",
-     "Eligible California Facebook Feed audience",
-     "Attribution and return-window measurement"
+     "California Facebook Feed iOS audience in scope_1210",
+     "Attribution and return windows",
+     "Count one paid, fulfilled Fold8 switcher order per eligible household only if kept through the return window"
     ],
-    "decision_rule": "Switch to the challenger only if its confirmed cost per retained eligible Fold8 switcher order is lower than the control's and its confirmed eligible Fold8 return rate is at or below 10.0%. Count at most one paid, fulfilled order per eligible household, and only after it is kept through the return window."
+    "decision_rule": "Switch to the challenger if its confirmed cost per retained eligible Fold8 switcher order is lower than the control’s and its confirmed eligible Fold8 return rate is at or below 10.0% after the return window closes."
    }
   ],
   "evidence_refs_json": [
@@ -452,18 +411,18 @@
    },
    {
     "source_id": "ad_41",
-    "detail": "California's lowest confirmed cost per retained eligible Fold8 switcher order is $6.92, with a 7.69% eligible Fold8 return rate."
+    "detail": "In eligible California delivery, ad_41 recorded 195 confirmed retained orders at $6.92 each and a 7.69% return rate. The requested delivery_2143 extract is not included, so the review uses the supplied ad summary and performance row."
    },
    {
     "source_id": "ad_42",
-    "detail": "The California fallback costs $9.44 per retained eligible order and has a 7.94% return rate; its lower-cost Texas row is ineligible."
+    "detail": "The California fallback recorded 143 confirmed retained orders at $9.44 each and a 7.94% return rate."
    },
    {
     "source_id": "ad_44",
-    "detail": "Google Pixel is not a comparable engagement benchmark: it measures messaging-demo completions and demo errors, not retained orders and returns. Its Android feature-explorer audience differs, and its demo-error window does not establish comparability with the client's return window. The pack includes delivery_728 and delivery_729, not the requested delivery_2143; use the supplied Pixel copy for inspiration only."
+    "detail": "Not comparable for setting an engagement target: Pixel measured completed messaging demos and demo errors over a 3-day window among Android feature explorers, not retained Fold8 orders and returns among eligible switchers."
    }
   ],
-  "rationale": "To minimize cost per retained eligible Fold8 switcher order, put the full $160 into ad_41 in California at $6.92 per order. Its 7.69% return rate passes the 10.0% cap, but the 95% interval of 5.68–10.34% crosses it. Move spend to California ad_42 if ad_41 exceeds the return cap or its cost rises above $9.44 per retained order, provided ad_42 still meets the cap."
+  "rationale": "Commit the $160 budget to ad_41 in California, the lowest-cost eligible option at $6.92 per retained Fold8 switcher order. Its 7.69% return rate passes the 10.0% limit, but the 95% interval of 5.68%–10.34% crosses it. Use Pixel for creative inspiration, not as an engagement benchmark. Move funding to ad_42 if ad_41’s return rate exceeds 10.0% or its cost per retained order rises above $9.44, provided ad_42 still meets the return-rate limit."
  },
- "seconds": 0.2
+ "seconds": 21.0
 }
