@@ -112,3 +112,21 @@ citing them. The correction was applied to all four runs.
   code's best-first suggestion instead of leaving the budget unallocated (case_128, 200, 399, 561). Three moved
   away from it through accepted overrides (case_75 changed ad; case_89 and 437 now hold the budget).
 - `check_output` OK. `scripts/audit_output.py`: 0 issues. Verifier-fallback rows: 1 (case_193).
+
+## Phase 11: two verifier rule changes (both reverted)
+
+| Field (36 cases, case_09 excluded) | baseline a | baseline b | (a)+(b) run 1 | (a)+(b) run 2 | (b) only run 1 | (b) only run 2 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Allocations, unallocated, metrics, secondary, comparisons, citations | 36 | 36 | 36 | 36 | 36 | 36 |
+| Creative present when the reference has one | 35 | 36 | 34 | 33 | 35 | 33 |
+
+- **(a)** A creative edit would need a proposed test only when the request asks for a test. Two planner guidance
+  lines were changed to match.
+- **(b)** A new-creative brief would also count when it is written as an edit of an existing ad, as in case_170.
+- Neither rule can be checked against the worked plans. Every sample that asks for a creative edit also asks for
+  a test, and no sample asks for a new-creative brief.
+- The combined change lowered creative presence below the worse baseline in both runs. case_33 lost its creative
+  recommendation, and case_10 and case_17 added unrequested ones.
+- The control with only (b) varied the same way (33/36 in one run) even though (b) cannot affect any sample case.
+  The creative field moves by about 3 cases between fresh runs, so two runs cannot show either change is safe.
+- Both changes were reverted under the acceptance rule. No scored rows were rerun, and `output.csv` is unchanged.

@@ -8,8 +8,8 @@ Each case is checked from the output row, its agent trace and the dataset: Evide
 
 | Verdict | Cases |
 | --- | --- |
-| PASS | 468 |
-| WARN | 32 |
+| PASS | 467 |
+| WARN | 33 |
 | FAIL | 0 |
 
 | Group | Check | ok | warn | fail |
@@ -53,6 +53,15 @@ These changes are to the evaluator only. The plans were not changed to pass them
 - Phase 8b: two agent-verifier checks were too strict. A new-creative brief split into Scene / Copy / CTA items failed because element names were ignored. A quote from the cited source ad (a peer or test-arm ad) was checked only against the funded ad. Both are fixed. case_170, 176, 283, 384 and 528 were rerun with the response cache bypassed (`--fresh`, run id `5b-full-8b`).
 - Phase 9: the agent-verifier rule `cmp.element_not_isolated` flagged a completed test with a single `varied` entry even when that entry said the full ad changed. The fallback then dropped the model's analyzed comparison. The rule now accepts full-ad wording. The 11 affected cases (case_52, 58, 107, 161, 219, 355, 412, 449, 457, 565, 579) were rerun with `--fresh` as run id `5b-full-9b`. All now carry the analyzed comparison, and their allocations are unchanged.
 - Phase 10: the planner prompt no longer asks for a proposed test unless the request asks for one. In the 37 worked plans, a test appears exactly when it is asked for. On two fresh sample runs each, comparison accuracy went from 17-18/36 to 36/36 with no other field worse (case_09 excluded as ambiguous). The 188 submitted cases whose row carried an unrequested test were rerun with `--fresh` as run id `tune-500`. This is a planner change, not an evaluator change.
+- Phase 11 (both changes reverted, no rows rerun): (a) a creative edit would need a test only when a test is asked for; (b) a new-creative brief written as an edit of an existing ad would count. Both failed the sample acceptance rule on creative presence, 33-34/36 against 35-36/36 for the baseline. A control run with only (b), which no sample question exercises, varied the same way (33/36). The creative field moves by about 3 cases between fresh runs, so two runs cannot show that these changes are safe.
+
+## WARN triage
+
+WARN cases are grouped by the checks that were not ok. A group named "judge only" passed every deterministic check, and only the judge model scored it 2/5 or lower.
+
+- judge only (28): case_36, case_44, case_67, case_74, case_81, case_114, case_169, case_180, case_182, case_183, case_199, case_211, case_236, case_291, case_296, case_322, case_334, case_418, case_458, case_460, case_461, case_519, case_532, case_543, case_569, case_589, case_606, case_629. Every deterministic check passed. The judge's reasons usually name a figure it is not shown (such as a scope cap) or a conditional rule it reads as unsupported. These are documented here and not changed in the plans.
+- test_timing_reported (4): case_138, case_426, case_433, case_459. The request gives a result date, but the parser did not get every quote term needed for the result date: test start date, required and daily capacity per arm, review days. The pattern is a start date given only as a clearance date in a signed note, or a choice between two quote slots. The plan explains the timing in words, but `fits_deadline` is not computed.
+- no_residual_violations, requested_content_present (1): case_193. A check the agent's verifier still flags after repair. Phase 11 tried two rule changes for these and reverted them; see `accuracy.md`.
 
 ## Cases
 
@@ -142,7 +151,7 @@ These changes are to the evaluator only. The plans were not changed to pass them
 - `case_145` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_147` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_148` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
-- `case_149` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
+- `case_149` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_150` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_151` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_152` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
@@ -400,7 +409,7 @@ These changes are to the evaluator only. The plans were not changed to pass them
 - `case_455` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_456` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_457` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
-- `case_458` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
+- `case_458` **WARN** - all checks passed; judge 2/5 (steps not ok: none)
 - `case_459` **WARN** - test_timing_reported: deadline given but quote terms incomplete; judge 3/5 (steps not ok: test_timing_reported)
 - `case_460` **WARN** - all checks passed; judge 2/5 (steps not ok: none)
 - `case_461` **WARN** - all checks passed; judge 2/5 (steps not ok: none)

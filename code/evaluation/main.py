@@ -248,6 +248,21 @@ def judge(req, row, chain="judge"):
     return llm.complete_json("judge", msgs, JudgeScore, case_id=req["case_id"], max_tokens=1000, chain=chain)
 
 
+WARN_NOTES = {
+    "judge only": ("Every deterministic check passed. The judge's reasons usually name a figure it is not shown "
+                   "(such as a scope cap) or a conditional rule it reads as unsupported. These are documented "
+                   "here and not changed in the plans."),
+    "test_timing_reported": ("The request gives a result date, but the parser did not get every quote term needed "
+                             "for the result date: test start date, required and daily capacity per arm, review "
+                             "days. The pattern is a start date given only as a clearance date in a signed note, or "
+                             "a choice between two quote slots. The plan explains the timing in words, but "
+                             "`fits_deadline` is not computed."),
+    "no_residual_violations, requested_content_present": ("A check the agent's verifier still flags after repair. "
+                                                          "Phase 11 tried two rule changes for these and reverted "
+                                                          "them; see `accuracy.md`."),
+}
+
+
 def verdict(steps, judge_score=None):
     fails = [s for s in steps if s.status == "fail"]
     warns = [s for s in steps if s.status == "warn"]
@@ -338,7 +353,25 @@ def write_report(path, results, calib, args, usage_note=""):
               "In the 37 worked plans, a test appears exactly when it is asked for. On two fresh sample runs each, "
               "comparison accuracy went from 17-18/36 to 36/36 with no other field worse (case_09 excluded as "
               "ambiguous). The 188 submitted cases whose row carried an unrequested test were rerun with `--fresh` as "
-              "run id `tune-500`. This is a planner change, not an evaluator change."]
+              "run id `tune-500`. This is a planner change, not an evaluator change.",
+              "- Phase 11 (both changes reverted, no rows rerun): (a) a creative edit would need a test only when "
+              "a test is asked for; (b) a new-creative brief written as an edit of an existing ad would count. Both "
+              "failed the sample acceptance rule on creative presence, 33-34/36 against 35-36/36 for the baseline. "
+              "A control run with only (b), which no sample question exercises, varied the same way (33/36). The "
+              "creative field moves by about 3 cases between fresh runs, so two runs cannot show that these "
+              "changes are safe."]
+    lines += ["", "## WARN triage", "",
+              "WARN cases are grouped by the checks that were not ok. A group named \"judge only\" passed every "
+              "deterministic check, and only the judge model scored it 2/5 or lower.", ""]
+    groups = {}
+    for r in results:
+        if r["verdict"] != "WARN":
+            continue
+        bad = sorted({s.name for s in r["steps"] if s.status != "ok" and s.name != "judge"})
+        key = ", ".join(bad) if bad else "judge only"
+        groups.setdefault(key, []).append(r["case_id"])
+    for key, ids in sorted(groups.items(), key=lambda kv: -len(kv[1])):
+        lines.append(f"- {key} ({len(ids)}): {', '.join(ids)}. {WARN_NOTES.get(key, '')}".rstrip())
     lines += ["", "## Cases", ""]
     for r in results:
         bad = [s for s in r["steps"] if s.status != "ok"]
