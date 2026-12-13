@@ -16,7 +16,9 @@ NEEDS_SCRIPTS = pytest.mark.skipif(not (Path(__file__).resolve().parents[2] / "s
 
 
 def test_paths_are_repo_relative():
-    assert config.DATASET == ROOT / "dataset"
+    import os
+    want = Path(os.environ["DATASET_DIR"]).resolve() if os.environ.get("DATASET_DIR") else ROOT / "dataset"
+    assert config.DATASET == want
     assert config.MEDIA_DIR.parent == config.DATASET
 
 

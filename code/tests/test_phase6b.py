@@ -207,6 +207,7 @@ def test_spend_cap_holds_under_concurrency(env, monkeypatch):
             with lock:
                 paid.append(1)
             time.sleep(0.4)
+            return response(tin=1000, tout=1000)    # costs what it reserved (~0.02), so finished calls keep using the cap
         return response(tin=10, tout=10)
 
     monkeypatch.setattr(llm, "_client", lambda p: fake_client(handler))
@@ -365,7 +366,7 @@ def test_progress_and_traces_leave_no_temp_files(env, monkeypatch, tmp_path):
 
 def test_viewer_redacts_keys_that_reach_a_trace(monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", FAKE_KEY)
-    trace = json.loads((config.TRACES_DIR / "case_01.json").read_text(encoding="utf-8"))
+    trace = json.loads(((config.TRACES_DIR / "case_01.json") if (config.TRACES_DIR / "case_01.json").is_file() else sorted(config.TRACES_DIR.glob("case_*.json"))[0]).read_text(encoding="utf-8"))   # code.zip ships scored traces only
     trace["error"] = "Incorrect API key " + FAKE_KEY
     trace["notes"] = ["token=" + FAKE_KEY]
     assert FAKE_KEY not in viewer.render(trace)

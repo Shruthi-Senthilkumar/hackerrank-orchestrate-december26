@@ -286,7 +286,7 @@ def test_manifest_records_what_is_needed_to_reproduce(tmp_path):
 
 
 def test_viewer_is_static_and_escapes_everything():
-    trace = json.loads((config.TRACES_DIR / "case_01.json").read_text(encoding="utf-8"))
+    trace = json.loads(((config.TRACES_DIR / "case_01.json") if (config.TRACES_DIR / "case_01.json").is_file() else sorted(config.TRACES_DIR.glob("case_*.json"))[0]).read_text(encoding="utf-8"))   # code.zip ships scored traces only
     trace["parser_drops"] = ["<script>alert(1)</script>"]
     trace["notes"] = ['"><img src=x onerror=alert(1)>']
     trace["final_row"] = dict(trace["final_row"], rationale="<b onmouseover=alert(1)>hi</b>")
@@ -331,7 +331,10 @@ def test_pack_stays_under_4k_tokens_with_the_new_fields():
 
 
 def test_security_doc_only_cites_tests_that_exist():
-    doc = (Path(config.ROOT) / "docs" / "SECURITY.md").read_text(encoding="utf-8")
+    doc_path = Path(config.ROOT) / "docs" / "SECURITY.md"
+    if not doc_path.is_file():                    # code.zip ships it beside the README
+        doc_path = Path(config.CODE_DIR) / "SECURITY.md"
+    doc = doc_path.read_text(encoding="utf-8")
     cited = set(re.findall(r"`(test_[a-z0-9_]+)`", doc))
     defined = set()
     for f in (CODE / "tests").glob("test_*.py"):
