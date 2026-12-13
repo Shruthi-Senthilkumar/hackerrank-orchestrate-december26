@@ -4,6 +4,14 @@ For each client request the agent decides which ads to fund, in which placements
 budget unallocated, and (when asked) recommends a creative edit or a test. Code does the exact work (lookups, metrics,
 caps, allocation, test costs and dates); models read the question, choose and explain. Every plan is verified by code.
 
+## Documents
+
+- [`docs/RESULTS.md`](docs/RESULTS.md): headline numbers, generated from the reports (`python code/evaluation/results_page.py`).
+- [`docs/EXCEPTIONS.md`](docs/EXCEPTIONS.md): known limitations, with evidence, effect size, why each was accepted and the fix.
+- [`docs/INTERVIEW.md`](docs/INTERVIEW.md): pitch, architecture, design decisions, bug stories, the experiment method, hard questions.
+- [`evaluation/evaluation.md`](evaluation/evaluation.md): one verdict per case, plus WARN triage, independent audit, recompute and sensitivity.
+- [`evaluation/accuracy.md`](evaluation/accuracy.md) and [`evaluation/usage_report.md`](evaluation/usage_report.md): sample accuracy, tokens and cost.
+
 ## Setup
 
 Requirements: Python 3.11+ and the supplied `dataset/` folder. The solution lives in `code/` next to `dataset/`
@@ -72,6 +80,7 @@ python code/evaluation/viewer.py                                # static HTML tr
 ```
 python code/evaluation/independent_audit.py    # budget, scope eligibility and caps, ad limits, citations -> "Independent audit" in evaluation.md
 python code/evaluation/sensitivity.py          # funded rows that a +/-10% primary-metric move would change -> "Sensitivity"
+python code/evaluation/recompute_check.py      # every funded row recomputed with its own SQL -> "Independent recompute"
 python scripts/integrity_manifest.py           # repo only: SHA-256 of output.csv, code.zip members, dataset, traces -> evaluation/integrity.json
 python scripts/verify_integrity.py             # repo only: recompute and list any mismatch
 ```
@@ -87,7 +96,7 @@ after the manifest is written.
 OFFLINE=1 python -m pytest code/tests -q        # PowerShell: $env:OFFLINE="1"; python -m pytest code/tests -q
 ```
 
-179 tests, offline (no model calls; the response cache and mocks stand in). A few tests exercise repository tooling in
+182 tests, offline (no model calls; the response cache and mocks stand in). A few tests exercise repository tooling in
 `scripts/` (devlog, packaging); they are skipped when the solution is run from `code.zip` alone.
 
 Static check (dev only, not in `requirements.txt`): `python -m pip install pyflakes && python -m pyflakes code scripts`. It is clean.
