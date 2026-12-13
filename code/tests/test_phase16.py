@@ -101,3 +101,14 @@ def test_new_creative_brief_may_be_written_as_an_edit_of_an_existing_ad():
     row = {"creative_recommendations_json": recs, "comparisons_json": [], "rationale": "x"}
     assert not [v for v in verifier.check_required(row, _ctx("case_170", ["allocation", "new_creative_brief"]))
                 if v.rule == "required.brief_parts"]
+
+
+def test_viewer_decision_card_and_index_are_static():
+    from evaluation import viewer
+    trace = json.loads(((config.TRACES_DIR / "case_59.json") if (config.TRACES_DIR / "case_59.json").is_file()
+                        else sorted(config.TRACES_DIR.glob("case_*.json"))[0]).read_text(encoding="utf-8"))
+    page = viewer.render(trace)
+    assert 'id="card"' in page and "Margin to next best" in page and "<script" not in page
+    index = viewer.render_index([trace])
+    assert "default-src 'none'" in index and "<script" not in index and 'type="radio"' in index
+    assert f'href="{trace["case_id"]}.html"' in index

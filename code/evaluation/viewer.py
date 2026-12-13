@@ -25,6 +25,14 @@ th{color:var(--mut);font-weight:600}.chip{display:inline-block;border:1px solid 
 blockquote{margin:6px 0;padding:6px 10px;border-left:3px solid var(--line);color:var(--mut);white-space:pre-wrap}
 svg{max-width:100%;height:auto}svg text{fill:var(--fg);font:12px system-ui,sans-serif}svg rect{fill:var(--card);stroke:var(--acc)}svg path{stroke:var(--mut);fill:none}
 nav a{margin-right:10px;color:var(--acc)}
+.card{border-left:4px solid var(--acc)}.card dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0}
+.card dt{color:var(--mut);font-weight:600}.card dd{margin:0}
+.filters label{margin-right:12px;cursor:pointer}.filters input{margin-right:4px}
+#f-all:checked~table tr{display:table-row}
+#f-lite:checked~table tbody tr:not(.lite),#f-full:checked~table tbody tr:not(.full),
+#f-held:checked~table tbody tr:not(.held),#f-override:checked~table tbody tr:not(.override),
+#f-test:checked~table tbody tr:not(.test),#f-projected:checked~table tbody tr:not(.projected),
+#f-repair:checked~table tbody tr:not(.repair){display:none}
 """
 
 
@@ -70,6 +78,91 @@ def graph(trace, row, req):
     return f'<svg viewBox="0 0 {x} 76" role="img" aria-label="evidence flow">{"".join(parts)}</svg>'
 
 
+def _rank_value(objective, m):
+    """Sort key (lower is better) for a metric row under the request objective; None when it cannot be ranked."""
+    v = (m.get("primary") or {}).get("value")
+    if v is None:
+        return None
+    return v if objective == "cost_per_outcome" else -v
+
+
+def decision_card(trace, row, req):
+    """Why this allocation, the alternatives, the margin to the next best, the flip threshold, risks and sources:
+    built only from the trace (code-computed metrics, suggestion, change facts, notes)."""
+    funded = {(a["ad_variant_id"], a["scope"]["scope_id"]): a["allocation_usd"] for a in row.get("allocations_json", [])}
+    metrics = row.get("decision_metrics_json", [])
+    sug = {(s["ad_variant_id"], s["scope_id"]): s["allocation_usd"] for s in trace.get("suggested_allocations", [])}
+    why = []
+    for (ad, sid), usd in funded.items():
+        m = next((x for x in metrics if (x["ad_variant_id"], x["scope"]["scope_id"]) == (ad, sid)), None)
+        if m:
+            why.append(f"{ad}@{sid}: ${usd}; {m['primary']['name']} {m['primary']['value']} ({m['primary']['status']}); "
+                       f"{m['secondary']['name']} {m['secondary']['value']}% vs {m['secondary'].get('operator')} "
+                       f"{m['secondary'].get('limit')}% (meets: {m['secondary'].get('meets_limit')})")
+    source = ("code suggestion, unchanged" if sug == {k: float(v) for k, v in funded.items()} else
+              "model override of the code suggestion" if funded or sug else "no fundable row")
+    override = (trace.get("raw_plan") or {}).get("override_reason")
+    passing = [m for m in metrics if m["secondary"].get("meets_limit") is True
+               and (m["ad_variant_id"], m["scope"]["scope_id"]) not in funded
+               and _rank_value(req["objective"], m) is not None]
+    passing.sort(key=lambda m: _rank_value(req["objective"], m))
+    alts = [f"{m['ad_variant_id']}@{m['scope']['scope_id']}: {m['primary']['value']} ({m['primary']['status']}), "
+            f"{m['secondary']['value']}%" for m in passing[:3]]
+    flips = trace.get("flip_thresholds", [])
+    shift = next((f for f in flips if f.get("kind") == "primary_shift"), None)
+    margin = (f"{shift['row']} at {shift['current']} vs runner-up {shift['runner_up']} at {shift['threshold']}"
+              if shift else "no runner-up passes the limit")
+    risks = [f["text"] for f in flips if f.get("kind") != "primary_shift"] + list(trace.get("risk_notes", []))
+    srcs = [r["source_id"] for r in row.get("evidence_refs_json", [])]
+    items = [("Decision", f"${sum(funded.values()):g} allocated, ${row.get('unallocated_budget_usd')} unallocated of "
+                          f"${req['budget_usd']:g} (path: {trace.get('path')})"),
+             ("Why this allocation", "<br>".join(e(w) for w in why) or e("nothing funded")),
+             ("Source of the allocation", e(source) + (f"<br>{e(override)}" if override else "")),
+             ("Alternatives passing the limit", "<br>".join(e(a) for a in alts) or e("none")),
+             ("Margin to next best", e(margin)),
+             ("What would flip it", e(shift["text"]) if shift else e("n/a")),
+             ("Risks", "<br>".join(e(r) for r in risks[:4]) or e("none recorded")),
+             ("Sources", chips(srcs[:14]) + (e(f" +{len(srcs) - 14} more") if len(srcs) > 14 else ""))]
+    return ('<section class="card" id="card"><h2>Decision card</h2><dl>'
+            + "".join(f"<dt>{e(k)}</dt><dd>{v}</dd>" for k, v in items) + "</dl></section>")
+
+
+def render_index(traces):
+    """index.html: one row per case with CSS-only filters (no script; the page CSP allows none)."""
+    rows = []
+    for t in traces:
+        row = t.get("final_row") or {}
+        allocs = row.get("allocations_json", [])
+        sug = {(s["ad_variant_id"], s["scope_id"]) for s in t.get("suggested_allocations", [])}
+        fin = {(a["ad_variant_id"], a["scope"]["scope_id"]) for a in allocs}
+        tags = [t.get("path", "")]
+        if not allocs:
+            tags.append("held")
+        if sug != fin:
+            tags.append("override")
+        if any(c.get("status") == "proposed" for c in row.get("comparisons_json", [])):
+            tags.append("test")
+        if any((m.get("primary") or {}).get("status") == "projected" for m in row.get("decision_metrics_json", [])):
+            tags.append("projected")
+        if t.get("repair_used"):
+            tags.append("repair")
+        rows.append((t["case_id"], " ".join(tags), sum(a["allocation_usd"] for a in allocs), row.get("unallocated_budget_usd"),
+                     len(allocs), ", ".join(x for x in tags if x)))
+    filt = [("all", "all"), ("lite", "lite path"), ("full", "full path"), ("held", "nothing funded"),
+            ("override", "override"), ("test", "proposed test"), ("projected", "projected"), ("repair", "repair turn")]
+    radios = "".join(f'<input type="radio" name="f" id="f-{k}"{" checked" if k == "all" else ""}>'
+                     f'<label for="f-{k}">{e(v)}</label>' for k, v in filt)
+    body = "".join(f'<tr class="{e(cls)}"><td><a href="{e(cid)}.html">{e(cid)}</a></td><td>{e(f"{spent:g}")}</td>'
+                   f"<td>{e(un)}</td><td>{e(n)}</td><td>{e(tags)}</td></tr>" for cid, cls, spent, un, n, tags in rows)
+    return ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'">'
+            f'<title>Trace index</title><style>{CSS}</style></head><body><main><h1>Trace index</h1>'
+            f'<p class="mut">{len(rows)} cases. Filters use CSS only (no script).</p>'
+            f'<section class="filters">{radios}<table><thead><tr><th>case</th><th>allocated</th><th>unallocated</th>'
+            f'<th>rows funded</th><th>tags</th></tr></thead><tbody>{body}</tbody></table></section></main></body></html>')
+
+
 def render(trace, row=None):
     """Return the page HTML for one trace (row defaults to the trace's final_row)."""
     row = row or trace.get("final_row") or {}
@@ -84,7 +177,8 @@ def render(trace, row=None):
            f'<title>Trace {e(cid)}</title><style>{CSS}</style></head><body><main>',
            f'<h1>{e(cid)} <span class="mut">trace viewer</span></h1>',
            f'<p class="mut">run {e(trace.get("run_id", "?"))}, path {e(trace.get("path", "?"))}, '
-           f'{e(trace.get("seconds", "?"))} s, tokens {e(trace.get("tokens", {}))}</p>', graph(trace, row, req),
+           f'{e(trace.get("seconds", "?"))} s, tokens {e(trace.get("tokens", {}))}</p>', decision_card(trace, row, req),
+           graph(trace, row, req),
            '<nav><a href="#s1">Request</a><a href="#s2">Parsed</a><a href="#s3">Evidence</a><a href="#s4">Metrics</a>'
            '<a href="#s5">Verifier</a><a href="#s6">Plan</a></nav>']
     out.append('<section id="s1"><h2>1. Request</h2>' + table(["field", "value"], [
@@ -144,13 +238,16 @@ def render(trace, row=None):
 def render_all(traces_dir, out_dir, only=None):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    n = 0
+    n, shown = 0, []
     for p in sorted(Path(traces_dir).glob("case_*.json")):
         trace = json.loads(p.read_text(encoding="utf-8"))
         if only and trace["case_id"] not in only or not trace.get("final_row"):
             continue
         (out_dir / f"{trace['case_id']}.html").write_text(render(trace), encoding="utf-8", newline=chr(10))
+        shown.append(trace)
         n += 1
+    if not only:
+        (out_dir / "index.html").write_text(render_index(shown), encoding="utf-8", newline=chr(10))
     return n
 
 
