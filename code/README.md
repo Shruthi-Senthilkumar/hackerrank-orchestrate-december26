@@ -87,8 +87,10 @@ after the manifest is written.
 OFFLINE=1 python -m pytest code/tests -q        # PowerShell: $env:OFFLINE="1"; python -m pytest code/tests -q
 ```
 
-177 tests, offline (no model calls; the response cache and mocks stand in). A few tests exercise repository tooling in
+179 tests, offline (no model calls; the response cache and mocks stand in). A few tests exercise repository tooling in
 `scripts/` (devlog, packaging); they are skipped when the solution is run from `code.zip` alone.
+
+Static check (dev only, not in `requirements.txt`): `python -m pip install pyflakes && python -m pyflakes code scripts`. It is clean.
 
 ## Architecture
 
@@ -169,8 +171,43 @@ Six synthetic attacks (instruction injection in the question and in ad copy, a p
 a request to reveal prompts or keys) are in `evaluation/evaluation.md` under "Red-team". The offline run uses models that obey every
 attack to show the guardrails hold on their own (6 of 6 held); `--live` repeats it with the real chain.
 
+## Module map
+
+| File | Role | Main entry points |
+| --- | --- | --- |
+| `main.py` | CLI: run, resume, finalize, dry run; parallel workers; degraded rows | `main`, `run`, `finalize` |
+| `agent/config.py` | paths, model chains, prices, spend caps, named decision thresholds | `chain`, `available_chain`, `run_id` |
+| `agent/db.py` | read-only SQLite (`mode=ro`, parameterised), one connection per thread | `query`, `marks` |
+| `agent/tools.py` | as_of-bounded lookups: requests, briefs, scopes, deliveries, reports, limits, A/B tests, creatives, signed terms | `get_outcomes`, `get_secondary`, `get_ad_limits`, `get_creative`, `get_contribution_terms` |
+| `agent/metrics.py` | pure arithmetic: cost per outcome, rates, net value, projections, intervals, caps | `pool`, `fundable_cap`, `projected_net_value` |
+| `agent/evidence.py` | per-row metrics with status and sources; compact evidence pack for the model | `compute_metrics`, `build_evidence_pack` |
+| `agent/parser.py` | one model call: what is asked, unit values, test terms; a code guard drops values not in the text | `parse_question`, `guard` |
+| `agent/planner.py` | code suggestion (best-first fill), lite or full planner call, repair, safe fallback, assembly | `plan_case`, `suggest_allocation`, `finalize_plan` |
+| `agent/verifier.py` | rule checks on the assembled row (allocations, metrics, citations, creative, comparisons, required content, safety) | `verify` |
+| `agent/feasibility.py` | test cost and budget fit, result date, test power | `fields`, `result_date`, `power` |
+| `agent/writer.py` | exact header, compact single-line JSON, null ids as in the worked plans, formula-cell guard | `write_csv`, `format_row` |
+| `agent/llm.py` | model router: chains, throttle, retries, spend caps, response cache, usage ledger | `complete_json` |
+| `evaluation/main.py` | one verdict per case (evidence, reasoning, decision; optional judge) | `evaluate_case`, `write_report` |
+| `evaluation/independent_audit.py`, `sensitivity.py` | checks with no agent imports: limits and citations; ±10% robustness | `audit`, `run` |
+| `evaluation/usage_report.py`, `compose_manifest.py` | tokens and cost per run id and judge run; the submission record | `build`, `main` |
+| `evaluation/redteam.py`, `viewer.py`, `check_output.py` | attack suite, static trace pages, output format check | `run_all`, `render`, `check` |
+
+### Data flow and who decides
+
+```
+CSV row ─▶ parser (model + guard) ─▶ evidence (code, as_of cut) ─▶ suggestion (code) ─┬─▶ lite: model writes the rationale only
+                                                                                     └─▶ full: model may override with cited ids
+        ─▶ verifier (code) ─▶ one repair turn (model) ─▶ safe fallback (code) ─▶ writer (code) ─▶ output.csv + traces/case_*.json
+```
+
+| Decided by code | Decided or written by the model |
+| --- | --- |
+| every metric, interval, status, cap, allocation amount, unallocated amount, test cost, result date, projection, citation check | what the request asks for (parser), accepting or overriding the code allocation (with cited reasons), creative edits and briefs, comparison findings and test designs, rationale |
+
+Thresholds the code uses (money tolerance, minimum allocation, lite near-tie, timestamp tolerance, how many signed notes
+reach the parser) are named in `agent/config.py`.
+
 ## Layout
 
-`main.py` CLI; `agent/` (config, db, tools, metrics, evidence, media, llm, parser, planner, verifier, feasibility, writer, manifest);
-`evaluation/` (evaluator, output check, usage report, red team, viewer, reports); `traces/` (one JSON per scored case);
-`creative_cache/`; `tests/` (all mocked, no model calls).
+`main.py` CLI; `agent/` (above); `evaluation/` (evaluator, audits, reports, red team, viewer); `traces/` (one JSON per
+scored case); `creative_cache/`; `tests/` (all offline, no model calls).
