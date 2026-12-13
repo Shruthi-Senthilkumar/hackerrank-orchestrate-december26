@@ -254,6 +254,6 @@ def test_run_log_is_never_zipped_or_committed_and_redacts_keys(env, monkeypatch)
     text = (env / "run.log").read_text(encoding="utf-8")
     assert "sk-proj-" not in text and "[redacted]" in text
     sys.path.insert(0, str(CODE.parent / "scripts"))
-    import package_submission as pkg
+    pkg = pytest.importorskip("package_submission")
     assert pkg.is_excluded(Path("run.log"), set())
     assert "code/run.log" in (CODE.parent / ".gitignore").read_text(encoding="utf-8")

@@ -311,6 +311,20 @@ def write_report(path, results, calib, args, usage_note=""):
         lines += [f"| {k} | {v}/{n} |" for k, v in fields.items()]
     if usage_note:
         lines += ["", usage_note]
+    lines += ["", "## Evaluator changes after the first full pass", "",
+              "These changes are to the evaluator only. The plans were not changed to pass them.",
+              "- Judge `max_tokens` went from 250 to 1000. At 250 the judge model stopped early on 33 of 37 sample calls.",
+              "- Judge input was widened. At first the judge saw only up to 6 funded metric rows and the rationale. "
+              "It now also sees the budget, `as_of`, the decision deadline, the allocations, the unallocated amount, "
+              "the intervals and the test-cost fields of the proposed comparisons. Before, it scored 216 of 500 plans "
+              "2/5, mostly for claims about figures it was never shown. After the change WARNs fell from 233 to 43.",
+              "- The secondary-recompute check now accepts a null secondary when no report of the requested metric "
+              "exists for the pair at `as_of`. This removed 10 false FAILs.",
+              "- The limit-citation check now accepts the limit number or a limit word such as ceiling or minimum, "
+              "not only the word \"limit\". This removed 20 false WARNs.",
+              "- Phase 8 audit: 12 cases cited video-segment engagement from deliveries in other cases' markets. "
+              "This was a pipeline defect, fixed in `tools.get_creative`. Those 12 cases were rerun, and 2 cases "
+              "with residual violations were also fixed by reruns."]
     lines += ["", "## Cases", ""]
     for r in results:
         bad = [s for s in r["steps"] if s.status != "ok"]

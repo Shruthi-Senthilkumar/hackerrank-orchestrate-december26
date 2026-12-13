@@ -83,6 +83,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--skip-chat", action="store_true")
+    ap.add_argument("--transcript-only", action="store_true",
+                    help="rebuild only agent-trace.zip and chat_transcript.zip (after the last session ends); "
+                         "code.zip is left as it is")
     a = ap.parse_args(argv)
     problems = []
     scored = scored_ids()
@@ -120,6 +123,9 @@ def main(argv=None):
         print(f"== output.csv: {n} rows, {'passes check_output' if not bad else str(len(bad)) + ' problem(s)'}")
         problems += [f"output.csv: {b}" for b in bad[:5]]
 
+    if a.transcript_only:
+        a.skip_chat = False
+        problems = []                     # code.zip is not rebuilt, so only transcript problems count
     trace_files, trace_dir = [], project_trace_dir()
     if not a.skip_chat:
         log = ROOT / "log.txt"
@@ -147,18 +153,21 @@ def main(argv=None):
         print("aborting: fix the problems above first")
         return 1
     stage = ROOT / "submission-stage"
-    if stage.exists():
+    if a.transcript_only:
+        pass
+    elif stage.exists():
         shutil.rmtree(stage)
-    for p in files:
+    for p in ([] if a.transcript_only else files):
         dest = stage / p.relative_to(code_dir)
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(p, dest)
-    for src, rel in extras:
-        if src.is_file():
-            shutil.copy2(src, stage / rel)
-    staged = sorted(p for p in stage.rglob("*") if p.is_file())
-    build_zip(ROOT / "code.zip", staged, stage)
-    print(f"wrote code.zip ({len(staged)} files)")
+    if not a.transcript_only:
+        for src, rel in extras:
+            if src.is_file():
+                shutil.copy2(src, stage / rel)
+        staged = sorted(p for p in stage.rglob("*") if p.is_file())
+        build_zip(ROOT / "code.zip", staged, stage)
+        print(f"wrote code.zip ({len(staged)} files)")
     if not a.skip_chat:
         tdir = ROOT / "agent-trace-stage" / "agent-trace" / "claude-code"
         if tdir.parent.parent.exists():

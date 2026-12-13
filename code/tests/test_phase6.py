@@ -306,6 +306,7 @@ def test_viewer_pages_exist_for_the_sample_cases():
 
 # ------------------------------------------------------------------ nothing regressed
 
+@pytest.mark.skipif(not SCRIPTS.is_dir(), reason="repo scripts/ are not shipped in code.zip")
 def test_samples_and_suggestion_still_match_exactly(capsys):
     sys.path.insert(0, str(SCRIPTS))
     import check_samples

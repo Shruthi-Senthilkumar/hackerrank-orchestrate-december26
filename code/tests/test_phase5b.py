@@ -30,3 +30,28 @@ def test_limit_citation_accepts_number_or_limit_word():
     assert evaluator._cites_limit("its share is above the 88% minimum", {**req, "secondary_limit_pct": "88"})
     assert evaluator._cites_limit("paid pickup cancellation rate is fine", req)
     assert not evaluator._cites_limit("the plan looks good and cheap", req)
+
+
+def test_video_segments_come_only_from_the_case_scopes():
+    # ad_201 also ran in case_71's scope_1094; case_192 must not see that market's segment engagement
+    from agent import evidence, tools
+    req = tools.get_request("case_192")
+    scopes = {s["scope_id"] for s in tools.get_case_scopes("case_192")}
+    dels = {d["delivery_id"]: d["scope_id"] for d in tools.get_deliveries(sorted(scopes), req["as_of"])}
+    c = tools.get_creative("ad_201", req["as_of"], sorted(scopes))
+    assert all(s["delivery_id"] in dels for s in c["segments"])
+    assert "delivery_1979" not in {s["delivery_id"] for s in c["segments"]}
+    pack = evidence.build_evidence_pack("case_192")
+    assert "video-segment_558" not in str(pack)
+
+
+def test_safe_fallback_never_leaves_an_empty_rationale():
+    # case_627 (live): the repair turn returned rationale "" and the fallback kept it
+    from agent import evidence, planner, tools
+    from tests.test_phase4 import ALLOC_ONLY, _good_plan
+    req = tools.get_request("case_01")
+    pack = evidence.build_evidence_pack("case_01", sections=())
+    ctx = planner.build_ctx(req, ALLOC_ONLY, pack, planner.suggest_allocation(req, pack))
+    plan = _good_plan()[0].model_copy(update={"rationale": "  "})
+    out = planner.safe_fallback(ctx, plan, [], [])
+    assert out.rationale.strip() and "budget" in out.rationale.lower()

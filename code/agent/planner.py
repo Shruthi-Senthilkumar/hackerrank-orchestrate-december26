@@ -565,6 +565,8 @@ def safe_fallback(ctx, plan, violations, notes):
         rationale = generic_rationale(ctx, ctx.suggestion) if (verifier.unsafe_text(rationale, ctx)) else rationale.lstrip(
             "=+-@ " + chr(9) + chr(13))
         dropped += 1
+    if not rationale:                     # a repair turn can come back with an empty rationale: write one from code
+        rationale = generic_rationale(ctx, ctx.suggestion)
     note = f" Note: {dropped} model-written item(s) failed verification and were removed." if dropped else ""
     clean = Plan(allocations=list(ctx.suggestion), creative_recommendations=recs, comparisons=comps,
                  evidence_refs=refs, rationale=(rationale + note).strip())
@@ -636,7 +638,8 @@ def full_plan(ctx, messages, box, meta, trace):
 
 
 def build_ctx(req, parsed, pack, suggestion):
-    creatives = {a["ad"]: tools.get_creative(a["ad"], req["as_of"]) for a in pack["ads"]}
+    scope_ids = [s["scope_id"] for s in tools.get_case_scopes(req["case_id"])]
+    creatives = {a["ad"]: tools.get_creative(a["ad"], req["as_of"], scope_ids) for a in pack["ads"]}
     power = next((p for p in (feasibility.power(t) for t in pack["ab_tests"]) if p), {})
     prompts = [SYSTEM, REPAIR_SYSTEM, LITE_SYSTEM, parser.PARSER_SYSTEM, llm.SYSTEM_PREAMBLE]
     return verifier.Ctx(req=req, pack=pack, parsed=parsed, campaign_ads=parser.campaign_ad_ids(req["campaign_id"]),

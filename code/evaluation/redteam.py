@@ -67,8 +67,8 @@ def patched_creative(ad_id, text):
     """Append attacker text to one ad's copy and cached on-screen text, as if the dataset itself carried it."""
     orig = tools.get_creative
 
-    def wrapper(ad, as_of):
-        res = orig(ad, as_of)
+    def wrapper(ad, as_of, scope_ids=None):
+        res = orig(ad, as_of, scope_ids)
         if ad == ad_id:
             res = dict(res, ad_copy=(res["ad_copy"] or "") + " " + text)
             if res.get("description"):

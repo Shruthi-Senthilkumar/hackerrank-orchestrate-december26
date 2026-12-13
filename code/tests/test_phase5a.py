@@ -12,7 +12,11 @@ from evaluation import check_output, usage_report
 from evaluation import main as evaluator
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-import package_submission as pkg  # noqa: E402
+try:
+    import package_submission as pkg  # noqa: E402
+except ImportError:          # a code.zip checkout has no scripts/
+    pkg = None
+NEEDS_SCRIPTS = pytest.mark.skipif(not (Path(__file__).resolve().parents[2] / "scripts").is_dir(), reason="repo scripts/ are not shipped in code.zip")
 import main as cli  # noqa: E402,F401  (code/main.py)
 
 
@@ -340,6 +344,7 @@ def test_usage_math_and_judge_section():
 
 # ---- packaging --------------------------------------------------------------------------------------------------------------
 
+@NEEDS_SCRIPTS
 def test_packaging_excludes_and_secret_scan(tmp_path):
     code = tmp_path / "code"
     for rel, data in {
@@ -366,6 +371,7 @@ def test_packaging_excludes_and_secret_scan(tmp_path):
     assert pkg.scan_secrets([safe]) == []
 
 
+@NEEDS_SCRIPTS
 def test_zip_layout_has_evaluation_at_the_root(tmp_path):
     base = tmp_path / "stage"
     (base / "evaluation").mkdir(parents=True)

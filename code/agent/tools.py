@@ -274,8 +274,9 @@ def _mmss_ms(text):
         return None
 
 
-def get_creative(ad_id, as_of):
-    """Ad copy, CTA, cached creative description and (videos) what is on screen per engagement segment."""
+def get_creative(ad_id, as_of, scope_ids=None):
+    """Ad copy, CTA, cached creative description and (videos) what is on screen per engagement segment.
+    scope_ids: when given, segments come only from deliveries in those scopes (the case's own markets)."""
     ad = get_ad(ad_id)
     cache = media.load_cache()
     descs = [media.cached_description(p, cache) for p in ad["media_paths"]]
@@ -283,11 +284,14 @@ def get_creative(ad_id, as_of):
     is_video = bool(ad["media_paths"] and ad["media_paths"][0].lower().endswith(".mp4"))
     segments = []
     if is_video:
-        dels = db.query("delivery_report", "select delivery_id from delivery_report where ad_id=? "
+        dels = db.query("delivery_report", "select delivery_id, scope_id from delivery_report where ad_id=? "
                         "and delivery_date<=? order by delivery_date", (ad_id, as_of))
         timeline = []
         for t in (desc or {}).get("timeline", []):
             timeline.append((_mmss_ms(t.get("start")), _mmss_ms(t.get("end")), t))
+        if scope_ids is not None:
+            allowed = set(scope_ids)
+            dels = [d for d in dels if d["scope_id"] in allowed]
         for d in dels:
             for s in get_video_segments(d["delivery_id"], as_of):
                 on = [t for a, b, t in timeline if a is not None and b is not None

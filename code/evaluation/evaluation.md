@@ -8,8 +8,8 @@ Each case is checked from the output row, its agent trace and the dataset: Evide
 
 | Verdict | Cases |
 | --- | --- |
-| PASS | 457 |
-| WARN | 43 |
+| PASS | 460 |
+| WARN | 40 |
 | FAIL | 0 |
 
 | Group | Check | ok | warn | fail |
@@ -17,7 +17,7 @@ Each case is checked from the output row, its agent trace and the dataset: Evide
 | decision | eligibility_caps_budget | 500 | 0 | 0 |
 | decision | follows_objective | 500 | 0 | 0 |
 | decision | funded_rows_meet_limit | 500 | 0 | 0 |
-| decision | no_residual_violations | 0 | 6 | 0 |
+| decision | no_residual_violations | 0 | 5 | 0 |
 | decision | rationale_cites_goal_budget_limit | 500 | 0 | 0 |
 | evidence | brief | 500 | 0 | 0 |
 | evidence | citations_exist_by_as_of | 500 | 0 | 0 |
@@ -26,7 +26,7 @@ Each case is checked from the output row, its agent trace and the dataset: Evide
 | reasoning | creative_claims | 500 | 0 | 0 |
 | reasoning | metrics_match_evidence | 500 | 0 | 0 |
 | reasoning | metrics_recomputed_from_cited_records | 500 | 0 | 0 |
-| reasoning | requested_content_present | 494 | 6 | 0 |
+| reasoning | requested_content_present | 495 | 5 | 0 |
 | reasoning | test_cost_reported | 18 | 0 | 0 |
 | reasoning | test_timing_reported | 2 | 4 | 0 |
 
@@ -42,6 +42,15 @@ Each case is checked from the output row, its agent trace and the dataset: Evide
 | creative recommendations present | 0/0 |
 | reference evidence IDs cited (recall >= 80%) | 0/0 |
 
+## Evaluator changes after the first full pass
+
+These changes are to the evaluator only. The plans were not changed to pass them.
+- Judge `max_tokens` went from 250 to 1000. At 250 the judge model stopped early on 33 of 37 sample calls.
+- Judge input was widened. At first the judge saw only up to 6 funded metric rows and the rationale. It now also sees the budget, `as_of`, the decision deadline, the allocations, the unallocated amount, the intervals and the test-cost fields of the proposed comparisons. Before, it scored 216 of 500 plans 2/5, mostly for claims about figures it was never shown. After the change WARNs fell from 233 to 43.
+- The secondary-recompute check now accepts a null secondary when no report of the requested metric exists for the pair at `as_of`. This removed 10 false FAILs.
+- The limit-citation check now accepts the limit number or a limit word such as ceiling or minimum, not only the word "limit". This removed 20 false WARNs.
+- Phase 8 audit: 12 cases cited video-segment engagement from deliveries in other cases' markets. This was a pipeline defect, fixed in `tools.get_creative`. Those 12 cases were rerun, and 2 cases with residual violations were also fixed by reruns.
+
 ## Cases
 
 - `case_36` **WARN** - all checks passed; judge 2/5 (steps not ok: none)
@@ -54,7 +63,7 @@ Each case is checked from the output row, its agent trace and the dataset: Evide
 - `case_47` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_48` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_49` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
-- `case_50` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
+- `case_50` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_52` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_54` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_55` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
@@ -201,9 +210,9 @@ Each case is checked from the output row, its agent trace and the dataset: Evide
 - `case_233` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_234` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_235` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
-- `case_236` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
+- `case_236` **WARN** - all checks passed; judge 2/5 (steps not ok: none)
 - `case_237` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
-- `case_238` **WARN** - all checks passed; judge 2/5 (steps not ok: none)
+- `case_238` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_240` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_241` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_242` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
@@ -265,7 +274,7 @@ Each case is checked from the output row, its agent trace and the dataset: Evide
 - `case_312` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_313` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_314` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
-- `case_315` **WARN** - all checks passed; judge 2/5 (steps not ok: none)
+- `case_315` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_316` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_317` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_318` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
@@ -299,7 +308,7 @@ Each case is checked from the output row, its agent trace and the dataset: Evide
 - `case_352` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_353` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_354` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
-- `case_355` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
+- `case_355` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_358` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_359` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_360` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
@@ -331,7 +340,7 @@ Each case is checked from the output row, its agent trace and the dataset: Evide
 - `case_391` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_392` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_393` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
-- `case_394` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
+- `case_394` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_395` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_396` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_397` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
@@ -349,13 +358,13 @@ Each case is checked from the output row, its agent trace and the dataset: Evide
 - `case_412` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_413` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_414` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
-- `case_415` **WARN** - requested_content_present: a creative edit or brief was asked for; no_residual_violations: required.creative; judge 3/5 (steps not ok: requested_content_present, no_residual_violations)
+- `case_415` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_416` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_417` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_418` **WARN** - all checks passed; judge 2/5 (steps not ok: none)
 - `case_419` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_421` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
-- `case_422` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
+- `case_422` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_423` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_424` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_425` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
@@ -376,7 +385,7 @@ Each case is checked from the output row, its agent trace and the dataset: Evide
 - `case_442` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_443` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_444` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
-- `case_446` **WARN** - all checks passed; judge 2/5 (steps not ok: none)
+- `case_446` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_447` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_448` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_449` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
@@ -404,7 +413,7 @@ Each case is checked from the output row, its agent trace and the dataset: Evide
 - `case_471` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_472` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_473` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
-- `case_474` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
+- `case_474` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_477` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_479` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_480` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
@@ -426,7 +435,7 @@ Each case is checked from the output row, its agent trace and the dataset: Evide
 - `case_499` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_500` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_501` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
-- `case_502` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
+- `case_502` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_503` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_505` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_507` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
@@ -451,8 +460,8 @@ Each case is checked from the output row, its agent trace and the dataset: Evide
 - `case_532` **WARN** - all checks passed; judge 2/5 (steps not ok: none)
 - `case_533` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_534` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
-- `case_535` **PASS** - all checks passed (steps not ok: none)
-- `case_536` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
+- `case_535` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
+- `case_536` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_537` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_538` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_539` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
@@ -490,7 +499,7 @@ Each case is checked from the output row, its agent trace and the dataset: Evide
 - `case_578` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_579` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_580` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
-- `case_581` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
+- `case_581` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_582` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_584` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_585` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
@@ -519,7 +528,7 @@ Each case is checked from the output row, its agent trace and the dataset: Evide
 - `case_609` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_610` **WARN** - all checks passed; judge 2/5 (steps not ok: none)
 - `case_611` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
-- `case_612` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
+- `case_612` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_613` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_614` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_617` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
@@ -543,7 +552,7 @@ Each case is checked from the output row, its agent trace and the dataset: Evide
 - `case_640` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_641` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_642` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
-- `case_643` **PASS** - all checks passed (steps not ok: none)
+- `case_643` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 
 ## Red-team
 

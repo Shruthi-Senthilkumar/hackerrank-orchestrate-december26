@@ -190,7 +190,8 @@ def build_evidence_pack(case_id, verbose=False, unit_values=None, sections=("vid
     rows = compute_metrics(case_id, unit_values)
     dels = tools.get_deliveries([s["scope_id"] for s in scopes], as_of)
     ad_ids = sorted({d["ad_id"] for d in dels})
-    creatives = {a: tools.get_creative(a, as_of) for a in ad_ids}
+    scope_ids = [s["scope_id"] for s in scopes]
+    creatives = {a: tools.get_creative(a, as_of, scope_ids) for a in ad_ids}
     video = {}
     for a, c in creatives.items():
         if c["segments"]:

@@ -43,6 +43,15 @@ python code/evaluation/redteam.py [--live]                      # 6 attack cases
 python code/evaluation/viewer.py                                # static HTML trace per case -> code/evaluation/viewer/
 ```
 
+## Tests
+
+```
+OFFLINE=1 python -m pytest code/tests -q        # PowerShell: $env:OFFLINE="1"; python -m pytest code/tests -q
+```
+
+160 tests, offline (no model calls; the response cache and mocks stand in). A few tests exercise repository tooling in
+`scripts/` (devlog, packaging); they are skipped when the solution is run from `code.zip` alone.
+
 ## Architecture
 
 ```
@@ -93,6 +102,12 @@ Prices in `agent/config.py` (USD per 1M tokens, input / cached / output): gpt-6.
 free-tier models are $0. `SPEND_CAP_USD` (30) and `CASE_CAP_USD` (0.25) stop paid calls. The exact models, calls, tokens and cost of
 the submitted run are in `evaluation/usage_report.md`. The creative descriptions are cached in `creative_cache/creatives.json`, so
 no vision call is needed to reproduce the run.
+
+Submitted run (`--run-id 5b-full`, 500 requests, plus 19 case reruns in the same run id after the phase 8 audit):
+planner `openai:gpt-6.2-sol`, lite `openai:gpt-6-luna`, Groq `gpt-oss-120b` / `gpt-oss-20b` as fallbacks
+(23 fallback calls). The run made 1,015 model calls, with 213 more served from the cache, and used 2.41M tokens
+(about 4,818 per request). It cost about $6.30 (about $0.0126 per request). The evaluator judge (`gpt-6-luna`) adds
+roughly $0.2 for 500 cases. Full figures are in `evaluation/usage_report.md`.
 
 ## Nondeterminism and reproducibility
 

@@ -373,7 +373,7 @@ def test_viewer_redacts_keys_that_reach_a_trace(monkeypatch):
 
 def test_devlog_guard_covers_all_provider_key_shapes():
     sys.path.insert(0, str(CODE.parent / "scripts"))
-    import devlog
+    devlog = pytest.importorskip("devlog")
     for secret in ("csk-" + "a1" * 15, "Bearer " + "x" * 40, "sk-proj-" + "q9" * 15):
         with pytest.raises(ValueError):
             devlog.check("note " + secret)
