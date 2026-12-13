@@ -30,5 +30,26 @@ Reproducibility record: `code/run_manifest.json` (git commit `2cc0852e78`, start
 
 ## Judge usage
 
-No judge calls in this run.
+No judge calls were made under the agent run id(s) above. The evaluator's judge runs have their own run ids, listed in the next section.
 
+## Evaluator judge runs (whole ledger)
+
+The evaluator's judge (`python code/evaluation/main.py --judge`) runs under its own run id. Each run re-scores every case; repeated prompts are served from the response cache at no cost. The last row is the run behind the current `evaluation.md`. Judge cost is not part of the agent totals above.
+
+| Judge run id | Calls | Cache hits | Cost (USD) | Started (UTC) |
+| --- | --- | --- | --- | --- |
+| `20261213-092246` | 58 | 0 | 0.0063 | 2026-12-13T03:52:50Z |
+| `20261213-092556` | 39 | 25 | 0.0055 | 2026-12-13T03:56:00Z |
+| `20261213-092920` | 33 | 5 | 0.0088 | 2026-12-13T03:59:30Z |
+| `20261213-095011` | 501 | 0 | 0.1174 | 2026-12-13T04:20:16Z |
+| `20261213-101924` | 1 | 499 | 0.0004 | 2026-12-13T04:49:25Z |
+| `20261213-102449` | 6 | 0 | 0.0014 | 2026-12-13T04:54:54Z |
+| `20261213-102522` | 6 | 0 | 0.0021 | 2026-12-13T04:55:29Z |
+| `20261213-102624` | 514 | 0 | 0.1659 | 2026-12-13T04:56:29Z |
+| `20261213-111947` | 32 | 473 | 0.0134 | 2026-12-13T05:49:48Z |
+| `20261213-113626` | 11 | 491 | 0.0041 | 2026-12-13T06:06:26Z |
+| `20261213-115007` | 14 | 487 | 0.0060 | 2026-12-13T06:20:07Z |
+| `20261213-121633` | 196 | 311 | 0.0656 | 2026-12-13T06:46:34Z |
+| `20261213-123342` | 9 | 493 | 0.0035 | 2026-12-13T07:03:42Z |
+| `20261213-125030` | 2 | 498 | 0.0010 | 2026-12-13T07:20:30Z |
+| **all** | 1422 | 3282 | 0.4013 | |

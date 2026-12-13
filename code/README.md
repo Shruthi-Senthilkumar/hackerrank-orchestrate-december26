@@ -33,6 +33,29 @@ verifies, with decision metrics from the evidence and a rationale that says the 
 cap or `OFFLINE=1` stop the run instead. `--finalize` writes the output from finished traces plus degraded rows for the rest, with no model calls.
 Every run writes `code/run_manifest.json` (code version, prompt and dataset hashes, model chains, flags, timing).
 
+### How the submitted `output.csv` was produced
+
+The submitted file combines one full run with targeted reruns. Each case's row comes from its latest trace in
+`code/traces/`:
+
+| Run id | Cases | Why |
+| --- | --- | --- |
+| `5b-full` | all 500, then 19 reruns | The full run. After the phase 8 audit, 12 cases were rerun because their video-segment evidence came from other cases' markets (`tools.get_creative` fix). 7 more were rerun for residual verifier violations, including case_627's empty rationale (fallback fix). |
+| `5b-full-8b` | 5 | Verifier fixes for briefs split into Scene / Copy / CTA items and for quotes from the cited source ad, rerun with `--fresh` |
+| `5b-full-9b` | 11 | Verifier fix: full-ad comparisons no longer rejected, which had dropped the analyzed test, rerun with `--fresh` |
+| `tune-500` | 188 | Planner prompt change: propose a test only when the request asks for one. Rows that carried an unrequested test were rerun with `--fresh` |
+
+`code/run_manifest.json` lists every rerun case id with its reason, built by `code/evaluation/compose_manifest.py`.
+`evaluation/usage_report.md` counts every model call of all four run ids. The CSV can be rebuilt from the shipped
+traces with no model calls:
+
+```
+python code/main.py --finalize
+```
+
+This writes the same 500 rows. `scripts/verify_integrity.py` checks the result against the SHA-256 in
+`evaluation/integrity.json`.
+
 ## Run the evaluator
 
 ```

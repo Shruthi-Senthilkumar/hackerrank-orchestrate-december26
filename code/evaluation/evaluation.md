@@ -1,6 +1,6 @@
 # Evaluation
 
-Output: `output.csv`; requests: `marketing_requests.csv`; cases evaluated: 500; judge: on.
+Output: `output.csv`; requests: `marketing_requests.csv`; cases evaluated: 500; judge: on, run id `20261213-125030` (calls and cost per judge run: `usage_report.md`).
 
 Each case is checked from the output row, its agent trace and the dataset: Evidence (brief and scopes retrieved, every cited ID exists and was reported by `as_of`), Reasoning (metrics recomputed from the cited reports, creative timestamp and quote checks, completeness of proposed tests with cost and timing) and Decision (campaign ads and eligible scopes only, caps, budget arithmetic, secondary limit).
 
@@ -30,17 +30,7 @@ Each case is checked from the output row, its agent trace and the dataset: Evide
 | reasoning | test_cost_reported | 18 | 0 | 0 |
 | reasoning | test_timing_reported | 2 | 4 | 0 |
 
-## Sample calibration (agreement with the worked plans, 0 sample case(s) in this output)
-
-| Field | Agree |
-| --- | --- |
-| allocations (ad, scope, amount) | 0/0 |
-| allocations (ad, scope) | 0/0 |
-| unallocated | 0/0 |
-| decision metrics values | 0/0 |
-| comparison statuses | 0/0 |
-| creative recommendations present | 0/0 |
-| reference evidence IDs cited (recall >= 80%) | 0/0 |
+Sample accuracy against the 37 worked plans is in `accuracy.md` (this output has no sample cases).
 
 ## Evaluator changes after the first full pass
 

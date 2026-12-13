@@ -99,8 +99,45 @@ def build(rows, run_id, requests=None, manifest=None, degraded=None):
         lines += ["## Judge usage (evaluator, reported separately)", ""] + table(jper, jtot)
         lines += ["", f"Judge cost: ${jtot['cost']:.4f}. Not included in the totals above.", ""]
     else:
-        lines += ["## Judge usage", "", "No judge calls in this run.", ""]
+        lines += ["## Judge usage", "", "No judge calls were made under the agent run id(s) above. The evaluator's "
+                  "judge runs have their own run ids, listed in the next section.", ""]
     return "\n".join(lines)
+
+
+def judge_runs(ledger):
+    """Every evaluator judge run in the ledger: {run_id: [calls, cache_hits, cost, first_ts, last_ts]}."""
+    runs = {}
+    with open(ledger, encoding="utf-8") as f:
+        for line in f:
+            r = json.loads(line)
+            if not str(r.get("purpose", "")).startswith("judge"):
+                continue
+            s = runs.setdefault(r.get("run_id") or "unknown", [0, 0, 0.0, None, None])
+            if r.get("cache_hit"):
+                s[1] += 1
+            else:
+                s[0] += 1
+                s[2] += r.get("cost_usd", 0.0)
+            ts = r.get("ts")
+            s[3] = min(filter(None, [s[3], ts]))
+            s[4] = max(filter(None, [s[4], ts]))
+    return runs
+
+
+def judge_section(runs):
+    if not runs:
+        return "## Evaluator judge runs\n\nNo judge calls in the ledger.\n"
+    order = sorted(runs.items(), key=lambda kv: kv[1][3] or "")
+    lines = ["## Evaluator judge runs (whole ledger)", "",
+             "The evaluator's judge (`python code/evaluation/main.py --judge`) runs under its own run id. Each run "
+             "re-scores every case; repeated prompts are served from the response cache at no cost. The last row is "
+             "the run behind the current `evaluation.md`. Judge cost is not part of the agent totals above.", "",
+             "| Judge run id | Calls | Cache hits | Cost (USD) | Started (UTC) |", "| --- | --- | --- | --- | --- |"]
+    for rid, (calls, hits, cost, first, _) in order:
+        lines.append(f"| `{rid}` | {calls} | {hits} | {cost:.4f} | {first} |")
+    lines.append(f"| **all** | {sum(v[0] for v in runs.values())} | {sum(v[1] for v in runs.values())} | "
+                 f"{sum(v[2] for v in runs.values()):.4f} | |")
+    return "\n".join(lines) + "\n"
 
 
 def count_degraded(traces_dir, run_id):
@@ -131,7 +168,8 @@ def main(argv=None):
     mpath = config.CODE_DIR / "run_manifest.json"
     manifest = json.loads(mpath.read_text(encoding="utf-8")) if mpath.is_file() else None
     degraded = count_degraded(a.traces, a.run_id)
-    Path(a.out).write_text(build(rows, a.run_id, a.requests, manifest, degraded) + chr(10), encoding="utf-8", newline=chr(10))
+    text = build(rows, a.run_id, a.requests, manifest, degraded) + chr(10) + judge_section(judge_runs(a.ledger))
+    Path(a.out).write_text(text, encoding="utf-8", newline=chr(10))
     print(f"{len(rows)} ledger lines, {degraded} degraded row(s) -> {a.out}")
     return 0
 

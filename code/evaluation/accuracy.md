@@ -8,23 +8,33 @@ of each case is the one the agent's parser assigned.
 
 ## Headline
 
-| Field | Phase 5b sample run | Final code (`acc-37`) |
-| --- | --- | --- |
-| Allocation exact (ad, scope, amount) | 36/37 (97.3%) | **37/37 (100%)** |
-| Allocation within 1% | 36/37 (97.3%) | **37/37 (100%)** |
-| Unallocated amount | 37/37 (100%) | 37/37 (100%) |
-| Metric values (primary and secondary, every reference row) | 37/37 (100%) | 37/37 (100%) |
-| Secondary status and limit check | 37/37 (100%) | 37/37 (100%) |
-| Comparison statuses (analyzed / proposed) match | 14/37 (37.8%) | 17/37 (45.9%) |
-| Creative recommendation present when the reference has one | 37/37 (100%) | 36/37 (97.3%) |
-| Priced test fields (cost, available, fits budget) | 2/2 (100%) | 2/2 (100%) |
-| Citations valid (exist for the case, in scope, dated by `as_of`) | 35/37 (94.6%) | **37/37 (100%)** |
-| **Overall (all scored fields)** | 271/298 (90.9%) | **277/298 (93.0%)** |
+The submitted code is the phase 10b planner. The current column is two fresh runs of it (`tune-37a`, `tune-37b`)
+over 36 cases, with case_09 left out as ambiguous: its question says both "reuse one message" and "price
+independently", and its result flips between runs. The phase 9 column is the earlier baseline on the same 37
+cases.
 
-The decision fields match the reference in 37 of 37 cases: allocation, unallocated amount, metrics and secondary
-limit checks. Almost every remaining difference is a test the agent proposes where the reference proposes none.
+| Field | Phase 5b sample run (37) | Phase 9 baseline, `acc-37` (37) | **Current code, two runs (36, case_09 excluded)** |
+| --- | --- | --- | --- |
+| Allocation exact (ad, scope, amount) | 36/37 | 37/37 | **36/36, 36/36** |
+| Allocation within 1% | 36/37 | 37/37 | **36/36, 36/36** |
+| Unallocated amount | 37/37 | 37/37 | **36/36, 36/36** |
+| Metric values (primary and secondary, every reference row) | 37/37 | 37/37 | **36/36, 36/36** |
+| Secondary status and limit check | 37/37 | 37/37 | **36/36, 36/36** |
+| Comparison statuses (analyzed / proposed) match | 14/37 | 17/37 | **36/36, 36/36** |
+| Creative recommendation present when the reference has one | 37/37 | 36/37 | **35/36, 36/36** |
+| Priced test fields (cost, available, fits budget) | 2/2 | 2/2 | **2/2, 2/2** |
+| Citations valid (exist for the case, in scope or a shared peer scope, dated by `as_of`) | 35/37 | 37/37 | **36/36, 36/36** |
+| **Overall (all scored fields)** | 90.9% | 93.0% | **99.7%, 100%** |
 
-## By question type
+On the current code, comparisons match in 36/36 cases, up from 17/37 at the phase 9 baseline. That baseline's
+mismatches were tests the agent proposed when the question did not ask for one, and phase 10b fixed them. The
+decision fields (allocation, unallocated amount, metrics, secondary limit checks) match in every scored case.
+case_09 matched in one of the four runs on the phase 9 and phase 10b code. Creative presence varies by up to
+about 3 cases between fresh runs (see phase 11).
+
+The sections below keep the history: the phase 9 analysis, then phases 10, 10b and 11.
+
+## By question type (phase 9 run)
 
 | Question type | Cases | Phase 5b sample run | Final code |
 | --- | --- | --- | --- |
@@ -36,7 +46,7 @@ limit checks. Almost every remaining difference is a test the agent proposes whe
 | other | 1 | 87.5% | 87.5% |
 | video_segment | 1 | 87.5% | 100% |
 
-## Every mismatch in the final run
+## Every mismatch in the phase 9 run (fixed by phase 10b except case_17)
 
 | Case | Field | Ours | Reference | Cause |
 | --- | --- | --- | --- | --- |

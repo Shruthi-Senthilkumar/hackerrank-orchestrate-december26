@@ -310,7 +310,8 @@ def write_report(path, results, calib, args, usage_note=""):
             by_step.setdefault((s.group, s.name), {"ok": 0, "warn": 0, "fail": 0})[s.status] += 1
     lines = ["# Evaluation", "",
              f"Output: `{Path(args.output).name}`; requests: `{Path(args.input).name}`; cases evaluated: {len(results)}; "
-             f"judge: {'on' if args.judge else 'off'}.", "",
+             + (f"judge: on, run id `{config.run_id()}` (calls and cost per judge run: `usage_report.md`)."
+              if args.judge else "judge: off."), "",
              "Each case is checked from the output row, its agent trace and the dataset: Evidence (brief and scopes "
              "retrieved, every cited ID exists and was reported by `as_of`), Reasoning (metrics recomputed from the cited "
              "reports, creative timestamp and quote checks, completeness of proposed tests with cost and timing) and "
@@ -319,11 +320,13 @@ def write_report(path, results, calib, args, usage_note=""):
     lines += [f"| {k} | {v} |" for k, v in counts.items()]
     lines += ["", "| Group | Check | ok | warn | fail |", "| --- | --- | --- | --- | --- |"]
     lines += [f"| {g} | {n} | {c['ok']} | {c['warn']} | {c['fail']} |" for (g, n), c in sorted(by_step.items())]
-    if calib:
+    if calib and calib[0]:
         n, fields = calib
         lines += ["", f"## Sample calibration (agreement with the worked plans, {n} sample case(s) in this output)", "",
                   "| Field | Agree |", "| --- | --- |"]
         lines += [f"| {k} | {v}/{n} |" for k, v in fields.items()]
+    else:
+        lines += ["", "Sample accuracy against the 37 worked plans is in `accuracy.md` (this output has no sample cases)."]
     if usage_note:
         lines += ["", usage_note]
     lines += ["", "## Evaluator changes after the first full pass", "",
