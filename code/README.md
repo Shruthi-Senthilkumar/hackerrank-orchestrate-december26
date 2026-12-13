@@ -43,13 +43,27 @@ python code/evaluation/redteam.py [--live]                      # 6 attack cases
 python code/evaluation/viewer.py                                # static HTML trace per case -> code/evaluation/viewer/
 ```
 
+## Independent audit, sensitivity and integrity (read-only, no model calls)
+
+```
+python code/evaluation/independent_audit.py    # budget, scope eligibility and caps, ad limits, citations -> "Independent audit" in evaluation.md
+python code/evaluation/sensitivity.py          # funded rows that a +/-10% primary-metric move would change -> "Sensitivity"
+python scripts/integrity_manifest.py           # repo only: SHA-256 of output.csv, code.zip members, dataset, traces -> evaluation/integrity.json
+python scripts/verify_integrity.py             # repo only: recompute and list any mismatch
+```
+
+`independent_audit.py` and `sensitivity.py` import no agent code. They read the SQLite files (read-only), the CSVs
+and the traces, so they check the agent's output without depending on its logic. The evaluator keeps their sections
+when it rewrites `evaluation.md`. `integrity.json` leaves out its own `code.zip` member, so the zip can be rebuilt
+after the manifest is written.
+
 ## Tests
 
 ```
 OFFLINE=1 python -m pytest code/tests -q        # PowerShell: $env:OFFLINE="1"; python -m pytest code/tests -q
 ```
 
-165 tests, offline (no model calls; the response cache and mocks stand in). A few tests exercise repository tooling in
+170 tests, offline (no model calls; the response cache and mocks stand in). A few tests exercise repository tooling in
 `scripts/` (devlog, packaging); they are skipped when the solution is run from `code.zip` alone.
 
 ## Architecture
