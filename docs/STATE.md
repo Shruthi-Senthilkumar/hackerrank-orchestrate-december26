@@ -6,7 +6,8 @@
 - Judge fix: gpt-6-luna judge hit length at max_tokens=250 (33/37 calls); now 1000.
 - Evaluator on 500 with --judge: 267 PASS / 233 WARN / 0 FAIL. The 10 FAILs were an evaluator edge case (requested secondary metric has no report, so null/unavailable is correct); fixed in evaluation/main.py with tests (code/tests/test_phase5b.py). 157 tests pass.
 - usage_report.md written for run 5b-full; package_submission --dry-run: 0 problems.
-- Open: redteam --live, viewer for scored cases, final package_submission build, upload. 233 WARNs (mostly judge <=2 and rationale cites) not triaged.
+- Triage: 205/233 WARNs were judge 2/5 from too little judge input (no budget, allocations, intervals); judge payload widened. 20 were a too-strict limit-citation check; now accepts limit number or limit words. Evaluator now 457 PASS / 43 WARN / 0 FAIL (33 judge<=2, 6 requested_content, 6 residual violations, 4 test timing; not fixed). redteam --live 6/6 held. Viewer: 537 pages.
+- Open: upload.
 - Heads-up: `export OFFLINE=1` for offline sessions.
 
-## Next: redteam --live, viewer, package_submission, upload
+## Next: upload

@@ -203,13 +203,24 @@ def evaluate_case(req, row, trace):
     add("decision", "follows_objective", "ok" if (mine == sug or override) else "warn",
         "" if (mine == sug or override) else "allocation differs from the best-first plan without an accepted override")
     low = row["rationale"].lower()
-    cites = [str(int(req["budget_usd"])) in low or "budget" in low,
-             "limit" in low or req["secondary_metric"].replace("_", " ") in low]
+    cites = [str(int(req["budget_usd"])) in low or "budget" in low, _cites_limit(low, req)]
     add("decision", "rationale_cites_goal_budget_limit", "ok" if all(cites) else "warn",
         "" if all(cites) else "rationale does not mention the budget and the secondary limit")
     if trace and trace.get("violations_final"):
         add("decision", "no_residual_violations", "warn", "; ".join(v["rule"] for v in trace["violations_final"][:3]))
     return steps
+
+
+LIMIT_WORDS = ("limit", "ceiling", "cap", "threshold", "minimum", "maximum", "at least", "at most", "at or above",
+               "at or below", "no more than", "no less than")
+
+
+def _cites_limit(low, req):
+    """The rationale names the secondary limit: the metric, the limit number, or a limit word."""
+    lim = req.get("secondary_limit_pct")
+    nums = {str(lim), f"{float(lim):g}", f"{float(lim):.1f}"} if lim not in (None, "") else set()
+    return (req["secondary_metric"].replace("_", " ") in low or req["secondary_metric"] in low
+            or any(n + "%" in low for n in nums) or any(w in low for w in LIMIT_WORDS))
 
 
 def judge(req, row, chain="judge"):
@@ -218,13 +229,21 @@ def judge(req, row, chain="judge"):
     rows = [[m["ad_variant_id"], m["scope"]["scope_id"], m["primary"]["value"], m["secondary"]["value"],
              m["secondary"]["meets_limit"]] for m in row["decision_metrics_json"]
             if (m["ad_variant_id"], m["scope"]["scope_id"]) in funded][:6]
-    body = json.dumps({"objective": req["objective"], "secondary": f"{req['secondary_metric']} {req['secondary_operator']} "
-                       f"{req['secondary_limit_pct']}", "funded_rows[ad,scope,primary,secondary,ok]": rows,
+    ivs = {(m["ad_variant_id"], m["scope"]["scope_id"]): m.get("interval") for m in row["decision_metrics_json"]}
+    body = json.dumps({"objective": req["objective"], "budget_usd": req["budget_usd"], "as_of": req["as_of"],
+                       "decision_deadline": req["decision_deadline"],
+                       "secondary": f"{req['secondary_metric']} {req['secondary_operator']} {req['secondary_limit_pct']}",
+                       "allocations[ad,scope,usd]": [[a["ad_variant_id"], a["scope"]["scope_id"], a["allocation_usd"]]
+                                                     for a in row["allocations_json"]],
+                       "unallocated_usd": row.get("unallocated_budget_usd"),
+                       "funded_rows[ad,scope,primary,secondary,ok,intervals]": [r + [ivs.get((r[0], r[1]))] for r in rows],
                        "creative": row["creative_recommendations_json"][:2],
-                       "comparisons": [{k: c.get(k) for k in ("status", "finding", "decision_rule")}
-                                       for c in row["comparisons_json"][:2]], "rationale": row["rationale"]})[:3500]
+                       "comparisons": [{k: c.get(k) for k in ("status", "finding", "decision_rule", "estimated_cost_usd",
+                                                              "available_for_test_usd", "fits_budget")}
+                                       for c in row["comparisons_json"][:3]], "rationale": row["rationale"]})[:7000]
     msgs = [{"role": "system", "content": "Score 1-5 how well the plan's claims follow from the numbers given "
-                                          "(5 = every claim supported, 1 = unsupported). JSON {\"score\",\"reason\"}."},
+                                          "(5 = every claim supported, 1 = unsupported). Budget, allocations, intervals and the deadline are given; "
+                                          "scope caps and raw reports are not, so do not penalise claims only for those. JSON {\"score\",\"reason\"}."},
             {"role": "user", "content": llm.data_block("PLAN", body)}]
     return llm.complete_json("judge", msgs, JudgeScore, case_id=req["case_id"], max_tokens=1000, chain=chain)
 

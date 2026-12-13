@@ -22,3 +22,11 @@ def test_existing_report_that_is_not_cited_is_flagged():
     assert evaluator._uncited_secondary_problems(req, ("ad", "scope"), _m(None), ["delivery_01"])
     req["as_of"] = "2026-06-02"          # report is not yet published at this cutoff
     assert evaluator._uncited_secondary_problems(req, ("ad", "scope"), _m(None), ["delivery_01"]) == []
+
+
+def test_limit_citation_accepts_number_or_limit_word():
+    req = {"secondary_metric": "paid_pickup_cancellation_rate", "secondary_limit_pct": "8"}
+    assert evaluator._cites_limit("both meet the 8.0% cancellation ceiling", req)
+    assert evaluator._cites_limit("its share is above the 88% minimum", {**req, "secondary_limit_pct": "88"})
+    assert evaluator._cites_limit("paid pickup cancellation rate is fine", req)
+    assert not evaluator._cites_limit("the plan looks good and cheap", req)
