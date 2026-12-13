@@ -1,7 +1,7 @@
 {
  "case_id": "case_28",
  "input": "sample_marketing_requests.csv",
- "run_id": "5b-smoke29",
+ "run_id": "acc-37",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -156,43 +156,45 @@
    {
     "status": "proposed",
     "arms": [
-     "Midwest incumbent: ad_128",
-     "Midwest challenger: ad_130"
+     "ad_127 (Northeast incumbent)",
+     "ad_130 (Northeast challenger)"
     ],
     "varied": [
      "Full ad"
     ],
     "held_fixed": [
-     "Midwest eligible Facebook Feed audience and Android placement",
-     "Retailer availability and reporting window",
-     "Paid-and-fulfilled retained-order definition and substitution review method"
+     "Northeast Facebook Feed on iOS",
+     "Eligible shopper audience",
+     "Retailer availability",
+     "Reporting window",
+     "Order and substitution definitions"
     ],
-    "decision_rule": "Switch the Midwest booking to ad_130 only if its confirmed cost per paid and fulfilled order that retains a featured Creme Bar after returns and substitutions is lower than ad_128's, and its confirmed featured-bar substitution rate is at or below 9.0%."
+    "decision_rule": "Do not fund ad_130 while its substitution report is pending. In a follow-up comparison, switch to ad_130 if its confirmed featured-bar substitution rate is at or below 9.0% and its confirmed cost per retained featured Creme Bar order is lower than ad_127's, or if ad_127 no longer meets the substitution limit and ad_130 is the lowest-cost eligible Northeast placement that does."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ad_127",
-    "detail": "Northeast: $2.70 per confirmed retained order. One substitution in 21 reviewed orders (4.76%) leaves 4.24 percentage points of headroom, but a second substitution in the same sample would breach the 9.0% ceiling."
+    "detail": "Northeast: $2.70 per confirmed retained order; 1 substitution in 21 reviewed orders (4.76%), 4.24 percentage points below the limit. A second substitution in the same sample would breach the limit."
    },
    {
     "source_id": "scope_81",
-    "detail": "Northeast: $76 booked against a $76 placement cap and scope ceiling; no spend headroom."
+    "detail": "The $76 allocation reaches both the row cap and the Northeast scope ceiling, leaving $0 in spend headroom."
    },
    {
     "source_id": "ad_128",
-    "detail": "Midwest: $4.10 per confirmed retained order. One substitution in 21 reviewed orders (4.76%) leaves 4.24 percentage points of headroom, but a second substitution in the same sample would breach the 9.0% ceiling."
+    "detail": "Midwest: $4.10 per confirmed retained order; 1 substitution in 21 reviewed orders (4.76%), 4.24 percentage points below the limit. A second substitution in the same sample would breach the limit."
    },
    {
     "source_id": "scope_22",
-    "detail": "Midwest: $78 booked against a $78 placement cap and scope ceiling; no spend headroom."
+    "detail": "The $78 allocation reaches both the row cap and the Midwest scope ceiling, leaving $0 in spend headroom."
    },
    {
     "source_id": "ad_130",
-    "detail": "The Midwest substitution report is pending, so this placement cannot yet qualify for funding."
+    "detail": "The substitution reports are pending in both eligible markets; the Midwest report is due May 19."
    }
   ],
-  "rationale": "Use the $177 budget to minimize cost per paid and fulfilled order that retains a featured Creme Bar after returns and substitutions, subject to a 9.0% substitution ceiling. Keep the suggested bookings because they are the lowest-cost eligible placements that pass, and both are funded to their spend caps. Both currently report 4.76%, but neither can absorb a second substitution in the same reviewed sample, and both 95% intervals (0.85–22.67%) cross the ceiling. Revisit the plan if either rate exceeds 9.0%, if Northeast's cost rises above Midwest's $4.10 and reverses the ranking, or when ad_130's pending Midwest report posts.",
+  "rationale": "The $177 budget prioritizes the lowest cost per paid, fulfilled order that still contains a featured Creme Bar after returns and substitutions. Keep the suggested $76 Northeast and $78 Midwest buys: both reach their spend ceilings and currently pass the 9.0% substitution limit at 4.76%, but neither can absorb a second substitution in the same sample. Both 95% intervals (0.85%–22.67%, n=21 each) cross the limit. Revisit funding if either cohort exceeds 9.0%, the Northeast cost per retained order rises above $4.10, or the pending Midwest report for ad_130 posts and changes the eligible ranking.",
   "override_evidence": [],
   "asks_for": [
    "allocation"
@@ -222,7 +224,7 @@
   "ads_named": [],
   "constraints": [
    "Commit only to the strongest eligible placements.",
-   "For each booked cohort, check whether a second substitution in the same reviewed sample would still meet the substitution limit.",
+   "For each booked cohort, check whether a second substitution in the same reviewed sample would still meet the limit.",
    "Count only paid and fulfilled orders that retain a featured Creme Bar after returns and substitutions."
   ]
  },
@@ -242,8 +244,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1134,
    "cached_tokens": 0,
-   "output_tokens": 258,
-   "cost_usd": 0.004848,
+   "output_tokens": 300,
+   "cost_usd": 0.005268,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -251,18 +253,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3916,
+   "input_tokens": 3915,
    "cached_tokens": 1709,
-   "output_tokens": 794,
-   "cost_usd": 0.012525,
+   "output_tokens": 888,
+   "cost_usd": 0.013463,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 5050,
-  "output": 1052,
-  "cost_usd": 0.017373
+  "input": 5049,
+  "output": 1188,
+  "cost_usd": 0.018731
  },
  "final_row": {
   "case_id": "case_28",
@@ -874,18 +876,20 @@
    {
     "status": "proposed",
     "arms": [
-     "Midwest incumbent: ad_128",
-     "Midwest challenger: ad_130"
+     "ad_127 (Northeast incumbent)",
+     "ad_130 (Northeast challenger)"
     ],
     "varied": [
      "Full ad"
     ],
     "held_fixed": [
-     "Midwest eligible Facebook Feed audience and Android placement",
-     "Retailer availability and reporting window",
-     "Paid-and-fulfilled retained-order definition and substitution review method"
+     "Northeast Facebook Feed on iOS",
+     "Eligible shopper audience",
+     "Retailer availability",
+     "Reporting window",
+     "Order and substitution definitions"
     ],
-    "decision_rule": "Switch the Midwest booking to ad_130 only if its confirmed cost per paid and fulfilled order that retains a featured Creme Bar after returns and substitutions is lower than ad_128's, and its confirmed featured-bar substitution rate is at or below 9.0%."
+    "decision_rule": "Do not fund ad_130 while its substitution report is pending. In a follow-up comparison, switch to ad_130 if its confirmed featured-bar substitution rate is at or below 9.0% and its confirmed cost per retained featured Creme Bar order is lower than ad_127's, or if ad_127 no longer meets the substitution limit and ad_130 is the lowest-cost eligible Northeast placement that does."
    }
   ],
   "evidence_refs_json": [
@@ -1103,18 +1107,18 @@
    },
    {
     "source_id": "ad_127",
-    "detail": "Northeast: $2.70 per confirmed retained order. One substitution in 21 reviewed orders (4.76%) leaves 4.24 percentage points of headroom, but a second substitution in the same sample would breach the 9.0% ceiling."
+    "detail": "Northeast: $2.70 per confirmed retained order; 1 substitution in 21 reviewed orders (4.76%), 4.24 percentage points below the limit. A second substitution in the same sample would breach the limit."
    },
    {
     "source_id": "ad_128",
-    "detail": "Midwest: $4.10 per confirmed retained order. One substitution in 21 reviewed orders (4.76%) leaves 4.24 percentage points of headroom, but a second substitution in the same sample would breach the 9.0% ceiling."
+    "detail": "Midwest: $4.10 per confirmed retained order; 1 substitution in 21 reviewed orders (4.76%), 4.24 percentage points below the limit. A second substitution in the same sample would breach the limit."
    },
    {
     "source_id": "ad_130",
-    "detail": "The Midwest substitution report is pending, so this placement cannot yet qualify for funding."
+    "detail": "The substitution reports are pending in both eligible markets; the Midwest report is due May 19."
    }
   ],
-  "rationale": "Use the $177 budget to minimize cost per paid and fulfilled order that retains a featured Creme Bar after returns and substitutions, subject to a 9.0% substitution ceiling. Keep the suggested bookings because they are the lowest-cost eligible placements that pass, and both are funded to their spend caps. Both currently report 4.76%, but neither can absorb a second substitution in the same reviewed sample, and both 95% intervals (0.85–22.67%) cross the ceiling. Revisit the plan if either rate exceeds 9.0%, if Northeast's cost rises above Midwest's $4.10 and reverses the ranking, or when ad_130's pending Midwest report posts."
+  "rationale": "The $177 budget prioritizes the lowest cost per paid, fulfilled order that still contains a featured Creme Bar after returns and substitutions. Keep the suggested $76 Northeast and $78 Midwest buys: both reach their spend ceilings and currently pass the 9.0% substitution limit at 4.76%, but neither can absorb a second substitution in the same sample. Both 95% intervals (0.85%–22.67%, n=21 each) cross the limit. Revisit funding if either cohort exceeds 9.0%, the Northeast cost per retained order rises above $4.10, or the pending Midwest report for ad_130 posts and changes the eligible ranking."
  },
- "seconds": 14.6
+ "seconds": 15.9
 }

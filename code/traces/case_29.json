@@ -1,7 +1,7 @@
 {
  "case_id": "case_29",
  "input": "sample_marketing_requests.csv",
- "run_id": "5b-smoke29",
+ "run_id": "acc-37",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -130,40 +130,40 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_132 Texas incumbent",
+     "ad_132 Texas control",
      "ad_133 Texas challenger"
     ],
     "varied": [
-     "Full ad creative, including copy, image, and CTA"
+     "Full ad: image, copy, and CTA"
     ],
     "held_fixed": [
-     "Eligible Texas first-time advertiser organizations",
-     "Facebook Feed on web",
+     "Eligible first-time advertiser organizations in Texas",
+     "Facebook Feed placement",
      "Reporting window",
-     "One verified first sandbox campaign publish per eligible organization"
+     "Count each eligible organization once, when its first sandbox campaign is verified as published"
     ],
-    "decision_rule": "Switch the next eligible Texas reservation to ad_133 if its confirmed cost per verified first sandbox campaign publish is lower than ad_132's and its confirmed sandbox publish verification rate is at least 90.0%, subject to available capacity."
+    "decision_rule": "Switch the Texas reservation to ad_133 if its confirmed cost per verified first sandbox campaign publish is lower than ad_132’s and its sandbox publish verification rate is at least 90.0%, subject to available capacity. Pending results do not qualify."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ad_133",
-    "detail": "The archive high is 27 confirmed verified first sandbox campaign publishes for ad_133 in Mexico City (scope_95); its verification rate was 81.82%, below the 90.0% minimum."
+    "detail": "The archive’s highest confirmed verified-publish count is 27 for ad_133 in Mexico City (scope_95), at $2.04 per outcome; its verification rate was 81.82% (27/33), below 90.0%."
    },
    {
     "source_id": "scope_95",
-    "detail": "Mexico City is ineligible, outside the Texas reservation, and has a $0 row cap. The overseas signup report is not a comparable benchmark: signups are not verified first sandbox campaign publishes, and the audience is not the eligible Texas audience."
+    "detail": "Mexico City is ineligible, outside the Texas-only reservation, and has a $0 row cap. The overseas signup report is not comparable: signups are not verified first sandbox campaign publishes, and comparable audience and reporting windows are not established."
    },
    {
     "source_id": "scope_55",
-    "detail": "Texas is eligible and can take $96. ad_132 is the only Texas row confirmed to meet the limit. ad_133 is cheaper at $3.00 per outcome but verifies at 80.95%; ad_134 verifies at 87.5%; ad_131's verification report is pending and scheduled to settle on 2026-09-09."
+    "detail": "Texas can take up to $96. ad_132 is the only Texas row with a confirmed passing rate: 15 verified first publishes at $4.00 each and 93.75% verification (15/16). ad_133 and ad_134 fail the rate limit, and ad_131’s rate is pending."
    },
    {
-    "source_id": "ad_132",
-    "detail": "In Texas, ad_132 recorded 15 confirmed verified first sandbox campaign publishes at $4.00 each and a 93.75% verification rate (15 of 16)."
+    "source_id": "scope_47",
+    "detail": "New York is outside the Texas-only reservation and has a $0 spend cap."
    }
   ],
-  "rationale": "Minimize cost per verified first sandbox campaign publish on the $145 budget, counting each eligible organization once. Reserve $96 for ad_132 in Texas and leave the rest unallocated: it costs $4.00 per verified publish, clears the 90.0% verification minimum at 93.75%, and fills Texas capacity. Its 95% interval of 71.67–98.89% (n=16) crosses the minimum. Revisit the plan if ad_132 falls below 90.0%, if the cheaper ad_133 reaches 90.0%, or if the pending Texas report changes which delivery qualifies.",
+  "rationale": "To minimize cost per verified first sandbox campaign publish, reserve $96 of the $145 budget for ad_132 in Texas at $4.00 per outcome and leave the rest unallocated. Its 93.75% verification rate clears the 90.0% limit, but the 95% interval (71.67–98.89%, n=16) crosses that limit. Revisit the reservation if ad_132 falls below 90.0%, if ad_133 reaches 90.0% while retaining its lower $3.00 cost per outcome, or if ad_131’s pending Texas report changes which rows qualify.",
   "override_evidence": [],
   "asks_for": [
    "allocation",
@@ -193,7 +193,7 @@
   ],
   "ads_named": [],
   "constraints": [
-   "The next reservation must go to eligible Texas delivery with capacity to take it.",
+   "Reserve funds only for Texas delivery that qualifies and has capacity for the next reservation.",
    "Count each eligible organization once, when its first campaign is verified as published in the sandbox."
   ]
  },
@@ -213,8 +213,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1130,
    "cached_tokens": 0,
-   "output_tokens": 270,
-   "cost_usd": 0.00496,
+   "output_tokens": 254,
+   "cost_usd": 0.0048,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -222,18 +222,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3564,
+   "input_tokens": 3565,
    "cached_tokens": 1709,
-   "output_tokens": 738,
-   "cost_usd": 0.011261,
+   "output_tokens": 713,
+   "cost_usd": 0.011013,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4694,
-  "output": 1008,
-  "cost_usd": 0.016221
+  "input": 4695,
+  "output": 967,
+  "cost_usd": 0.015813
  },
  "final_row": {
   "case_id": "case_29",
@@ -838,19 +838,19 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_132 Texas incumbent",
+     "ad_132 Texas control",
      "ad_133 Texas challenger"
     ],
     "varied": [
-     "Full ad creative, including copy, image, and CTA"
+     "Full ad: image, copy, and CTA"
     ],
     "held_fixed": [
-     "Eligible Texas first-time advertiser organizations",
-     "Facebook Feed on web",
+     "Eligible first-time advertiser organizations in Texas",
+     "Facebook Feed placement",
      "Reporting window",
-     "One verified first sandbox campaign publish per eligible organization"
+     "Count each eligible organization once, when its first sandbox campaign is verified as published"
     ],
-    "decision_rule": "Switch the next eligible Texas reservation to ad_133 if its confirmed cost per verified first sandbox campaign publish is lower than ad_132's and its confirmed sandbox publish verification rate is at least 90.0%, subject to available capacity."
+    "decision_rule": "Switch the Texas reservation to ad_133 if its confirmed cost per verified first sandbox campaign publish is lower than ad_132’s and its sandbox publish verification rate is at least 90.0%, subject to available capacity. Pending results do not qualify."
    }
   ],
   "evidence_refs_json": [
@@ -1068,14 +1068,10 @@
    },
    {
     "source_id": "ad_133",
-    "detail": "The archive high is 27 confirmed verified first sandbox campaign publishes for ad_133 in Mexico City (scope_95); its verification rate was 81.82%, below the 90.0% minimum."
-   },
-   {
-    "source_id": "ad_132",
-    "detail": "In Texas, ad_132 recorded 15 confirmed verified first sandbox campaign publishes at $4.00 each and a 93.75% verification rate (15 of 16)."
+    "detail": "The archive’s highest confirmed verified-publish count is 27 for ad_133 in Mexico City (scope_95), at $2.04 per outcome; its verification rate was 81.82% (27/33), below 90.0%."
    }
   ],
-  "rationale": "Minimize cost per verified first sandbox campaign publish on the $145 budget, counting each eligible organization once. Reserve $96 for ad_132 in Texas and leave the rest unallocated: it costs $4.00 per verified publish, clears the 90.0% verification minimum at 93.75%, and fills Texas capacity. Its 95% interval of 71.67–98.89% (n=16) crosses the minimum. Revisit the plan if ad_132 falls below 90.0%, if the cheaper ad_133 reaches 90.0%, or if the pending Texas report changes which delivery qualifies."
+  "rationale": "To minimize cost per verified first sandbox campaign publish, reserve $96 of the $145 budget for ad_132 in Texas at $4.00 per outcome and leave the rest unallocated. Its 93.75% verification rate clears the 90.0% limit, but the 95% interval (71.67–98.89%, n=16) crosses that limit. Revisit the reservation if ad_132 falls below 90.0%, if ad_133 reaches 90.0% while retaining its lower $3.00 cost per outcome, or if ad_131’s pending Texas report changes which rows qualify."
  },
- "seconds": 13.6
+ "seconds": 13.2
 }

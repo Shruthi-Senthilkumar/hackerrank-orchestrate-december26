@@ -1,7 +1,7 @@
 {
  "case_id": "case_637",
  "input": "sample_marketing_requests.csv",
- "run_id": "5b-smoke29",
+ "run_id": "acc-37",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -68,10 +68,10 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_139",
-    "element": "Verification message in the ad copy",
-    "proposed_change": "Replace “Run the assigned steps and check the result in your practice organization.” with “After installing, run your first assigned workflow in your practice organization and verify its output.” Keep the opening line, video, and Download CTA unchanged.",
+    "element": "Workflow verification copy",
+    "proposed_change": "Replace the second sentence with: “After installing, run your first assigned workflow in your practice organization and verify its output.” Keep the Download CTA.",
     "reference": "Run the assigned steps and check the result in your practice organization.",
-    "reason": "The edit makes it explicit that success is a verified workflow output, not just an installation or a workflow run.",
+    "reason": "The edit makes the post-install verification step explicit. Test it against the current copy before using it in the rollout.",
     "source_id": "ad_139"
    }
   ],
@@ -80,35 +80,37 @@
     "status": "proposed",
     "arms": [
      "Control: ad_139 with its current copy",
-     "Variant: ad_139 with the explicit post-install verification message"
+     "Variant: ad_139 with the explicit post-install verification sentence"
     ],
     "varied": [
-     "Second sentence of the ad copy"
+     "Second sentence of the ad copy only"
     ],
     "held_fixed": [
-     "Opening copy line, video, and Download CTA",
-     "Northeast audience, Facebook Feed placement, iOS, and en-US delivery",
-     "Equal arm budgets, attribution rules, and verification window"
+     "Video and opening copy",
+     "Download CTA",
+     "Northeast Facebook Feed audience on iOS",
+     "Delivery settings and mature measurement window",
+     "Attribution and outcome counting: one first assigned workflow with verified output after an attributed new installation"
     ],
-    "finding": "The mature results favor ad_139 under the verification limit: $4.21 per confirmed outcome with 19 confirmed outcomes and a 5.0% failure rate (1 of 20), which passed. Ad_142 delivered $3.64 per confirmed outcome with 22 confirmed outcomes but an 8.33% failure rate (2 of 24), which failed. No completed A/B test record was supplied, so these results do not isolate the effect of the copy. Do not book the follow-up yet: the minimum is $25 per arm, and the evidence does not supply a computed per-arm amount or shortfall after the rollout booking.",
-    "decision_rule": "Switch to the edited copy only if mature results show a lower cost per confirmed first verified workflow than the control and a confirmed workflow verification failure rate of 6.0% or less. Count one first assigned workflow with verified output after an attributed new installation."
+    "finding": "Book the rollout first; do not commit test spend. The evidence specifies a $25 minimum per arm but provides no computed affordable amount per arm or shortfall.",
+    "decision_rule": "Switch to the edited copy only if mature results show a lower cost per confirmed first verified assigned workflow after install than the control and a workflow verification failure rate of 6.0% or less. Retain the control only while it also meets that limit."
    }
   ],
   "evidence_refs": [
    {
-    "source_id": "scope_328",
-    "detail": "Eligible Northeast rollout scope."
-   },
-   {
     "source_id": "ad_139",
-    "detail": "Meets the verification limit and is booked to its $120 cap; its current copy is the follow-up control."
+    "detail": "Mature Northeast results: 19 confirmed outcomes at $4.21 each; 1 verification failure in 20 (5.0%), which passes the limit. The 95% interval of 0.89–23.61% crosses the limit."
    },
    {
     "source_id": "ad_142",
-    "detail": "Lower cost per confirmed outcome, but its workflow verification failure rate exceeds the limit."
+    "detail": "Mature Northeast results: 22 confirmed outcomes at $3.64 each; 2 verification failures in 24 (8.33%), which fails the limit. The pack has no completed A/B test record, so the mature results compare the full ads and do not isolate the effect of the copy."
+   },
+   {
+    "source_id": "scope_328",
+    "detail": "The Northeast scope is eligible, and ad_139 can be booked to its $120 signed cap before considering the follow-up experiment."
    }
   ],
-  "rationale": "To minimize cost per confirmed first verified workflow, book ad_139 to its $120 Northeast cap from the $150 budget before funding any copy test. Its 5.0% verification failure rate passes the 6.0% limit, but the 95% interval of 0.89–23.61% (n=20) crosses that limit. Keep ad_139 funded while it stays at or below 6.0%; switch to ad_142 if its failure rate falls to 6.0% or less, given its lower $3.64 cost per confirmed outcome.",
+  "rationale": "To minimize cost per first verified workflow after an attributed new installation, book ad_139 to its $120 Northeast cap from the $150 budget at $4.21 per confirmed outcome. Its 5.0% verification failure rate passes the 6.0% limit, but the 95% interval of 0.89–23.61% (n=20) crosses it. Keep ad_139 funded only while it meets the limit; ad_142 would take priority at $3.64 per outcome if its failure rate fell from 8.33% to 6.0% or less.",
   "override_evidence": [],
   "asks_for": [
    "allocation",
@@ -143,8 +145,8 @@
   "ads_named": [],
   "constraints": [
    "Book the Northeast Copilot rollout up to the signed cap before considering the copy experiment.",
-   "Protect the workflow verification limit.",
-   "Use the current balance to determine what each arm can afford and compare it against the $25-per-arm minimum.",
+   "Stay within the workflow verification failure limit.",
+   "Each test arm has a $25 minimum.",
    "For the booked ad, count one first workflow with verified output after an attributed new installation."
   ]
  },
@@ -166,8 +168,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1145,
    "cached_tokens": 0,
-   "output_tokens": 433,
-   "cost_usd": 0.00662,
+   "output_tokens": 388,
+   "cost_usd": 0.00617,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -175,18 +177,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2697,
+   "input_tokens": 2686,
    "cached_tokens": 1709,
-   "output_tokens": 930,
-   "cost_usd": 0.011447,
+   "output_tokens": 858,
+   "cost_usd": 0.010705,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3842,
-  "output": 1363,
-  "cost_usd": 0.018067
+  "input": 3831,
+  "output": 1246,
+  "cost_usd": 0.016875
  },
  "final_row": {
   "case_id": "case_637",
@@ -279,10 +281,10 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_139",
-    "element": "Verification message in the ad copy",
-    "proposed_change": "Replace “Run the assigned steps and check the result in your practice organization.” with “After installing, run your first assigned workflow in your practice organization and verify its output.” Keep the opening line, video, and Download CTA unchanged.",
+    "element": "Workflow verification copy",
+    "proposed_change": "Replace the second sentence with: “After installing, run your first assigned workflow in your practice organization and verify its output.” Keep the Download CTA.",
     "reference": "Run the assigned steps and check the result in your practice organization.",
-    "reason": "The edit makes it explicit that success is a verified workflow output, not just an installation or a workflow run.",
+    "reason": "The edit makes the post-install verification step explicit. Test it against the current copy before using it in the rollout.",
     "source_id": "ad_139"
    }
   ],
@@ -291,18 +293,20 @@
     "status": "proposed",
     "arms": [
      "Control: ad_139 with its current copy",
-     "Variant: ad_139 with the explicit post-install verification message"
+     "Variant: ad_139 with the explicit post-install verification sentence"
     ],
     "varied": [
-     "Second sentence of the ad copy"
+     "Second sentence of the ad copy only"
     ],
     "held_fixed": [
-     "Opening copy line, video, and Download CTA",
-     "Northeast audience, Facebook Feed placement, iOS, and en-US delivery",
-     "Equal arm budgets, attribution rules, and verification window"
+     "Video and opening copy",
+     "Download CTA",
+     "Northeast Facebook Feed audience on iOS",
+     "Delivery settings and mature measurement window",
+     "Attribution and outcome counting: one first assigned workflow with verified output after an attributed new installation"
     ],
-    "finding": "The mature results favor ad_139 under the verification limit: $4.21 per confirmed outcome with 19 confirmed outcomes and a 5.0% failure rate (1 of 20), which passed. Ad_142 delivered $3.64 per confirmed outcome with 22 confirmed outcomes but an 8.33% failure rate (2 of 24), which failed. No completed A/B test record was supplied, so these results do not isolate the effect of the copy. Do not book the follow-up yet: the minimum is $25 per arm, and the evidence does not supply a computed per-arm amount or shortfall after the rollout booking.",
-    "decision_rule": "Switch to the edited copy only if mature results show a lower cost per confirmed first verified workflow than the control and a confirmed workflow verification failure rate of 6.0% or less. Count one first assigned workflow with verified output after an attributed new installation.",
+    "finding": "Book the rollout first; do not commit test spend. The evidence specifies a $25 minimum per arm but provides no computed affordable amount per arm or shortfall.",
+    "decision_rule": "Switch to the edited copy only if mature results show a lower cost per confirmed first verified assigned workflow after install than the control and a workflow verification failure rate of 6.0% or less. Retain the control only while it also meets that limit.",
     "estimated_cost_usd": 50,
     "available_for_test_usd": 30,
     "fits_budget": false
@@ -347,14 +351,14 @@
    },
    {
     "source_id": "ad_139",
-    "detail": "Meets the verification limit and is booked to its $120 cap; its current copy is the follow-up control."
+    "detail": "Mature Northeast results: 19 confirmed outcomes at $4.21 each; 1 verification failure in 20 (5.0%), which passes the limit. The 95% interval of 0.89–23.61% crosses the limit."
    },
    {
     "source_id": "ad_142",
-    "detail": "Lower cost per confirmed outcome, but its workflow verification failure rate exceeds the limit."
+    "detail": "Mature Northeast results: 22 confirmed outcomes at $3.64 each; 2 verification failures in 24 (8.33%), which fails the limit. The pack has no completed A/B test record, so the mature results compare the full ads and do not isolate the effect of the copy."
    }
   ],
-  "rationale": "To minimize cost per confirmed first verified workflow, book ad_139 to its $120 Northeast cap from the $150 budget before funding any copy test. Its 5.0% verification failure rate passes the 6.0% limit, but the 95% interval of 0.89–23.61% (n=20) crosses that limit. Keep ad_139 funded while it stays at or below 6.0%; switch to ad_142 if its failure rate falls to 6.0% or less, given its lower $3.64 cost per confirmed outcome."
+  "rationale": "To minimize cost per first verified workflow after an attributed new installation, book ad_139 to its $120 Northeast cap from the $150 budget at $4.21 per confirmed outcome. Its 5.0% verification failure rate passes the 6.0% limit, but the 95% interval of 0.89–23.61% (n=20) crosses it. Keep ad_139 funded only while it meets the limit; ad_142 would take priority at $3.64 per outcome if its failure rate fell from 8.33% to 6.0% or less."
  },
- "seconds": 17.3
+ "seconds": 16.9
 }

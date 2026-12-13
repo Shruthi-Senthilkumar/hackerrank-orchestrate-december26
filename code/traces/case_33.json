@@ -1,7 +1,7 @@
 {
  "case_id": "case_33",
  "input": "sample_marketing_requests.csv",
- "run_id": "5b-smoke29",
+ "run_id": "acc-37",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -78,10 +78,10 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_85",
-    "element": "Delivery-message copy",
-    "proposed_change": "Test this wording after client approval: “New to Flipkart? Check delivery availability for your PIN code and see your first-order offer in the app.” Keep the Shop Now CTA and do not promise free delivery.",
+    "element": "Opening copy",
+    "proposed_change": "For the test variant, lead with the existing PIN-code delivery wording: “Shop styles that can be delivered to your PIN code. New to Flipkart? Check the first-order offer in the app.” Keep the “Shop Now” CTA and make no free-delivery claim.",
     "reference": "“New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.”",
-    "reason": "Tests whether leading with delivery availability lowers first-order cost without importing Meesho’s free-delivery offer.",
+    "reason": "This tests whether putting delivery eligibility first helps drive confirmed first orders without importing Meesho’s bundled offer.",
     "source_id": "ad_85"
    }
   ],
@@ -89,35 +89,35 @@
    {
     "status": "proposed",
     "arms": [
-     "Control: current ad_85 copy",
-     "Challenger: client-approved PIN-code delivery-first copy"
+     "Control: ad_85 with current offer-first copy",
+     "Variant: ad_85 with approved PIN-code delivery wording first"
     ],
     "varied": [
-     "Ad copy only: lead with delivery availability rather than the first-order offer"
+     "Order of the first-order offer and approved PIN-code delivery message"
     ],
     "held_fixed": [
-     "Image, Shop Now CTA, first-order offer and eligibility",
-     "Hyderabad eligible first-time app shoppers, Facebook Feed, iOS and en-IN",
-     "Attribution and measurement window"
+     "Product image, first-order offer, Shop Now CTA, and app destination",
+     "Eligible first-time app shoppers in Hyderabad on Facebook Feed for iOS",
+     "Attribution and reporting window; count only first app orders that follow an attributed ad click and are paid, delivered, and eligible"
     ],
-    "decision_rule": "Switch the next booking to the challenger only if its confirmed cost per first paid, delivered, eligible app order after an attributed ad click is lower than the control’s and its confirmed first-order delivery failure rate is at or below 10.0%."
+    "decision_rule": "Switch future spend to the delivery-first variant only if its confirmed cost per qualifying first app order is lower than the concurrent control’s and its confirmed first-order delivery failure rate is at or below 10.0%. Do not switch on pending or unavailable results."
    }
   ],
   "evidence_refs": [
    {
-    "source_id": "ad_91",
-    "detail": "The actual Meesho copy bundles “Free Delivery” with “up to 35% off on your first order.” Its performance is not a fair benchmark: it reports order cancellations, not first-order delivery failures, and the India-wide audience and reporting window are not established as comparable to the Hyderabad booking."
-   },
-   {
     "source_id": "ad_85",
-    "detail": "The funded ad already mentions PIN-code delivery availability. Its reported performance supports the booking, but the pack contains no completed A/B test results to analyze."
+    "detail": "The current ad already uses PIN-code delivery wording and recorded 10 confirmed qualifying first app orders at $4.00 each, with a 4.0% first-order delivery failure rate."
    },
    {
     "source_id": "scope_124",
-    "detail": "Eligible Hyderabad scope for the client-funded booking."
+    "detail": "The eligible Hyderabad Facebook Feed scope for iOS supports the full $50 booking."
+   },
+   {
+    "source_id": "ad_91",
+    "detail": "Meesho’s first-order ad bundles “Free Delivery” with “up to 35% off on your first order,” so its results cannot isolate the delivery message. It is not a fair performance benchmark: the reported first-order event matches, but Meesho measures order cancellations over 3 days, not first-order delivery failures, and its India-wide audience is not the Hyderabad booking audience."
    }
   ],
-  "rationale": "Book the $50 in Hyderabad on ad_85 to minimize cost per confirmed first order; it delivered 10 at $4.00 each. Its 4.0% first-order delivery failure rate passes the 10.0% ceiling, but the 95% interval of 1.1–13.46% (n=50) crosses it. Revisit the booking if the confirmed failure rate exceeds 10.0% or the approved challenger lowers confirmed first-order cost while meeting that ceiling.",
+  "rationale": "Book the full $50 on ad_85 in Hyderabad to minimize cost per qualifying first app order: it recorded $4.00 per confirmed order and a 4.0% delivery failure rate against the 10.0% limit. The 95% interval of 1.1%–13.46% (n=50) crosses the limit. No completed A/B test is included in the evidence pack. Keep ad_85 funded while its confirmed failure rate stays at or below 10.0%; switch to the delivery-first variant only if it lowers confirmed cost per qualifying first order and also meets the limit.",
   "override_evidence": [],
   "asks_for": [
    "benchmark_check",
@@ -147,10 +147,9 @@
   ],
   "ads_named": [],
   "constraints": [
-   "$50 budget decision",
-   "Use the actual peer creative to identify one bundled incentive.",
-   "Propose an approved delivery-message test alongside the client-funded booking.",
-   "A first app order counts only if it follows an attributed ad click and is paid, delivered, and eligible."
+   "$50 budget for the client-funded booking.",
+   "The proposed test must use approved delivery messaging.",
+   "A first app order counts only after an attributed ad click and only if the order is paid, delivered, and eligible."
   ]
  },
  "violations_initial": [],
@@ -169,8 +168,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1148,
    "cached_tokens": 0,
-   "output_tokens": 428,
-   "cost_usd": 0.006576,
+   "output_tokens": 363,
+   "cost_usd": 0.005926,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -178,18 +177,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3179,
+   "input_tokens": 3170,
    "cached_tokens": 1709,
-   "output_tokens": 769,
-   "cost_usd": 0.010801,
+   "output_tokens": 1027,
+   "cost_usd": 0.013363,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4327,
-  "output": 1197,
-  "cost_usd": 0.017377
+  "input": 4318,
+  "output": 1390,
+  "cost_usd": 0.019289
  },
  "final_row": {
   "case_id": "case_33",
@@ -245,10 +244,10 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_85",
-    "element": "Delivery-message copy",
-    "proposed_change": "Test this wording after client approval: “New to Flipkart? Check delivery availability for your PIN code and see your first-order offer in the app.” Keep the Shop Now CTA and do not promise free delivery.",
+    "element": "Opening copy",
+    "proposed_change": "For the test variant, lead with the existing PIN-code delivery wording: “Shop styles that can be delivered to your PIN code. New to Flipkart? Check the first-order offer in the app.” Keep the “Shop Now” CTA and make no free-delivery claim.",
     "reference": "“New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.”",
-    "reason": "Tests whether leading with delivery availability lowers first-order cost without importing Meesho’s free-delivery offer.",
+    "reason": "This tests whether putting delivery eligibility first helps drive confirmed first orders without importing Meesho’s bundled offer.",
     "source_id": "ad_85"
    }
   ],
@@ -256,18 +255,18 @@
    {
     "status": "proposed",
     "arms": [
-     "Control: current ad_85 copy",
-     "Challenger: client-approved PIN-code delivery-first copy"
+     "Control: ad_85 with current offer-first copy",
+     "Variant: ad_85 with approved PIN-code delivery wording first"
     ],
     "varied": [
-     "Ad copy only: lead with delivery availability rather than the first-order offer"
+     "Order of the first-order offer and approved PIN-code delivery message"
     ],
     "held_fixed": [
-     "Image, Shop Now CTA, first-order offer and eligibility",
-     "Hyderabad eligible first-time app shoppers, Facebook Feed, iOS and en-IN",
-     "Attribution and measurement window"
+     "Product image, first-order offer, Shop Now CTA, and app destination",
+     "Eligible first-time app shoppers in Hyderabad on Facebook Feed for iOS",
+     "Attribution and reporting window; count only first app orders that follow an attributed ad click and are paid, delivered, and eligible"
     ],
-    "decision_rule": "Switch the next booking to the challenger only if its confirmed cost per first paid, delivered, eligible app order after an attributed ad click is lower than the control’s and its confirmed first-order delivery failure rate is at or below 10.0%."
+    "decision_rule": "Switch future spend to the delivery-first variant only if its confirmed cost per qualifying first app order is lower than the concurrent control’s and its confirmed first-order delivery failure rate is at or below 10.0%. Do not switch on pending or unavailable results."
    }
   ],
   "evidence_refs_json": [
@@ -292,15 +291,15 @@
     "detail": "first_order_delivery_failure_rate for ad_85 in scope_124: 2 of 50 (4.0%), status confirmed."
    },
    {
-    "source_id": "ad_91",
-    "detail": "The actual Meesho copy bundles “Free Delivery” with “up to 35% off on your first order.” Its performance is not a fair benchmark: it reports order cancellations, not first-order delivery failures, and the India-wide audience and reporting window are not established as comparable to the Hyderabad booking."
+    "source_id": "ad_85",
+    "detail": "The current ad already uses PIN-code delivery wording and recorded 10 confirmed qualifying first app orders at $4.00 each, with a 4.0% first-order delivery failure rate."
    },
    {
-    "source_id": "ad_85",
-    "detail": "The funded ad already mentions PIN-code delivery availability. Its reported performance supports the booking, but the pack contains no completed A/B test results to analyze."
+    "source_id": "ad_91",
+    "detail": "Meesho’s first-order ad bundles “Free Delivery” with “up to 35% off on your first order,” so its results cannot isolate the delivery message. It is not a fair performance benchmark: the reported first-order event matches, but Meesho measures order cancellations over 3 days, not first-order delivery failures, and its India-wide audience is not the Hyderabad booking audience."
    }
   ],
-  "rationale": "Book the $50 in Hyderabad on ad_85 to minimize cost per confirmed first order; it delivered 10 at $4.00 each. Its 4.0% first-order delivery failure rate passes the 10.0% ceiling, but the 95% interval of 1.1–13.46% (n=50) crosses it. Revisit the booking if the confirmed failure rate exceeds 10.0% or the approved challenger lowers confirmed first-order cost while meeting that ceiling."
+  "rationale": "Book the full $50 on ad_85 in Hyderabad to minimize cost per qualifying first app order: it recorded $4.00 per confirmed order and a 4.0% delivery failure rate against the 10.0% limit. The 95% interval of 1.1%–13.46% (n=50) crosses the limit. No completed A/B test is included in the evidence pack. Keep ad_85 funded while its confirmed failure rate stays at or below 10.0%; switch to the delivery-first variant only if it lowers confirmed cost per qualifying first order and also meets the limit."
  },
- "seconds": 15.7
+ "seconds": 18.1
 }

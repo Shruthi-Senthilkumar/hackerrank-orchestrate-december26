@@ -1,7 +1,7 @@
 {
  "case_id": "case_16",
  "input": "sample_marketing_requests.csv",
- "run_id": "5b-smoke29",
+ "run_id": "acc-37",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -185,30 +185,33 @@
      "Full ad variant"
     ],
     "held_fixed": [
-     "Greater London eligible retailer audience",
-     "Facebook Feed on iOS",
-     "Reporting window",
+     "Eligible Greater London iOS audience",
+     "Facebook Feed placement",
      "Featured multipack offer",
-     "Fulfilled-order counting rule"
+     "Reporting and fulfillment window"
     ],
-    "decision_rule": "Switch the London top-up to ad_70 if its confirmed multipack stock cancellation rate is at or below 10.0% and either its cost per fulfilled featured multipack order is lower than ad_69's or ad_69 no longer meets the cancellation limit."
+    "decision_rule": "Give ad_70 priority in London if its confirmed cost per fulfilled featured multipack order is lower than ad_69's and its stock cancellation rate is at or below 10.0%. If only one arm establishes that it meets the cancellation limit, fund only that arm up to its cap; if neither does, leave the London spend unallocated."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ad_69",
-    "detail": "First: book the $30 ad-specific Greater London top-up. This is the cheapest qualifying row at $3.62 per fulfilled featured multipack order and 5.88% stock cancellations."
+    "detail": "First: book the $30 ad-specific London top-up at $3.62 per fulfilled featured multipack order and 5.88% stock cancellations."
+   },
+   {
+    "source_id": "ad_70",
+    "detail": "Second: book West Midlands at $4.56 per fulfilled featured multipack order and 5.26% cancellations. Third: book the other London placement at $6.64 per order and 8.33% cancellations."
    },
    {
     "source_id": "scope_121",
-    "detail": "Second: book $89 on ad_70 in the West Midlands, filling the scope cap. It costs $4.56 per fulfilled featured multipack order with 5.26% stock cancellations."
+    "detail": "The $89 West Midlands booking fills the eligible scope cap."
    },
    {
     "source_id": "scope_93",
-    "detail": "Third: book $45 on ad_70 in Greater London at $6.64 per fulfilled featured multipack order and 8.33% stock cancellations. This fills the $75 London cap after the top-up."
+    "detail": "The $30 top-up and the $45 other London booking fill the $75 eligible London cap."
    }
   ],
-  "rationale": "Minimize cost per fulfilled featured multipack order on the $200 budget, counting each paid order once when fulfilled and requiring stock cancellations of 10.0% or less. Leave the balance after the $30 London top-up, the $89 West Midlands buy, and the $45 London booking unallocated because both eligible scope caps are full. All three bookings pass on observed cancellation rates, but their 95% intervals cross the limit. Drop any booking whose confirmed cancellation rate exceeds 10.0%, and put the West Midlands buy first if the London top-up's cost per fulfilled order rises above $4.56.",
+  "rationale": "Use the $200 budget to minimize cost per fulfilled featured multipack order, counting each paid order once and only after fulfillment. Book the $30 London top-up, the $89 West Midlands buy, then the $45 London booking; both eligible scope caps are filled, so leave the balance of the $200 unallocated. All three observed stock cancellation rates pass the 10.0% limit, but each 95% interval crosses it. Drop any booking whose confirmed cancellation rate exceeds 10.0%, and move West Midlands ahead of the London top-up if the top-up's cost per fulfilled order rises above $4.56.",
   "override_evidence": [],
   "asks_for": [
    "allocation"
@@ -237,8 +240,10 @@
   ],
   "ads_named": [],
   "constraints": [
-   "The ad-specific London top-up is for the cheapest qualifying multipack ad.",
-   "Count each paid order for the featured multipack once it is fulfilled."
+   "The Red Bull retailer will take part of the London booking for the cheapest qualifying multipack ad.",
+   "The retailer offers additional eligible capacity elsewhere.",
+   "Reconcile what remains after all three bookings.",
+   "Count each paid order for the featured multipack once, only after it is fulfilled."
   ]
  },
  "violations_initial": [],
@@ -257,8 +262,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1135,
    "cached_tokens": 0,
-   "output_tokens": 176,
-   "cost_usd": 0.00403,
+   "output_tokens": 257,
+   "cost_usd": 0.00484,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -266,18 +271,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3673,
+   "input_tokens": 3697,
    "cached_tokens": 1709,
-   "output_tokens": 746,
-   "cost_usd": 0.011559,
+   "output_tokens": 726,
+   "cost_usd": 0.011407,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4808,
-  "output": 922,
-  "cost_usd": 0.015589
+  "input": 4832,
+  "output": 983,
+  "cost_usd": 0.016247
  },
  "final_row": {
   "case_id": "case_16",
@@ -903,13 +908,12 @@
      "Full ad variant"
     ],
     "held_fixed": [
-     "Greater London eligible retailer audience",
-     "Facebook Feed on iOS",
-     "Reporting window",
+     "Eligible Greater London iOS audience",
+     "Facebook Feed placement",
      "Featured multipack offer",
-     "Fulfilled-order counting rule"
+     "Reporting and fulfillment window"
     ],
-    "decision_rule": "Switch the London top-up to ad_70 if its confirmed multipack stock cancellation rate is at or below 10.0% and either its cost per fulfilled featured multipack order is lower than ad_69's or ad_69 no longer meets the cancellation limit."
+    "decision_rule": "Give ad_70 priority in London if its confirmed cost per fulfilled featured multipack order is lower than ad_69's and its stock cancellation rate is at or below 10.0%. If only one arm establishes that it meets the cancellation limit, fund only that arm up to its cap; if neither does, leave the London spend unallocated."
    }
   ],
   "evidence_refs_json": [
@@ -1131,10 +1135,14 @@
    },
    {
     "source_id": "ad_69",
-    "detail": "First: book the $30 ad-specific Greater London top-up. This is the cheapest qualifying row at $3.62 per fulfilled featured multipack order and 5.88% stock cancellations."
+    "detail": "First: book the $30 ad-specific London top-up at $3.62 per fulfilled featured multipack order and 5.88% stock cancellations."
+   },
+   {
+    "source_id": "ad_70",
+    "detail": "Second: book West Midlands at $4.56 per fulfilled featured multipack order and 5.26% cancellations. Third: book the other London placement at $6.64 per order and 8.33% cancellations."
    }
   ],
-  "rationale": "Minimize cost per fulfilled featured multipack order on the $200 budget, counting each paid order once when fulfilled and requiring stock cancellations of 10.0% or less. Leave the balance after the $30 London top-up, the $89 West Midlands buy, and the $45 London booking unallocated because both eligible scope caps are full. All three bookings pass on observed cancellation rates, but their 95% intervals cross the limit. Drop any booking whose confirmed cancellation rate exceeds 10.0%, and put the West Midlands buy first if the London top-up's cost per fulfilled order rises above $4.56."
+  "rationale": "Use the $200 budget to minimize cost per fulfilled featured multipack order, counting each paid order once and only after fulfillment. Book the $30 London top-up, the $89 West Midlands buy, then the $45 London booking; both eligible scope caps are filled, so leave the balance of the $200 unallocated. All three observed stock cancellation rates pass the 10.0% limit, but each 95% interval crosses it. Drop any booking whose confirmed cancellation rate exceeds 10.0%, and move West Midlands ahead of the London top-up if the top-up's cost per fulfilled order rises above $4.56."
  },
- "seconds": 12.7
+ "seconds": 13.5
 }

@@ -1,7 +1,7 @@
 {
  "case_id": "case_13",
  "input": "sample_marketing_requests.csv",
- "run_id": "5b-smoke8",
+ "run_id": "acc-37",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -77,7 +77,7 @@
  ],
  "suggested_allocations": [],
  "path": "full",
- "lite_reason": "an unsettled row could outrank a funded row",
+ "lite_reason": "asks_for is not allocation only",
  "risk_notes": [],
  "flip_thresholds": [
   {
@@ -140,54 +140,56 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_57 Northeast control",
-     "ad_56 Northeast challenger"
+     "ad_56 — Northeast Facebook Feed",
+     "ad_57 — Northeast Facebook Feed"
     ],
     "varied": [
-     "Full ad variant"
+     "Full ad"
     ],
     "held_fixed": [
-     "Northeast Facebook Feed scope (scope_105)",
+     "Northeast Facebook Feed placement",
      "Qualified finance and operations audience",
      "Reporting window",
-     "Count one attended Token Spend Management demo per qualifying company"
+     "One attended Token Spend Management demo per qualifying company"
     ],
-    "decision_rule": "Keep spend at $0 while neither arm has a confirmed qualified-demo no-show rate of 15.0% or less. If either clears the limit by the signing deadline, favor the arm with the lower confirmed cost per attended qualified demo among those that pass. This follow-up does not authorize spend today."
+    "decision_rule": "Do not commit spend to this test today. In a settled comparison, switch from no allocation to the arm with the lowest confirmed cost per attended qualified Token Spend Management demo among arms with a confirmed qualified demo no-show rate of 15.0% or less; if neither clears the limit, keep spend unallocated."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "scope_105",
-    "detail": "Northeast Facebook Feed is eligible with a $69 cap. The confirmed no-show rates for ad_54, ad_55, and ad_57 are 25.0%, 28.57%, and 25.0%, respectively; ad_56 is pending."
+    "detail": "Northeast Facebook Feed is eligible, but confirmed no-show rates for ad_54, ad_55, and ad_57 are 25.0%, 28.57%, and 25.0%, respectively, all above the 15.0% limit."
    },
    {
     "source_id": "ad_56",
-    "detail": "Revisit this Northeast Facebook Feed candidate before signing: it has 8 confirmed attended qualified demos at $8.12 each, but its no-show rate must post at 15.0% or less by January 22. The settlement date is not provided."
+    "detail": "Revisit ad_56 in Northeast Facebook Feed before the 2026-01-22 signing deadline: its cost per attended qualified demo is confirmed at $8.12, but its no-show report is pending with no settlement date supplied. It can be considered only if the report posts by signing and confirms a no-show rate of 15.0% or less; its cap is $69."
    },
    {
     "source_id": "scope_60",
-    "detail": "Northeast Instagram Reels is ineligible, even where individual ads meet the no-show limit."
+    "detail": "Northeast Instagram Reels is ineligible, even where the no-show rate passes."
    },
    {
     "source_id": "scope_25",
-    "detail": "West Coast Facebook Feed is eligible with an $85 cap, but all no-show reports are pending. The ad_54 report settles January 23, after the January 22 signing deadline."
+    "detail": "All West Coast Facebook Feed no-show reports are pending. The report for ad_54 is scheduled to settle on 2026-01-23, after the signing deadline."
    },
    {
     "source_id": "scope_112",
-    "detail": "West Coast Instagram Reels is ineligible, even where individual ads meet the no-show limit."
+    "detail": "West Coast Instagram Reels is ineligible, even where the no-show rate passes."
    }
   ],
-  "rationale": "To minimize cost per attended qualified demo while keeping qualified-demo no-shows at 15.0% or less, commit $0 of the $200 budget today and leave all $200 unallocated. In the Northeast, confirmed rates on eligible Facebook Feed exceed the limit, ad_56 is pending, and Instagram Reels is ineligible. On the West Coast, all eligible Facebook Feed rates are pending, ad_54 settles after the January 22 deadline, and Instagram Reels is ineligible. Revisit the plan if ad_56 posts a confirmed rate of 15.0% or less by January 22, or if a currently failing Northeast Facebook Feed row is confirmed at or below that limit by then.",
+  "rationale": "Ramp’s goal is to minimize cost per attended qualified Token Spend Management demo on a $200 budget, counting one demo per qualifying company and requiring a confirmed no-show rate of 15.0% or less. The Northeast’s eligible rows either fail that limit or are pending, while all eligible West Coast rows are pending and neither market’s Reels scope is eligible. Commit $0 today. The signed plan could change if a confirmed passing no-show rate arrives before signing on January 22: check Northeast ad_56, whose settlement date is unknown, while West Coast ad_54 is not due to settle until January 23.",
   "override_evidence": [],
   "asks_for": [
-   "allocation"
+   "allocation",
+   "diagnosis"
   ]
  },
  "asks_declared_by_planner": false,
  "parsed": {
   "question_type": "allocation",
   "asks_for": [
-   "allocation"
+   "allocation",
+   "diagnosis"
   ],
   "per_ad_unit_values": [],
   "min_confirmed_outcomes": null,
@@ -226,8 +228,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1125,
    "cached_tokens": 0,
-   "output_tokens": 298,
-   "cost_usd": 0.00523,
+   "output_tokens": 280,
+   "cost_usd": 0.00505,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -235,18 +237,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3518,
+   "input_tokens": 3521,
    "cached_tokens": 1709,
-   "output_tokens": 742,
-   "cost_usd": 0.011209,
+   "output_tokens": 740,
+   "cost_usd": 0.011195,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4643,
-  "output": 1040,
-  "cost_usd": 0.016439
+  "input": 4646,
+  "output": 1020,
+  "cost_usd": 0.016245
  },
  "final_row": {
   "case_id": "case_13",
@@ -831,19 +833,19 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_57 Northeast control",
-     "ad_56 Northeast challenger"
+     "ad_56 — Northeast Facebook Feed",
+     "ad_57 — Northeast Facebook Feed"
     ],
     "varied": [
-     "Full ad variant"
+     "Full ad"
     ],
     "held_fixed": [
-     "Northeast Facebook Feed scope (scope_105)",
+     "Northeast Facebook Feed placement",
      "Qualified finance and operations audience",
      "Reporting window",
-     "Count one attended Token Spend Management demo per qualifying company"
+     "One attended Token Spend Management demo per qualifying company"
     ],
-    "decision_rule": "Keep spend at $0 while neither arm has a confirmed qualified-demo no-show rate of 15.0% or less. If either clears the limit by the signing deadline, favor the arm with the lower confirmed cost per attended qualified demo among those that pass. This follow-up does not authorize spend today."
+    "decision_rule": "Do not commit spend to this test today. In a settled comparison, switch from no allocation to the arm with the lowest confirmed cost per attended qualified Token Spend Management demo among arms with a confirmed qualified demo no-show rate of 15.0% or less; if neither clears the limit, keep spend unallocated."
    }
   ],
   "evidence_refs_json": [
@@ -1061,10 +1063,10 @@
    },
    {
     "source_id": "ad_56",
-    "detail": "Revisit this Northeast Facebook Feed candidate before signing: it has 8 confirmed attended qualified demos at $8.12 each, but its no-show rate must post at 15.0% or less by January 22. The settlement date is not provided."
+    "detail": "Revisit ad_56 in Northeast Facebook Feed before the 2026-01-22 signing deadline: its cost per attended qualified demo is confirmed at $8.12, but its no-show report is pending with no settlement date supplied. It can be considered only if the report posts by signing and confirms a no-show rate of 15.0% or less; its cap is $69."
    }
   ],
-  "rationale": "To minimize cost per attended qualified demo while keeping qualified-demo no-shows at 15.0% or less, commit $0 of the $200 budget today and leave all $200 unallocated. In the Northeast, confirmed rates on eligible Facebook Feed exceed the limit, ad_56 is pending, and Instagram Reels is ineligible. On the West Coast, all eligible Facebook Feed rates are pending, ad_54 settles after the January 22 deadline, and Instagram Reels is ineligible. Revisit the plan if ad_56 posts a confirmed rate of 15.0% or less by January 22, or if a currently failing Northeast Facebook Feed row is confirmed at or below that limit by then."
+  "rationale": "Ramp’s goal is to minimize cost per attended qualified Token Spend Management demo on a $200 budget, counting one demo per qualifying company and requiring a confirmed no-show rate of 15.0% or less. The Northeast’s eligible rows either fail that limit or are pending, while all eligible West Coast rows are pending and neither market’s Reels scope is eligible. Commit $0 today. The signed plan could change if a confirmed passing no-show rate arrives before signing on January 22: check Northeast ad_56, whose settlement date is unknown, while West Coast ad_54 is not due to settle until January 23."
  },
  "seconds": 14.0
 }

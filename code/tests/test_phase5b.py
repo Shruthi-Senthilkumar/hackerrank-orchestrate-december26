@@ -101,3 +101,19 @@ def test_fresh_bypasses_the_cache_only_for_the_named_cases(monkeypatch):
     assert not llm._cache_bypassed("case_171") and not llm._cache_bypassed(None)
     monkeypatch.delenv("NO_CACHE_CASES")
     assert not llm._cache_bypassed("case_170")
+
+
+def test_full_ad_comparison_with_one_varied_entry_is_not_flagged():
+    # case_32 (sample) and 11 scored cases: varied=["Full still creative; cup framing was not isolated"] was flagged as
+    # crediting one element, and the fallback then dropped the completed-test analysis
+    from agent import verifier
+    ctx = _ctx("case_32", ["allocation", "completed_test_analysis"])
+    base = {"status": "analyzed", "comparison_id": "ab-test_32", "arms": ["arm_01", "arm_02"],
+            "held_fixed": ["audience", "placement", "caption", "spend"], "finding": "arm_01 cost $2, arm_02 $3."}
+    for text in ("Full still creative; cup framing was not isolated", "Full ad variants: ad_131 versus ad_184",
+                 "Whole ad as delivered"):
+        assert not [v for v in verifier.check_comparisons([dict(base, varied=[text])], ctx)
+                    if v.rule == "cmp.element_not_isolated"]
+    one = [v for v in verifier.check_comparisons([dict(base, varied=["single-cup framing"])], ctx)
+           if v.rule == "cmp.element_not_isolated"]
+    assert one, "crediting one element of a test that changed two must still be flagged"

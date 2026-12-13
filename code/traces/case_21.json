@@ -1,7 +1,7 @@
 {
  "case_id": "case_21",
  "input": "sample_marketing_requests.csv",
- "run_id": "5b-smoke29",
+ "run_id": "acc-37",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -157,41 +157,41 @@
      "ad_96 California challenger"
     ],
     "varied": [
-     "Full ad"
+     "Full ad creative"
     ],
     "held_fixed": [
-     "California audience",
+     "Eligible California audience",
      "Facebook Feed on iOS",
-     "Offer",
      "Delivery window",
-     "Return window and retained-order definition"
+     "Offer",
+     "Order eligibility and return-window rules"
     ],
-    "decision_rule": "Switch California funding to ad_96 if it has a lower cost per retained Air Monarch IV order than ad_92 and a confirmed Air Monarch IV return rate of 10.0% or less after the return window closes."
+    "decision_rule": "Switch the California buy to ad_96 if, after returns settle, it costs less per retained Air Monarch IV order than ad_92 and its Air Monarch IV return rate is at or below 10.0%."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ad_92",
-    "detail": "California: 16 retained orders at $3.94 each; 5.88% returns, 4.12 percentage points below the ceiling. The 95% interval of 1.05%–26.98% (n=17) crosses the ceiling."
+    "detail": "California: 16 retained orders at $3.94 each; the 5.88% return rate passes the 10.0% ceiling with a 4.12-percentage-point cushion. The 95% interval is 1.05%–26.98% (n=17)."
    },
    {
     "source_id": "scope_68",
-    "detail": "California: $99 allocated against the $99 cap; no cap room remains."
+    "detail": "California: the $99 allocation reaches the $99 placement cap."
    },
    {
     "source_id": "ad_94",
-    "detail": "New York: 17 retained orders at $4.71 each; 5.56% returns, 4.44 percentage points below the ceiling. The 95% interval of 0.99%–25.76% (n=18) crosses the ceiling."
+    "detail": "New York: 17 retained orders at $4.71 each; the 5.56% return rate passes the 10.0% ceiling with a 4.44-percentage-point cushion. The 95% interval is 0.99%–25.76% (n=18)."
    },
    {
     "source_id": "scope_08",
-    "detail": "New York: $55 allocated against the $71 cap; cap headroom is $71 minus $55, but the plan uses the full budget."
+    "detail": "New York: the $55 allocation is below the $71 placement cap."
    },
    {
     "source_id": "ad_96",
-    "detail": "California: $3.33 per retained order, but its 18.18% return rate exceeds the 10.0% ceiling."
+    "detail": "California challenger: $3.33 per retained order, but its 18.18% return rate exceeds the 10.0% ceiling, so it gets no repeat-buy funding."
    }
   ],
-  "rationale": "Use the $154 budget to minimize cost per retained Air Monarch IV order, counting only paid, fulfilled orders kept through the return window. Fund ad_92 in California ($99; 4.12 percentage points below the 10.0% return ceiling) and ad_94 in New York ($55; 4.44 points below). Both observed return rates pass, but both 95% intervals cross the ceiling. Reassess if either funded ad exceeds 10.0% returns, prioritize New York if California’s ad_92 rises above $4.71 per retained order, or switch California to ad_96 if it reaches 10.0% returns or less while retaining its cost advantage.",
+  "rationale": "Use the $154 budget to minimize cost per retained Air Monarch IV order, counting only paid, fulfilled orders kept through the return window. California’s ad_92 is 4.12 percentage points below the 10.0% return ceiling, and New York’s ad_94 is 4.44 points below it. Both pass on observed returns, but both 95% intervals cross the ceiling. Reallocate if either funded ad exceeds 10.0%, prioritize New York if California’s ad_92 rises above $4.71 per retained order, or favor California’s ad_96 if it reaches 10.0% or less and keeps its cost advantage.",
   "override_evidence": [],
   "asks_for": [
    "allocation"
@@ -220,9 +220,8 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Identify two ads to fund in California and New York.",
-   "Assess each ad's percentage-point cushion below the return ceiling before repeating either buy.",
-   "Use retained Air Monarch IV orders to judge spend. An order counts only if it is paid for, fulfilled, and kept through the return window."
+   "Assess each recommended ad against the Air Monarch IV return ceiling before repeating either buy.",
+   "Judge spend using retained Air Monarch IV orders only: an order counts once it is paid for, fulfilled, and kept through the return window."
   ]
  },
  "violations_initial": [],
@@ -241,8 +240,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1134,
    "cached_tokens": 0,
-   "output_tokens": 302,
-   "cost_usd": 0.005288,
+   "output_tokens": 268,
+   "cost_usd": 0.004948,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -250,18 +249,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3570,
+   "input_tokens": 3558,
    "cached_tokens": 1709,
-   "output_tokens": 740,
-   "cost_usd": 0.011293,
+   "output_tokens": 750,
+   "cost_usd": 0.011369,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4704,
-  "output": 1042,
-  "cost_usd": 0.016581
+  "input": 4692,
+  "output": 1018,
+  "cost_usd": 0.016317
  },
  "final_row": {
   "case_id": "case_21",
@@ -877,16 +876,16 @@
      "ad_96 California challenger"
     ],
     "varied": [
-     "Full ad"
+     "Full ad creative"
     ],
     "held_fixed": [
-     "California audience",
+     "Eligible California audience",
      "Facebook Feed on iOS",
-     "Offer",
      "Delivery window",
-     "Return window and retained-order definition"
+     "Offer",
+     "Order eligibility and return-window rules"
     ],
-    "decision_rule": "Switch California funding to ad_96 if it has a lower cost per retained Air Monarch IV order than ad_92 and a confirmed Air Monarch IV return rate of 10.0% or less after the return window closes."
+    "decision_rule": "Switch the California buy to ad_96 if, after returns settle, it costs less per retained Air Monarch IV order than ad_92 and its Air Monarch IV return rate is at or below 10.0%."
    }
   ],
   "evidence_refs_json": [
@@ -1104,18 +1103,18 @@
    },
    {
     "source_id": "ad_92",
-    "detail": "California: 16 retained orders at $3.94 each; 5.88% returns, 4.12 percentage points below the ceiling. The 95% interval of 1.05%–26.98% (n=17) crosses the ceiling."
+    "detail": "California: 16 retained orders at $3.94 each; the 5.88% return rate passes the 10.0% ceiling with a 4.12-percentage-point cushion. The 95% interval is 1.05%–26.98% (n=17)."
    },
    {
     "source_id": "ad_94",
-    "detail": "New York: 17 retained orders at $4.71 each; 5.56% returns, 4.44 percentage points below the ceiling. The 95% interval of 0.99%–25.76% (n=18) crosses the ceiling."
+    "detail": "New York: 17 retained orders at $4.71 each; the 5.56% return rate passes the 10.0% ceiling with a 4.44-percentage-point cushion. The 95% interval is 0.99%–25.76% (n=18)."
    },
    {
     "source_id": "ad_96",
-    "detail": "California: $3.33 per retained order, but its 18.18% return rate exceeds the 10.0% ceiling."
+    "detail": "California challenger: $3.33 per retained order, but its 18.18% return rate exceeds the 10.0% ceiling, so it gets no repeat-buy funding."
    }
   ],
-  "rationale": "Use the $154 budget to minimize cost per retained Air Monarch IV order, counting only paid, fulfilled orders kept through the return window. Fund ad_92 in California ($99; 4.12 percentage points below the 10.0% return ceiling) and ad_94 in New York ($55; 4.44 points below). Both observed return rates pass, but both 95% intervals cross the ceiling. Reassess if either funded ad exceeds 10.0% returns, prioritize New York if California’s ad_92 rises above $4.71 per retained order, or switch California to ad_96 if it reaches 10.0% returns or less while retaining its cost advantage."
+  "rationale": "Use the $154 budget to minimize cost per retained Air Monarch IV order, counting only paid, fulfilled orders kept through the return window. California’s ad_92 is 4.12 percentage points below the 10.0% return ceiling, and New York’s ad_94 is 4.44 points below it. Both pass on observed returns, but both 95% intervals cross the ceiling. Reallocate if either funded ad exceeds 10.0%, prioritize New York if California’s ad_92 rises above $4.71 per retained order, or favor California’s ad_96 if it reaches 10.0% or less and keeps its cost advantage."
  },
  "seconds": 14.1
 }

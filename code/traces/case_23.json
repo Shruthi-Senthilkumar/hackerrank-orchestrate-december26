@@ -1,7 +1,7 @@
 {
  "case_id": "case_23",
  "input": "sample_marketing_requests.csv",
- "run_id": "5b-smoke29",
+ "run_id": "acc-37",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -149,47 +149,44 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_103 (current pick)",
-     "ad_102 (volume leader)"
+     "ad_103 (current choice)",
+     "ad_102 (fulfilled-volume leader)"
     ],
     "varied": [
      "Full ad variant"
     ],
     "held_fixed": [
      "Orange County Facebook Feed audience and placement",
-     "Featured tiramisu drink offer and pickup window",
-     "Count only fulfilled paid orders, once per order ID"
+     "Available pickup window",
+     "Fulfillment and cancellation reporting rules",
+     "One count per paid order ID for a featured tiramisu drink, only after fulfillment"
     ],
-    "decision_rule": "Switch to ad_102 if it confirms a lower cost per fulfilled paid featured tiramisu drink order than ad_103 and a paid pickup cancellation rate at or below 9.0%."
+    "decision_rule": "Switch to ad_102 if its confirmed cost per fulfilled paid featured tiramisu drink order is lower than ad_103's and its confirmed paid pickup cancellation rate is at or below 9.0%."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ad_102",
-    "detail": "On Orange County Facebook Feed, the volume leader had 25 fulfilled orders at $3.00 each, but 6 of 31 paid pickup orders were canceled (19.35%), above the 9.0% limit."
+    "detail": "Orange County's available scope: 25 fulfilled orders at $3.00 each, but 6 cancellations out of 31 paid pickup orders (19.35%), above the 9.0% limit."
    },
    {
     "source_id": "ad_103",
-    "detail": "On the same placement, the recommended ad had 21 fulfilled orders at $3.48 each and 1 cancellation out of 22 paid pickup orders (4.55%), below the 9.0% limit."
+    "detail": "Same scope: 21 fulfilled orders at $3.48 each and 1 cancellation out of 22 paid pickup orders (4.55%), below the 9.0% limit. The 95% interval of 0.81%–21.8% crosses the limit."
    },
    {
     "source_id": "scope_59",
-    "detail": "Orange County Facebook Feed: $77 allocated against the $77 shared placement ceiling, leaving $0 of room for any ad."
+    "detail": "The available Orange County pickup window caps spend at $77."
    },
    {
     "source_id": "scope_79",
-    "detail": "Los Angeles Facebook Feed: $0 allocated against a $0 ceiling, leaving $0 of room because no pickup slots remain."
+    "detail": "Los Angeles has no pickup slots and a $0 spend cap."
    },
    {
-    "source_id": "scope_98",
-    "detail": "Orange County Instagram Reels: ineligible, with $0 allocated against a $0 row cap and $0 of room."
-   },
-   {
-    "source_id": "scope_06",
-    "detail": "Singapore Instagram Reels: ineligible, with $0 allocated against a $0 row cap and $0 of room."
+    "source_id": "ad_104",
+    "detail": "The Orange County cancellation report is pending and cannot establish compliance with the limit."
    }
   ],
-  "rationale": "To minimize cost per unique fulfilled paid featured tiramisu drink order, spend $77 of the $137 budget on ad_103 in Orange County and leave the balance unallocated. Its 4.55% paid pickup cancellation rate passes the 9.0% limit, while volume leader ad_102 fails at 19.35%. The 95% interval for ad_103 (0.81–21.8%, n=22) crosses the limit. Switch to ad_102 if its cancellation rate falls to 9.0% or less and it retains its $3.00 cost per fulfilled order advantage.",
+  "rationale": "To minimize cost per fulfilled paid featured tiramisu drink order, counting each order ID once, put $77 of the $137 into ad_103 in Orange County and leave the rest unallocated; Los Angeles has no pickup slots. Volume leader ad_102 had 6 cancellations out of 31 paid pickup orders (19.35%), while ad_103 had 1 out of 22 (4.55%) and cost $3.48 per fulfilled order, the lowest among ads that met the 9.0% limit. The 95% interval for ad_103's cancellation rate (0.81%–21.8%) crosses the limit. Revisit the buy if ad_103 exceeds the 9.0% cancellation limit or its cost rises above ad_106's $5.40, if ad_102 reaches the limit or better while retaining its $3.00 cost, or if ad_104's pending report changes the ranking.",
   "override_evidence": [],
   "asks_for": [
    "allocation",
@@ -198,7 +195,7 @@
  },
  "asks_declared_by_planner": false,
  "parsed": {
-  "question_type": "capacity_check",
+  "question_type": "allocation",
   "asks_for": [
    "allocation",
    "completed_test_analysis"
@@ -221,8 +218,8 @@
   "ads_named": [],
   "constraints": [
    "Los Angeles has no pickup slots remaining.",
-   "Spend is limited to the $137 budget and the available pickup window.",
-   "Count only paid orders for featured tiramisu drinks once fulfilled.",
+   "Allocate no more than $137 and only within the available pickup window.",
+   "Count only fulfilled paid orders for featured tiramisu drinks.",
    "Count each order ID only once."
   ]
  },
@@ -242,8 +239,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1142,
    "cached_tokens": 0,
-   "output_tokens": 410,
-   "cost_usd": 0.006384,
+   "output_tokens": 298,
+   "cost_usd": 0.005264,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -251,18 +248,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3925,
+   "input_tokens": 3923,
    "cached_tokens": 1709,
-   "output_tokens": 790,
-   "cost_usd": 0.012503,
+   "output_tokens": 748,
+   "cost_usd": 0.012079,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 5067,
-  "output": 1200,
-  "cost_usd": 0.018887
+  "input": 5065,
+  "output": 1046,
+  "cost_usd": 0.017343
  },
  "final_row": {
   "case_id": "case_23",
@@ -1015,18 +1012,19 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_103 (current pick)",
-     "ad_102 (volume leader)"
+     "ad_103 (current choice)",
+     "ad_102 (fulfilled-volume leader)"
     ],
     "varied": [
      "Full ad variant"
     ],
     "held_fixed": [
      "Orange County Facebook Feed audience and placement",
-     "Featured tiramisu drink offer and pickup window",
-     "Count only fulfilled paid orders, once per order ID"
+     "Available pickup window",
+     "Fulfillment and cancellation reporting rules",
+     "One count per paid order ID for a featured tiramisu drink, only after fulfillment"
     ],
-    "decision_rule": "Switch to ad_102 if it confirms a lower cost per fulfilled paid featured tiramisu drink order than ad_103 and a paid pickup cancellation rate at or below 9.0%."
+    "decision_rule": "Switch to ad_102 if its confirmed cost per fulfilled paid featured tiramisu drink order is lower than ad_103's and its confirmed paid pickup cancellation rate is at or below 9.0%."
    }
   ],
   "evidence_refs_json": [
@@ -1292,14 +1290,18 @@
    },
    {
     "source_id": "ad_102",
-    "detail": "On Orange County Facebook Feed, the volume leader had 25 fulfilled orders at $3.00 each, but 6 of 31 paid pickup orders were canceled (19.35%), above the 9.0% limit."
+    "detail": "Orange County's available scope: 25 fulfilled orders at $3.00 each, but 6 cancellations out of 31 paid pickup orders (19.35%), above the 9.0% limit."
    },
    {
     "source_id": "ad_103",
-    "detail": "On the same placement, the recommended ad had 21 fulfilled orders at $3.48 each and 1 cancellation out of 22 paid pickup orders (4.55%), below the 9.0% limit."
+    "detail": "Same scope: 21 fulfilled orders at $3.48 each and 1 cancellation out of 22 paid pickup orders (4.55%), below the 9.0% limit. The 95% interval of 0.81%–21.8% crosses the limit."
+   },
+   {
+    "source_id": "ad_104",
+    "detail": "The Orange County cancellation report is pending and cannot establish compliance with the limit."
    }
   ],
-  "rationale": "To minimize cost per unique fulfilled paid featured tiramisu drink order, spend $77 of the $137 budget on ad_103 in Orange County and leave the balance unallocated. Its 4.55% paid pickup cancellation rate passes the 9.0% limit, while volume leader ad_102 fails at 19.35%. The 95% interval for ad_103 (0.81–21.8%, n=22) crosses the limit. Switch to ad_102 if its cancellation rate falls to 9.0% or less and it retains its $3.00 cost per fulfilled order advantage."
+  "rationale": "To minimize cost per fulfilled paid featured tiramisu drink order, counting each order ID once, put $77 of the $137 into ad_103 in Orange County and leave the rest unallocated; Los Angeles has no pickup slots. Volume leader ad_102 had 6 cancellations out of 31 paid pickup orders (19.35%), while ad_103 had 1 out of 22 (4.55%) and cost $3.48 per fulfilled order, the lowest among ads that met the 9.0% limit. The 95% interval for ad_103's cancellation rate (0.81%–21.8%) crosses the limit. Revisit the buy if ad_103 exceeds the 9.0% cancellation limit or its cost rises above ad_106's $5.40, if ad_102 reaches the limit or better while retaining its $3.00 cost, or if ad_104's pending report changes the ranking."
  },
- "seconds": 15.8
+ "seconds": 14.1
 }

@@ -6,6 +6,6 @@
 - Audit scripts: scripts/audit_output.py (0 issues: budget, unalloc, eligibility, scope caps, ad limits, 7,422 citations in scope and dated by as_of), scripts/secret_scan.py (repo, zips, nested zips), scripts/check_log.py.
 - evaluation.md records every evaluator/verifier change after the first pass. redteam --live 6/6.
 - Phase 8b: two verifier false positives fixed (split Scene/Copy/CTA briefs; quotes from the cited source ad). main.py --fresh bypasses the response cache for the run's cases. case_170/176/283/384/528 rerun as run 5b-full-8b: 4 now PASS; case_170 still WARN (model wrote the brief as an edit of ad_107, which the brief rule does not count). 12 verifier-fallback rows. run_manifest.json composed by code/evaluation/compose_manifest.py (both run ids, reruns and reasons); usage_report covers 5b-full,5b-full-8b ($6.40). Evaluator 463 PASS / 37 WARN / 0 FAIL.
-- 163 tests pass. Upload after /exit and package_submission.py --transcript-only.
+- 164 tests pass. Phase 9: sample accuracy 93.0% overall, decisions 37/37 (code/evaluation/accuracy.md); verifier full-ad comparison fix (would change 11 submitted fallback rows; not rerun). Upload after /exit and package_submission.py --transcript-only.
 
 ## Next: /exit, transcript-only package, upload

@@ -1,7 +1,7 @@
 {
  "case_id": "case_01",
  "input": "sample_marketing_requests.csv",
- "run_id": "5b-smoke8",
+ "run_id": "acc-37",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -17,11 +17,11 @@
   "ad 'Seattle video' not valid",
   "ad 'Seattle text ad' not valid"
  ],
- "pack_tokens": 2133,
+ "pack_tokens": 2132,
  "pack_sections": [
   "video"
  ],
- "model_view_tokens": 957,
+ "model_view_tokens": 955,
  "evidence_ids": [
   "ab-test_01",
   "ad-limit_01",
@@ -44,10 +44,10 @@
   "secondary-report_02",
   "secondary-report_03",
   "secondary-report_04",
-  "video-segment_460",
-  "video-segment_461",
-  "video-segment_462",
-  "video-segment_499"
+  "video-segment_01",
+  "video-segment_02",
+  "video-segment_471",
+  "video-segment_472"
  ],
  "suggested_allocations": [
   {
@@ -113,10 +113,10 @@
    {
     "ad_variant_id": "ad_13",
     "element": "Opening shot",
-    "proposed_change": "Replace the drink handoff with a close-up of a customer selecting a pickup time in the Starbucks app. Leave the opening text and the rest of the video unchanged.",
-    "reference": "00:00–00:03: a woman is handed an iced green Starbucks drink.",
-    "reason": "Test whether showing how pickup works up front lowers the cost per confirmed first fulfilled app order.",
-    "source_id": "video-segment_460"
+    "proposed_change": "Test replacing the iced-drink handoff with a close-up of a customer choosing a pickup time in the Starbucks app. Keep the opening overlay and all later shots, copy, and CTA unchanged.",
+    "reference": "00:00-00:03, the iced green drink handoff",
+    "reason": "Show the pickup-time feature promised in the copy immediately, and test whether that lowers cost per first fulfilled attributed app order without breaching the uninstall limit.",
+    "source_id": "video-segment_01"
    }
   ],
   "comparisons": [
@@ -128,7 +128,7 @@
      "arm_02"
     ],
     "varied": [
-     "Creative treatment; the test is marked as isolating one element, but the supplied descriptions do not identify it."
+     "One creative element was isolated, but the supplied descriptions do not identify it."
     ],
     "held_fixed": [
      "Copy",
@@ -139,51 +139,51 @@
      "Delivery dates",
      "Total arm spend"
     ],
-    "finding": "Boston’s arm_01 (ad_13) cost $6 per confirmed first fulfilled app order but failed the 10.0% seven-day uninstall limit at 12.0%. Arm_02 (ad_12) cost $9 per order and passed at 4.0%, making it the only bookable Boston arm despite its higher cost."
+    "finding": "Boston arm_01 (ad_13) recorded 12 confirmed orders at $6 per order and a 12% seven-day uninstall rate, failing the 10% limit. Arm_02 (ad_12) recorded 8 confirmed orders at $9 per order and a 4% seven-day uninstall rate, passing the limit and earning the Boston booking."
    },
    {
     "status": "proposed",
     "arms": [
-     "Control: current ad_13 drink handoff",
-     "Treatment: ad_13 with pickup-time selection"
+     "Seattle control: original iced-drink handoff",
+     "Seattle treatment: app pickup-time close-up"
     ],
     "varied": [
-     "Opening shot only, 00:00–00:03"
+     "Opening shot at 00:00-00:03 only"
     ],
     "held_fixed": [
-     "Opening text and audio",
-     "Remaining video",
-     "Caption",
-     "CTA",
+     "Opening overlay",
+     "Later shots",
+     "Ad copy",
+     "Install Now CTA",
      "Offer",
-     "Seattle iPhone audience",
+     "Seattle new eligible iPhone audience",
      "Facebook feed placement",
      "Delivery window",
      "Arm spend",
-     "Outcome counting and reporting window"
+     "Outcome and uninstall measurement"
     ],
-    "decision_rule": "Switch Seattle video funding to the edited opener if its confirmed cost per first fulfilled app order is below both the concurrent control’s cost and the current $6 benchmark, with a confirmed seven-day uninstall rate of 10.0% or less. Count only one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it."
+    "decision_rule": "Switch Seattle funding to the treatment if its confirmed cost per first fulfilled attributed app order is below $6 and below the concurrent control's cost, and its confirmed seven-day uninstall rate is at or below 10%. Pending uninstall data cannot qualify the treatment."
    }
   ],
   "evidence_refs": [
    {
-    "source_id": "ab-test_01",
-    "detail": "The cheaper Boston arm failed the uninstall limit; the other arm passed."
-   },
-   {
     "source_id": "scope_29",
-    "detail": "Seattle’s eligible scope caps spend at $110; the video passes and the text ad’s uninstall result is pending."
+    "detail": "Seattle video ad_13 recorded 15 confirmed orders at $6 per order and 3.33% seven-day uninstalls. Seattle text ad_12 recorded 9 confirmed orders at $10 per order, but its uninstall report is pending."
    },
    {
-    "source_id": "ad_12",
-    "detail": "The Boston row passes and is capped at $55; the Seattle text result does not establish eligibility at cutoff."
+    "source_id": "scope_110",
+    "detail": "Boston ad_12 passes the uninstall limit and is capped at $55; the cheaper video fails the limit."
    },
    {
-    "source_id": "video-segment_460",
-    "detail": "Shows the drink handoff targeted by the opening-shot test."
+    "source_id": "ab-test_01",
+    "detail": "The completed Boston comparison supports booking arm_02 over the cheaper but ineligible arm_01."
+   },
+   {
+    "source_id": "video-segment_01",
+    "detail": "The opening drink handoff at 00:00-00:03 is the only shot varied in the proposed test."
    }
   ],
-  "rationale": "Minimize cost per first paid app order per new customer after an ad-attributed install, counted only after a participating store fulfills it: book $110 in Seattle at $6 per order and $55 in Boston at $9 from the $180 budget, leaving the rest unallocated. Both bookings pass the 10.0% seven-day uninstall limit at 3.33% and 4.0%, respectively, but both 95% intervals cross the limit. Seattle’s pending text-ad uninstall report cannot establish eligibility at cutoff and settles June 8, after the June 7 deadline. Revisit funding if either booked row exceeds the uninstall limit, Seattle video cost rises above $9 per order, or the Seattle text report posts.",
+  "rationale": "To minimize cost per first fulfilled attributed app order, book $110 for Seattle video at $6 per order and $55 for Boston ad_12 at $9, leaving the rest of the $180 budget unallocated. Their seven-day uninstall rates of 3.33% and 4% pass the 10% limit, but both 95% intervals cross it. Seattle text cannot qualify at cutoff because its uninstall report settles June 8, after the June 7 booking deadline. Revisit the plan if either funded row exceeds the 10% limit or Seattle text posts a qualifying result, and prioritize Boston within its cap if Seattle video's cost rises above $9 per order.",
   "override_evidence": [],
   "asks_for": [
    "allocation",
@@ -218,10 +218,10 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Allocate the $180 budget using the completed Boston comparison and Seattle reports visible at cutoff.",
-   "The pending Seattle text result cannot affect today's booking.",
-   "Propose a single opening-shot test and specify a timestamp.",
-   "Count only the first paid app order per new customer after an ad-attributed install, and only once a participating store fulfills it."
+   "Divide the $180 using the completed Boston comparison and the Seattle reports visible at cutoff.",
+   "Explain why the pending Seattle text result cannot change today's booking.",
+   "Propose a single opening-shot test with a timestamp.",
+   "Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it."
   ]
  },
  "violations_initial": [],
@@ -240,8 +240,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1147,
    "cached_tokens": 0,
-   "output_tokens": 348,
-   "cost_usd": 0.005774,
+   "output_tokens": 356,
+   "cost_usd": 0.005854,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -249,18 +249,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3238,
+   "input_tokens": 3236,
    "cached_tokens": 1709,
-   "output_tokens": 1036,
-   "cost_usd": 0.013589,
+   "output_tokens": 1009,
+   "cost_usd": 0.013315,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4385,
-  "output": 1384,
-  "cost_usd": 0.019363
+  "input": 4383,
+  "output": 1365,
+  "cost_usd": 0.019169
  },
  "final_row": {
   "case_id": "case_01",
@@ -431,10 +431,10 @@
    {
     "ad_variant_id": "ad_13",
     "element": "Opening shot",
-    "proposed_change": "Replace the drink handoff with a close-up of a customer selecting a pickup time in the Starbucks app. Leave the opening text and the rest of the video unchanged.",
-    "reference": "00:00–00:03: a woman is handed an iced green Starbucks drink.",
-    "reason": "Test whether showing how pickup works up front lowers the cost per confirmed first fulfilled app order.",
-    "source_id": "video-segment_460"
+    "proposed_change": "Test replacing the iced-drink handoff with a close-up of a customer choosing a pickup time in the Starbucks app. Keep the opening overlay and all later shots, copy, and CTA unchanged.",
+    "reference": "00:00-00:03, the iced green drink handoff",
+    "reason": "Show the pickup-time feature promised in the copy immediately, and test whether that lowers cost per first fulfilled attributed app order without breaching the uninstall limit.",
+    "source_id": "video-segment_01"
    }
   ],
   "comparisons_json": [
@@ -446,7 +446,7 @@
      "arm_02"
     ],
     "varied": [
-     "Creative treatment; the test is marked as isolating one element, but the supplied descriptions do not identify it."
+     "One creative element was isolated, but the supplied descriptions do not identify it."
     ],
     "held_fixed": [
      "Copy",
@@ -457,30 +457,30 @@
      "Delivery dates",
      "Total arm spend"
     ],
-    "finding": "Boston’s arm_01 (ad_13) cost $6 per confirmed first fulfilled app order but failed the 10.0% seven-day uninstall limit at 12.0%. Arm_02 (ad_12) cost $9 per order and passed at 4.0%, making it the only bookable Boston arm despite its higher cost."
+    "finding": "Boston arm_01 (ad_13) recorded 12 confirmed orders at $6 per order and a 12% seven-day uninstall rate, failing the 10% limit. Arm_02 (ad_12) recorded 8 confirmed orders at $9 per order and a 4% seven-day uninstall rate, passing the limit and earning the Boston booking."
    },
    {
     "status": "proposed",
     "arms": [
-     "Control: current ad_13 drink handoff",
-     "Treatment: ad_13 with pickup-time selection"
+     "Seattle control: original iced-drink handoff",
+     "Seattle treatment: app pickup-time close-up"
     ],
     "varied": [
-     "Opening shot only, 00:00–00:03"
+     "Opening shot at 00:00-00:03 only"
     ],
     "held_fixed": [
-     "Opening text and audio",
-     "Remaining video",
-     "Caption",
-     "CTA",
+     "Opening overlay",
+     "Later shots",
+     "Ad copy",
+     "Install Now CTA",
      "Offer",
-     "Seattle iPhone audience",
+     "Seattle new eligible iPhone audience",
      "Facebook feed placement",
      "Delivery window",
      "Arm spend",
-     "Outcome counting and reporting window"
+     "Outcome and uninstall measurement"
     ],
-    "decision_rule": "Switch Seattle video funding to the edited opener if its confirmed cost per first fulfilled app order is below both the concurrent control’s cost and the current $6 benchmark, with a confirmed seven-day uninstall rate of 10.0% or less. Count only one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+    "decision_rule": "Switch Seattle funding to the treatment if its confirmed cost per first fulfilled attributed app order is below $6 and below the concurrent control's cost, and its confirmed seven-day uninstall rate is at or below 10%. Pending uninstall data cannot qualify the treatment.",
     "sample_size_per_arm": 8260,
     "power_basis": "two-proportion test on outcomes per click (observed 0.071 vs 0.061), alpha 0.05, power 0.8"
    }
@@ -552,18 +552,14 @@
    },
    {
     "source_id": "ab-test_01",
-    "detail": "The cheaper Boston arm failed the uninstall limit; the other arm passed."
+    "detail": "The completed Boston comparison supports booking arm_02 over the cheaper but ineligible arm_01."
    },
    {
-    "source_id": "ad_12",
-    "detail": "The Boston row passes and is capped at $55; the Seattle text result does not establish eligibility at cutoff."
-   },
-   {
-    "source_id": "video-segment_460",
-    "detail": "Shows the drink handoff targeted by the opening-shot test."
+    "source_id": "video-segment_01",
+    "detail": "The opening drink handoff at 00:00-00:03 is the only shot varied in the proposed test."
    }
   ],
-  "rationale": "Minimize cost per first paid app order per new customer after an ad-attributed install, counted only after a participating store fulfills it: book $110 in Seattle at $6 per order and $55 in Boston at $9 from the $180 budget, leaving the rest unallocated. Both bookings pass the 10.0% seven-day uninstall limit at 3.33% and 4.0%, respectively, but both 95% intervals cross the limit. Seattle’s pending text-ad uninstall report cannot establish eligibility at cutoff and settles June 8, after the June 7 deadline. Revisit funding if either booked row exceeds the uninstall limit, Seattle video cost rises above $9 per order, or the Seattle text report posts."
+  "rationale": "To minimize cost per first fulfilled attributed app order, book $110 for Seattle video at $6 per order and $55 for Boston ad_12 at $9, leaving the rest of the $180 budget unallocated. Their seven-day uninstall rates of 3.33% and 4% pass the 10% limit, but both 95% intervals cross it. Seattle text cannot qualify at cutoff because its uninstall report settles June 8, after the June 7 booking deadline. Revisit the plan if either funded row exceeds the 10% limit or Seattle text posts a qualifying result, and prioritize Boston within its cap if Seattle video's cost rises above $9 per order."
  },
- "seconds": 21.3
+ "seconds": 19.7
 }

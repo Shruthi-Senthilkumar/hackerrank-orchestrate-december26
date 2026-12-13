@@ -1,7 +1,7 @@
 {
  "case_id": "case_06",
  "input": "sample_marketing_requests.csv",
- "run_id": "5b-smoke29",
+ "run_id": "acc-37",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -164,36 +164,40 @@
      "ad_24 — US challenger"
     ],
     "varied": [
-     "Full ad variant"
+     "Full ad creative"
     ],
     "held_fixed": [
-     "US audience and placement",
+     "United States platform engineering audience",
+     "Facebook Feed on iOS",
      "Run window",
-     "Guide-delivery verification",
-     "One confirmed delivery of the advertised guide per eligible person"
+     "Delivery confirmation and per-person deduplication rules"
     ],
-    "decision_rule": "Shift US funding to ad_24 if it has a lower cost per unique confirmed intended-guide download than ad_27 and a confirmed guide-delivery failure rate of 7.0% or less."
+    "decision_rule": "Switch US renewal spend to ad_24 if it has a lower cost per unique confirmed intended-guide download than ad_27 and a confirmed guide delivery failure rate of 7.0% or less."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ad_27",
-    "detail": "The pooled cost per confirmed download is ($51 US spend + $54 Canadian spend) divided by (18 US confirmed downloads + 19 Canadian confirmed downloads). The pack does not supply an evaluated pooled figure or form-submission counts. A submitted form is not a confirmed download: credit each eligible person only once, and only after delivery of the guide advertised to them is confirmed."
+    "detail": "The pooled cost per download is ($51 + $54) ÷ (18 + 19) using the two approved rows, assuming no eligible person is counted in both markets. The pack does not supply a precomputed pooled figure or verify cross-market deduplication."
+   },
+   {
+    "source_id": "ad_27",
+    "detail": "A form submission shows intent, not delivery. It counts here only when the guide advertised to that eligible person was confirmed delivered, and repeat submissions do not add downloads. No form-submission count or cost is supplied for a numeric comparison."
    },
    {
     "source_id": "scope_02",
-    "detail": "United States: allocate $74 at the $74 cap. Cost per confirmed download was $2.83; 1 of 19 deliveries failed (5.26%), with a 95% interval of 0.94%–24.64%."
+    "detail": "United States: $2.83 per confirmed download and 5.26% delivery failure; fund to the $74 cap."
    },
    {
     "source_id": "scope_104",
-    "detail": "Canada: allocate $86 within the $95 cap. Cost per confirmed download was $2.84; 1 of 20 deliveries failed (5.0%), with a 95% interval of 0.89%–23.61%."
+    "detail": "Canada: $2.84 per confirmed download and 5.0% delivery failure; fund $86 within the $95 cap."
    },
    {
     "source_id": "ad_24",
-    "detail": "The US challenger cost $2.80 per confirmed download but failed the delivery check at 20.0%."
+    "detail": "The US challenger costs $2.80 per confirmed download but is not eligible for funding at its current 20.0% delivery failure rate."
    }
   ],
-  "rationale": "Renew ad_27 to minimize cost per confirmed download, committing the $160 budget as $74 in the US and $86 in Canada. Both markets pass the 7.0% failed-delivery limit at 5.26% and 5.0%, respectively, but both 95% intervals cross it. Revisit funding if either market exceeds 7.0%, prioritize Canada if the US cost rises above $2.84, or switch the US to ad_24 if its failure rate falls to 7.0% or less and it remains cheaper.",
+  "rationale": "Renew ad_27 to minimize cost per unique confirmed intended-guide download, allocating the $160 as $74 to the United States and $86 to Canada. Both markets pass the 7.0% delivery-failure limit at 5.26% and 5.0%, respectively, but both 95% intervals cross it. Re-rank if either market exceeds 7.0%, if the US cost per download rises above Canada's current $2.84, or if ad_24's US failure rate falls to 7.0% or less while retaining its lower cost.",
   "override_evidence": [],
   "asks_for": [
    "allocation"
@@ -222,10 +226,9 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Use the two approved deliveries to report one cost-per-download figure for the ad recommended for renewal across both markets.",
-   "Explain how the cost-per-download figure differs from what form submissions suggest.",
+   "Use the two approved deliveries to produce one cost-per-download figure for the ad recommended for renewal across both markets.",
    "Split the $160 budget using each market's own failed-delivery check and cap.",
-   "Credit one download per eligible person only when delivery of the guide advertised to that person is confirmed."
+   "Count one download per eligible person only when delivery of the guide advertised to that person is confirmed."
   ]
  },
  "violations_initial": [],
@@ -244,8 +247,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1138,
    "cached_tokens": 0,
-   "output_tokens": 393,
-   "cost_usd": 0.006206,
+   "output_tokens": 346,
+   "cost_usd": 0.005736,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -253,18 +256,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3706,
+   "input_tokens": 3692,
    "cached_tokens": 1709,
-   "output_tokens": 750,
-   "cost_usd": 0.011665,
+   "output_tokens": 784,
+   "cost_usd": 0.011977,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4844,
-  "output": 1143,
-  "cost_usd": 0.017871
+  "input": 4830,
+  "output": 1130,
+  "cost_usd": 0.017713
  },
  "final_row": {
   "case_id": "case_06",
@@ -880,15 +883,15 @@
      "ad_24 — US challenger"
     ],
     "varied": [
-     "Full ad variant"
+     "Full ad creative"
     ],
     "held_fixed": [
-     "US audience and placement",
+     "United States platform engineering audience",
+     "Facebook Feed on iOS",
      "Run window",
-     "Guide-delivery verification",
-     "One confirmed delivery of the advertised guide per eligible person"
+     "Delivery confirmation and per-person deduplication rules"
     ],
-    "decision_rule": "Shift US funding to ad_24 if it has a lower cost per unique confirmed intended-guide download than ad_27 and a confirmed guide-delivery failure rate of 7.0% or less."
+    "decision_rule": "Switch US renewal spend to ad_24 if it has a lower cost per unique confirmed intended-guide download than ad_27 and a confirmed guide delivery failure rate of 7.0% or less."
    }
   ],
   "evidence_refs_json": [
@@ -1106,14 +1109,14 @@
    },
    {
     "source_id": "ad_27",
-    "detail": "The pooled cost per confirmed download is ($51 US spend + $54 Canadian spend) divided by (18 US confirmed downloads + 19 Canadian confirmed downloads). The pack does not supply an evaluated pooled figure or form-submission counts. A submitted form is not a confirmed download: credit each eligible person only once, and only after delivery of the guide advertised to them is confirmed."
+    "detail": "The pooled cost per download is ($51 + $54) ÷ (18 + 19) using the two approved rows, assuming no eligible person is counted in both markets. The pack does not supply a precomputed pooled figure or verify cross-market deduplication."
    },
    {
     "source_id": "ad_24",
-    "detail": "The US challenger cost $2.80 per confirmed download but failed the delivery check at 20.0%."
+    "detail": "The US challenger costs $2.80 per confirmed download but is not eligible for funding at its current 20.0% delivery failure rate."
    }
   ],
-  "rationale": "Renew ad_27 to minimize cost per confirmed download, committing the $160 budget as $74 in the US and $86 in Canada. Both markets pass the 7.0% failed-delivery limit at 5.26% and 5.0%, respectively, but both 95% intervals cross it. Revisit funding if either market exceeds 7.0%, prioritize Canada if the US cost rises above $2.84, or switch the US to ad_24 if its failure rate falls to 7.0% or less and it remains cheaper."
+  "rationale": "Renew ad_27 to minimize cost per unique confirmed intended-guide download, allocating the $160 as $74 to the United States and $86 to Canada. Both markets pass the 7.0% delivery-failure limit at 5.26% and 5.0%, respectively, but both 95% intervals cross it. Re-rank if either market exceeds 7.0%, if the US cost per download rises above Canada's current $2.84, or if ad_24's US failure rate falls to 7.0% or less while retaining its lower cost."
  },
- "seconds": 16.7
+ "seconds": 16.9
 }

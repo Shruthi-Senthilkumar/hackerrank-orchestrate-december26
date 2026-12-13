@@ -1,7 +1,7 @@
 {
  "case_id": "case_05",
  "input": "sample_marketing_requests.csv",
- "run_id": "5b-smoke29",
+ "run_id": "acc-37",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -166,37 +166,30 @@
      "Full ad variant"
     ],
     "held_fixed": [
-     "West Midlands eligible audience",
-     "Facebook Feed placement",
+     "West Midlands Facebook Feed placement",
+     "Eligible audience",
      "Reporting window",
-     "Claim confirmation and rejection review criteria"
+     "Gift-claim confirmation and rejection criteria"
     ],
-    "decision_rule": "If ad_19's pending report establishes a gift claim rejection rate of 11.0% or less, switch the West Midlands booking to ad_19 only if its cost per confirmed eligible gift claim is lower than ad_21's and it meets the rejection limit in the comparison."
+    "finding": "The rejection report for ad_19 is pending, so it cannot qualify for funding yet.",
+    "decision_rule": "Switch the West Midlands booking to ad_19 if its confirmed cost per confirmed eligible gift claim is lower than ad_21's and its reviewed gift claim rejection rate is at or below 11.0%."
    }
   ],
   "evidence_refs": [
    {
-    "source_id": "ad_21",
-    "detail": "West Midlands, first call: 22 confirmed eligible gift claims on $53 observed spend ($2.41 per claim); reviewed rejections: 1 of 23 (4.35%)."
-   },
-   {
-    "source_id": "ad_23",
-    "detail": "Greater London, second call: 22 confirmed eligible gift claims on $77 observed spend ($3.50 per claim); reviewed rejections: 1 of 23 (4.35%)."
-   },
-   {
     "source_id": "scope_117",
-    "detail": "The West Midlands booking cap is $87."
+    "detail": "Call West Midlands first: ad_21 recorded 22 confirmed eligible gift claims on $53 of observed spend ($2.41 per claim), with 1 reviewed rejection out of 23 (4.35%). The booking cap is $87."
    },
    {
     "source_id": "scope_88",
-    "detail": "The Greater London booking cap is $74."
+    "detail": "Call Greater London second: ad_23 recorded 22 confirmed eligible gift claims on $77 of observed spend ($3.50 per claim), with 1 reviewed rejection out of 23 (4.35%). The booking cap is $74. Claims per $100 were not precomputed for either placement; the observed counts and spend establish the call order."
    },
    {
     "source_id": "ad_19",
-    "detail": "The West Midlands rejection report is pending, so this placement cannot yet establish that it meets the limit."
+    "detail": "The West Midlands row has a confirmed $3.00 cost per eligible gift claim, but its rejection report is pending and is scheduled to settle on 2026-12-08."
    }
   ],
-  "rationale": "To minimize cost per confirmed eligible gift claim within the $182 budget, call West Midlands first and Greater London second, fund each to its cap, and leave the rest unallocated. West Midlands recorded the same 22 claims on less observed spend ($53 versus $77), so it leads on claims per $100, though the pack does not provide the normalized rates. Both reviewed rejection rates are 4.35%, below the 11.0% limit, but both 95% intervals (0.77–20.99%, n=23) cross it. Revisit funding if either rejection rate exceeds 11.0%, move Greater London to first call if West Midlands cost per claim rises above $3.50 while both still qualify, and reassess when ad_19's pending report posts.",
+  "rationale": "To minimize cost per confirmed eligible gift claim within the $182 budget, call West Midlands first ($2.41 per claim), then Greater London ($3.50). Book up to each cap and leave the rest unallocated; both reviewed rejection rates are 4.35%, below the 11.0% limit. Both 95% intervals (0.77–20.99%, n=23 each) cross the limit. Revisit the plan if either rejection rate exceeds 11.0%, West Midlands rises above $3.50 per claim, or the pending ad_19 rejection report establishes eligibility.",
   "override_evidence": [],
   "asks_for": [
    "allocation"
@@ -226,7 +219,7 @@
   "ads_named": [],
   "constraints": [
    "Compare the two selected placements using confirmed gift claims per $100 of observed ad spend.",
-   "Use reviewed rejection counts.",
+   "Use the reviewed rejection counts.",
    "Leave room where a booking cap binds.",
    "Count a gift claim once an eligible participant receives confirmation that their bar will be sent."
   ]
@@ -247,8 +240,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1140,
    "cached_tokens": 0,
-   "output_tokens": 299,
-   "cost_usd": 0.00527,
+   "output_tokens": 262,
+   "cost_usd": 0.0049,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -256,18 +249,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3869,
+   "input_tokens": 3870,
    "cached_tokens": 1709,
-   "output_tokens": 715,
-   "cost_usd": 0.011641,
+   "output_tokens": 729,
+   "cost_usd": 0.011783,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 5009,
-  "output": 1014,
-  "cost_usd": 0.016911
+  "input": 5010,
+  "output": 991,
+  "cost_usd": 0.016683
  },
  "final_row": {
   "case_id": "case_05",
@@ -1034,12 +1027,13 @@
      "Full ad variant"
     ],
     "held_fixed": [
-     "West Midlands eligible audience",
-     "Facebook Feed placement",
+     "West Midlands Facebook Feed placement",
+     "Eligible audience",
      "Reporting window",
-     "Claim confirmation and rejection review criteria"
+     "Gift-claim confirmation and rejection criteria"
     ],
-    "decision_rule": "If ad_19's pending report establishes a gift claim rejection rate of 11.0% or less, switch the West Midlands booking to ad_19 only if its cost per confirmed eligible gift claim is lower than ad_21's and it meets the rejection limit in the comparison."
+    "finding": "The rejection report for ad_19 is pending, so it cannot qualify for funding yet.",
+    "decision_rule": "Switch the West Midlands booking to ad_19 if its confirmed cost per confirmed eligible gift claim is lower than ad_21's and its reviewed gift claim rejection rate is at or below 11.0%."
    }
   ],
   "evidence_refs_json": [
@@ -1304,19 +1298,11 @@
     "detail": "gift_claim_rejection_rate for ad_23 in scope_88: 1 of 23 (4.35%), status confirmed."
    },
    {
-    "source_id": "ad_21",
-    "detail": "West Midlands, first call: 22 confirmed eligible gift claims on $53 observed spend ($2.41 per claim); reviewed rejections: 1 of 23 (4.35%)."
-   },
-   {
-    "source_id": "ad_23",
-    "detail": "Greater London, second call: 22 confirmed eligible gift claims on $77 observed spend ($3.50 per claim); reviewed rejections: 1 of 23 (4.35%)."
-   },
-   {
     "source_id": "ad_19",
-    "detail": "The West Midlands rejection report is pending, so this placement cannot yet establish that it meets the limit."
+    "detail": "The West Midlands row has a confirmed $3.00 cost per eligible gift claim, but its rejection report is pending and is scheduled to settle on 2026-12-08."
    }
   ],
-  "rationale": "To minimize cost per confirmed eligible gift claim within the $182 budget, call West Midlands first and Greater London second, fund each to its cap, and leave the rest unallocated. West Midlands recorded the same 22 claims on less observed spend ($53 versus $77), so it leads on claims per $100, though the pack does not provide the normalized rates. Both reviewed rejection rates are 4.35%, below the 11.0% limit, but both 95% intervals (0.77–20.99%, n=23) cross it. Revisit funding if either rejection rate exceeds 11.0%, move Greater London to first call if West Midlands cost per claim rises above $3.50 while both still qualify, and reassess when ad_19's pending report posts."
+  "rationale": "To minimize cost per confirmed eligible gift claim within the $182 budget, call West Midlands first ($2.41 per claim), then Greater London ($3.50). Book up to each cap and leave the rest unallocated; both reviewed rejection rates are 4.35%, below the 11.0% limit. Both 95% intervals (0.77–20.99%, n=23 each) cross the limit. Revisit the plan if either rejection rate exceeds 11.0%, West Midlands rises above $3.50 per claim, or the pending ad_19 rejection report establishes eligibility."
  },
- "seconds": 14.8
+ "seconds": 15.6
 }

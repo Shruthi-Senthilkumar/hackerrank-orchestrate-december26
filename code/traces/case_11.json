@@ -1,7 +1,7 @@
 {
  "case_id": "case_11",
  "input": "sample_marketing_requests.csv",
- "run_id": "5b-smoke29",
+ "run_id": "acc-37",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -146,39 +146,44 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_47 Northeast control",
+     "ad_47 Northeast incumbent",
      "ad_46 Northeast challenger"
     ],
     "varied": [
-     "Full ad creative"
+     "Full ad variant"
     ],
     "held_fixed": [
-     "Northeast audience",
-     "Facebook Feed on iOS",
+     "Northeast Facebook Feed iOS placement",
+     "Audience",
      "Reporting window",
-     "Attribution to the first confirmed delivery of the assigned guide after an eligible ad click"
+     "First confirmed delivery of the assigned AI factory guide after an eligible ad click"
     ],
-    "decision_rule": "Shift Northeast spend to ad_46 if it has a confirmed guide delivery-success rate of at least 92.0% and a lower cost per first confirmed guide delivery than ad_47; do not fund either arm if it fails to establish the delivery floor."
+    "decision_rule": "Switch Northeast funding to ad_46 if its confirmed cost per first confirmed guide delivery is lower than ad_47's and its confirmed guide delivery-success rate is at least 92.0%; pending results do not qualify."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ad_48",
-    "detail": "In the Northeast, ad_48 led with 20 confirmed downloads but failed the delivery floor: its shortfall in percentage points is 92.0 − 80.0."
+    "detail": "Northeast volume leader with 20 first confirmed guide deliveries. Its delivery-success rate was 80.0% against the 92.0% floor, so it does not qualify. The evidence pack provides both rates but no precomputed percentage-point gap."
    },
    {
     "source_id": "scope_17",
-    "detail": "Northeast: ad_47 qualifies at $3.73 per confirmed delivery and 93.75% delivery success; ad_46 has a pending delivery-success report."
+    "detail": "Northeast: ad_47 qualifies at $3.73 per confirmed delivery and 93.75% delivery success. Its 95% interval of 71.67–98.89% crosses the floor (n=16)."
    },
    {
     "source_id": "scope_96",
-    "detail": "West Coast: ad_48 qualifies at $4.62 per confirmed delivery and 94.12% delivery success."
+    "detail": "West Coast: ad_48 qualifies at $4.62 per confirmed delivery and 94.12% delivery success. Its 95% interval of 73.02–98.95% crosses the floor (n=17)."
+   },
+   {
+    "source_id": "ad_46",
+    "detail": "Northeast cost per confirmed delivery is $4.31, but the delivery-success report was pending at the reporting cutoff."
    }
   ],
-  "rationale": "Use the $200 budget to minimize cost per first confirmed delivery of the assigned guide after an eligible ad click, subject to the 92.0% delivery-success floor. Fund ad_47 in the Northeast and ad_48 on the West Coast up to their caps, leaving the rest unallocated. Both placements pass on their reported rates, but both 95% intervals cross the floor. Revisit the plan if either rate falls below 92.0%, Northeast ad_47’s cost rises above $4.62, or the pending Northeast ad_46 report establishes a cheaper qualifying option.",
+  "rationale": "Use the $200 budget to minimize cost per first confirmed delivery of the assigned AI factory guide after an eligible click, subject to a 92.0% delivery-success floor. Fund Northeast ad_47 at $3.73 per delivery and West Coast ad_48 at $4.62 up to their caps, leaving the rest unallocated. Both pass on the reported rates, but their 95% intervals cross the floor. Revisit the plan if either funded row falls below 92.0%, Northeast ad_47 rises above $4.62 per delivery, or Northeast ad_46 posts a qualifying rate at a lower cost than the incumbent.",
   "override_evidence": [],
   "asks_for": [
-   "allocation"
+   "allocation",
+   "diagnosis"
   ]
  },
  "asks_declared_by_planner": false,
@@ -204,8 +209,8 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Placements must meet the account contract's delivery-success floor.",
-   "Prioritize qualifying placements with the strongest cost evidence.",
+   "Apply the account contract's delivery-success floor.",
+   "Allocate the next buy to qualifying Northeast and West Coast placements with the strongest cost evidence.",
    "Credit only the first confirmed delivery of the assigned AI factory guide after an eligible ad click."
   ]
  },
@@ -225,8 +230,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1136,
    "cached_tokens": 0,
-   "output_tokens": 314,
-   "cost_usd": 0.005412,
+   "output_tokens": 324,
+   "cost_usd": 0.005512,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -234,18 +239,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3581,
+   "input_tokens": 3585,
    "cached_tokens": 1709,
-   "output_tokens": 670,
-   "cost_usd": 0.010615,
+   "output_tokens": 763,
+   "cost_usd": 0.011553,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4717,
-  "output": 984,
-  "cost_usd": 0.016027
+  "input": 4721,
+  "output": 1087,
+  "cost_usd": 0.017065
  },
  "final_row": {
   "case_id": "case_11",
@@ -857,19 +862,19 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_47 Northeast control",
+     "ad_47 Northeast incumbent",
      "ad_46 Northeast challenger"
     ],
     "varied": [
-     "Full ad creative"
+     "Full ad variant"
     ],
     "held_fixed": [
-     "Northeast audience",
-     "Facebook Feed on iOS",
+     "Northeast Facebook Feed iOS placement",
+     "Audience",
      "Reporting window",
-     "Attribution to the first confirmed delivery of the assigned guide after an eligible ad click"
+     "First confirmed delivery of the assigned AI factory guide after an eligible ad click"
     ],
-    "decision_rule": "Shift Northeast spend to ad_46 if it has a confirmed guide delivery-success rate of at least 92.0% and a lower cost per first confirmed guide delivery than ad_47; do not fund either arm if it fails to establish the delivery floor."
+    "decision_rule": "Switch Northeast funding to ad_46 if its confirmed cost per first confirmed guide delivery is lower than ad_47's and its confirmed guide delivery-success rate is at least 92.0%; pending results do not qualify."
    }
   ],
   "evidence_refs_json": [
@@ -1087,10 +1092,14 @@
    },
    {
     "source_id": "ad_48",
-    "detail": "In the Northeast, ad_48 led with 20 confirmed downloads but failed the delivery floor: its shortfall in percentage points is 92.0 − 80.0."
+    "detail": "Northeast volume leader with 20 first confirmed guide deliveries. Its delivery-success rate was 80.0% against the 92.0% floor, so it does not qualify. The evidence pack provides both rates but no precomputed percentage-point gap."
+   },
+   {
+    "source_id": "ad_46",
+    "detail": "Northeast cost per confirmed delivery is $4.31, but the delivery-success report was pending at the reporting cutoff."
    }
   ],
-  "rationale": "Use the $200 budget to minimize cost per first confirmed delivery of the assigned guide after an eligible ad click, subject to the 92.0% delivery-success floor. Fund ad_47 in the Northeast and ad_48 on the West Coast up to their caps, leaving the rest unallocated. Both placements pass on their reported rates, but both 95% intervals cross the floor. Revisit the plan if either rate falls below 92.0%, Northeast ad_47’s cost rises above $4.62, or the pending Northeast ad_46 report establishes a cheaper qualifying option."
+  "rationale": "Use the $200 budget to minimize cost per first confirmed delivery of the assigned AI factory guide after an eligible click, subject to a 92.0% delivery-success floor. Fund Northeast ad_47 at $3.73 per delivery and West Coast ad_48 at $4.62 up to their caps, leaving the rest unallocated. Both pass on the reported rates, but their 95% intervals cross the floor. Revisit the plan if either funded row falls below 92.0%, Northeast ad_47 rises above $4.62 per delivery, or Northeast ad_46 posts a qualifying rate at a lower cost than the incumbent."
  },
- "seconds": 13.5
+ "seconds": 14.7
 }

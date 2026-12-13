@@ -1,7 +1,7 @@
 {
  "case_id": "case_30",
  "input": "sample_marketing_requests.csv",
- "run_id": "5b-smoke8",
+ "run_id": "acc-37",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -150,11 +150,19 @@
   ],
   "creative_recommendations": [
    {
+    "ad_variant_id": "ad_135",
+    "element": "Closing copy",
+    "proposed_change": "Replace the closing line with: “Run the starter tests after the agent makes the assigned change, and submit your review only after the tests pass.”",
+    "reference": "Review demos, not diffs.",
+    "reason": "The replacement makes the order explicit: assigned change, starter tests, then review submission after a pass.",
+    "source_id": "ad_135"
+   },
+   {
     "ad_variant_id": "ad_137",
     "element": "Closing copy",
     "proposed_change": "Replace the closing line with: “Run the starter tests after the agent makes the assigned change, and submit your review only after the tests pass.”",
-    "reference": "“Review demos, not diffs.”",
-    "reason": "The replacement tells developers exactly when to run the tests and makes a passing result a prerequisite for submitting the review.",
+    "reference": "Review demos, not diffs.",
+    "reason": "The replacement gives Northeast developers the same explicit instruction while preserving the market’s current video and CTA.",
     "source_id": "ad_137"
    }
   ],
@@ -162,48 +170,48 @@
    {
     "status": "proposed",
     "arms": [
-     "Control: ad_137 with “Review demos, not diffs.”",
-     "Variant: ad_137 with “Run the starter tests after the agent makes the assigned change, and submit your review only after the tests pass.”"
+     "Control: current closing line, “Review demos, not diffs.”",
+     "Variant: “Run the starter tests after the agent makes the assigned change, and submit your review only after the tests pass.”"
     ],
     "varied": [
      "Closing copy only"
     ],
     "held_fixed": [
-     "Northeast audience eligibility and Facebook Feed placement",
-     "Video, all other copy, and Sign Up CTA",
-     "Starter repository, assigned exercise, and review verification window"
+     "Within each market, use the same base ad in both arms: ad_135 on the West Coast and ad_137 in the Northeast",
+     "Video, other copy, CTA, eligible audience, placement, review window, and outcome counting"
     ],
-    "decision_rule": "Switch Northeast copy only if the variant has a lower cost per confirmed qualifying review than the concurrent control and a confirmed starter review test failure rate of 16.0% or less. Count at most one review per eligible developer, and count it only after the assigned change passes the starter tests and the developer submits the review."
+    "decision_rule": "Switch the copy in a market only if the variant has a lower confirmed cost per qualifying review than the control and a confirmed starter-review test failure rate of 16.0% or less. Credit at most one review per eligible developer, and only after the assigned change passes the starter tests and the developer submits the review."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ad_135",
-    "detail": "West Coast cost per confirmed review is $3.62 and starter review test failure is 5.88%; the ad uses an exercise-specific CTA, “Open the starter exercise.”"
+    "detail": "West Coast clearing ad: $3.62 per qualifying review and 5.88% test failures. Its discussion hook and “Open the starter exercise” CTA contrast with the Northeast selection."
    },
    {
     "source_id": "ad_137",
-    "detail": "Northeast cost per confirmed review is $3.93 and starter review test failure is 6.67%; the ad pairs “Review demos, not diffs” with a “Sign Up” CTA."
+    "detail": "Northeast clearing ad: $3.93 per qualifying review and 6.67% test failures. Its home-office opening and “Sign Up” CTA make it a distinct full ad; the pack contains no completed A/B test, so the market results do not isolate a creative element."
    },
    {
     "source_id": "scope_71",
-    "detail": "The eligible West Coast scope is capped at $71."
+    "detail": "The $71 West Coast booking reaches this market’s spending cap."
    },
    {
     "source_id": "scope_27",
-    "detail": "The eligible Northeast scope is capped at $81."
+    "detail": "The $81 Northeast booking reaches this market’s spending cap."
    },
    {
     "source_id": "ad_136",
-    "detail": "The West Coast row costs $3.12 per confirmed review but fails the limit at 19.05%."
+    "detail": "The West Coast row costs $3.12 per qualifying review but is excluded because its 19.05% test failure rate exceeds the limit."
    }
   ],
-  "rationale": "To minimize cost per confirmed qualifying review within the $188 budget, book ad_135 on the West Coast for $71 and ad_137 in the Northeast for $81 before the window closes. Their starter review test failure rates of 5.88% and 6.67% meet the 16.0% limit, but both 95% intervals cross it. No completed A/B test was supplied, so the market results support booking the ads, not crediting a single creative element. The West Coast booking would switch to ad_136 at its $3.12 cost per confirmed review if its failure rate fell to 16.0% or less.",
+  "rationale": "Book both markets by October 24 to minimize cost per qualifying review within the $188 budget and the 16.0% test failure limit. Keep the suggested $71 West Coast and $81 Northeast bookings at their market caps: the ads cost $3.62 and $3.93 per qualifying review, with failure rates of 5.88% and 6.67%, respectively. Both 95% failure-rate intervals cross the limit, and no completed A/B test was supplied. Revisit funding if either booking exceeds 16.0%, and switch the West Coast booking to ad_136 if its failure rate falls to 16.0% or less while it retains its $3.12 cost per review.",
   "override_evidence": [],
   "asks_for": [
    "allocation",
    "creative_edit",
-   "ab_test_proposal"
+   "ab_test_proposal",
+   "completed_test_analysis"
   ]
  },
  "asks_declared_by_planner": false,
@@ -231,11 +239,10 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Book Northeast and West Coast before the current review window ends.",
+   "Book both markets before the current review window ends.",
    "Select a contrasting pair of ads that clear at the market level.",
-   "Write one testable sentence telling developers when to run the starter tests.",
-   "Specify the qualifying review result that would justify switching the copy.",
-   "Credit only one review per eligible developer, and only once the assigned change passes the tests and the developer submits the review."
+   "Write a testable sentence telling developers when to run the starter tests, and specify the qualifying review result that would justify switching the copy.",
+   "Credit one review per eligible developer only after the assigned change passes the tests and the developer submits the review."
   ]
  },
  "violations_initial": [],
@@ -254,8 +261,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1136,
    "cached_tokens": 0,
-   "output_tokens": 372,
-   "cost_usd": 0.005992,
+   "output_tokens": 311,
+   "cost_usd": 0.005382,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -263,18 +270,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3668,
+   "input_tokens": 3664,
    "cached_tokens": 1709,
-   "output_tokens": 943,
-   "cost_usd": 0.013519,
+   "output_tokens": 1068,
+   "cost_usd": 0.014761,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4804,
-  "output": 1315,
-  "cost_usd": 0.019511
+  "input": 4800,
+  "output": 1379,
+  "cost_usd": 0.020143
  },
  "final_row": {
   "case_id": "case_30",
@@ -883,11 +890,19 @@
   ],
   "creative_recommendations_json": [
    {
+    "ad_variant_id": "ad_135",
+    "element": "Closing copy",
+    "proposed_change": "Replace the closing line with: “Run the starter tests after the agent makes the assigned change, and submit your review only after the tests pass.”",
+    "reference": "Review demos, not diffs.",
+    "reason": "The replacement makes the order explicit: assigned change, starter tests, then review submission after a pass.",
+    "source_id": "ad_135"
+   },
+   {
     "ad_variant_id": "ad_137",
     "element": "Closing copy",
     "proposed_change": "Replace the closing line with: “Run the starter tests after the agent makes the assigned change, and submit your review only after the tests pass.”",
-    "reference": "“Review demos, not diffs.”",
-    "reason": "The replacement tells developers exactly when to run the tests and makes a passing result a prerequisite for submitting the review.",
+    "reference": "Review demos, not diffs.",
+    "reason": "The replacement gives Northeast developers the same explicit instruction while preserving the market’s current video and CTA.",
     "source_id": "ad_137"
    }
   ],
@@ -895,18 +910,17 @@
    {
     "status": "proposed",
     "arms": [
-     "Control: ad_137 with “Review demos, not diffs.”",
-     "Variant: ad_137 with “Run the starter tests after the agent makes the assigned change, and submit your review only after the tests pass.”"
+     "Control: current closing line, “Review demos, not diffs.”",
+     "Variant: “Run the starter tests after the agent makes the assigned change, and submit your review only after the tests pass.”"
     ],
     "varied": [
      "Closing copy only"
     ],
     "held_fixed": [
-     "Northeast audience eligibility and Facebook Feed placement",
-     "Video, all other copy, and Sign Up CTA",
-     "Starter repository, assigned exercise, and review verification window"
+     "Within each market, use the same base ad in both arms: ad_135 on the West Coast and ad_137 in the Northeast",
+     "Video, other copy, CTA, eligible audience, placement, review window, and outcome counting"
     ],
-    "decision_rule": "Switch Northeast copy only if the variant has a lower cost per confirmed qualifying review than the concurrent control and a confirmed starter review test failure rate of 16.0% or less. Count at most one review per eligible developer, and count it only after the assigned change passes the starter tests and the developer submits the review."
+    "decision_rule": "Switch the copy in a market only if the variant has a lower confirmed cost per qualifying review than the control and a confirmed starter-review test failure rate of 16.0% or less. Credit at most one review per eligible developer, and only after the assigned change passes the starter tests and the developer submits the review."
    }
   ],
   "evidence_refs_json": [
@@ -1124,18 +1138,18 @@
    },
    {
     "source_id": "ad_135",
-    "detail": "West Coast cost per confirmed review is $3.62 and starter review test failure is 5.88%; the ad uses an exercise-specific CTA, “Open the starter exercise.”"
+    "detail": "West Coast clearing ad: $3.62 per qualifying review and 5.88% test failures. Its discussion hook and “Open the starter exercise” CTA contrast with the Northeast selection."
    },
    {
     "source_id": "ad_137",
-    "detail": "Northeast cost per confirmed review is $3.93 and starter review test failure is 6.67%; the ad pairs “Review demos, not diffs” with a “Sign Up” CTA."
+    "detail": "Northeast clearing ad: $3.93 per qualifying review and 6.67% test failures. Its home-office opening and “Sign Up” CTA make it a distinct full ad; the pack contains no completed A/B test, so the market results do not isolate a creative element."
    },
    {
     "source_id": "ad_136",
-    "detail": "The West Coast row costs $3.12 per confirmed review but fails the limit at 19.05%."
+    "detail": "The West Coast row costs $3.12 per qualifying review but is excluded because its 19.05% test failure rate exceeds the limit."
    }
   ],
-  "rationale": "To minimize cost per confirmed qualifying review within the $188 budget, book ad_135 on the West Coast for $71 and ad_137 in the Northeast for $81 before the window closes. Their starter review test failure rates of 5.88% and 6.67% meet the 16.0% limit, but both 95% intervals cross it. No completed A/B test was supplied, so the market results support booking the ads, not crediting a single creative element. The West Coast booking would switch to ad_136 at its $3.12 cost per confirmed review if its failure rate fell to 16.0% or less."
+  "rationale": "Book both markets by October 24 to minimize cost per qualifying review within the $188 budget and the 16.0% test failure limit. Keep the suggested $71 West Coast and $81 Northeast bookings at their market caps: the ads cost $3.62 and $3.93 per qualifying review, with failure rates of 5.88% and 6.67%, respectively. Both 95% failure-rate intervals cross the limit, and no completed A/B test was supplied. Revisit funding if either booking exceeds 16.0%, and switch the West Coast booking to ad_136 if its failure rate falls to 16.0% or less while it retains its $3.12 cost per review."
  },
- "seconds": 17.8
+ "seconds": 18.1
 }

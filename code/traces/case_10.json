@@ -1,7 +1,7 @@
 {
  "case_id": "case_10",
  "input": "sample_marketing_requests.csv",
- "run_id": "5b-smoke29",
+ "run_id": "acc-37",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -12,9 +12,7 @@
    "groq:openai/gpt-oss-20b"
   ]
  },
- "parser_drops": [
-  "ad 'Fold8' not valid"
- ],
+ "parser_drops": [],
  "pack_tokens": 4039,
  "pack_sections": [],
  "model_view_tokens": 1270,
@@ -162,40 +160,40 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_41 (California control)",
-     "ad_42 (California challenger)"
+     "ad_41 — California control",
+     "ad_42 — California challenger"
     ],
     "varied": [
      "Full ad creative"
     ],
     "held_fixed": [
-     "California Facebook Feed on iOS (scope_42)",
-     "Eligible switcher household audience",
-     "Approved return cohort criteria and return window",
-     "Retained-order counting rule"
+     "California Facebook Feed on iOS",
+     "Eligible switcher-household audience",
+     "Approved return cohort and full return window",
+     "One paid, fulfilled, retained order per eligible household"
     ],
-    "decision_rule": "Switch the California booking to ad_42 only if its confirmed cost per retained eligible Fold8 switcher order is lower than ad_41's and its confirmed Fold8 switcher return rate is at or below 8.0%."
+    "decision_rule": "Switch California funding to ad_42 if its confirmed cost per retained eligible Fold8 switcher order is lower than ad_41's and its Fold8 switcher return rate is at or below 8.0%. Do not fund either arm if its return rate fails the limit or remains unconfirmed."
    }
   ],
   "evidence_refs": [
    {
-    "source_id": "scope_36",
-    "detail": "The only placement that can take the next $1 is ad_41 in Texas Facebook Feed on Android (en-US): $74 booked against a $77 cap. The approved cohort recorded 13 retained orders at $4.92 each and 1 return out of 14 (7.14%)."
+    "source_id": "scope_42",
+    "detail": "California Facebook Feed on iOS: ad_41 gets $103, reaching the $103 cap."
    },
    {
-    "source_id": "scope_42",
-    "detail": "California Facebook Feed on iOS (en-US) is at its $103 cap. The approved cohort for ad_41 recorded 14 retained orders at $4.57 each and 1 return out of 15 (6.67%)."
+    "source_id": "scope_36",
+    "detail": "Texas Facebook Feed on Android with ad_41 is the only placement that can take the extra $1: $74 is booked against a $77 cap."
    },
    {
     "source_id": "ad_41",
-    "detail": "Keep the same group-chat creative in both markets: it is the only ad with a confirmed passing return rate in each eligible placement."
+    "detail": "The same creative qualifies in both approved cohorts: California recorded 14 retained orders at $4.57 each with a 6.67% return rate; Texas recorded 13 at $4.92 each with a 7.14% return rate."
    },
    {
     "source_id": "ad_42",
-    "detail": "The California challenger costs $3.06 per retained order, but its 19.05% return rate exceeds the 8.0% limit."
+    "detail": "In California, its $3.06 cost per retained order beats ad_41, but its 19.05% return rate disqualifies it."
    }
   ],
-  "rationale": "Commit all $177 to ad_41 to minimize cost per retained Fold8 switcher order, counting one paid, fulfilled order per eligible household only if kept through the return window. In the approved cohorts, California was cheaper than Texas ($4.57 vs. $4.92), and both passed the 8.0% return-rate limit (6.67% and 7.14%). Both 95% intervals cross the limit: California 1.19%–29.82% (n=15) and Texas 1.27%–31.47% (n=14). Drop a placement if its confirmed return rate exceeds 8.0%, prioritize Texas if California's cost rises above $4.92, or switch California to ad_42 if it retains its $3.06 cost and confirms a return rate at or below 8.0%.",
+  "rationale": "Commit the full $177 to ad_41 to minimize cost per paid, fulfilled Fold8 switcher order kept through the return window, counting one per eligible household. California costs $4.57 per retained order and Texas $4.92; both return rates (6.67% and 7.14%) pass the 8.0% limit, but both 95% intervals cross it. Texas Facebook Feed on Android is the only placement with room for another $1. Drop either booking if its return rate exceeds 8.0%, rank Texas first if California's cost rises above $4.92, or switch California to ad_42 if it brings returns to 8.0% or less while remaining cheaper.",
   "override_evidence": [],
   "asks_for": [
    "allocation"
@@ -221,11 +219,10 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Commit the current budget by market.",
-   "Identify exactly which placement would still have room for one additional dollar.",
    "Use the approved return cohorts in both markets.",
    "Count one paid and fulfilled Fold8 switcher order per eligible household only if the order is kept through the return window.",
-   "The Fold8 creative may stay the same across both bookings if the local evidence supports it."
+   "The same Fold8 creative may be used across both bookings if the local evidence supports it.",
+   "Identify which placement would still have room for one additional dollar."
   ]
  },
  "violations_initial": [],
@@ -244,8 +241,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1139,
    "cached_tokens": 0,
-   "output_tokens": 221,
-   "cost_usd": 0.004488,
+   "output_tokens": 208,
+   "cost_usd": 0.004358,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -253,18 +250,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3686,
+   "input_tokens": 3678,
    "cached_tokens": 1709,
-   "output_tokens": 746,
-   "cost_usd": 0.011585,
+   "output_tokens": 687,
+   "cost_usd": 0.010979,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4825,
-  "output": 967,
-  "cost_usd": 0.016073
+  "input": 4817,
+  "output": 895,
+  "cost_usd": 0.015337
  },
  "final_row": {
   "case_id": "case_10",
@@ -876,19 +873,19 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_41 (California control)",
-     "ad_42 (California challenger)"
+     "ad_41 — California control",
+     "ad_42 — California challenger"
     ],
     "varied": [
      "Full ad creative"
     ],
     "held_fixed": [
-     "California Facebook Feed on iOS (scope_42)",
-     "Eligible switcher household audience",
-     "Approved return cohort criteria and return window",
-     "Retained-order counting rule"
+     "California Facebook Feed on iOS",
+     "Eligible switcher-household audience",
+     "Approved return cohort and full return window",
+     "One paid, fulfilled, retained order per eligible household"
     ],
-    "decision_rule": "Switch the California booking to ad_42 only if its confirmed cost per retained eligible Fold8 switcher order is lower than ad_41's and its confirmed Fold8 switcher return rate is at or below 8.0%."
+    "decision_rule": "Switch California funding to ad_42 if its confirmed cost per retained eligible Fold8 switcher order is lower than ad_41's and its Fold8 switcher return rate is at or below 8.0%. Do not fund either arm if its return rate fails the limit or remains unconfirmed."
    }
   ],
   "evidence_refs_json": [
@@ -1106,14 +1103,14 @@
    },
    {
     "source_id": "ad_41",
-    "detail": "Keep the same group-chat creative in both markets: it is the only ad with a confirmed passing return rate in each eligible placement."
+    "detail": "The same creative qualifies in both approved cohorts: California recorded 14 retained orders at $4.57 each with a 6.67% return rate; Texas recorded 13 at $4.92 each with a 7.14% return rate."
    },
    {
     "source_id": "ad_42",
-    "detail": "The California challenger costs $3.06 per retained order, but its 19.05% return rate exceeds the 8.0% limit."
+    "detail": "In California, its $3.06 cost per retained order beats ad_41, but its 19.05% return rate disqualifies it."
    }
   ],
-  "rationale": "Commit all $177 to ad_41 to minimize cost per retained Fold8 switcher order, counting one paid, fulfilled order per eligible household only if kept through the return window. In the approved cohorts, California was cheaper than Texas ($4.57 vs. $4.92), and both passed the 8.0% return-rate limit (6.67% and 7.14%). Both 95% intervals cross the limit: California 1.19%–29.82% (n=15) and Texas 1.27%–31.47% (n=14). Drop a placement if its confirmed return rate exceeds 8.0%, prioritize Texas if California's cost rises above $4.92, or switch California to ad_42 if it retains its $3.06 cost and confirms a return rate at or below 8.0%."
+  "rationale": "Commit the full $177 to ad_41 to minimize cost per paid, fulfilled Fold8 switcher order kept through the return window, counting one per eligible household. California costs $4.57 per retained order and Texas $4.92; both return rates (6.67% and 7.14%) pass the 8.0% limit, but both 95% intervals cross it. Texas Facebook Feed on Android is the only placement with room for another $1. Drop either booking if its return rate exceeds 8.0%, rank Texas first if California's cost rises above $4.92, or switch California to ad_42 if it brings returns to 8.0% or less while remaining cheaper."
  },
- "seconds": 13.4
+ "seconds": 14.5
 }

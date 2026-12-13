@@ -1,7 +1,7 @@
 {
  "case_id": "case_14",
  "input": "sample_marketing_requests.csv",
- "run_id": "5b-smoke29",
+ "run_id": "acc-37",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -173,37 +173,40 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_58 calendar prompt",
-     "ad_60 scheduled-post preview prompt"
+     "ad_60 Eastern control",
+     "ad_58 Eastern challenger"
     ],
     "varied": [
-     "Full onboarding prompt"
+     "Full prompt creative"
     ],
     "held_fixed": [
-     "Eligible Eastern audience",
+     "Eligible US Eastern audience",
      "Workspace prompt placement",
-     "Schedule a test post CTA",
      "Reporting window",
-     "Count each workspace once when its first announcement is confirmed live on both assigned channels"
+     "One outcome per workspace after its first announcement is confirmed live on both assigned channels"
     ],
-    "decision_rule": "Switch Eastern funding to ad_58 if its confirmed two-channel publish success rate reaches at least 89.0% and its cost per confirmed first two-channel publish is lower than ad_60's."
+    "decision_rule": "Switch Eastern funding to ad_58 if its confirmed two-channel publish success rate reaches at least 89.0% and its confirmed cost per outcome is lower than ad_60's, currently $4.31."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ad_60",
-    "detail": "In scope_108, ad_60 had the most confirmed two-channel publishes across Pacific rows (29), but its 80.56% rate missed the 89.0% floor and the scope is ineligible. In eligible Eastern scope_14, ad_60 passed at 94.12% and $4.31 per outcome."
+    "detail": "Pacific volume leader across all rows: 29 confirmed two-channel publishes at 80.56% in ineligible scope_108. It fails the 89.0% floor and cannot receive inventory there."
    },
    {
     "source_id": "ad_58",
-    "detail": "In eligible Pacific scope_57, ad_58 led with 20 confirmed publishes but failed the floor at 80.0%. In eligible Eastern scope_14, its $2.89 cost per outcome was lower than ad_60's, but its 82.61% publish rate also failed."
+    "detail": "Volume leader in eligible Pacific scope_57: 20 confirmed publishes at 80.0%, below the floor. In eligible Eastern scope_14, it costs $2.89 per confirmed outcome but also misses the floor at 82.61%."
    },
    {
-    "source_id": "ad_59",
-    "detail": "In eligible Pacific scope_57, ad_59 cleared the floor at 94.44% and was the lowest-cost qualifying row at $4.29 per confirmed outcome."
+    "source_id": "scope_57",
+    "detail": "Eligible Pacific: ad_59 costs $4.29 per confirmed outcome and passes at 94.44%. Its 95% interval is 74.24–99.01% (n=18); the scope cap is $69."
+   },
+   {
+    "source_id": "scope_14",
+    "detail": "Eligible Eastern: ad_60 costs $4.31 per confirmed outcome and passes at 94.12%. Its 95% interval is 73.02–98.95% (n=17); the scope cap is $88."
    }
   ],
-  "rationale": "Minimize the cost of each workspace’s first confirmed two-channel publish within the $160 budget and the 89.0% publication floor. Fund Pacific ad_59 at $69 and Eastern ad_60 at $88, leaving the rest unallocated. Both pass on observed rates, but their 95% intervals cross the floor. Re-rank if either funded row falls below 89.0%, if Pacific ad_59’s cost rises above $4.31 while Eastern ad_60 holds, or if Eastern ad_58 reaches 89.0% while retaining its $2.89 cost advantage.",
+  "rationale": "Use the $160 budget to minimize cost per confirmed first two-channel publish, counting each workspace once. Commit $69 to Pacific ad_59 and $88 to Eastern ad_60 at their caps and leave the rest unallocated: both clear the 89.0% floor at 94.44% and 94.12%, respectively, but both 95% intervals cross it. The Pacific volume leader has 29 confirmed publishes but fails at 80.56% in an ineligible audience; the eligible Pacific leader also fails, with 20 at 80.0%. Re-rank if either funded row falls below 89.0% or Pacific ad_59 rises above $4.31 per outcome; Eastern ad_58 would win at its current $2.89 if it reaches the floor.",
   "override_evidence": [],
   "asks_for": [
    "allocation"
@@ -232,8 +235,8 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Reserve new inventory only for prompts that meet the publication floor.",
-   "Count each workspace once, when its first announcement is confirmed live on both assigned channels."
+   "Reserve new inventory only for prompts that clear the publication floor in the Eastern and Pacific audiences.",
+   "Count a workspace once its first announcement is confirmed live on both assigned channels."
   ]
  },
  "violations_initial": [],
@@ -252,8 +255,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1132,
    "cached_tokens": 0,
-   "output_tokens": 175,
-   "cost_usd": 0.004014,
+   "output_tokens": 179,
+   "cost_usd": 0.004054,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -261,18 +264,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3578,
+   "input_tokens": 3582,
    "cached_tokens": 1709,
-   "output_tokens": 672,
-   "cost_usd": 0.010629,
+   "output_tokens": 774,
+   "cost_usd": 0.011657,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4710,
-  "output": 847,
-  "cost_usd": 0.014643
+  "input": 4714,
+  "output": 953,
+  "cost_usd": 0.015711
  },
  "final_row": {
   "case_id": "case_14",
@@ -1032,20 +1035,19 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_58 calendar prompt",
-     "ad_60 scheduled-post preview prompt"
+     "ad_60 Eastern control",
+     "ad_58 Eastern challenger"
     ],
     "varied": [
-     "Full onboarding prompt"
+     "Full prompt creative"
     ],
     "held_fixed": [
-     "Eligible Eastern audience",
+     "Eligible US Eastern audience",
      "Workspace prompt placement",
-     "Schedule a test post CTA",
      "Reporting window",
-     "Count each workspace once when its first announcement is confirmed live on both assigned channels"
+     "One outcome per workspace after its first announcement is confirmed live on both assigned channels"
     ],
-    "decision_rule": "Switch Eastern funding to ad_58 if its confirmed two-channel publish success rate reaches at least 89.0% and its cost per confirmed first two-channel publish is lower than ad_60's."
+    "decision_rule": "Switch Eastern funding to ad_58 if its confirmed two-channel publish success rate reaches at least 89.0% and its confirmed cost per outcome is lower than ad_60's, currently $4.31."
    }
   ],
   "evidence_refs_json": [
@@ -1311,18 +1313,14 @@
    },
    {
     "source_id": "ad_60",
-    "detail": "In scope_108, ad_60 had the most confirmed two-channel publishes across Pacific rows (29), but its 80.56% rate missed the 89.0% floor and the scope is ineligible. In eligible Eastern scope_14, ad_60 passed at 94.12% and $4.31 per outcome."
+    "detail": "Pacific volume leader across all rows: 29 confirmed two-channel publishes at 80.56% in ineligible scope_108. It fails the 89.0% floor and cannot receive inventory there."
    },
    {
     "source_id": "ad_58",
-    "detail": "In eligible Pacific scope_57, ad_58 led with 20 confirmed publishes but failed the floor at 80.0%. In eligible Eastern scope_14, its $2.89 cost per outcome was lower than ad_60's, but its 82.61% publish rate also failed."
-   },
-   {
-    "source_id": "ad_59",
-    "detail": "In eligible Pacific scope_57, ad_59 cleared the floor at 94.44% and was the lowest-cost qualifying row at $4.29 per confirmed outcome."
+    "detail": "Volume leader in eligible Pacific scope_57: 20 confirmed publishes at 80.0%, below the floor. In eligible Eastern scope_14, it costs $2.89 per confirmed outcome but also misses the floor at 82.61%."
    }
   ],
-  "rationale": "Minimize the cost of each workspace’s first confirmed two-channel publish within the $160 budget and the 89.0% publication floor. Fund Pacific ad_59 at $69 and Eastern ad_60 at $88, leaving the rest unallocated. Both pass on observed rates, but their 95% intervals cross the floor. Re-rank if either funded row falls below 89.0%, if Pacific ad_59’s cost rises above $4.31 while Eastern ad_60 holds, or if Eastern ad_58 reaches 89.0% while retaining its $2.89 cost advantage."
+  "rationale": "Use the $160 budget to minimize cost per confirmed first two-channel publish, counting each workspace once. Commit $69 to Pacific ad_59 and $88 to Eastern ad_60 at their caps and leave the rest unallocated: both clear the 89.0% floor at 94.44% and 94.12%, respectively, but both 95% intervals cross it. The Pacific volume leader has 29 confirmed publishes but fails at 80.56% in an ineligible audience; the eligible Pacific leader also fails, with 20 at 80.0%. Re-rank if either funded row falls below 89.0% or Pacific ad_59 rises above $4.31 per outcome; Eastern ad_58 would win at its current $2.89 if it reaches the floor."
  },
- "seconds": 11.8
+ "seconds": 13.1
 }

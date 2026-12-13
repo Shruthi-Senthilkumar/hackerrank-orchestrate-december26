@@ -1,7 +1,7 @@
 {
  "case_id": "case_31",
  "input": "sample_marketing_requests.csv",
- "run_id": "5b-smoke29",
+ "run_id": "acc-37",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -146,49 +146,51 @@
    {
     "status": "proposed",
     "arms": [
-     "West Coast Android: ad_139 release-notes workflow ad",
-     "West Coast Android: ad_140 verify-your-output ad"
+     "ad_139 Northeast iOS (scope_82)",
+     "ad_139 West Coast Android (scope_61)"
     ],
     "varied": [
-     "Full ad creative"
+     "Placement cohort (region and OS together)"
     ],
     "held_fixed": [
-     "West Coast Android audience",
-     "Facebook Feed placement",
-     "Download CTA",
-     "Attribution and reporting window",
-     "First assigned workflow and expected-output verification rules"
+     "Ad creative and CTA",
+     "Facebook Feed",
+     "New-user eligibility",
+     "Install attribution and workflow verification rules",
+     "Reporting window"
     ],
-    "decision_rule": "Switch the West Coast booking to ad_140 if its confirmed cost per first verified workflow is below ad_139's ($3.75 in the current report) and its confirmed workflow verification failure rate is at or below 6.0%; do not switch on a pending result."
+    "decision_rule": "Give West Coast Android first priority if its confirmed cost per first verified workflow is lower than Northeast iOS's and its workflow verification failure rate is at or below 6.0%. Do not fund either placement if its failure rate exceeds 6.0% or is unconfirmed."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "scope_82",
-    "detail": "Northeast iOS: ad_139 delivered 17 first verified workflows at $3.06 each, with a 5.56% verification failure rate. The $79 booking is at the $79 cap, so it has no room to expand."
+    "detail": "Northeast iOS: 17 confirmed first verified workflows at $3.06 each; the 5.56% verification failure rate passes the limit, but its 95% interval of 0.99–25.76% crosses it (n=18). The $79 booking is at its $79 ceiling, so there is no room to expand."
    },
    {
     "source_id": "scope_61",
-    "detail": "West Coast Android: ad_139 delivered 16 first verified workflows at $3.75 each, with a 5.88% verification failure rate. This is the booking that can expand: its remaining room is the $79 cap less the $72 booking."
+    "detail": "West Coast Android: 16 confirmed first verified workflows at $3.75 each; the 5.88% verification failure rate passes the limit, but its 95% interval of 1.05–26.98% crosses it (n=17). This is the only booking with room to expand: its $79 ceiling minus the $72 already booked."
+   },
+   {
+    "source_id": "ad_139",
+    "detail": "Both funded cohorts ran the same ad. Their costs are observed cohort results, not an A/B test result."
    },
    {
     "source_id": "ad_140",
-    "detail": "The West Coast Android result is $5.31 per first verified workflow, but the verification failure rate is pending, so this ad does not qualify for funding."
+    "detail": "West Coast Android verification is pending, with a scheduled settlement date of 2026-11-27; it does not currently qualify for funding."
    }
   ],
-  "rationale": "Use the $151 budget to minimize cost per first verified workflow, counting only the first assigned workflow after an attributed new install when its output matches the expected result. Northeast iOS ranks first at $3.06 versus $3.75 for West Coast Android, and both pass the 6.0% verification failure limit at 5.56% and 5.88%, respectively. Both 95% intervals cross the limit, and only the West Coast booking has room for more spend. Revisit the plan if either cohort exceeds 6.0%, if Northeast cost rises above $3.75, or if the pending West Coast report changes which ads qualify.",
+  "rationale": "Use the $151 budget to minimize cost per first assigned workflow whose output matches the expected result after an attributed new install. Keep the suggested bookings: Northeast iOS costs $3.06 per verified workflow versus $3.75 on West Coast Android, and both failure rates (5.56% and 5.88%) pass the 6.0% limit, although both 95% intervals cross it. Only West Coast Android can absorb extra funding, with $72 booked against a $79 ceiling; Northeast iOS is already at its $79 ceiling. Revisit the plan if either failure rate exceeds 6.0%, Northeast iOS cost rises above $3.75 while West Coast Android still qualifies, or the pending ad_140 report posts.",
   "override_evidence": [],
   "asks_for": [
-   "completed_test_analysis",
-   "allocation"
+   "completed_test_analysis"
   ]
  },
  "asks_declared_by_planner": false,
  "parsed": {
   "question_type": "capacity_check",
   "asks_for": [
-   "completed_test_analysis",
-   "allocation"
+   "completed_test_analysis"
   ],
   "per_ad_unit_values": [],
   "min_confirmed_outcomes": null,
@@ -204,9 +206,9 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Report cost per verified workflow for each of the two funded cohorts.",
+   "Compare the two funded cohorts by cost per first verified workflow completion.",
    "Count only the first assigned workflow after an attributed new install, and only if its output matches the expected result.",
-   "Identify which current booking could expand if a small amount of additional funding became available."
+   "Assess which current booking could expand if a small amount of additional funding became available."
   ]
  },
  "violations_initial": [],
@@ -225,8 +227,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1136,
    "cached_tokens": 0,
-   "output_tokens": 301,
-   "cost_usd": 0.005282,
+   "output_tokens": 245,
+   "cost_usd": 0.004722,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -234,10 +236,10 @@
    "purpose": "parse_question/reask",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 1240,
+   "input_tokens": 1219,
    "cached_tokens": 1133,
-   "output_tokens": 377,
-   "cost_usd": 0.004097,
+   "output_tokens": 361,
+   "cost_usd": 0.003895,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -245,18 +247,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3633,
+   "input_tokens": 3631,
    "cached_tokens": 1709,
-   "output_tokens": 756,
-   "cost_usd": 0.011579,
+   "output_tokens": 843,
+   "cost_usd": 0.012445,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 6009,
-  "output": 1434,
-  "cost_usd": 0.020958
+  "input": 5986,
+  "output": 1449,
+  "cost_usd": 0.021062
  },
  "final_row": {
   "case_id": "case_31",
@@ -868,20 +870,20 @@
    {
     "status": "proposed",
     "arms": [
-     "West Coast Android: ad_139 release-notes workflow ad",
-     "West Coast Android: ad_140 verify-your-output ad"
+     "ad_139 Northeast iOS (scope_82)",
+     "ad_139 West Coast Android (scope_61)"
     ],
     "varied": [
-     "Full ad creative"
+     "Placement cohort (region and OS together)"
     ],
     "held_fixed": [
-     "West Coast Android audience",
-     "Facebook Feed placement",
-     "Download CTA",
-     "Attribution and reporting window",
-     "First assigned workflow and expected-output verification rules"
+     "Ad creative and CTA",
+     "Facebook Feed",
+     "New-user eligibility",
+     "Install attribution and workflow verification rules",
+     "Reporting window"
     ],
-    "decision_rule": "Switch the West Coast booking to ad_140 if its confirmed cost per first verified workflow is below ad_139's ($3.75 in the current report) and its confirmed workflow verification failure rate is at or below 6.0%; do not switch on a pending result."
+    "decision_rule": "Give West Coast Android first priority if its confirmed cost per first verified workflow is lower than Northeast iOS's and its workflow verification failure rate is at or below 6.0%. Do not fund either placement if its failure rate exceeds 6.0% or is unconfirmed."
    }
   ],
   "evidence_refs_json": [
@@ -1098,11 +1100,15 @@
     "detail": "workflow_verification_failure_rate for ad_142 in scope_82: None of None (None%), status pending."
    },
    {
+    "source_id": "ad_139",
+    "detail": "Both funded cohorts ran the same ad. Their costs are observed cohort results, not an A/B test result."
+   },
+   {
     "source_id": "ad_140",
-    "detail": "The West Coast Android result is $5.31 per first verified workflow, but the verification failure rate is pending, so this ad does not qualify for funding."
+    "detail": "West Coast Android verification is pending, with a scheduled settlement date of 2026-11-27; it does not currently qualify for funding."
    }
   ],
-  "rationale": "Use the $151 budget to minimize cost per first verified workflow, counting only the first assigned workflow after an attributed new install when its output matches the expected result. Northeast iOS ranks first at $3.06 versus $3.75 for West Coast Android, and both pass the 6.0% verification failure limit at 5.56% and 5.88%, respectively. Both 95% intervals cross the limit, and only the West Coast booking has room for more spend. Revisit the plan if either cohort exceeds 6.0%, if Northeast cost rises above $3.75, or if the pending West Coast report changes which ads qualify."
+  "rationale": "Use the $151 budget to minimize cost per first assigned workflow whose output matches the expected result after an attributed new install. Keep the suggested bookings: Northeast iOS costs $3.06 per verified workflow versus $3.75 on West Coast Android, and both failure rates (5.56% and 5.88%) pass the 6.0% limit, although both 95% intervals cross it. Only West Coast Android can absorb extra funding, with $72 booked against a $79 ceiling; Northeast iOS is already at its $79 ceiling. Revisit the plan if either failure rate exceeds 6.0%, Northeast iOS cost rises above $3.75 while West Coast Android still qualifies, or the pending ad_140 report posts."
  },
- "seconds": 20.1
+ "seconds": 20.2
 }

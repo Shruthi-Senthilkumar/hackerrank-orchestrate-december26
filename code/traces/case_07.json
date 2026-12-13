@@ -1,7 +1,7 @@
 {
  "case_id": "case_07",
  "input": "sample_marketing_requests.csv",
- "run_id": "5b-smoke8",
+ "run_id": "acc-37",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -153,8 +153,8 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_31 in Dallas–Fort Worth (incumbent)",
-     "ad_28 in Dallas–Fort Worth (challenger)"
+     "ad_31 Dallas–Fort Worth incumbent",
+     "ad_28 Dallas–Fort Worth challenger"
     ],
     "varied": [
      "Full ad creative"
@@ -162,28 +162,29 @@
     "held_fixed": [
      "Dallas–Fort Worth eligible four-line household audience",
      "Facebook Feed on iOS",
-     "Offer",
-     "Booking window",
-     "Seven-day household attribution rule"
+     "Underlying offer",
+     "Concurrent delivery window",
+     "Seven-day household confirmation rule",
+     "Transfer review criteria"
     ],
-    "decision_rule": "Switch the Dallas–Fort Worth booking to ad_28 if its confirmed cost per qualifying household is lower than ad_31's and its confirmed port completion failure rate is 14.0% or less."
+    "decision_rule": "Switch the Dallas–Fort Worth booking to ad_28 if its confirmed cost per eligible household is lower than ad_31's and its confirmed port completion failure rate is at or below 14.0%."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "scope_92",
-    "detail": "Dallas–Fort Worth, ad_31: 13 confirmed qualifying households at $5.08 each; 1 port completion failure among 14 reviewed households (7.14%)."
+    "detail": "Dallas–Fort Worth booked ad_31: 13 confirmed households at $5.08 each; 1 transfer failure among 14 reviewed, or 7.14%."
    },
    {
     "source_id": "scope_48",
-    "detail": "Houston, ad_28: 13 confirmed qualifying households at $5.62 each; 1 port completion failure among 14 reviewed households (7.14%)."
+    "detail": "Houston booked ad_28: 13 confirmed households at $5.62 each; 1 transfer failure among 14 reviewed, or 7.14%."
    },
    {
     "source_id": "ad_28",
-    "detail": "In Dallas–Fort Worth, ad_28 cost $4.71 per qualifying household but missed the failure-rate limit at 17.65%."
+    "detail": "The Dallas–Fort Worth challenger cost $4.71 per confirmed household but failed the transfer limit at 17.65%."
    }
   ],
-  "rationale": "To minimize cost per qualifying household, approve $65 in Dallas–Fort Worth and $78 in Houston from the $200 budget, leaving the rest unallocated at the scope caps. Each booking recorded 13 qualifying households with four distinct active lines and all required ports completed within seven days of the click, plus a 7.14% failure rate against the 14.0% limit; the pack does not provide a combined count or pooled rate. Both 95% intervals span 1.27%–31.47%, crossing the limit. Switch the Dallas–Fort Worth booking to ad_28 if its failure rate falls to 14.0% or less and it retains its cost advantage.",
+  "rationale": "To minimize cost per confirmed household within the $200 budget, approve both bookings at their caps and leave the rest unallocated. Billing credits a household only when four distinct lines are active and all required transfers are complete within seven days of the click; each booking recorded 13 confirmed households and a 7.14% transfer failure rate, but the pack supplies no combined count or pooled rate. Both rates pass the 14.0% limit, although each 95% interval of 1.27–31.47% crosses it. Revisit a booking if its failure rate exceeds 14.0%, rank Houston first if Dallas–Fort Worth ad_31 rises above $5.62 per household, and favor Dallas–Fort Worth ad_28 if it reaches 14.0% or less while retaining its $4.71 cost.",
   "override_evidence": [],
   "asks_for": [
    "allocation"
@@ -212,8 +213,8 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Available budget: $200.",
-   "Credit one eligible household only when four distinct lines are active and all required ports are complete within seven days of the ad click."
+   "The bookings must fit within the $200 available.",
+   "Credit one eligible household only when four distinct lines are active and all required transfers are complete within seven days of the ad click."
   ]
  },
  "violations_initial": [],
@@ -232,8 +233,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1149,
    "cached_tokens": 0,
-   "output_tokens": 180,
-   "cost_usd": 0.004098,
+   "output_tokens": 311,
+   "cost_usd": 0.005408,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -241,18 +242,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3662,
-   "cached_tokens": 0,
-   "output_tokens": 645,
-   "cost_usd": 0.013774,
+   "input_tokens": 3666,
+   "cached_tokens": 1709,
+   "output_tokens": 734,
+   "cost_usd": 0.011425,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4811,
-  "output": 825,
-  "cost_usd": 0.017872
+  "input": 4815,
+  "output": 1045,
+  "cost_usd": 0.016833
  },
  "final_row": {
   "case_id": "case_07",
@@ -864,8 +865,8 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_31 in Dallas–Fort Worth (incumbent)",
-     "ad_28 in Dallas–Fort Worth (challenger)"
+     "ad_31 Dallas–Fort Worth incumbent",
+     "ad_28 Dallas–Fort Worth challenger"
     ],
     "varied": [
      "Full ad creative"
@@ -873,11 +874,12 @@
     "held_fixed": [
      "Dallas–Fort Worth eligible four-line household audience",
      "Facebook Feed on iOS",
-     "Offer",
-     "Booking window",
-     "Seven-day household attribution rule"
+     "Underlying offer",
+     "Concurrent delivery window",
+     "Seven-day household confirmation rule",
+     "Transfer review criteria"
     ],
-    "decision_rule": "Switch the Dallas–Fort Worth booking to ad_28 if its confirmed cost per qualifying household is lower than ad_31's and its confirmed port completion failure rate is 14.0% or less."
+    "decision_rule": "Switch the Dallas–Fort Worth booking to ad_28 if its confirmed cost per eligible household is lower than ad_31's and its confirmed port completion failure rate is at or below 14.0%."
    }
   ],
   "evidence_refs_json": [
@@ -1095,10 +1097,10 @@
    },
    {
     "source_id": "ad_28",
-    "detail": "In Dallas–Fort Worth, ad_28 cost $4.71 per qualifying household but missed the failure-rate limit at 17.65%."
+    "detail": "The Dallas–Fort Worth challenger cost $4.71 per confirmed household but failed the transfer limit at 17.65%."
    }
   ],
-  "rationale": "To minimize cost per qualifying household, approve $65 in Dallas–Fort Worth and $78 in Houston from the $200 budget, leaving the rest unallocated at the scope caps. Each booking recorded 13 qualifying households with four distinct active lines and all required ports completed within seven days of the click, plus a 7.14% failure rate against the 14.0% limit; the pack does not provide a combined count or pooled rate. Both 95% intervals span 1.27%–31.47%, crossing the limit. Switch the Dallas–Fort Worth booking to ad_28 if its failure rate falls to 14.0% or less and it retains its cost advantage."
+  "rationale": "To minimize cost per confirmed household within the $200 budget, approve both bookings at their caps and leave the rest unallocated. Billing credits a household only when four distinct lines are active and all required transfers are complete within seven days of the click; each booking recorded 13 confirmed households and a 7.14% transfer failure rate, but the pack supplies no combined count or pooled rate. Both rates pass the 14.0% limit, although each 95% interval of 1.27–31.47% crosses it. Revisit a booking if its failure rate exceeds 14.0%, rank Houston first if Dallas–Fort Worth ad_31 rises above $5.62 per household, and favor Dallas–Fort Worth ad_28 if it reaches 14.0% or less while retaining its $4.71 cost."
  },
- "seconds": 15.1
+ "seconds": 14.3
 }

@@ -1,7 +1,7 @@
 {
  "case_id": "case_02",
  "input": "sample_marketing_requests.csv",
- "run_id": "5b-smoke8",
+ "run_id": "acc-37",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -100,8 +100,8 @@
    "allocation_usd": 77.0
   }
  ],
- "path": "full",
- "lite_reason": "asks_for is not allocation only",
+ "path": "lite",
+ "lite_reason": "",
  "risk_notes": [
   "ad_05@scope_54: kit_request_rejection_rate 5.0% passes <= 8.0% but its 95% interval 0.89-23.61% (n=20) crosses the limit",
   "ad_04@scope_40: kit_request_rejection_rate 5.0% passes <= 8.0% but its 95% interval 0.89-23.61% (n=20) crosses the limit"
@@ -155,68 +155,17 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_04 on scope_40 (Chicago control)",
-     "ad_02 on scope_40 (Chicago challenger)"
-    ],
-    "varied": [
-     "Full ad variant"
-    ],
-    "held_fixed": [
-     "Bookable Chicago audience scope_40",
-     "Facebook Feed placement",
-     "Reporting window",
-     "Fulfillment confirmation and deduplication rules"
-    ],
-    "decision_rule": "Switch Chicago funding to ad_02 if it has a confirmed kit-request rejection rate of 8.0% or less and a lower cost per unique fulfillment-confirmed eligible kit request than ad_04, currently $3.95. A pending rejection rate does not qualify."
-   }
-  ],
-  "evidence_refs": [
-   {
-    "source_id": "ad_03",
-    "detail": "The approval-sheet count of 30 came from ad_03 delivered to scope_35: 30 confirmed eligible kit requests at $2.10 each, with 7 rejections out of 37 requests (18.92%). The delivery fails the rejection limit and is not bookable."
-   },
-   {
-    "source_id": "scope_35",
-    "detail": "This Chicago audience is marked ineligible and has a $0 row cap. Its city, audience label, platform, placement, OS and language match scope_40, but its booking status does not."
-   },
-   {
-    "source_id": "scope_40",
-    "detail": "This is the bookable Chicago scope, with a $77 cap. The same ad_03 produced 10 confirmed eligible kit requests here, not 30, and its 9.09% rejection rate also fails the limit."
-   },
-   {
-    "source_id": "ad_04",
-    "detail": "The best supported Chicago row is ad_04 on scope_40: 19 confirmed eligible kit requests at $3.95 each, with 1 rejection out of 20 requests (5.0%)."
-   },
-   {
-    "source_id": "scope_54",
-    "detail": "The eligible New York City scope has a $77 cap."
-   },
-   {
-    "source_id": "ad_05",
-    "detail": "The best supported New York row is ad_05 on scope_54: 19 confirmed eligible kit requests at $2.74 each, with 1 rejection out of 20 requests (5.0%)."
-   },
-   {
-    "source_id": "ad_02",
-    "detail": "On bookable Chicago scope_40, ad_02 costs $5.12 per confirmed eligible kit request, but its rejection report is pending until 2026-01-18, so it does not currently qualify."
-   }
-  ],
-  "rationale": "To minimize cost per eligible wall-anchoring kit request, count each request once and only after fulfillment confirms it. Of the $171 on hand, commit $77 each to New York at $2.74 per request and Chicago at $3.95, and leave the rest unallocated. Both rows pass the 8.0% rejection limit at 5.0%, but each 95% interval spans 0.89–23.61% (n=20) and crosses the limit. Revisit funding if either rejection rate exceeds 8.0%, prioritize Chicago if New York’s cost rises above $3.95, and reassess ad_02 when its pending report posts on 2026-01-18.",
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "The goal is to minimize cost per confirmed eligible kit request, using the $171 budget: $77 goes to ad_05/scope_54 and $77 to ad_04/scope_40, with $17 unallocated. Both meet the secondary rejection-rate limit of <=8% at 5.0%, though each estimate has an interval that crosses the limit. The plan changes if either funded rejection rate rises above 8%.",
   "override_evidence": [],
-  "asks_for": [
-   "allocation",
-   "diagnosis"
-  ]
+  "asks_for": []
  },
  "asks_declared_by_planner": false,
  "parsed": {
   "question_type": "allocation",
   "asks_for": [
-   "allocation",
-   "diagnosis"
+   "allocation"
   ],
   "per_ad_unit_values": [],
   "min_confirmed_outcomes": null,
@@ -235,9 +184,10 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Use the $171 on hand for the allocation.",
-   "Trace the 30 Chicago kit requests to their source delivery and verify whether that audience can be booked.",
-   "Count each eligible wall-anchoring kit request only once and only after fulfillment confirms it."
+   "Allocate the $171 on hand across New York and Chicago.",
+   "Identify the delivery that generated the 30 Chicago kit requests and verify whether its audience can be booked.",
+   "Explain why the city name alone is insufficient to identify the delivery.",
+   "Count each eligible wall-anchoring kit request only once, after fulfillment confirms it."
   ]
  },
  "violations_initial": [],
@@ -256,27 +206,27 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1133,
    "cached_tokens": 0,
-   "output_tokens": 315,
-   "cost_usd": 0.005416,
+   "output_tokens": 300,
+   "cost_usd": 0.005266,
    "fallback_used": false,
    "cache_hit": false
   },
   {
-   "purpose": "plan",
+   "purpose": "lite",
    "provider": "openai",
-   "model": "gpt-6.2-sol",
-   "input_tokens": 3826,
-   "cached_tokens": 1709,
-   "output_tokens": 963,
-   "cost_usd": 0.014035,
+   "model": "gpt-6-luna",
+   "input_tokens": 1013,
+   "cached_tokens": 0,
+   "output_tokens": 329,
+   "cost_usd": 0.000266,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4959,
-  "output": 1278,
-  "cost_usd": 0.019451
+  "input": 2146,
+  "output": 629,
+  "cost_usd": 0.005532
  },
  "final_row": {
   "case_id": "case_02",
@@ -1032,25 +982,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_04 on scope_40 (Chicago control)",
-     "ad_02 on scope_40 (Chicago challenger)"
-    ],
-    "varied": [
-     "Full ad variant"
-    ],
-    "held_fixed": [
-     "Bookable Chicago audience scope_40",
-     "Facebook Feed placement",
-     "Reporting window",
-     "Fulfillment confirmation and deduplication rules"
-    ],
-    "decision_rule": "Switch Chicago funding to ad_02 if it has a confirmed kit-request rejection rate of 8.0% or less and a lower cost per unique fulfillment-confirmed eligible kit request than ad_04, currently $3.95. A pending rejection rate does not qualify."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_02",
@@ -1311,25 +1243,9 @@
    {
     "source_id": "secondary-report_13",
     "detail": "kit_request_rejection_rate for ad_05 in scope_64: 1 of 28 (3.57%), status confirmed."
-   },
-   {
-    "source_id": "ad_03",
-    "detail": "The approval-sheet count of 30 came from ad_03 delivered to scope_35: 30 confirmed eligible kit requests at $2.10 each, with 7 rejections out of 37 requests (18.92%). The delivery fails the rejection limit and is not bookable."
-   },
-   {
-    "source_id": "ad_04",
-    "detail": "The best supported Chicago row is ad_04 on scope_40: 19 confirmed eligible kit requests at $3.95 each, with 1 rejection out of 20 requests (5.0%)."
-   },
-   {
-    "source_id": "ad_05",
-    "detail": "The best supported New York row is ad_05 on scope_54: 19 confirmed eligible kit requests at $2.74 each, with 1 rejection out of 20 requests (5.0%)."
-   },
-   {
-    "source_id": "ad_02",
-    "detail": "On bookable Chicago scope_40, ad_02 costs $5.12 per confirmed eligible kit request, but its rejection report is pending until 2026-01-18, so it does not currently qualify."
    }
   ],
-  "rationale": "To minimize cost per eligible wall-anchoring kit request, count each request once and only after fulfillment confirms it. Of the $171 on hand, commit $77 each to New York at $2.74 per request and Chicago at $3.95, and leave the rest unallocated. Both rows pass the 8.0% rejection limit at 5.0%, but each 95% interval spans 0.89–23.61% (n=20) and crosses the limit. Revisit funding if either rejection rate exceeds 8.0%, prioritize Chicago if New York’s cost rises above $3.95, and reassess ad_02 when its pending report posts on 2026-01-18."
+  "rationale": "The goal is to minimize cost per confirmed eligible kit request, using the $171 budget: $77 goes to ad_05/scope_54 and $77 to ad_04/scope_40, with $17 unallocated. Both meet the secondary rejection-rate limit of <=8% at 5.0%, though each estimate has an interval that crosses the limit. The plan changes if either funded rejection rate rises above 8%."
  },
- "seconds": 20.7
+ "seconds": 9.9
 }

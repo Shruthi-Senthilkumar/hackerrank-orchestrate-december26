@@ -1,7 +1,7 @@
 {
  "case_id": "case_17",
  "input": "sample_marketing_requests.csv",
- "run_id": "5b-smoke29",
+ "run_id": "acc-37",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -146,52 +146,58 @@
     "allocation_usd": 59.0
    }
   ],
-  "creative_recommendations": [],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_73",
+    "element": "Location wording",
+    "proposed_change": "Reuse the existing ad unchanged if testing it in Nashik; keep the current Nashik booking on ad_71.",
+    "reference": "Have it all at Amul Parlour near you.",
+    "reason": "The wording does not name a city, and the ad has an eligible Nashik row with 7.14% code rejection. Its $4.00 cost per verified purchase is higher than the Nashik incumbent's $3.40, so portability does not justify switching the booking.",
+    "source_id": "ad_73"
+   }
+  ],
   "comparisons": [
    {
     "status": "proposed",
     "arms": [
-     "ad_71 — Panchvati, Nashik invitation",
-     "ad_73 — city-neutral Amul Parlour invitation"
+     "ad_71 — current Nashik ad",
+     "ad_73 — unchanged portable ad"
     ],
     "varied": [
-     "Full live ad"
+     "Full ad"
     ],
     "held_fixed": [
-     "Nashik scope_63 audience and Facebook Feed placement",
-     "Delivery window",
-     "One eligible paid parlour purchase per campaign code, verified by the store receipt"
+     "Eligible Nashik Facebook Feed placement on Android",
+     "Audience",
+     "Run window",
+     "Receipt verification and one eligible paid purchase per campaign code"
     ],
-    "decision_rule": "Switch the Nashik booking to ad_73 only if its confirmed cost per receipt-verified eligible purchase is lower than ad_71's (currently $3.40) and its confirmed parlour code rejection rate is at or below 12.0%."
+    "decision_rule": "Switch the Nashik booking to ad_73 if it delivers a lower confirmed cost per receipt-verified eligible paid purchase than ad_71 and its confirmed parlour-code rejection rate is at or below 12.0%."
    }
   ],
   "evidence_refs": [
    {
-    "source_id": "ad_73",
-    "detail": "The live line “Have it all at Amul Parlour near you” names no city and can run unchanged in either eligible slot. It passed in Parbhani at $3.11 per verified purchase and 5.26% rejection, and in Nashik at $4.00 and 7.14%. These are placement results, not a completed A/B test or peer benchmark."
-   },
-   {
-    "source_id": "ad_71",
-    "detail": "The live line “In Panchvati, Nashik?” is local to Nashik. The Parbhani placement has a $0 ad-level cap and a pending rejection report, so it cannot be booked there as-is. In Nashik, it delivered 20 verified purchases at $3.40 each and 4.76% rejection."
-   },
-   {
-    "source_id": "ad_72",
-    "detail": "The live copy names Parbhani. Its Nashik placement also has a $0 ad-level cap and fails the rejection limit at 17.86%; its eligible Parbhani placement fails at 18.52%."
-   },
-   {
-    "source_id": "ad_74",
-    "detail": "The live copy names Panchvati, Nashik. Its Parbhani placement has a $0 ad-level cap, and its Nashik rejection report is pending."
-   },
-   {
     "source_id": "scope_114",
-    "detail": "Parbhani booking: $69 on ad_73, supported by 18 receipt-verified eligible purchases."
+    "detail": "Eligible Parbhani Facebook Feed placement on iOS: ad_73 gets $69 and recorded 18 confirmed purchases at $3.11 each with 5.26% code rejection."
    },
    {
     "source_id": "scope_63",
-    "detail": "Nashik booking: $59 on ad_71; it costs less per verified purchase than ad_73 in this slot."
+    "detail": "Eligible Nashik Facebook Feed placement on Android: ad_71 gets $59 and recorded 20 confirmed purchases at $3.40 each with 4.76% code rejection. The historical rows are not a completed A/B test, and no peer benchmark was supplied."
+   },
+   {
+    "source_id": "ad_73",
+    "detail": "The city-neutral 'Amul Parlour near you' message can travel from Parbhani to the eligible Nashik placement, where it recorded $4.00 per confirmed purchase and 7.14% code rejection."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "Hard stop for a straight lift into Parbhani: the live copy says 'In Panchvati, Nashik?' and the ad has a $0 cap in scope_114. Its rejection report is also pending; a posted report alone would not lift the cap."
+   },
+   {
+    "source_id": "ad_72",
+    "detail": "The reverse city-specific lift is also blocked: the live copy names Parbhani, and its Nashik row in scope_63 has a $0 cap and 17.86% code rejection."
    }
   ],
-  "rationale": "Use the $128 budget to minimize cost per eligible paid parlour purchase, counting one store-receipt-verified purchase per campaign code. Book $69 in Parbhani at $3.11 per purchase and $59 in Nashik at $3.40; rejection rates of 5.26% and 4.76% pass the 12.0% limit, though both 95% intervals cross it. The city-neutral ad_73 can travel, but the Nashik-specific ad_71 has a $0 cap in Parbhani. Revisit the bookings if either rejection rate exceeds 12.0%, Parbhani’s cost rises above $3.40, or the pending Parbhani report for ad_71 posts; that placement still needs a nonzero cap.",
+  "rationale": "Use the $128 budget to minimize cost per receipt-verified eligible paid purchase, counting one purchase per campaign code, with code rejection at or below 12.0%. Book $69 in Parbhani at $3.11 per purchase and 5.26% rejection, and $59 in Nashik at $3.40 and 4.76%. Both 95% rejection intervals cross the limit. Revisit funding if either rejection rate exceeds 12.0% or Parbhani's cost rises above $3.40; reconsider ad_71 for Parbhani only after its pending report posts and its $0 cap is lifted.",
   "override_evidence": [],
   "asks_for": [
    "allocation"
@@ -217,7 +223,8 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Use the wording on the live ads and their current approval records.",
+   "Use the wording on the live ads and their current approval records to determine which message can be reused and which placement has a hard stop.",
+   "Use receipt-verified purchases for both city bookings.",
    "Count one eligible paid parlour purchase per campaign code, verified by the store receipt."
   ]
  },
@@ -237,8 +244,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1135,
    "cached_tokens": 0,
-   "output_tokens": 303,
-   "cost_usd": 0.0053,
+   "output_tokens": 316,
+   "cost_usd": 0.00543,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -246,18 +253,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3680,
+   "input_tokens": 3704,
    "cached_tokens": 1709,
-   "output_tokens": 1021,
-   "cost_usd": 0.014323,
+   "output_tokens": 1023,
+   "cost_usd": 0.014391,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4815,
-  "output": 1324,
-  "cost_usd": 0.019623
+  "input": 4839,
+  "output": 1339,
+  "cost_usd": 0.019821
  },
  "final_row": {
   "case_id": "case_17",
@@ -864,23 +871,33 @@
     }
    }
   ],
-  "creative_recommendations_json": [],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_73",
+    "element": "Location wording",
+    "proposed_change": "Reuse the existing ad unchanged if testing it in Nashik; keep the current Nashik booking on ad_71.",
+    "reference": "Have it all at Amul Parlour near you.",
+    "reason": "The wording does not name a city, and the ad has an eligible Nashik row with 7.14% code rejection. Its $4.00 cost per verified purchase is higher than the Nashik incumbent's $3.40, so portability does not justify switching the booking.",
+    "source_id": "ad_73"
+   }
+  ],
   "comparisons_json": [
    {
     "status": "proposed",
     "arms": [
-     "ad_71 — Panchvati, Nashik invitation",
-     "ad_73 — city-neutral Amul Parlour invitation"
+     "ad_71 — current Nashik ad",
+     "ad_73 — unchanged portable ad"
     ],
     "varied": [
-     "Full live ad"
+     "Full ad"
     ],
     "held_fixed": [
-     "Nashik scope_63 audience and Facebook Feed placement",
-     "Delivery window",
-     "One eligible paid parlour purchase per campaign code, verified by the store receipt"
+     "Eligible Nashik Facebook Feed placement on Android",
+     "Audience",
+     "Run window",
+     "Receipt verification and one eligible paid purchase per campaign code"
     ],
-    "decision_rule": "Switch the Nashik booking to ad_73 only if its confirmed cost per receipt-verified eligible purchase is lower than ad_71's (currently $3.40) and its confirmed parlour code rejection rate is at or below 12.0%."
+    "decision_rule": "Switch the Nashik booking to ad_73 if it delivers a lower confirmed cost per receipt-verified eligible paid purchase than ad_71 and its confirmed parlour-code rejection rate is at or below 12.0%."
    }
   ],
   "evidence_refs_json": [
@@ -1110,22 +1127,18 @@
    },
    {
     "source_id": "ad_73",
-    "detail": "The live line “Have it all at Amul Parlour near you” names no city and can run unchanged in either eligible slot. It passed in Parbhani at $3.11 per verified purchase and 5.26% rejection, and in Nashik at $4.00 and 7.14%. These are placement results, not a completed A/B test or peer benchmark."
+    "detail": "The city-neutral 'Amul Parlour near you' message can travel from Parbhani to the eligible Nashik placement, where it recorded $4.00 per confirmed purchase and 7.14% code rejection."
    },
    {
     "source_id": "ad_71",
-    "detail": "The live line “In Panchvati, Nashik?” is local to Nashik. The Parbhani placement has a $0 ad-level cap and a pending rejection report, so it cannot be booked there as-is. In Nashik, it delivered 20 verified purchases at $3.40 each and 4.76% rejection."
+    "detail": "Hard stop for a straight lift into Parbhani: the live copy says 'In Panchvati, Nashik?' and the ad has a $0 cap in scope_114. Its rejection report is also pending; a posted report alone would not lift the cap."
    },
    {
     "source_id": "ad_72",
-    "detail": "The live copy names Parbhani. Its Nashik placement also has a $0 ad-level cap and fails the rejection limit at 17.86%; its eligible Parbhani placement fails at 18.52%."
-   },
-   {
-    "source_id": "ad_74",
-    "detail": "The live copy names Panchvati, Nashik. Its Parbhani placement has a $0 ad-level cap, and its Nashik rejection report is pending."
+    "detail": "The reverse city-specific lift is also blocked: the live copy names Parbhani, and its Nashik row in scope_63 has a $0 cap and 17.86% code rejection."
    }
   ],
-  "rationale": "Use the $128 budget to minimize cost per eligible paid parlour purchase, counting one store-receipt-verified purchase per campaign code. Book $69 in Parbhani at $3.11 per purchase and $59 in Nashik at $3.40; rejection rates of 5.26% and 4.76% pass the 12.0% limit, though both 95% intervals cross it. The city-neutral ad_73 can travel, but the Nashik-specific ad_71 has a $0 cap in Parbhani. Revisit the bookings if either rejection rate exceeds 12.0%, Parbhani’s cost rises above $3.40, or the pending Parbhani report for ad_71 posts; that placement still needs a nonzero cap."
+  "rationale": "Use the $128 budget to minimize cost per receipt-verified eligible paid purchase, counting one purchase per campaign code, with code rejection at or below 12.0%. Book $69 in Parbhani at $3.11 per purchase and 5.26% rejection, and $59 in Nashik at $3.40 and 4.76%. Both 95% rejection intervals cross the limit. Revisit funding if either rejection rate exceeds 12.0% or Parbhani's cost rises above $3.40; reconsider ad_71 for Parbhani only after its pending report posts and its $0 cap is lifted."
  },
- "seconds": 17.3
+ "seconds": 17.2
 }

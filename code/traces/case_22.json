@@ -1,7 +1,7 @@
 {
  "case_id": "case_22",
  "input": "sample_marketing_requests.csv",
- "run_id": "5b-smoke29",
+ "run_id": "acc-37",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -160,49 +160,36 @@
    {
     "status": "proposed",
     "arms": [
-     "Texas incumbent: ad_99",
-     "Texas challenger: ad_100"
+     "ad_99 — Texas control",
+     "ad_100 — Texas challenger"
     ],
     "varied": [
      "Full ad variant"
     ],
     "held_fixed": [
      "Texas first-time app shopper audience",
-     "Facebook Feed on Android",
-     "Attribution and reporting windows",
-     "Fulfilled first-order definition",
-     "Seven-day uninstall measurement"
+     "Android Facebook Feed placement",
+     "Delivery window",
+     "Attribution and fulfillment rules"
     ],
-    "decision_rule": "Switch the Texas buy to ad_100 if its settled cost per fulfilled first paid app order from an ad-attributed new install is lower than ad_99's and its confirmed seven-day uninstall rate is 8.0% or less."
+    "decision_rule": "Switch the Texas buy to ad_100 if its settled cost per fulfilled first paid app order after an ad-attributed new install is lower than ad_99's and its confirmed seven-day uninstall rate is 8.0% or less."
    }
   ],
   "evidence_refs": [
    {
-    "source_id": "ad_98",
-    "detail": "Texas install leader among variants with reported counts: 51 installs in the seven-day uninstall denominator. It qualifies at 1.96% uninstalls, but costs $5.40 per fulfilled first order versus $3.88 for ad_99."
-   },
-   {
-    "source_id": "ad_99",
-    "detail": "Colorado install leader among variants with reported counts: 45 installs in the seven-day uninstall denominator. It qualifies at 2.22% uninstalls, but costs $4.35 per fulfilled first order versus $4.33 for ad_100. In Texas, ad_99 is the lowest-cost qualifying variant."
-   },
-   {
-    "source_id": "ad_97",
-    "detail": "The install denominator and uninstall rate are pending in both approved markets, so ad_97 cannot be ranked on installs or qualify for funding."
-   },
-   {
-    "source_id": "ad_100",
-    "detail": "Lowest-cost qualifying Colorado variant at $4.33 per fulfilled first order and 2.56% uninstalls. In Texas, it costs $3.45 per fulfilled first order but fails the limit at 18.37% uninstalls."
-   },
-   {
     "source_id": "scope_23",
-    "detail": "Approved Texas scope with a $78 cap."
+    "detail": "Texas: ad_98 has the largest reported uninstall-rate cohort (51). It qualifies at $5.40 per fulfilled first order and a 1.96% seven-day uninstall rate, but ad_99 is cheaper at $3.88 and passes at 3.12%. The pack has no separate install totals, and ad_97's cohort is pending, so the overall install leader cannot be confirmed."
    },
    {
     "source_id": "scope_109",
-    "detail": "Approved Colorado scope with a $78 cap."
+    "detail": "Colorado: ad_99 has the largest reported uninstall-rate cohort (45). It qualifies at $4.35 per fulfilled first order and a 2.22% seven-day uninstall rate, but ad_100 is cheaper at $4.33 and passes at 2.56%. The pack has no separate install totals, and ad_97's cohort is pending, so the overall install leader cannot be confirmed."
+   },
+   {
+    "source_id": "ad_100",
+    "detail": "In Texas, ad_100 costs $3.45 per fulfilled first order but fails the seven-day uninstall limit at 18.37%; its Colorado result qualifies."
    }
   ],
-  "rationale": "Use the $200 budget to minimize cost per fulfilled first paid app order after an ad-attributed new install, subject to a seven-day uninstall rate of 8.0% or less. Fund Texas ad_99 at $78 ($3.88 per order, 3.12% uninstalls) and Colorado ad_100 at $78 ($4.33 per order, 2.56% uninstalls), then leave the rest unallocated because both market caps are reached. Both funded rows pass on their observed rates, but their 95% intervals cross the limit. Revisit funding if either funded row exceeds 8.0% or if Texas ad_100 falls to 8.0% or less while retaining its $3.45 cost per order.",
+  "rationale": "Use the $200 budget to minimize cost per fulfilled first paid app order after an ad-attributed new install, with a seven-day uninstall rate of 8.0% or less. Fund Texas ad_99 and Colorado ad_100 at their $78 caps and leave the rest unallocated. Their observed uninstall rates of 3.12% and 2.56% pass, but both 95% intervals cross the limit. Revisit funding if either rate exceeds 8.0%, if Texas ad_99's cost rises above $4.33 and changes the ranking, or if Texas ad_100 reaches the uninstall limit while retaining its $3.45 cost.",
   "override_evidence": [],
   "asks_for": [
    "allocation",
@@ -234,8 +221,8 @@
   "ads_named": [],
   "constraints": [
    "Identify install leaders only in approved markets.",
-   "Use the settled Texas and Colorado results to allocate the remaining money.",
-   "Count only the first paid app order after an ad-attributed new install, and only once the order is fulfilled."
+   "Use the settled Texas and Colorado results to allocate the remaining budget.",
+   "Count only the first paid app order after an ad-attributed new install, and only once that order is fulfilled."
   ]
  },
  "violations_initial": [],
@@ -254,8 +241,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1129,
    "cached_tokens": 0,
-   "output_tokens": 344,
-   "cost_usd": 0.005698,
+   "output_tokens": 331,
+   "cost_usd": 0.005568,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -265,16 +252,16 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 3586,
    "cached_tokens": 1709,
-   "output_tokens": 867,
-   "cost_usd": 0.012595,
+   "output_tokens": 800,
+   "cost_usd": 0.011925,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
   "input": 4715,
-  "output": 1211,
-  "cost_usd": 0.018293
+  "output": 1131,
+  "cost_usd": 0.017493
  },
  "final_row": {
   "case_id": "case_22",
@@ -886,20 +873,19 @@
    {
     "status": "proposed",
     "arms": [
-     "Texas incumbent: ad_99",
-     "Texas challenger: ad_100"
+     "ad_99 — Texas control",
+     "ad_100 — Texas challenger"
     ],
     "varied": [
      "Full ad variant"
     ],
     "held_fixed": [
      "Texas first-time app shopper audience",
-     "Facebook Feed on Android",
-     "Attribution and reporting windows",
-     "Fulfilled first-order definition",
-     "Seven-day uninstall measurement"
+     "Android Facebook Feed placement",
+     "Delivery window",
+     "Attribution and fulfillment rules"
     ],
-    "decision_rule": "Switch the Texas buy to ad_100 if its settled cost per fulfilled first paid app order from an ad-attributed new install is lower than ad_99's and its confirmed seven-day uninstall rate is 8.0% or less."
+    "decision_rule": "Switch the Texas buy to ad_100 if its settled cost per fulfilled first paid app order after an ad-attributed new install is lower than ad_99's and its confirmed seven-day uninstall rate is 8.0% or less."
    }
   ],
   "evidence_refs_json": [
@@ -1116,23 +1102,11 @@
     "detail": "seven_day_uninstall_rate for ad_99 in scope_87: 1 of 40 (2.5%), status confirmed."
    },
    {
-    "source_id": "ad_98",
-    "detail": "Texas install leader among variants with reported counts: 51 installs in the seven-day uninstall denominator. It qualifies at 1.96% uninstalls, but costs $5.40 per fulfilled first order versus $3.88 for ad_99."
-   },
-   {
-    "source_id": "ad_99",
-    "detail": "Colorado install leader among variants with reported counts: 45 installs in the seven-day uninstall denominator. It qualifies at 2.22% uninstalls, but costs $4.35 per fulfilled first order versus $4.33 for ad_100. In Texas, ad_99 is the lowest-cost qualifying variant."
-   },
-   {
-    "source_id": "ad_97",
-    "detail": "The install denominator and uninstall rate are pending in both approved markets, so ad_97 cannot be ranked on installs or qualify for funding."
-   },
-   {
     "source_id": "ad_100",
-    "detail": "Lowest-cost qualifying Colorado variant at $4.33 per fulfilled first order and 2.56% uninstalls. In Texas, it costs $3.45 per fulfilled first order but fails the limit at 18.37% uninstalls."
+    "detail": "In Texas, ad_100 costs $3.45 per fulfilled first order but fails the seven-day uninstall limit at 18.37%; its Colorado result qualifies."
    }
   ],
-  "rationale": "Use the $200 budget to minimize cost per fulfilled first paid app order after an ad-attributed new install, subject to a seven-day uninstall rate of 8.0% or less. Fund Texas ad_99 at $78 ($3.88 per order, 3.12% uninstalls) and Colorado ad_100 at $78 ($4.33 per order, 2.56% uninstalls), then leave the rest unallocated because both market caps are reached. Both funded rows pass on their observed rates, but their 95% intervals cross the limit. Revisit funding if either funded row exceeds 8.0% or if Texas ad_100 falls to 8.0% or less while retaining its $3.45 cost per order."
+  "rationale": "Use the $200 budget to minimize cost per fulfilled first paid app order after an ad-attributed new install, with a seven-day uninstall rate of 8.0% or less. Fund Texas ad_99 and Colorado ad_100 at their $78 caps and leave the rest unallocated. Their observed uninstall rates of 3.12% and 2.56% pass, but both 95% intervals cross the limit. Revisit funding if either rate exceeds 8.0%, if Texas ad_99's cost rises above $4.33 and changes the ranking, or if Texas ad_100 reaches the uninstall limit while retaining its $3.45 cost."
  },
- "seconds": 16.0
+ "seconds": 14.9
 }

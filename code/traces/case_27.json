@@ -1,7 +1,7 @@
 {
  "case_id": "case_27",
  "input": "sample_marketing_requests.csv",
- "run_id": "5b-smoke8",
+ "run_id": "acc-37",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -87,8 +87,8 @@
    "allocation_usd": 86.0
   }
  ],
- "path": "full",
- "lite_reason": "asks_for is not allocation only",
+ "path": "lite",
+ "lite_reason": "",
  "risk_notes": [
   "ad_124@scope_26: coastal_collection_return_rate 5.88% passes <= 7.0% but its 95% interval 1.05-26.98% (n=17) crosses the limit",
   "ad_123@scope_07: coastal_collection_return_rate 6.67% passes <= 7.0% but its 95% interval 1.19-29.82% (n=15) crosses the limit"
@@ -142,49 +142,26 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_124",
-     "ad_123"
-    ],
-    "varied": [
-     "Full ad variant"
-    ],
-    "held_fixed": [
-     "New York scope",
-     "Audience and placement",
-     "Spend per arm",
-     "Reporting and return windows",
-     "Eligibility rules for paid, fulfilled featured Coastal Collection orders"
-    ],
-    "decision_rule": "Switch New York funding to ad_123 if its confirmed net contribution is higher at equal spend and its confirmed Coastal Collection return rate is at or below 7.0%; do not fund either arm while its return rate is pending or above the limit."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
-    "source_id": "scope_26",
-    "detail": "New York, ad_124: $620 observed net contribution on $52 historical spend, with 16 retained eligible orders valued at $42 each. Reversing one credited order reduces net contribution by $42 at unchanged spend. The return rate was 5.88% (1 of 17; 95% interval 1.05%–26.98%)."
+    "source_id": "UNCERTAINTY",
+    "detail": "ad_124@scope_26 5.88% passes <=7% but 95% interval crosses limit"
    },
    {
-    "source_id": "scope_07",
-    "detail": "Massachusetts, ad_123: $536 observed net contribution on $52 historical spend, with 14 retained eligible orders valued at $42 each. Reversing one credited order reduces net contribution by $42 at unchanged spend. The return rate was 6.67% (1 of 15; 95% interval 1.19%–29.82%)."
+    "source_id": "UNCERTAINTY",
+    "detail": "ad_123@scope_07 6.67% passes <=7% but 95% interval crosses limit"
    }
   ],
-  "rationale": "To maximize net contribution after returns within the $197 budget, fund ad_124 in New York at $84 and ad_123 in Massachusetts at $86, their respective caps, and leave the rest unallocated. Both observed return rates pass the 7.0% limit (5.88% and 6.67%), but both 95% intervals cross it. Revisit the plan if either return rate exceeds 7.0%, New York’s net value per dollar falls below 10.308 (currently 11.923), or the pending New York ad_123 return report changes which variant is best among those that pass.",
+  "rationale": "Client goal: justify Coastal Collection reservations by net contribution. Budget: $197 with $170 allocated ($84 to ad_124@scope_26, $86 to ad_123@scope_07) and $27 unallocated. Secondary limit: coastal_collection_return_rate <= 7% (ad_124@scope_26 at 5.88%, ad_123@scope_07 at 6.67%). CHANGE: if either ad’s return rate exceeded 7%, the plan would shift the allocation to other scopes or reduce spend.",
   "override_evidence": [],
-  "asks_for": [
-   "allocation",
-   "completed_test_analysis"
-  ]
+  "asks_for": []
  },
  "asks_declared_by_planner": false,
  "parsed": {
   "question_type": "net_value",
   "asks_for": [
-   "allocation",
-   "completed_test_analysis"
+   "allocation"
   ],
   "per_ad_unit_values": [],
   "min_confirmed_outcomes": null,
@@ -207,15 +184,34 @@
    "Show the dollar impact of reversing one credited order in each selected historical cohort."
   ]
  },
- "violations_initial": [],
+ "violations_initial": [
+  {
+   "rule": "cite.unknown_id",
+   "item": "evidence_refs[53]",
+   "message": "UNCERTAINTY does not exist"
+  }
+ ],
  "repair_used": false,
  "fallback_used": false,
  "template_test_used": false,
- "auto_cleaned": 0,
- "citations_dropped": [],
+ "auto_cleaned": 2,
+ "citations_dropped": [
+  {
+   "source_id": "UNCERTAINTY",
+   "where": "evidence_refs",
+   "reason": "UNCERTAINTY does not exist"
+  },
+  {
+   "source_id": "UNCERTAINTY",
+   "where": "evidence_refs",
+   "reason": "UNCERTAINTY does not exist"
+  }
+ ],
  "violations_after_repair": [],
  "violations_final": [],
- "notes": [],
+ "notes": [
+  "auto-cleaned 2 unverifiable model-written citation(s)"
+ ],
  "calls": [
   {
    "purpose": "parse_question",
@@ -223,27 +219,27 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1126,
    "cached_tokens": 0,
-   "output_tokens": 187,
-   "cost_usd": 0.004122,
+   "output_tokens": 182,
+   "cost_usd": 0.004072,
    "fallback_used": false,
    "cache_hit": false
   },
   {
-   "purpose": "plan",
-   "provider": "openai",
-   "model": "gpt-6.2-sol",
-   "input_tokens": 3596,
-   "cached_tokens": 1709,
-   "output_tokens": 680,
-   "cost_usd": 0.010745,
-   "fallback_used": false,
+   "purpose": "lite",
+   "provider": "groq",
+   "model": "openai/gpt-oss-20b",
+   "input_tokens": 1107,
+   "cached_tokens": 0,
+   "output_tokens": 241,
+   "cost_usd": 0.0,
+   "fallback_used": true,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4722,
-  "output": 867,
-  "cost_usd": 0.014867
+  "input": 2233,
+  "output": 423,
+  "cost_usd": 0.004072
  },
  "final_row": {
   "case_id": "case_27",
@@ -787,26 +783,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_124",
-     "ad_123"
-    ],
-    "varied": [
-     "Full ad variant"
-    ],
-    "held_fixed": [
-     "New York scope",
-     "Audience and placement",
-     "Spend per arm",
-     "Reporting and return windows",
-     "Eligibility rules for paid, fulfilled featured Coastal Collection orders"
-    ],
-    "decision_rule": "Switch New York funding to ad_123 if its confirmed net contribution is higher at equal spend and its confirmed Coastal Collection return rate is at or below 7.0%; do not fund either arm while its return rate is pending or above the limit."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_27",
@@ -1021,7 +998,7 @@
     "detail": "coastal_collection_return_rate for ad_126 in scope_49: 1 of 25 (4.0%), status confirmed."
    }
   ],
-  "rationale": "To maximize net contribution after returns within the $197 budget, fund ad_124 in New York at $84 and ad_123 in Massachusetts at $86, their respective caps, and leave the rest unallocated. Both observed return rates pass the 7.0% limit (5.88% and 6.67%), but both 95% intervals cross it. Revisit the plan if either return rate exceeds 7.0%, New York’s net value per dollar falls below 10.308 (currently 11.923), or the pending New York ad_123 return report changes which variant is best among those that pass."
+  "rationale": "Client goal: justify Coastal Collection reservations by net contribution. Budget: $197 with $170 allocated ($84 to ad_124@scope_26, $86 to ad_123@scope_07) and $27 unallocated. Secondary limit: coastal_collection_return_rate <= 7% (ad_124@scope_26 at 5.88%, ad_123@scope_07 at 6.67%). CHANGE: if either ad’s return rate exceeded 7%, the plan would shift the allocation to other scopes or reduce spend."
  },
- "seconds": 12.2
+ "seconds": 7.9
 }

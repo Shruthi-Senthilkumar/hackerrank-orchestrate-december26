@@ -1,7 +1,7 @@
 {
  "case_id": "case_09",
  "input": "sample_marketing_requests.csv",
- "run_id": "5b-smoke29",
+ "run_id": "acc-37",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -150,7 +150,7 @@
     "allocation_usd": 98.0
    },
    {
-    "ad_variant_id": "ad_38",
+    "ad_variant_id": "ad_40",
     "scope_id": "scope_90",
     "allocation_usd": 66.0
    }
@@ -160,48 +160,44 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_38 — estimate based on model and condition",
-     "ad_40 — savings on an iPhone 18 Pro upgrade"
+     "ad_38 — model-and-condition estimate",
+     "ad_40 — savings on iPhone 18 Pro"
     ],
     "varied": [
-     "Ad variant: estimate-focused versus savings-focused message"
+     "Full ad variant and message emphasis"
     ],
     "held_fixed": [
-     "Eligible audience within each market",
-     "Facebook Feed placement",
-     "Shop Now CTA",
-     "Reporting window",
-     "First completed estimate for a supported device and condition as the success event"
+     "Run both arms within each market's eligible audience",
+     "Facebook Feed placement, Shop Now CTA, and reporting window",
+     "Count only the first completed trade-in estimate for a supported device and condition"
     ],
-    "decision_rule": "Switch the shared message to ad_40 if it has a lower confirmed cost per first completed eligible trade-in estimate than ad_38 in California and its confirmed trade-in estimate disqualification rate is at or below 12.0% in both markets. Evaluate each market separately and do not fund a market row that cannot establish the limit."
+    "decision_rule": "Switch to one shared message if the same variant has the lower confirmed cost per eligible estimate in both markets and its trade-in estimate disqualification rate is at or below 12.0% in each. Do not fund any arm in a market where it fails or cannot establish the limit."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ad_38",
-    "detail": "Selected copy for both markets: “Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.” CTA: “Shop Now.” It emphasizes checking an estimate based on the phone’s model and condition."
-   },
-   {
-    "source_id": "scope_118",
-    "detail": "California: book ad_38 for $98 at $3.28 per first completed eligible estimate. Its 5.26% disqualification rate passes the limit, but the 95% interval of 0.94–24.64% (n=19) crosses it."
-   },
-   {
-    "source_id": "scope_90",
-    "detail": "New York: book ad_38 for $66 at $4.46 per first completed eligible estimate and 7.14% disqualification. Ad_40 costs $4.29 per eligible estimate here, but using it only in New York would break the shared-message constraint."
+    "detail": "California: $98 booking at a reported $3.28 per eligible estimate, with 5.26% disqualified. Actual copy: “Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.” The message emphasizes how the current iPhone’s model and condition determine the estimate."
    },
    {
     "source_id": "ad_40",
-    "detail": "New York alternative, not booked: “Save on a new iPhone 18 Pro by trading in your current iPhone.” CTA: “Shop Now.” It emphasizes upgrade savings; its 5.56% New York disqualification rate passes, but the 95% interval of 0.99–25.76% (n=18) crosses the limit."
+    "detail": "New York: $66 booking at a reported $4.29 per eligible estimate, with 5.56% disqualified. Actual copy: “Save on a new iPhone 18 Pro by trading in your current iPhone.” The message emphasizes savings on the upgrade."
+   },
+   {
+    "source_id": "scope_118",
+    "detail": "California’s eligible booking is capped at $98. The selected ad’s 95% disqualification interval is 0.94–24.64% (n=19), crossing the 12.0% limit."
+   },
+   {
+    "source_id": "scope_90",
+    "detail": "New York’s eligible booking is capped at $66. The selected ad’s 95% disqualification interval is 0.99–25.76% (n=18), crossing the 12.0% limit."
+   },
+   {
+    "source_id": "ad_37",
+    "detail": "In eligible California delivery, this ad cost $2.60 per eligible estimate but failed the disqualification limit at 20.0%."
    }
   ],
-  "rationale": "Use the $200 budget to minimize cost per first completed trade-in estimate for a supported device and condition while keeping disqualification at or below 12.0%. Reuse ad_38, the lowest-cost passing row, and book each market at its own cap: $98 in California and $66 in New York, leaving the rest unallocated. The disqualification intervals for California’s selection and New York’s lower-cost alternative both cross the limit. Revisit the shared choice if ad_38 stops meeting the limit in either market or its California cost rises above ad_40’s $3.85 there, provided ad_40 still passes in both markets.",
-  "override_reason": "The suggested split uses two different messages. Keep ad_38 because it is the lowest-cost passing eligible row, and reuse it in New York, where it also passes the disqualification limit.",
-  "override_evidence": [
-   "ad_38",
-   "ad_40",
-   "scope_118",
-   "scope_90"
-  ],
+  "rationale": "Use the $200 budget to minimize cost per first completed trade-in estimate for a supported device and condition, pricing each market independently. Book California at $98 and New York at $66, their respective caps, and leave the rest unallocated. Both selections pass the 12.0% disqualification limit at 5.26% and 5.56%, respectively, but both 95% intervals cross it. Switch California to ad_40 if ad_38’s cost rises above $3.85 and ad_40 still passes the limit, or favor ad_37 if its $2.60 cost holds and disqualification falls to 12.0% or less.",
+  "override_evidence": [],
   "asks_for": [
    "allocation"
   ]
@@ -229,8 +225,9 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Reuse one trade-in message across California and New York.",
-   "Price the bookings independently for each market.",
+   "The client wants to reuse one trade-in message across California and New York.",
+   "Price the bookings independently.",
+   "For the variant selected in each market, provide the actual copy, the cost per eligible estimate, and what the message emphasizes.",
    "Count only the first completed trade-in estimate for a supported device and condition."
   ]
  },
@@ -242,9 +239,7 @@
  "citations_dropped": [],
  "violations_after_repair": [],
  "violations_final": [],
- "notes": [
-  "override_accepted: The suggested split uses two different messages. Keep ad_38 because it is the lowest-cost passing eligible row, and reuse it in New York, where it also passes t (cites ['ad_38', 'ad_40', 'scope_118', 'scope_90'])"
- ],
+ "notes": [],
  "calls": [
   {
    "purpose": "parse_question",
@@ -252,8 +247,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1131,
    "cached_tokens": 0,
-   "output_tokens": 235,
-   "cost_usd": 0.004612,
+   "output_tokens": 253,
+   "cost_usd": 0.004792,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -261,18 +256,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3586,
+   "input_tokens": 3612,
    "cached_tokens": 1709,
-   "output_tokens": 941,
-   "cost_usd": 0.013335,
+   "output_tokens": 895,
+   "cost_usd": 0.012927,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4717,
-  "output": 1176,
-  "cost_usd": 0.017947
+  "input": 4743,
+  "output": 1148,
+  "cost_usd": 0.017719
  },
  "final_row": {
   "case_id": "case_09",
@@ -285,7 +280,7 @@
     "allocation_usd": 98
    },
    {
-    "ad_variant_id": "ad_38",
+    "ad_variant_id": "ad_40",
     "scope": {
      "scope_id": "scope_90"
     },
@@ -884,20 +879,18 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_38 — estimate based on model and condition",
-     "ad_40 — savings on an iPhone 18 Pro upgrade"
+     "ad_38 — model-and-condition estimate",
+     "ad_40 — savings on iPhone 18 Pro"
     ],
     "varied": [
-     "Ad variant: estimate-focused versus savings-focused message"
+     "Full ad variant and message emphasis"
     ],
     "held_fixed": [
-     "Eligible audience within each market",
-     "Facebook Feed placement",
-     "Shop Now CTA",
-     "Reporting window",
-     "First completed estimate for a supported device and condition as the success event"
+     "Run both arms within each market's eligible audience",
+     "Facebook Feed placement, Shop Now CTA, and reporting window",
+     "Count only the first completed trade-in estimate for a supported device and condition"
     ],
-    "decision_rule": "Switch the shared message to ad_40 if it has a lower confirmed cost per first completed eligible trade-in estimate than ad_38 in California and its confirmed trade-in estimate disqualification rate is at or below 12.0% in both markets. Evaluate each market separately and do not fund a market row that cannot establish the limit."
+    "decision_rule": "Switch to one shared message if the same variant has the lower confirmed cost per eligible estimate in both markets and its trade-in estimate disqualification rate is at or below 12.0% in each. Do not fund any arm in a market where it fails or cannot establish the limit."
    }
   ],
   "evidence_refs_json": [
@@ -1115,14 +1108,18 @@
    },
    {
     "source_id": "ad_38",
-    "detail": "Selected copy for both markets: “Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.” CTA: “Shop Now.” It emphasizes checking an estimate based on the phone’s model and condition."
+    "detail": "California: $98 booking at a reported $3.28 per eligible estimate, with 5.26% disqualified. Actual copy: “Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.” The message emphasizes how the current iPhone’s model and condition determine the estimate."
    },
    {
     "source_id": "ad_40",
-    "detail": "New York alternative, not booked: “Save on a new iPhone 18 Pro by trading in your current iPhone.” CTA: “Shop Now.” It emphasizes upgrade savings; its 5.56% New York disqualification rate passes, but the 95% interval of 0.99–25.76% (n=18) crosses the limit."
+    "detail": "New York: $66 booking at a reported $4.29 per eligible estimate, with 5.56% disqualified. Actual copy: “Save on a new iPhone 18 Pro by trading in your current iPhone.” The message emphasizes savings on the upgrade."
+   },
+   {
+    "source_id": "ad_37",
+    "detail": "In eligible California delivery, this ad cost $2.60 per eligible estimate but failed the disqualification limit at 20.0%."
    }
   ],
-  "rationale": "Use the $200 budget to minimize cost per first completed trade-in estimate for a supported device and condition while keeping disqualification at or below 12.0%. Reuse ad_38, the lowest-cost passing row, and book each market at its own cap: $98 in California and $66 in New York, leaving the rest unallocated. The disqualification intervals for California’s selection and New York’s lower-cost alternative both cross the limit. Revisit the shared choice if ad_38 stops meeting the limit in either market or its California cost rises above ad_40’s $3.85 there, provided ad_40 still passes in both markets."
+  "rationale": "Use the $200 budget to minimize cost per first completed trade-in estimate for a supported device and condition, pricing each market independently. Book California at $98 and New York at $66, their respective caps, and leave the rest unallocated. Both selections pass the 12.0% disqualification limit at 5.26% and 5.56%, respectively, but both 95% intervals cross it. Switch California to ad_40 if ad_38’s cost rises above $3.85 and ad_40 still passes the limit, or favor ad_37 if its $2.60 cost holds and disqualification falls to 12.0% or less."
  },
- "seconds": 16.0
+ "seconds": 15.3
 }

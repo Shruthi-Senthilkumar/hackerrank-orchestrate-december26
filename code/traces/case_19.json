@@ -1,7 +1,7 @@
 {
  "case_id": "case_19",
  "input": "sample_marketing_requests.csv",
- "run_id": "5b-smoke29",
+ "run_id": "acc-37",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -129,8 +129,8 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_82",
-     "ad_84"
+     "ad_82 Atlanta control",
+     "ad_84 Atlanta challenger"
     ],
     "varied": [
      "Full ad variant"
@@ -138,10 +138,10 @@
     "held_fixed": [
      "Eligible first-time Atlanta shoppers",
      "Facebook Feed on iOS",
-     "Measurement window",
-     "One paid and fulfilled first grocery order per eligible customer"
+     "Reporting window",
+     "Outcome and substitution-rate definitions"
     ],
-    "decision_rule": "Once ad_84's substitution review posts, switch Atlanta funding from ad_82 to ad_84 if ad_84 has a confirmed substitution rate of 7.0% or less and a lower confirmed cost per paid and fulfilled first grocery order than ad_82. Do not fund ad_84 while its rate is pending."
+    "decision_rule": "Do not fund ad_84 while its substitution review is pending. Once the report is confirmed, favor ad_84 if its substitution rate is at or below 7.0% and its cost per paid and fulfilled first grocery order remains below ad_82’s, currently $3.45. Count one qualifying order per eligible customer."
    }
   ],
   "evidence_refs": [
@@ -151,22 +151,22 @@
    },
    {
     "source_id": "scope_74",
-    "detail": "Eligible first-time Atlanta shoppers are the only fundable audience, with an $81 spend cap."
+    "detail": "Eligible first-time Atlanta shoppers have an $81 spend cap."
    },
    {
     "source_id": "ad_82",
-    "detail": "In eligible Atlanta, the confirmed cost per fulfilled first order is $3.45 and the substitution rate is 4.76%."
+    "detail": "Best confirmed qualifying Atlanta row: $3.45 per outcome and a 4.76% substitution rate; the 95% interval is 0.85%–22.67% (n=21)."
    },
    {
     "source_id": "ad_83",
-    "detail": "The eligible Atlanta fallback costs $4.87 per fulfilled first order and has a 6.25% substitution rate."
+    "detail": "Qualifying Atlanta fallback at $4.87 per outcome and a 6.25% substitution rate."
    },
    {
     "source_id": "ad_84",
-    "detail": "In eligible Atlanta, the confirmed cost per fulfilled first order is $3.18; the substitution review is pending and is due to settle on 2026-07-08."
+    "detail": "Atlanta cost is confirmed at $3.18 per outcome, but the substitution review is pending and expected to settle on 2026-07-08."
    }
   ],
-  "rationale": "To minimize cost per paid and fulfilled first grocery order, commit $81 of the $182 budget to ad_82 in Atlanta and leave the rest unallocated: Atlanta is at its cap and Chicago has no delivery slots. Ad_82 costs $3.45 per order and passes the 7.0% substitution limit at 4.76%, but its 95% interval of 0.85%–22.67% (n=21) crosses the limit. Revisit ad_84 when its review settles: it is worth switching to if it clears the 7.0% limit and retains its $3.18 cost advantage; otherwise, ad_83 is the fallback if ad_82 fails the limit or its cost rises above $4.87.",
+  "rationale": "To minimize cost per paid and fulfilled first grocery order, commit $81 of the $182 budget to Atlanta’s ad_82 at $3.45 per order, counting one order per eligible customer. Leave the rest unallocated: Atlanta is at its cap, and Chicago has no delivery slots. Ad_82’s 4.76% substitution rate meets the 7.0% limit, but its 95% interval of 0.85%–22.67% crosses it. Revisit Atlanta’s ad_84 at $3.18 per order if its pending report confirms a substitution rate at or below 7.0%; otherwise, shift to ad_83 if ad_82 exceeds the limit or its cost rises above ad_83’s $4.87 while ad_83 still qualifies.",
   "override_evidence": [],
   "asks_for": [
    "allocation"
@@ -195,9 +195,8 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Amazon Grocery has no Chicago delivery slots available.",
-   "Commit only dollars that can be backed now.",
-   "The Atlanta candidate's substitution review is unfinished; assess whether it is worth revisiting if its substitution rate clears the review.",
+   "Amazon Grocery has no delivery slots left in Chicago.",
+   "The Atlanta candidate's substitution review is unfinished; assess whether it is worth revisiting if its substitution rate clears.",
    "Count one paid and fulfilled first grocery order per eligible customer."
   ]
  },
@@ -217,8 +216,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1119,
    "cached_tokens": 0,
-   "output_tokens": 281,
-   "cost_usd": 0.005048,
+   "output_tokens": 282,
+   "cost_usd": 0.005058,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -226,18 +225,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3553,
+   "input_tokens": 3543,
    "cached_tokens": 1709,
-   "output_tokens": 683,
-   "cost_usd": 0.010689,
+   "output_tokens": 650,
+   "cost_usd": 0.010339,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4672,
-  "output": 964,
-  "cost_usd": 0.015737
+  "input": 4662,
+  "output": 932,
+  "cost_usd": 0.015397
  },
  "final_row": {
   "case_id": "case_19",
@@ -842,8 +841,8 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_82",
-     "ad_84"
+     "ad_82 Atlanta control",
+     "ad_84 Atlanta challenger"
     ],
     "varied": [
      "Full ad variant"
@@ -851,10 +850,10 @@
     "held_fixed": [
      "Eligible first-time Atlanta shoppers",
      "Facebook Feed on iOS",
-     "Measurement window",
-     "One paid and fulfilled first grocery order per eligible customer"
+     "Reporting window",
+     "Outcome and substitution-rate definitions"
     ],
-    "decision_rule": "Once ad_84's substitution review posts, switch Atlanta funding from ad_82 to ad_84 if ad_84 has a confirmed substitution rate of 7.0% or less and a lower confirmed cost per paid and fulfilled first grocery order than ad_82. Do not fund ad_84 while its rate is pending."
+    "decision_rule": "Do not fund ad_84 while its substitution review is pending. Once the report is confirmed, favor ad_84 if its substitution rate is at or below 7.0% and its cost per paid and fulfilled first grocery order remains below ad_82’s, currently $3.45. Count one qualifying order per eligible customer."
    }
   ],
   "evidence_refs_json": [
@@ -1072,18 +1071,18 @@
    },
    {
     "source_id": "ad_82",
-    "detail": "In eligible Atlanta, the confirmed cost per fulfilled first order is $3.45 and the substitution rate is 4.76%."
+    "detail": "Best confirmed qualifying Atlanta row: $3.45 per outcome and a 4.76% substitution rate; the 95% interval is 0.85%–22.67% (n=21)."
    },
    {
     "source_id": "ad_83",
-    "detail": "The eligible Atlanta fallback costs $4.87 per fulfilled first order and has a 6.25% substitution rate."
+    "detail": "Qualifying Atlanta fallback at $4.87 per outcome and a 6.25% substitution rate."
    },
    {
     "source_id": "ad_84",
-    "detail": "In eligible Atlanta, the confirmed cost per fulfilled first order is $3.18; the substitution review is pending and is due to settle on 2026-07-08."
+    "detail": "Atlanta cost is confirmed at $3.18 per outcome, but the substitution review is pending and expected to settle on 2026-07-08."
    }
   ],
-  "rationale": "To minimize cost per paid and fulfilled first grocery order, commit $81 of the $182 budget to ad_82 in Atlanta and leave the rest unallocated: Atlanta is at its cap and Chicago has no delivery slots. Ad_82 costs $3.45 per order and passes the 7.0% substitution limit at 4.76%, but its 95% interval of 0.85%–22.67% (n=21) crosses the limit. Revisit ad_84 when its review settles: it is worth switching to if it clears the 7.0% limit and retains its $3.18 cost advantage; otherwise, ad_83 is the fallback if ad_82 fails the limit or its cost rises above $4.87."
+  "rationale": "To minimize cost per paid and fulfilled first grocery order, commit $81 of the $182 budget to Atlanta’s ad_82 at $3.45 per order, counting one order per eligible customer. Leave the rest unallocated: Atlanta is at its cap, and Chicago has no delivery slots. Ad_82’s 4.76% substitution rate meets the 7.0% limit, but its 95% interval of 0.85%–22.67% crosses it. Revisit Atlanta’s ad_84 at $3.18 per order if its pending report confirms a substitution rate at or below 7.0%; otherwise, shift to ad_83 if ad_82 exceeds the limit or its cost rises above ad_83’s $4.87 while ad_83 still qualifies."
  },
- "seconds": 13.3
+ "seconds": 13.0
 }

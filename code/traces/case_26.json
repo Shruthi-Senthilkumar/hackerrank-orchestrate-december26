@@ -1,7 +1,7 @@
 {
  "case_id": "case_26",
  "input": "sample_marketing_requests.csv",
- "run_id": "5b-smoke29",
+ "run_id": "acc-37",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -178,43 +178,44 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_117 Florida — current balance allocation",
-     "ad_118 Florida — challenger"
+     "ad_117",
+     "ad_118"
     ],
     "varied": [
-     "Full ad variant"
+     "Full ad creative"
     ],
     "held_fixed": [
-     "Florida audience and Facebook Feed placement",
-     "Delivery period",
-     "Definition of a paid, fulfilled Soundgear Clips order kept through the return window"
+     "Florida Android Facebook Feed audience",
+     "Delivery window",
+     "Offer",
+     "Attribution and return-window rules"
     ],
-    "decision_rule": "After the return window closes, switch the remaining Florida spend from ad_117 to ad_118 if ad_118 has a lower confirmed cost per retained eligible Soundgear Clips order than ad_117 and a confirmed Soundgear Clips return rate of 12.0% or less. Keep the stock-limited Florida slot and the California slot ahead of the balance."
+    "decision_rule": "Switch the remaining Florida spend from ad_117 to ad_118 if ad_118 has a lower confirmed cost per paid, fulfilled Soundgear Clips order kept through the return window and a confirmed Soundgear Clips return rate of 12.0% or less. Do not switch while the return rate is pending."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ad_120",
-    "detail": "Use the Florida stock cap once: $25 at $4.50 per retained eligible order and a 5.88% return rate. Then fill California's $87 slot at $4.82 per retained eligible order and a 5.56% return rate."
-   },
-   {
-    "source_id": "ad_117",
-    "detail": "Florida can take the $50 balance at $7.11 per retained eligible order and a 10.0% return rate."
-   },
-   {
-    "source_id": "scope_70",
-    "detail": "Florida's scope cap is $105."
+    "detail": "Florida: $4.50 per retained order and 5.88% returns, with a $25 variant cap. California: $4.82 per retained order and 5.56% returns, the lowest cost among California rows that pass the limit."
    },
    {
     "source_id": "scope_113",
-    "detail": "California's scope cap is $87, so it cannot take the full $162 budget."
+    "detail": "California can accept up to $87, so it cannot take the full budget."
+   },
+   {
+    "source_id": "ad_117",
+    "detail": "Florida: $7.11 per retained order and 10.0% returns; this row can take the $50 balance."
    },
    {
     "source_id": "ad_118",
-    "detail": "Florida shows $4.29 per retained eligible order, but its return rate is pending, so it receives no spend."
+    "detail": "Florida: $4.29 per retained order, but the return rate is pending, so the row cannot be funded."
+   },
+   {
+    "source_id": "ad_121",
+    "detail": "Return rates of 17.39% in Florida and 18.18% in California exceed the 12.0% limit."
    }
   ],
-  "rationale": "Use the $162 budget to minimize cost per paid, fulfilled Soundgear Clips order kept through the return window, with a return-rate limit of 12.0%. Spend $25 on stock-limited Florida ad_120 first, fill its $87 California slot next, then put the $50 balance on Florida ad_117. Their return rates are 5.88%, 5.56%, and 10.0%, respectively, but all three 95% intervals cross the limit. Drop any funded row whose confirmed return rate exceeds 12.0%, and prioritize California if Florida ad_120 rises above $4.82 per retained order.",
+  "rationale": "Use the $162 budget to minimize cost per paid, fulfilled Soundgear Clips order kept through the return window, with returns at or below 12.0%. Use ad_120’s $25 Florida stock cap once, fill its $87 California slot, then put the $50 balance into ad_117 in Florida. All funded rates pass on current estimates, but their 95% intervals cross the limit. Drop any funded row that exceeds 12.0%, and rank California ad_120 first if Florida ad_120’s cost per retained order rises above $4.82.",
   "override_evidence": [],
   "asks_for": [
    "allocation"
@@ -243,8 +244,8 @@
   ],
   "ads_named": [],
   "constraints": [
-   "One Florida Soundgear Clips variant is stock-limited.",
-   "Use the Florida ad cap once, then fill the best California slot, then identify Florida delivery that can absorb the remaining budget.",
+   "JBL's Florida stock note limits one Soundgear Clips variant.",
+   "Use the Florida ad cap once, then fill the best California slot, then identify remaining Florida delivery that can take the balance.",
    "Count only paid, fulfilled Soundgear Clips orders that customers keep through the return window."
   ]
  },
@@ -264,8 +265,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1134,
    "cached_tokens": 0,
-   "output_tokens": 201,
-   "cost_usd": 0.004278,
+   "output_tokens": 203,
+   "cost_usd": 0.004298,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -273,18 +274,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3675,
+   "input_tokens": 3677,
    "cached_tokens": 1709,
-   "output_tokens": 740,
-   "cost_usd": 0.011503,
+   "output_tokens": 716,
+   "cost_usd": 0.011267,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4809,
-  "output": 941,
-  "cost_usd": 0.015781
+  "input": 4811,
+  "output": 919,
+  "cost_usd": 0.015565
  },
  "final_row": {
   "case_id": "case_26",
@@ -903,18 +904,19 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_117 Florida — current balance allocation",
-     "ad_118 Florida — challenger"
+     "ad_117",
+     "ad_118"
     ],
     "varied": [
-     "Full ad variant"
+     "Full ad creative"
     ],
     "held_fixed": [
-     "Florida audience and Facebook Feed placement",
-     "Delivery period",
-     "Definition of a paid, fulfilled Soundgear Clips order kept through the return window"
+     "Florida Android Facebook Feed audience",
+     "Delivery window",
+     "Offer",
+     "Attribution and return-window rules"
     ],
-    "decision_rule": "After the return window closes, switch the remaining Florida spend from ad_117 to ad_118 if ad_118 has a lower confirmed cost per retained eligible Soundgear Clips order than ad_117 and a confirmed Soundgear Clips return rate of 12.0% or less. Keep the stock-limited Florida slot and the California slot ahead of the balance."
+    "decision_rule": "Switch the remaining Florida spend from ad_117 to ad_118 if ad_118 has a lower confirmed cost per paid, fulfilled Soundgear Clips order kept through the return window and a confirmed Soundgear Clips return rate of 12.0% or less. Do not switch while the return rate is pending."
    }
   ],
   "evidence_refs_json": [
@@ -1136,18 +1138,22 @@
    },
    {
     "source_id": "ad_120",
-    "detail": "Use the Florida stock cap once: $25 at $4.50 per retained eligible order and a 5.88% return rate. Then fill California's $87 slot at $4.82 per retained eligible order and a 5.56% return rate."
+    "detail": "Florida: $4.50 per retained order and 5.88% returns, with a $25 variant cap. California: $4.82 per retained order and 5.56% returns, the lowest cost among California rows that pass the limit."
    },
    {
     "source_id": "ad_117",
-    "detail": "Florida can take the $50 balance at $7.11 per retained eligible order and a 10.0% return rate."
+    "detail": "Florida: $7.11 per retained order and 10.0% returns; this row can take the $50 balance."
    },
    {
     "source_id": "ad_118",
-    "detail": "Florida shows $4.29 per retained eligible order, but its return rate is pending, so it receives no spend."
+    "detail": "Florida: $4.29 per retained order, but the return rate is pending, so the row cannot be funded."
+   },
+   {
+    "source_id": "ad_121",
+    "detail": "Return rates of 17.39% in Florida and 18.18% in California exceed the 12.0% limit."
    }
   ],
-  "rationale": "Use the $162 budget to minimize cost per paid, fulfilled Soundgear Clips order kept through the return window, with a return-rate limit of 12.0%. Spend $25 on stock-limited Florida ad_120 first, fill its $87 California slot next, then put the $50 balance on Florida ad_117. Their return rates are 5.88%, 5.56%, and 10.0%, respectively, but all three 95% intervals cross the limit. Drop any funded row whose confirmed return rate exceeds 12.0%, and prioritize California if Florida ad_120 rises above $4.82 per retained order."
+  "rationale": "Use the $162 budget to minimize cost per paid, fulfilled Soundgear Clips order kept through the return window, with returns at or below 12.0%. Use ad_120’s $25 Florida stock cap once, fill its $87 California slot, then put the $50 balance into ad_117 in Florida. All funded rates pass on current estimates, but their 95% intervals cross the limit. Drop any funded row that exceeds 12.0%, and rank California ad_120 first if Florida ad_120’s cost per retained order rises above $4.82."
  },
- "seconds": 13.4
+ "seconds": 12.7
 }

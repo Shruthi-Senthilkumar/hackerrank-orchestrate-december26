@@ -1,7 +1,7 @@
 {
  "case_id": "case_20",
  "input": "sample_marketing_requests.csv",
- "run_id": "5b-smoke29",
+ "run_id": "acc-37",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -166,42 +166,37 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_87 (Hyderabad control)",
-     "ad_90 (Hyderabad challenger)"
+     "ad_87 — Hyderabad incumbent",
+     "ad_90 — Hyderabad challenger"
     ],
     "varied": [
      "Full ad creative"
     ],
     "held_fixed": [
-     "Hyderabad approved scope",
-     "Audience eligibility",
-     "Placement",
-     "Offer",
-     "Attribution window",
-     "Paid-and-delivered outcome definition"
+     "Hyderabad eligible first-time app shoppers",
+     "Facebook Feed on iOS",
+     "en-IN",
+     "Reporting and attribution windows",
+     "Outcome definition: eligible first app order placed after the ad click, paid for and delivered"
     ],
-    "decision_rule": "Switch the Hyderabad booking to ad_90 if its confirmed cost per eligible first app order placed after the ad click, paid for, and delivered is lower than ad_87's and its first_delivery_failure_rate is confirmed at or below 11.0%."
+    "decision_rule": "Switch the Hyderabad booking to ad_90 if it has a lower confirmed cost per eligible first paid-and-delivered app order than ad_87 and a confirmed first-delivery failure rate of 11.0% or less."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "scope_34",
-    "detail": "Hyderabad: 20 of ad_87's 21 observed order starts reached paid delivery. Cost per qualifying order was $2.80, and the 4.76% first-delivery failure rate passed the limit."
+    "detail": "Hyderabad: 20 of ad_87's 21 observed order starts qualified as paid, delivered outcomes. Cost per outcome was $2.80 and first-delivery failure was 4.76%; its 95% interval of 0.85%–22.67% crosses the limit."
    },
    {
     "source_id": "scope_09",
-    "detail": "Pune: 18 of ad_87's 19 observed order starts reached paid delivery. Cost per qualifying order was $3.56, and the 5.26% first-delivery failure rate passed the limit."
+    "detail": "Pune: 18 of ad_87's 19 observed order starts qualified as paid, delivered outcomes. Cost per outcome was $3.56 and first-delivery failure was 5.26%; its 95% interval of 0.94%–24.64% crosses the limit."
    },
    {
     "source_id": "ad_90",
-    "detail": "In Hyderabad, ad_90 cost $2.70 per qualifying order but failed the limit at a 17.86% first-delivery failure rate."
-   },
-   {
-    "source_id": "ad_87",
-    "detail": "The booking decision uses confirmed results by scope; the pack contains no completed A/B test to analyze."
+    "detail": "In Hyderabad, ad_90 cost $2.70 per confirmed outcome but failed the limit with a 17.86% first-delivery failure rate."
    }
   ],
-  "rationale": "Use the $191 budget to minimize cost per eligible first app order placed after the ad click, paid for, and delivered. Book ad_87 to the approved caps and leave the rest unallocated: Hyderabad costs $2.80 per order and Pune costs $3.56, with failure rates of 4.76% and 5.26%, both below the 11.0% limit. Both 95% failure-rate intervals cross the limit: 0.85–22.67% in Hyderabad and 0.94–24.64% in Pune. Remove either booking if its failure rate exceeds 11.0%, rank Pune first if Hyderabad’s cost rises above $3.56, or switch Hyderabad to ad_90 if it meets the 11.0% limit while retaining its cost advantage.",
+  "rationale": "Use the $191 budget to minimize cost per eligible first app order placed after the ad click, paid for and delivered, subject to a first-delivery failure rate of 11.0% or less. Book ad_87 at both scope caps and leave the rest unallocated. Both observed failure rates pass—4.76% in Hyderabad and 5.26% in Pune—but both 95% intervals cross the limit. Revisit any booking whose failure rate exceeds 11.0%, and switch Hyderabad to ad_90 if it meets that limit while retaining its lower cost per outcome.",
   "override_evidence": [],
   "asks_for": [
    "allocation",
@@ -233,8 +228,8 @@
   "ads_named": [],
   "constraints": [
    "Report the share of the ad's observed order starts that reached delivery separately for each approved scope.",
-   "Base both bookings on paid, delivered outcomes.",
-   "Credit the ad only for an eligible first app order placed after the ad click that was paid for and delivered."
+   "Build two bookings based on paid, delivered outcomes.",
+   "Credit the ad only for an eligible first app order placed after the ad click that is paid for and delivered."
   ]
  },
  "violations_initial": [],
@@ -253,8 +248,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1138,
    "cached_tokens": 0,
-   "output_tokens": 325,
-   "cost_usd": 0.005526,
+   "output_tokens": 364,
+   "cost_usd": 0.005916,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -262,18 +257,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3818,
+   "input_tokens": 3819,
    "cached_tokens": 1709,
-   "output_tokens": 763,
-   "cost_usd": 0.012019,
+   "output_tokens": 668,
+   "cost_usd": 0.011071,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4956,
-  "output": 1088,
-  "cost_usd": 0.017545
+  "input": 4957,
+  "output": 1032,
+  "cost_usd": 0.016987
  },
  "final_row": {
   "case_id": "case_20",
@@ -1033,21 +1028,20 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_87 (Hyderabad control)",
-     "ad_90 (Hyderabad challenger)"
+     "ad_87 — Hyderabad incumbent",
+     "ad_90 — Hyderabad challenger"
     ],
     "varied": [
      "Full ad creative"
     ],
     "held_fixed": [
-     "Hyderabad approved scope",
-     "Audience eligibility",
-     "Placement",
-     "Offer",
-     "Attribution window",
-     "Paid-and-delivered outcome definition"
+     "Hyderabad eligible first-time app shoppers",
+     "Facebook Feed on iOS",
+     "en-IN",
+     "Reporting and attribution windows",
+     "Outcome definition: eligible first app order placed after the ad click, paid for and delivered"
     ],
-    "decision_rule": "Switch the Hyderabad booking to ad_90 if its confirmed cost per eligible first app order placed after the ad click, paid for, and delivered is lower than ad_87's and its first_delivery_failure_rate is confirmed at or below 11.0%."
+    "decision_rule": "Switch the Hyderabad booking to ad_90 if it has a lower confirmed cost per eligible first paid-and-delivered app order than ad_87 and a confirmed first-delivery failure rate of 11.0% or less."
    }
   ],
   "evidence_refs_json": [
@@ -1313,14 +1307,10 @@
    },
    {
     "source_id": "ad_90",
-    "detail": "In Hyderabad, ad_90 cost $2.70 per qualifying order but failed the limit at a 17.86% first-delivery failure rate."
-   },
-   {
-    "source_id": "ad_87",
-    "detail": "The booking decision uses confirmed results by scope; the pack contains no completed A/B test to analyze."
+    "detail": "In Hyderabad, ad_90 cost $2.70 per confirmed outcome but failed the limit with a 17.86% first-delivery failure rate."
    }
   ],
-  "rationale": "Use the $191 budget to minimize cost per eligible first app order placed after the ad click, paid for, and delivered. Book ad_87 to the approved caps and leave the rest unallocated: Hyderabad costs $2.80 per order and Pune costs $3.56, with failure rates of 4.76% and 5.26%, both below the 11.0% limit. Both 95% failure-rate intervals cross the limit: 0.85–22.67% in Hyderabad and 0.94–24.64% in Pune. Remove either booking if its failure rate exceeds 11.0%, rank Pune first if Hyderabad’s cost rises above $3.56, or switch Hyderabad to ad_90 if it meets the 11.0% limit while retaining its cost advantage."
+  "rationale": "Use the $191 budget to minimize cost per eligible first app order placed after the ad click, paid for and delivered, subject to a first-delivery failure rate of 11.0% or less. Book ad_87 at both scope caps and leave the rest unallocated. Both observed failure rates pass—4.76% in Hyderabad and 5.26% in Pune—but both 95% intervals cross the limit. Revisit any booking whose failure rate exceeds 11.0%, and switch Hyderabad to ad_90 if it meets that limit while retaining its lower cost per outcome."
  },
- "seconds": 14.5
+ "seconds": 13.9
 }

@@ -49,7 +49,7 @@ python code/evaluation/viewer.py                                # static HTML tr
 OFFLINE=1 python -m pytest code/tests -q        # PowerShell: $env:OFFLINE="1"; python -m pytest code/tests -q
 ```
 
-163 tests, offline (no model calls; the response cache and mocks stand in). A few tests exercise repository tooling in
+164 tests, offline (no model calls; the response cache and mocks stand in). A few tests exercise repository tooling in
 `scripts/` (devlog, packaging); they are skipped when the solution is run from `code.zip` alone.
 
 ## Architecture

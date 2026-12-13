@@ -1,7 +1,7 @@
 {
  "case_id": "case_12",
  "input": "sample_marketing_requests.csv",
- "run_id": "5b-smoke8",
+ "run_id": "acc-37",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -150,8 +150,17 @@
   ],
   "creative_recommendations": [],
   "comparisons": [],
-  "evidence_refs": [],
-  "rationale": "Barnes & Noble aims to maximize net_value from retained_eligible_playset_order with a $125 budget and a secondary limit of playset_return_rate ≤ 13%. The plan allocates $75 to ad_53@scope_101 and $50 to ad_53@scope_46, both meeting the secondary limit with rates of 6.25% and 5.88% respectively. The plan would change if either playset_return_rate exceeded 13% or the budget were adjusted.",
+  "evidence_refs": [
+   {
+    "source_id": "UNCERTAINTY",
+    "detail": "ad_53@scope_101 95% interval 1.11-28.33% crosses limit"
+   },
+   {
+    "source_id": "UNCERTAINTY",
+    "detail": "ad_53@scope_46 95% interval 1.05-26.98% crosses limit"
+   }
+  ],
+  "rationale": "Barnes & Noble’s goal is to maximize net retained value from eligible playsets with a $125 budget and a secondary limit of 13% playset return rate. The plan allocates $75 to ad_53@scope_101 and $50 to ad_53@scope_46, both meeting the secondary limit with return rates of 6.25% and 5.88% respectively. The plan would change if either playset’s return rate exceeded 13% or if the budget were increased or decreased.",
   "override_evidence": [],
   "asks_for": []
  },
@@ -178,21 +187,40 @@
   ],
   "ads_named": [],
   "constraints": [
-   "$125 to commit before the playset shipping cutoff.",
-   "Report net contribution per dollar of observed ad spend for each bookable winner using the stated retained-order value.",
-   "Rank only eligible Northeast and Midwest inventory for reservation.",
+   "Commit $125 before the playset shipping cutoff.",
+   "Rank only bookable winners with eligible inventory.",
+   "Use the stated retained-order value to show net contribution per dollar of observed ad spend.",
    "Count only paid, fulfilled orders for eligible playsets that customers keep through the return window."
   ]
  },
- "violations_initial": [],
+ "violations_initial": [
+  {
+   "rule": "cite.unknown_id",
+   "item": "evidence_refs[53]",
+   "message": "UNCERTAINTY does not exist"
+  }
+ ],
  "repair_used": false,
  "fallback_used": false,
  "template_test_used": false,
- "auto_cleaned": 0,
- "citations_dropped": [],
+ "auto_cleaned": 2,
+ "citations_dropped": [
+  {
+   "source_id": "UNCERTAINTY",
+   "where": "evidence_refs",
+   "reason": "UNCERTAINTY does not exist"
+  },
+  {
+   "source_id": "UNCERTAINTY",
+   "where": "evidence_refs",
+   "reason": "UNCERTAINTY does not exist"
+  }
+ ],
  "violations_after_repair": [],
  "violations_final": [],
- "notes": [],
+ "notes": [
+  "auto-cleaned 2 unverifiable model-written citation(s)"
+ ],
  "calls": [
   {
    "purpose": "parse_question",
@@ -200,8 +228,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1129,
    "cached_tokens": 0,
-   "output_tokens": 284,
-   "cost_usd": 0.005098,
+   "output_tokens": 281,
+   "cost_usd": 0.005068,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -210,8 +238,8 @@
    "provider": "groq",
    "model": "openai/gpt-oss-20b",
    "input_tokens": 1112,
-   "cached_tokens": 0,
-   "output_tokens": 164,
+   "cached_tokens": 512,
+   "output_tokens": 221,
    "cost_usd": 0.0,
    "fallback_used": true,
    "cache_hit": false
@@ -219,8 +247,8 @@
  ],
  "tokens": {
   "input": 2241,
-  "output": 448,
-  "cost_usd": 0.005098
+  "output": 502,
+  "cost_usd": 0.005068
  },
  "final_row": {
   "case_id": "case_12",
@@ -979,7 +1007,7 @@
     "detail": "playset_return_rate for ad_53 in scope_46: 1 of 17 (5.88%), status confirmed."
    }
   ],
-  "rationale": "Barnes & Noble aims to maximize net_value from retained_eligible_playset_order with a $125 budget and a secondary limit of playset_return_rate ≤ 13%. The plan allocates $75 to ad_53@scope_101 and $50 to ad_53@scope_46, both meeting the secondary limit with rates of 6.25% and 5.88% respectively. The plan would change if either playset_return_rate exceeded 13% or the budget were adjusted."
+  "rationale": "Barnes & Noble’s goal is to maximize net retained value from eligible playsets with a $125 budget and a secondary limit of 13% playset return rate. The plan allocates $75 to ad_53@scope_101 and $50 to ad_53@scope_46, both meeting the secondary limit with return rates of 6.25% and 5.88% respectively. The plan would change if either playset’s return rate exceeded 13% or if the budget were increased or decreased."
  },
- "seconds": 9.5
+ "seconds": 9.6
 }

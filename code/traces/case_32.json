@@ -1,7 +1,7 @@
 {
  "case_id": "case_32",
  "input": "sample_marketing_requests.csv",
- "run_id": "5b-smoke29",
+ "run_id": "acc-37",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -69,10 +69,10 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_102",
-    "element": "Beverage photo framing",
-    "proposed_change": "Make two matched versions of the still: a tight crop centered on one cup and a wider crop of the same source photo. Change only the crop inside the photo frame.",
-    "reference": "Polaroid-style beverage photography in ad_102",
-    "reason": "The finished test compared different stills, so it cannot establish whether single-cup framing drove the pickup lift.",
+    "element": "Single-cup framing",
+    "proposed_change": "Create a test-only version that frames one cup from the same product photo. Keep the photo panel, textured background, typography, and on-image copy unchanged.",
+    "reference": "Polaroid-style beverage photography on the textured background, alongside the on-image words “layered, creamy,”",
+    "reason": "A framing-only edit tests the designer’s claim without attributing the completed test’s result to any one visual difference.",
     "source_id": "ad_102"
    }
   ],
@@ -88,55 +88,52 @@
      "Full still creative"
     ],
     "held_fixed": [
-     "Audience",
-     "Placement",
+     "Los Angeles audience",
+     "Facebook Feed placement",
      "Caption",
      "Total arm spend"
     ],
-    "finding": "At $36 per arm, arm_01 (ad_102) recorded 18 fulfilled paid pickups for the featured tiramisu drinks at $2 per pickup, versus 12 at $3 per pickup for arm_02 (ad_101). Both met the 8.0% paid pickup cancellation limit: arm_01 at 2.0% and arm_02 at 3.0%. This is a difference between the full stills, not an isolated effect of single-cup framing."
+    "finding": "At $36 per arm, arm_01 (ad_102) delivered 18 fulfilled paid pickups of the advertised tiramisu drinks versus 12 for arm_02 (ad_101), counting each paid pickup once. Cost per fulfilled pickup was $2.00 versus $3.00, and paid pickup cancellation rates were 2.0% versus 3.0%, respectively; both met the 8.0% limit. The result favors the full ad_102 still but does not establish that single-cup framing caused the lift."
    },
    {
     "status": "proposed",
     "arms": [
-     "Wider-crop control",
-     "Tight single-cup crop"
+     "Control: original ad_102 framing",
+     "Treatment: single-cup framing"
     ],
     "varied": [
-     "Crop inside the beverage photo frame"
+     "Product-photo crop and framing only"
     ],
     "held_fixed": [
-     "Source photo",
-     "Frame size and position",
-     "Layout and on-image text",
-     "Caption and CTA treatment",
-     "Featured drinks and pickup offer",
-     "Los Angeles Facebook Feed audience",
-     "Run window",
-     "Equal arm spend"
+     "Source product photo and photo panel dimensions",
+     "Background, typography, on-image text, and caption",
+     "Advertised drinks and pickup offer",
+     "Randomized split of the same Los Angeles pickup audience on Facebook Feed for iOS",
+     "Equal arm spend and concurrent delivery",
+     "Fulfilled paid orders for the advertised tiramisu drinks, counted once per paid pickup"
     ],
-    "finding": "Randomly split the eligible audience between the two arms. Count each fulfilled paid pickup for the advertised matcha or Da Hong Pao oolong tiramisu drink once.",
-    "decision_rule": "Switch to the tight single-cup crop only if it has a lower confirmed cost per fulfilled paid pickup than the wider-crop control and a confirmed paid pickup cancellation rate of 8.0% or less."
+    "decision_rule": "Switch to the single-cup edit if it has a lower confirmed cost per fulfilled paid pickup than the original at equal spend and a confirmed paid pickup cancellation rate at or below 8.0%; otherwise keep the original only if it still meets the limit."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ab-test_32",
-    "detail": "Equal-spend comparison of the full stills; framing was not isolated."
+    "detail": "Equal-spend comparison of the full stills; the test did not isolate framing."
    },
    {
     "source_id": "ad_102",
-    "detail": "Recommended still and source for the matched crop test."
+    "detail": "Lower observed cost per fulfilled pickup and the source still for the framing-only edit."
    },
    {
     "source_id": "ad_101",
-    "detail": "Other tested still and fallback at $3 per fulfilled paid pickup."
+    "detail": "Eligible fallback at $3.00 per fulfilled pickup and a 3.0% cancellation rate."
    },
    {
     "source_id": "scope_123",
-    "detail": "Eligible Los Angeles Facebook Feed scope with a $40 spend cap."
+    "detail": "Eligible Los Angeles scope with a $40 spend cap."
    }
   ],
-  "rationale": "Put the full $40 behind ad_102 in Los Angeles to minimize cost per fulfilled paid pickup for the featured tiramisu drinks. It costs $2 per pickup versus $3 for ad_101, and its 2.0% cancellation rate is below the 8.0% limit. Shift to ad_101 if ad_102 rises above $3 per pickup or exceeds the cancellation limit, provided ad_101 still meets that limit.",
+  "rationale": "Commit the full $40 to ad_102 in Los Angeles to minimize cost per fulfilled paid pickup: it delivered at $2.00 versus $3.00 for ad_101. Its 2.0% paid pickup cancellation rate is below the 8.0% limit. Shift funding to ad_101 if ad_102’s cost rises above $3.00 or its cancellation rate exceeds 8.0%, provided ad_101 still meets the limit.",
   "override_evidence": [],
   "asks_for": [
    "allocation",
@@ -176,30 +173,13 @@
    "Use fulfilled orders for the advertised tiramisu drinks, counting each paid pickup once."
   ]
  },
- "violations_initial": [
-  {
-   "rule": "cmp.element_not_isolated",
-   "item": "comparisons[0]",
-   "message": "test does not isolate one element (held_fixed lacks audience/placement/offer); compare full ads"
-  }
- ],
- "repair_used": true,
- "fallback_used": true,
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
  "citations_dropped": [],
- "violations_after_repair": [
-  {
-   "rule": "cmp.element_not_isolated",
-   "item": "comparisons[0]",
-   "message": "test does not isolate one element (held_fixed lacks audience/placement/offer); compare full ads"
-  },
-  {
-   "rule": "required.rationale",
-   "item": "rationale",
-   "message": "rationale is empty"
-  }
- ],
+ "violations_after_repair": [],
  "violations_final": [],
  "notes": [],
  "calls": [
@@ -208,9 +188,9 @@
    "provider": "openai",
    "model": "gpt-6.2-sol",
    "input_tokens": 1137,
-   "cached_tokens": 0,
+   "cached_tokens": 1134,
    "output_tokens": 214,
-   "cost_usd": 0.004414,
+   "cost_usd": 0.002259,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -220,27 +200,16 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 2858,
    "cached_tokens": 1709,
-   "output_tokens": 930,
-   "cost_usd": 0.011769,
+   "output_tokens": 965,
+   "cost_usd": 0.012119,
    "fallback_used": false,
-   "cache_hit": false
-  },
-  {
-   "purpose": "repair",
-   "provider": "groq",
-   "model": "openai/gpt-oss-120b",
-   "input_tokens": 1582,
-   "cached_tokens": 0,
-   "output_tokens": 1002,
-   "cost_usd": 0.0,
-   "fallback_used": true,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 5577,
-  "output": 2146,
-  "cost_usd": 0.016183
+  "input": 3995,
+  "output": 1179,
+  "cost_usd": 0.014378
  },
  "final_row": {
   "case_id": "case_32",
@@ -333,35 +302,50 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_102",
-    "element": "Beverage photo framing",
-    "proposed_change": "Make two matched versions of the still: a tight crop centered on one cup and a wider crop of the same source photo. Change only the crop inside the photo frame.",
-    "reference": "Polaroid-style beverage photography in ad_102",
-    "reason": "The finished test compared different stills, so it cannot establish whether single-cup framing drove the pickup lift.",
+    "element": "Single-cup framing",
+    "proposed_change": "Create a test-only version that frames one cup from the same product photo. Keep the photo panel, textured background, typography, and on-image copy unchanged.",
+    "reference": "Polaroid-style beverage photography on the textured background, alongside the on-image words “layered, creamy,”",
+    "reason": "A framing-only edit tests the designer’s claim without attributing the completed test’s result to any one visual difference.",
     "source_id": "ad_102"
    }
   ],
   "comparisons_json": [
    {
-    "status": "proposed",
+    "status": "analyzed",
+    "comparison_id": "ab-test_32",
     "arms": [
-     "Wider-crop control",
-     "Tight single-cup crop"
+     "arm_01",
+     "arm_02"
     ],
     "varied": [
-     "Crop inside the beverage photo frame"
+     "Full still creative"
     ],
     "held_fixed": [
-     "Source photo",
-     "Frame size and position",
-     "Layout and on-image text",
-     "Caption and CTA treatment",
-     "Featured drinks and pickup offer",
-     "Los Angeles Facebook Feed audience",
-     "Run window",
-     "Equal arm spend"
+     "Los Angeles audience",
+     "Facebook Feed placement",
+     "Caption",
+     "Total arm spend"
     ],
-    "finding": "Randomly split the eligible audience between the two arms. Count each fulfilled paid pickup for the advertised matcha or Da Hong Pao oolong tiramisu drink once.",
-    "decision_rule": "Switch to the tight single-cup crop only if it has a lower confirmed cost per fulfilled paid pickup than the wider-crop control and a confirmed paid pickup cancellation rate of 8.0% or less.",
+    "finding": "At $36 per arm, arm_01 (ad_102) delivered 18 fulfilled paid pickups of the advertised tiramisu drinks versus 12 for arm_02 (ad_101), counting each paid pickup once. Cost per fulfilled pickup was $2.00 versus $3.00, and paid pickup cancellation rates were 2.0% versus 3.0%, respectively; both met the 8.0% limit. The result favors the full ad_102 still but does not establish that single-cup framing caused the lift."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: original ad_102 framing",
+     "Treatment: single-cup framing"
+    ],
+    "varied": [
+     "Product-photo crop and framing only"
+    ],
+    "held_fixed": [
+     "Source product photo and photo panel dimensions",
+     "Background, typography, on-image text, and caption",
+     "Advertised drinks and pickup offer",
+     "Randomized split of the same Los Angeles pickup audience on Facebook Feed for iOS",
+     "Equal arm spend and concurrent delivery",
+     "Fulfilled paid orders for the advertised tiramisu drinks, counted once per paid pickup"
+    ],
+    "decision_rule": "Switch to the single-cup edit if it has a lower confirmed cost per fulfilled paid pickup than the original at equal spend and a confirmed paid pickup cancellation rate at or below 8.0%; otherwise keep the original only if it still meets the limit.",
     "sample_size_per_arm": 880,
     "power_basis": "two-proportion test on outcomes per click (observed 0.120 vs 0.080), alpha 0.05, power 0.8"
    }
@@ -401,18 +385,18 @@
    },
    {
     "source_id": "ab-test_32",
-    "detail": "Equal-spend comparison of the full stills; framing was not isolated."
+    "detail": "Equal-spend comparison of the full stills; the test did not isolate framing."
    },
    {
     "source_id": "ad_102",
-    "detail": "Recommended still and source for the matched crop test."
+    "detail": "Lower observed cost per fulfilled pickup and the source still for the framing-only edit."
    },
    {
     "source_id": "ad_101",
-    "detail": "Other tested still and fallback at $3 per fulfilled paid pickup."
+    "detail": "Eligible fallback at $3.00 per fulfilled pickup and a 3.0% cancellation rate."
    }
   ],
-  "rationale": "Note: 1 model-written item(s) failed verification and were removed."
+  "rationale": "Commit the full $40 to ad_102 in Los Angeles to minimize cost per fulfilled paid pickup: it delivered at $2.00 versus $3.00 for ad_101. Its 2.0% paid pickup cancellation rate is below the 8.0% limit. Shift funding to ad_101 if ad_102’s cost rises above $3.00 or its cancellation rate exceeds 8.0%, provided ad_101 still meets the limit."
  },
- "seconds": 39.8
+ "seconds": 17.8
 }

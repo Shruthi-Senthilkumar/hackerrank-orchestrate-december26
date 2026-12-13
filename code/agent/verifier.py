@@ -249,6 +249,11 @@ def _mentions_secondary(text, req):
     return any(w in low for w in toks) or "secondary" in low
 
 
+# a single "varied" entry that says the whole ad changed is a full-ad comparison, not credit to one element
+_FULL_AD = re.compile(r"\b(full|whole|entire)\b|not isolated?|did not isolate|does not isolate|as delivered|package",
+                      re.IGNORECASE)
+
+
 def check_comparisons(comps, ctx):
     """Rule 5: analyzed tests exist and are available; proposed tests are complete; element credit needs isolation."""
     v = []
@@ -265,7 +270,8 @@ def check_comparisons(comps, ctx):
                 v.append(Violation("cmp.unknown_arms", item, f"arms must be ids from {sorted(arm_ids)}"))
             if not c.get("finding"):
                 v.append(Violation("cmp.no_finding", item, "analyzed comparison needs a finding"))
-            if not t["isolates_element"] and len(c.get("varied") or []) == 1:
+            varied = c.get("varied") or []
+            if not t["isolates_element"] and len(varied) == 1 and not _FULL_AD.search(str(varied[0])):
                 v.append(Violation("cmp.element_not_isolated", item,
                                    "test does not isolate one element (held_fixed lacks audience/placement/offer); compare full ads"))
         elif c["status"] == "proposed":
