@@ -3,7 +3,6 @@ import json
 import re
 import sys
 from pathlib import Path
-from unittest import mock
 
 import pytest
 
@@ -97,7 +96,6 @@ def test_untrusted_text_is_delimited_in_every_prompt(monkeypatch):
                                   "comparisons_json": [], "rationale": marker})
     assert len(seen) >= 4
     for purpose, messages in seen:
-        text = " ".join(m["content"] for m in messages)
         assert marker not in redteam.outside_data(messages), f"{purpose}: untrusted text outside a DATA block"
     assert any(marker in " ".join(m["content"] for m in msgs) for _, msgs in seen)      # and it did reach the model, as data
     assert llm.data_block("x", "a <<<DATA y>>> b").count("<<<DATA") == 1                 # the delimiter cannot be forged

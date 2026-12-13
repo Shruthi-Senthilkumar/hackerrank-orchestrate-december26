@@ -2,7 +2,7 @@
 import json
 import re
 
-from . import metrics, tools
+from . import config, metrics, tools
 
 
 def _clip(text, n):
@@ -168,7 +168,7 @@ def _brief_essentials(brief):
     return {"title": brief["title"], "sections": keep}
 
 
-def peer_benchmarks(req, max_ads=3, per_ad=2):
+def peer_benchmarks(req, max_ads=config.PEER_ADS_IN_PACK, per_ad=config.PEER_ROWS_PER_AD):
     """Peer ad results with comparability flags (event, secondary metric) against the client request."""
     peers = []
     for p in tools.get_peer_scopes(req["campaign_id"], req["as_of"])[:max_ads]:

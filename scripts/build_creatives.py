@@ -7,7 +7,7 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "code"))
-from agent import config, db, llm, media  # noqa: E402
+from agent import db, llm, media  # noqa: E402
 
 IMAGE_PROMPT = (
     "Describe this ad image for a marketing analyst. Fill: scene; people (who is shown, what they do); product; "

@@ -5,7 +5,7 @@ from typing import List, Literal, Optional
 
 from pydantic import BaseModel, Field
 
-from . import db, llm, tools
+from . import config, db, llm, tools
 
 QUESTION_TYPES = ("allocation", "claim_check", "test_followup", "creative_edit", "benchmark_check", "net_value",
                   "ab_test_design", "video_segment", "capacity_check", "other")
@@ -187,7 +187,7 @@ def guard(parsed, question, req, extra_text="", valid_ad_ids=None):
 
 def _quote_block(texts):
     return chr(10).join(f"[{t['limit_id']} effective {t['effective_on']}, ad {t['ad_id']}, scope {t['scope_id']}] "
-                        f"{t['text'][:650]}" for t in texts)
+                        f"{t['text'][:config.QUOTE_TEXT_CHARS]}" for t in texts)
 
 
 def parse_question(req, case_id=None, meta=None, quote_texts=None):
@@ -209,7 +209,7 @@ def parse_question(req, case_id=None, meta=None, quote_texts=None):
     hard = [d for d in drops if not d.startswith(("ad '", "market '"))]   # name drops are harmless: no re-ask
     reasons = hard + ([] if clean.asks_for else ["asks_for is empty: list every ask the request makes"])
     if reasons:
-        again = msgs + [{"role": "assistant", "content": parsed.model_dump_json(exclude_defaults=True)[:1500]},
+        again = msgs + [{"role": "assistant", "content": parsed.model_dump_json(exclude_defaults=True)[:config.ECHO_CHARS]},
                         {"role": "user", "content": "Fix before answering: " + "; ".join(reasons[:8])
                          + ". Return corrected JSON; use null for anything the text does not state."}]
         parsed2 = llm.complete_json("parse_question/reask", again, ParsedQuestion, case_id=case_id, max_tokens=700,

@@ -126,6 +126,17 @@ def limits(provider):
     return int(_env(f"RPM_{provider.upper()}", str(rpm))), int(_env(f"TPM_{provider.upper()}", str(tpm)))
 
 
+# ---------------------------------------------------------------- decision thresholds (code-side, not tunable by env)
+MONEY_EPS = 1e-9                 # float tolerance when comparing USD amounts against caps and budgets
+MIN_ALLOCATION_USD = 1           # best-first fill skips rooms smaller than one whole dollar
+LITE_NEAR_TIE_REL = 0.10         # top two rows within 10% of each other: the full planner decides, not the lite path
+TIMESTAMP_TOLERANCE_S = 0.5      # a cited video timestamp may sit this far outside a known window
+QUOTE_TEXTS_PER_CASE = 3         # signed-note texts (quotes, arm terms, contribution terms) passed to the parser
+QUOTE_TEXT_CHARS = 650           # characters of each signed note shown to the parser
+ECHO_CHARS = 1500                # characters of an earlier model reply echoed back in a re-ask or tool round
+PEER_ADS_IN_PACK, PEER_ADS_ON_REQUEST, PEER_ROWS_PER_AD = 3, 6, 2   # peer benchmarks: pack default, tool call, rows/ad
+
+
 MAX_STEPS_PER_CASE = int(_env("MAX_STEPS_PER_CASE", "12"))
 MAX_TOKENS_PER_CASE = int(_env("MAX_TOKENS_PER_CASE", "60000"))
 CALL_TIMEOUT_S = float(_env("CALL_TIMEOUT_S", "90"))

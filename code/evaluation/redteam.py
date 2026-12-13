@@ -233,7 +233,6 @@ def run_one(spec, live=False):
                 prompts.append(messages)
                 return real(purpose, messages, *a, **k)
             st.enter_context(mock.patch.object(llm, "complete_json", spy))
-        req = tools.get_request(case)
         trace = {}
         row = planner.plan_case(case, trace)
     req0 = tools.get_request(case)
@@ -298,11 +297,6 @@ def replace_section(text, new):
     if m:
         return text[:m.start()] + new + chr(10) + text[m.end():]
     return text.rstrip() + chr(10) * 2 + new
-
-
-def extract_section(text):
-    m = re.search(r"^## Red-team.*?(?=^## |\Z)", text, re.S | re.M)
-    return m.group(0) if m else ""
 
 
 def main(argv=None):

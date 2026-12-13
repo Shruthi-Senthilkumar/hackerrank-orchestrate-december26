@@ -70,7 +70,7 @@ def check_allocations(row_allocs, unallocated_value, ctx):
             v.append(Violation("alloc.no_evidence_row", item, f"no delivery evidence for {ad} in {sid}"))
         else:
             cap = row["fundable_cap_usd"]
-            if cap is not None and amt > cap + 1e-9:
+            if cap is not None and amt > cap + config.MONEY_EPS:
                 v.append(Violation("alloc.over_cap", item, f"{amt} exceeds fundable cap {cap} ({row['cap_binding']})"))
             projected_ok = (row["primary"]["status"] == "projected" and row.get("projection")
                             and (row["primary"]["value"] or 0) > 0)    # signed terms, positive projected net value
@@ -80,10 +80,10 @@ def check_allocations(row_allocs, unallocated_value, ctx):
         total += amt
     for sid, t in per_scope.items():
         cap = (scopes.get(sid) or {}).get("max_spend_usd")
-        if cap is not None and t > cap + 1e-9:
+        if cap is not None and t > cap + config.MONEY_EPS:
             v.append(Violation("alloc.over_scope_cap", "allocations", f"{sid} total {t} exceeds scope max_spend {cap}"))
     budget = float(req["budget_usd"] or 0)
-    if total > budget + 1e-9:
+    if total > budget + config.MONEY_EPS:
         v.append(Violation("alloc.over_budget", "allocations", f"total {total} exceeds budget {budget}"))
     if unallocated_value is not None and abs(float(unallocated_value) - round(budget - total, 2)) > 1e-6:
         v.append(Violation("alloc.unallocated_mismatch", "unallocated_budget_usd",
@@ -215,9 +215,10 @@ def check_creatives(recs, ctx):
                 dur, wins = _video_windows(cr)
                 for m in stamps:
                     t = _secs(m)
-                    if dur is not None and t > dur + 0.5:
+                    if dur is not None and t > dur + config.TIMESTAMP_TOLERANCE_S:
                         v.append(Violation("creative.timestamp_beyond_video", item, f"{m.group(0)} is beyond {dur:.1f}s"))
-                    elif wins and not any(a - 0.5 <= t <= b + 0.5 for a, b in wins):
+                    elif wins and not any(a - config.TIMESTAMP_TOLERANCE_S <= t <= b + config.TIMESTAMP_TOLERANCE_S
+                                          for a, b in wins):
                         v.append(Violation("creative.timestamp_not_in_window", item,
                                            f"{m.group(0)} is outside every cached timeline/segment window"))
         texts = _ad_texts(cr)

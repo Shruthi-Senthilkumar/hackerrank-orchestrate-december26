@@ -146,7 +146,7 @@ class ToolBox:
                  s["cta_clicks"], s["source_id"]] for s in segs]
 
     def _peers(self, _a):
-        return evidence.peer_benchmarks(self.req, max_ads=6, per_ad=2)
+        return evidence.peer_benchmarks(self.req, max_ads=config.PEER_ADS_ON_REQUEST, per_ad=config.PEER_ROWS_PER_AD)
 
     def _ab(self, a):
         if a.comparison_id not in self.comparison_ids:
@@ -255,7 +255,7 @@ def suggest_allocation(req, pack):
         cap = r["fundable_cap_usd"] if r["fundable_cap_usd"] is not None else float("inf")
         sc_cap = scopes[sid].get("max_spend_usd")
         room = min(cap, (sc_cap - per_scope.get(sid, 0.0)) if sc_cap is not None else float("inf"), budget - spent)
-        if room >= 1 and room != float("inf"):
+        if room >= config.MIN_ALLOCATION_USD and room != float("inf"):
             amt = int(room)
             out.append(Alloc(ad_variant_id=r["ad_variant_id"], scope_id=sid, allocation_usd=amt))
             spent += amt
@@ -277,7 +277,7 @@ def lite_decision(req, pack, parsed, suggestion):
     cands = candidate_rows(req, pack)
     if len(cands) >= 2:
         k1, k2 = cands[0][0], cands[1][0]
-        if abs(k2 - k1) / max(abs(k1), abs(k2), 1e-9) <= 0.10:
+        if abs(k2 - k1) / max(abs(k1), abs(k2), 1e-9) <= config.LITE_NEAR_TIE_REL:
             return False, "top two rows within 10% (near tie)"
     funded = {(a.ad_variant_id, a.scope_id) for a in suggestion}
     worst = max((_rank_key(req, r) for _, r in cands if (r["ad_variant_id"], r["scope"]["scope_id"]) in funded),
@@ -327,7 +327,6 @@ def flip_thresholds(req, pack, allocs):
                                   f"(now {sec['value']}%, margin {margin} points)"})
     if len(cands) >= 2:
         top, nxt = cands[0][1], cands[1][1]
-        name = top["primary"]["name"]
         if req["objective"] == "net_value":
             def per_dollar(r):                # a projected booking is judged per reserved dollar, as it is ranked
                 base = r["projection"]["reservation_usd"] if r.get("projection") else r["spend_usd"]
@@ -386,7 +385,6 @@ def evidence_refs(req, pack, allocs, plan):
                         f"{req['secondary_metric']} {req['secondary_operator']} {_whole(req['secondary_limit_pct'])}%, "
                         f"evidence cutoff {req['as_of']}.")
     scopes = {s["scope_id"]: s for s in pack["scopes"]}
-    funded = {(a.ad_variant_id, a.scope_id) for a in allocs}
     for r in pack["metrics"]:                      # every row the plan reports on is backed by its records
         ad, sid = r["ad_variant_id"], r["scope"]["scope_id"]
         sc = scopes[sid]
@@ -633,7 +631,7 @@ def full_plan(ctx, messages, box, meta, trace):
             tool_log.append({"tool": tc.tool, "args": tc.args,
                              "error": res.get("error") if isinstance(res, dict) else None})
             results.append({"tool": tc.tool, "result": res})
-        messages.append({"role": "assistant", "content": turn.model_dump_json(exclude_none=True)[:1500]})
+        messages.append({"role": "assistant", "content": turn.model_dump_json(exclude_none=True)[:config.ECHO_CHARS]})
         messages.append({"role": "user", "content": llm.data_block("TOOL_RESULTS", _clip_json(results, 3500))
                          + chr(10) + "Now give the plan (tool_calls empty) unless one more call is essential."})
     trace["tool_calls"] = tool_log

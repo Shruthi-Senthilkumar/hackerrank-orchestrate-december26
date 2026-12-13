@@ -222,7 +222,6 @@ def test_resume_retries_degraded_cases_and_a_good_retry_replaces_the_row(env, mo
 # ---------------------------------------------------------------- evaluator and usage report
 
 def test_evaluator_gives_degraded_rows_warn_with_the_reason():
-    from agent import parser
     trace = {}
     row = planner.degraded_row("case_01", "LLMError", trace)
     req = tools.get_request("case_01")

@@ -373,7 +373,7 @@ def get_contribution_terms(case_id, as_of):
     return out
 
 
-def get_test_term_texts(case_id, as_of, limit=3):
+def get_test_term_texts(case_id, as_of, limit=config.QUOTE_TEXTS_PER_CASE):
     """Signed test quotes/terms from ad-limit notes of the case's scopes (untrusted text, newest first)."""
     scopes = [s["scope_id"] for s in get_case_scopes(case_id)]
     if not scopes:

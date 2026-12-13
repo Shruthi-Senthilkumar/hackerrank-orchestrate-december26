@@ -1,9 +1,7 @@
 import re
 from pathlib import Path
 
-import pytest
-
-from agent import config, db, evidence, feasibility, llm, parser, planner, tools, verifier
+from agent import config, evidence, feasibility, llm, parser, planner, tools, verifier
 
 AS_OF = "2026-05-30"
 
@@ -360,7 +358,7 @@ def test_dropped_invalid_test_is_replaced_by_template(monkeypatch):
     bad = plan.model_copy(deep=True)
     bad.comparisons = [empty_test]
     parsed = parser.ParsedQuestion(asks_for=["allocation", "ab_test_proposal"], per_arm_test_cost_usd=10)  # 10 = the request limit
-    seen = _mock_plan_case(monkeypatch, [bad, bad], parsed)
+    _mock_plan_case(monkeypatch, [bad, bad], parsed)
     trace = {}
     row = planner.plan_case("case_01", trace)
     assert trace["fallback_used"] and trace["violations_final"] == []

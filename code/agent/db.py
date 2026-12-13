@@ -7,8 +7,6 @@ from . import config
 NAMES = ("ab_tests", "ad_limits", "ads", "case_scopes", "delivery_report",
          "outcome_reports", "secondary_reports", "video_segment_metrics")
 _LOCAL = threading.local()   # one read-only connection per thread and database
-_ALL = []
-_ALL_LOCK = threading.Lock()
 
 
 def _dict_factory(cursor, row):
@@ -26,8 +24,6 @@ def connect(name):
         con.row_factory = _dict_factory
         con.execute("pragma query_only=on")
         conns[name] = con
-        with _ALL_LOCK:
-            _ALL.append(con)
     return conns[name]
 
 
@@ -41,12 +37,3 @@ def marks(values):
     return ",".join("?" for _ in values)
 
 
-def close_all():
-    with _ALL_LOCK:
-        for con in _ALL:
-            try:
-                con.close()
-            except sqlite3.Error:
-                pass
-        _ALL.clear()
-    _LOCAL.__dict__.pop("conns", None)
