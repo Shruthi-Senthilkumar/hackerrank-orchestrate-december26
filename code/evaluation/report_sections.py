@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 
 # sections written by separate tools; the evaluator keeps them when it rewrites evaluation.md
-KEPT_SECTIONS = ("Red-team", "Independent audit", "Sensitivity")
+KEPT_SECTIONS = ("Red-team", "Independent audit", "Independent recompute", "Sensitivity")
 
 
 def _pattern(title):

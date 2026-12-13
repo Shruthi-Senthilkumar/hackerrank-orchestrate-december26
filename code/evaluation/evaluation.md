@@ -609,3 +609,10 @@ Funded rows that a two-sided 10% move would change (first 40; one-sided as well 
 - `case_532` ad_11@scope_1441 (3538.44) vs ad_09 (3058.44)
 - `case_569` ad_51@scope_1444 (4278.95) vs ad_50 (3758.95)
 - `case_596` ad_41@scope_162 (7.28) vs ad_156 (8.74)
+
+## Independent recompute
+
+`code/evaluation/recompute_check.py` recomputes spend, qualifying outcomes, the primary metric, the secondary rate and the limit check for every funded row. It uses its own SQL against the SQLite files and imports no agent code.
+
+Funded rows recomputed: 581. Not recomputable: 6 (net value from unit values given only in the question text). Mismatches: 0.
+Not recomputable: case_158, case_296, case_36, case_44, case_532, case_569.
