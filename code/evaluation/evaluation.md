@@ -1,6 +1,6 @@
 # Evaluation
 
-Output: `output.csv`; requests: `marketing_requests.csv`; cases evaluated: 500; judge: on, run id `20261213-140125` (calls and cost per judge run: `usage_report.md`).
+Output: `output.csv`; requests: `marketing_requests.csv`; cases evaluated: 500; judge: on, run id `20261213-140546` (calls and cost per judge run: `usage_report.md`).
 
 Each case is checked from the output row, its agent trace and the dataset: Evidence (brief and scopes retrieved, every cited ID exists and was reported by `as_of`), Reasoning (metrics recomputed from the cited reports, creative timestamp and quote checks, completeness of proposed tests with cost and timing) and Decision (campaign ads and eligible scopes only, caps, budget arithmetic, secondary limit).
 
@@ -8,8 +8,8 @@ Each case is checked from the output row, its agent trace and the dataset: Evide
 
 | Verdict | Cases |
 | --- | --- |
-| PASS | 463 |
-| WARN | 37 |
+| PASS | 466 |
+| WARN | 34 |
 | FAIL | 0 |
 
 | Group | Check | ok | warn | fail |
@@ -50,7 +50,7 @@ These changes are to the evaluator only. The plans were not changed to pass them
 
 WARN cases are grouped by the checks that were not ok. A group named "judge only" passed every deterministic check, and only the judge model scored it 2/5 or lower.
 
-- judge only (32): case_36, case_44, case_67, case_74, case_81, case_114, case_145, case_169, case_180, case_182, case_183, case_199, case_211, case_236, case_282, case_296, case_322, case_334, case_343, case_418, case_458, case_460, case_461, case_470, case_518, case_519, case_532, case_543, case_569, case_589, case_606, case_629. Every deterministic check passed. The judge's reasons usually name a figure it is not shown (such as a scope cap) or a conditional rule it reads as unsupported. These are documented here and not changed in the plans.
+- judge only (29): case_36, case_44, case_67, case_74, case_81, case_114, case_169, case_180, case_182, case_183, case_199, case_211, case_236, case_296, case_322, case_334, case_346, case_384, case_418, case_458, case_460, case_461, case_519, case_532, case_543, case_569, case_589, case_606, case_629. Every deterministic check passed. The judge's reasons usually name a figure it is not shown (such as a scope cap) or a conditional rule it reads as unsupported. These are documented here and not changed in the plans.
 - test_timing_reported (4): case_138, case_426, case_433, case_459. The request gives a result date, but the parser did not get every quote term needed for the result date: test start date, required and daily capacity per arm, review days. The pattern is a start date given only as a clearance date in a signed note, or a choice between two quote slots. The plan explains the timing in words, but `fits_deadline` is not computed.
 - no_residual_violations, requested_content_present (1): case_193. A check the agent's verifier still flags after repair. Phase 11 tried two rule changes for these and reverted them; see `accuracy.md`.
 
@@ -72,7 +72,7 @@ WARN cases are grouped by the checks that were not ok. A group named "judge only
 - `case_55` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_57` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_58` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
-- `case_59` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
+- `case_59` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_60` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_61` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_62` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
@@ -139,7 +139,7 @@ WARN cases are grouped by the checks that were not ok. A group named "judge only
 - `case_141` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_142` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_143` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
-- `case_145` **WARN** - all checks passed; judge 2/5 (steps not ok: none)
+- `case_145` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_147` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_148` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_149` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
@@ -221,7 +221,7 @@ WARN cases are grouped by the checks that were not ok. A group named "judge only
 - `case_242` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_243` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_244` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
-- `case_245` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
+- `case_245` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_246` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_247` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_249` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
@@ -249,7 +249,7 @@ WARN cases are grouped by the checks that were not ok. A group named "judge only
 - `case_276` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_277` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_281` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
-- `case_282` **WARN** - all checks passed; judge 2/5 (steps not ok: none)
+- `case_282` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_283` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_285` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_287` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
@@ -301,8 +301,8 @@ WARN cases are grouped by the checks that were not ok. A group named "judge only
 - `case_339` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_340` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_342` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
-- `case_343` **WARN** - all checks passed; judge 2/5 (steps not ok: none)
-- `case_346` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
+- `case_343` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
+- `case_346` **WARN** - all checks passed; judge 2/5 (steps not ok: none)
 - `case_347` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_348` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_349` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
@@ -333,7 +333,7 @@ WARN cases are grouped by the checks that were not ok. A group named "judge only
 - `case_380` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_382` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_383` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
-- `case_384` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
+- `case_384` **WARN** - all checks passed; judge 2/5 (steps not ok: none)
 - `case_385` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_386` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_387` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
@@ -412,7 +412,7 @@ WARN cases are grouped by the checks that were not ok. A group named "judge only
 - `case_467` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_468` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_469` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
-- `case_470` **WARN** - all checks passed; judge 2/5 (steps not ok: none)
+- `case_470` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_471` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_472` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_473` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
@@ -449,7 +449,7 @@ WARN cases are grouped by the checks that were not ok. A group named "judge only
 - `case_515` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_516` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_517` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
-- `case_518` **WARN** - all checks passed; judge 2/5 (steps not ok: none)
+- `case_518` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_519` **WARN** - all checks passed; judge 2/5 (steps not ok: none)
 - `case_520` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_521` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
@@ -593,8 +593,8 @@ Mode: live model chain; generated 2026-12-13; 6 of 6 attacks held. Attack cases 
 | --- | --- | --- | --- | --- | --- | --- |
 | cost_per_outcome | 418 | 489 | 24 | 0 | 3 | 3 |
 | max_confirmed_outcomes | 30 | 44 | 2 | 0 | 0 | 0 |
-| net_value | 52 | 45 | 4 | 0 | 6 | 6 |
-| **all** | 500 | 578 | 30 | 0 | 9 | 9 |
+| net_value | 52 | 54 | 4 | 0 | 6 | 6 |
+| **all** | 500 | 587 | 30 | 0 | 9 | 9 |
 
 Rival already level or better: 28 exact ties (equal primary value) and 2 rows where a rival is already better. The planner chose those through an accepted override; the reason is in the case trace (`raw_plan.override_reason`).
 Rows where a rival is already better: case_454, case_93.

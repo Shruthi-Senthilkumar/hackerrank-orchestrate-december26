@@ -140,3 +140,45 @@ citing them. The correction was applied to all four runs.
 - The control with only (b) varied the same way (33/36 in one run) even though (b) cannot affect any sample case.
   The creative field moves by about 3 cases between fresh runs, so two runs cannot show either change is safe.
 - Both changes were reverted under the acceptance rule. No scored rows were rerun, and `output.csv` is unchanged.
+
+## Phase 14: fixes from the red-team review (kept)
+
+Four changes:
+1. Signed contribution terms in ad-limit notes now reach the agent, keyed by scope and ad.
+2. The request's projection is applied in code: floor(reservation × historical outcomes per dollar) ×
+   (contribution − incentive) − reservation, with status `projected`.
+3. The writer emits `"comparison_id": null` and `"ad_variant_id": null` like the worked plans.
+4. Strict `<` and `>` operators are supported.
+
+**Samples.** None of the four changes reaches a sample case: no sample has signed contribution terms, the parser
+notes of all 37 samples are unchanged, no sample uses a strict operator, and the writer change only adds keys.
+
+| Field (36 cases, case_09 excluded) | tune-37a / b (baseline) | fix14-37 | fix14-37b |
+| --- | --- | --- | --- |
+| Allocations, unallocated, metrics, secondary, comparisons, citations | 36 / 36 | 36 | 36 |
+| Creative present when the reference has one | 35 / 36 | 32 | 35 |
+| Overall | 99.7% / 100% | 98.6% | 99.7% |
+
+fix14-37 fell 3 below the worse baseline on creative presence. The model saw the same input as in the baseline, so
+the run was repeated. fix14-37b was back at 35. This is the known creative noise of about 3 cases.
+
+**The 10 net-value rows (run id `fix14-nv`).**
+
+| Case | Before | After (formula's best booking, projected net value) |
+| --- | --- | --- |
+| case_59 | $0, all `unavailable` | ad_101 @ scope_340, $135, +$46.65 |
+| case_145 | $0 | ad_92 @ scope_389, $125, +$343.00 |
+| case_245 | $0 | ad_33 @ scope_449, $150, +$45.00 |
+| case_282 | $0 | ad_34 @ scope_471, $150, +$68.75 |
+| case_291 | $0 | ad_128 @ scope_475, $160, +$88.40 |
+| case_343 | $0 | ad_82 @ scope_500, $160, +$89.40 |
+| case_346 | $0 | ad_93 @ scope_504, $125, +$396.85 |
+| case_470 | $0 | still $0: both projections negative (−$35.25, −$44.00), now reported as `projected` |
+| case_518 | $0 | ad_127 @ scope_594, $160, +$70.95 |
+| case_626 | $0 | ad_81 @ scope_649, $160, +$109.10 |
+
+The first rerun's rationales quoted net value per historical dollar. The change facts now use the reservation price
+for projected bookings, and the 10 cases were rerun again under the same run id.
+- Evaluator (judge on): 466 PASS / 34 WARN / 0 FAIL, against 467 / 33 / 0 before. 9 of the 10 rows PASS.
+- `check_output` OK. `audit_output` and `independent_audit` found 0 issues.
+- 179 other rows changed only by the added null keys, applied on `--finalize` with no rerun.
