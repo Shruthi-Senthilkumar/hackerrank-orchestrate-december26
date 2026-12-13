@@ -1,7 +1,7 @@
 {
  "case_id": "case_411",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -78,10 +78,10 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_171",
-    "element": "Opening caption line",
-    "proposed_change": "Keep the PIN-code delivery check as the first line on the funded Hyderabad ad, and test that same opener against the original offer-first opening in a repeat run.",
-    "reference": "“Check delivery for your PIN code before browsing the first-order offer.”",
-    "reason": "The completed Hyderabad test isolated this opener. The delivery-first arm had a lower cost per qualifying first order, and both arms met the delivery-failure limit.",
+    "element": "Opening copy",
+    "proposed_change": "Keep the PIN-code delivery check as the opening line for the next Hyderabad run.",
+    "reference": "Check delivery for your PIN code before browsing the first-order offer.",
+    "reason": "The completed test isolated this opening line and found a lower cost per confirmed first order at the same observed delivery failure rate.",
     "source_id": "ad_171"
    }
   ],
@@ -94,7 +94,7 @@
      "arm_02"
     ],
     "varied": [
-     "Opening caption line: offer-first versus PIN-code delivery-first"
+     "Added a PIN-code delivery-check line before the original opening copy in arm_02."
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -106,53 +106,24 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "In Hyderabad iOS Google Display, the offer-first control (arm_01) recorded 84 confirmed qualifying first orders at $7.63 per order and a 9.09% delivery-failure rate (60/660). The delivery-first treatment (arm_02) recorded 168 at $3.81 per order and a 9.09% delivery-failure rate (66/726). Both met the ≤10.0% limit on the observed rates. The test supports crediting the opening line for the observed improvement in this setting, not claiming that it reduced delivery failures or will produce the same lift elsewhere."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Original offer-first opener (ad_85)",
-     "PIN-code delivery-first opener (ad_171)"
-    ],
-    "varied": [
-     "Opening caption line only"
-    ],
-    "held_fixed": [
-     "Hyderabad iOS Google Display audience and placement",
-     "Delivery window",
-     "Media asset",
-     "Offer",
-     "Remaining body copy",
-     "Shop Now CTA",
-     "Arm spend"
-    ],
-    "finding": "Repeat first in eligible Hyderabad iOS Google Display. Pune Android is a separate market and device setting and is currently ineligible; test there separately only if it becomes eligible.",
-    "decision_rule": "Switch to the offer-first opener if it has a lower confirmed cost per first paid, delivered, eligible app order after an attributed click and its confirmed first-order delivery failure rate is ≤10.0%, or if it passes that limit and the delivery-first opener does not. Do not fund an arm that cannot establish the limit."
+    "finding": "In Hyderabad, arm_01 (ad_85) recorded 84 confirmed first orders at $7.63 each, with a 9.09% delivery failure rate (60 of 660). Arm_02 (ad_171) recorded 168 at $3.81 each, also with a 9.09% failure rate (66 of 726). Both met the 10.0% limit. The test isolated the opening line, so the observed improvement can be credited to that edit in this setting, not generalized to Pune."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ab-test_411",
-    "detail": "The completed test isolated the opening caption line and used equal arm spend."
-   },
-   {
-    "source_id": "ad_171",
-    "detail": "Delivery-first treatment and funded Hyderabad variant."
-   },
-   {
-    "source_id": "ad_85",
-    "detail": "Offer-first control and eligible Hyderabad fallback."
+    "detail": "Completed Hyderabad comparison isolated the opening copy and measured confirmed paid, delivered, eligible first app orders after an attributed ad click."
    },
    {
     "source_id": "scope_202",
-    "detail": "Eligible Hyderabad iOS Google Display scope and closest setting for a repeat."
+    "detail": "The result can be repeated in the eligible Hyderabad Google Display scope for new Flipkart app shoppers on iOS."
    },
    {
     "source_id": "scope_203",
-    "detail": "Pune Android is ineligible and does not establish that the opener's effect transfers."
+    "detail": "Pune Android is ineligible for spend and was not part of the completed comparison; no comparable peer benchmark was supplied."
    }
   ],
-  "rationale": "Use the $120 budget on ad_171 in Hyderabad to minimize cost per first paid, delivered, eligible app order after an attributed click: $3.81 versus $7.63 for the control. Its observed first-order delivery failure rate of 9.09% passes the ≤10.0% limit, but the 95% interval of 7.21–11.4% (n=726) crosses it. No peer benchmark was supplied. Revisit funding if ad_171 exceeds the failure limit, and shift to ad_85 if ad_171’s cost rises above $7.63 and ad_85 still passes the limit.",
+  "rationale": "Put the $120 budget into ad_171 in Hyderabad to minimize cost per confirmed first app order: $3.81 versus $7.63 for the control. Its 9.09% delivery failure rate passes the 10.0% limit, but the 95% interval of 7.21–11.4% crosses it. Stop funding ad_171 if its failure rate exceeds 10.0%, and switch to ad_85 if ad_171’s cost per order rises above $7.63 while ad_85 remains within the limit.",
   "override_evidence": [],
   "asks_for": [
    "completed_test_analysis"
@@ -178,7 +149,7 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "A first app order counts only if it follows an attributed ad click and is paid, delivered, and eligible."
+   "A first app order counts only after an attributed ad click and only if the order is paid, delivered, and eligible."
   ]
  },
  "violations_initial": [],
@@ -195,29 +166,29 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
-   "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "input_tokens": 1113,
+   "cached_tokens": 1110,
+   "output_tokens": 219,
+   "cost_usd": 0.002307,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2953,
-   "cached_tokens": 1709,
-   "output_tokens": 1037,
-   "cost_usd": 0.013029,
+   "input_tokens": 2979,
+   "cached_tokens": 1733,
+   "output_tokens": 754,
+   "cost_usd": 0.010205,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 2953,
-  "output": 1037,
-  "cost_usd": 0.013029
+  "input": 4092,
+  "output": 973,
+  "cost_usd": 0.012512
  },
  "final_row": {
   "case_id": "case_411",
@@ -347,10 +318,10 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_171",
-    "element": "Opening caption line",
-    "proposed_change": "Keep the PIN-code delivery check as the first line on the funded Hyderabad ad, and test that same opener against the original offer-first opening in a repeat run.",
-    "reference": "“Check delivery for your PIN code before browsing the first-order offer.”",
-    "reason": "The completed Hyderabad test isolated this opener. The delivery-first arm had a lower cost per qualifying first order, and both arms met the delivery-failure limit.",
+    "element": "Opening copy",
+    "proposed_change": "Keep the PIN-code delivery check as the opening line for the next Hyderabad run.",
+    "reference": "Check delivery for your PIN code before browsing the first-order offer.",
+    "reason": "The completed test isolated this opening line and found a lower cost per confirmed first order at the same observed delivery failure rate.",
     "source_id": "ad_171"
    }
   ],
@@ -363,7 +334,7 @@
      "arm_02"
     ],
     "varied": [
-     "Opening caption line: offer-first versus PIN-code delivery-first"
+     "Added a PIN-code delivery-check line before the original opening copy in arm_02."
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -375,30 +346,7 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "In Hyderabad iOS Google Display, the offer-first control (arm_01) recorded 84 confirmed qualifying first orders at $7.63 per order and a 9.09% delivery-failure rate (60/660). The delivery-first treatment (arm_02) recorded 168 at $3.81 per order and a 9.09% delivery-failure rate (66/726). Both met the ≤10.0% limit on the observed rates. The test supports crediting the opening line for the observed improvement in this setting, not claiming that it reduced delivery failures or will produce the same lift elsewhere."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Original offer-first opener (ad_85)",
-     "PIN-code delivery-first opener (ad_171)"
-    ],
-    "varied": [
-     "Opening caption line only"
-    ],
-    "held_fixed": [
-     "Hyderabad iOS Google Display audience and placement",
-     "Delivery window",
-     "Media asset",
-     "Offer",
-     "Remaining body copy",
-     "Shop Now CTA",
-     "Arm spend"
-    ],
-    "finding": "Repeat first in eligible Hyderabad iOS Google Display. Pune Android is a separate market and device setting and is currently ineligible; test there separately only if it becomes eligible.",
-    "decision_rule": "Switch to the offer-first opener if it has a lower confirmed cost per first paid, delivered, eligible app order after an attributed click and its confirmed first-order delivery failure rate is ≤10.0%, or if it passes that limit and the delivery-first opener does not. Do not fund an arm that cannot establish the limit.",
-    "sample_size_per_arm": 1146,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.031 vs 0.055), alpha 0.05, power 0.8"
+    "finding": "In Hyderabad, arm_01 (ad_85) recorded 84 confirmed first orders at $7.63 each, with a 9.09% delivery failure rate (60 of 660). Arm_02 (ad_171) recorded 168 at $3.81 each, also with a 9.09% failure rate (66 of 726). Both met the 10.0% limit. The test isolated the opening line, so the observed improvement can be credited to that edit in this setting, not generalized to Pune."
    }
   ],
   "evidence_refs_json": [
@@ -452,18 +400,10 @@
    },
    {
     "source_id": "ab-test_411",
-    "detail": "The completed test isolated the opening caption line and used equal arm spend."
-   },
-   {
-    "source_id": "ad_171",
-    "detail": "Delivery-first treatment and funded Hyderabad variant."
-   },
-   {
-    "source_id": "ad_85",
-    "detail": "Offer-first control and eligible Hyderabad fallback."
+    "detail": "Completed Hyderabad comparison isolated the opening copy and measured confirmed paid, delivered, eligible first app orders after an attributed ad click."
    }
   ],
-  "rationale": "Use the $120 budget on ad_171 in Hyderabad to minimize cost per first paid, delivered, eligible app order after an attributed click: $3.81 versus $7.63 for the control. Its observed first-order delivery failure rate of 9.09% passes the ≤10.0% limit, but the 95% interval of 7.21–11.4% (n=726) crosses it. No peer benchmark was supplied. Revisit funding if ad_171 exceeds the failure limit, and shift to ad_85 if ad_171’s cost rises above $7.63 and ad_85 still passes the limit."
+  "rationale": "Put the $120 budget into ad_171 in Hyderabad to minimize cost per confirmed first app order: $3.81 versus $7.63 for the control. Its 9.09% delivery failure rate passes the 10.0% limit, but the 95% interval of 7.21–11.4% crosses it. Stop funding ad_171 if its failure rate exceeds 10.0%, and switch to ad_85 if ad_171’s cost per order rises above $7.63 while ad_85 remains within the limit."
  },
- "seconds": 13.1
+ "seconds": 13.8
 }

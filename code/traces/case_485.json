@@ -1,7 +1,7 @@
 {
  "case_id": "case_485",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -70,13 +70,7 @@
    "text": "ad_46@scope_1314 has a report still pending; the plan could change once it posts"
   }
  ],
- "tool_calls": [
-  {
-   "tool": "get_peer_benchmarks",
-   "args": {},
-   "error": null
-  }
- ],
+ "tool_calls": [],
  "raw_plan": {
   "allocations": [
    {
@@ -86,51 +80,38 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_46 (current choice)",
-     "ad_47 (challenger)"
-    ],
-    "varied": [
-     "Full ad: image, copy, and CTA"
-    ],
-    "held_fixed": [
-     "scope_1315 audience and placement",
-     "Reporting window",
-     "Guide delivery and attribution rules"
-    ],
-    "decision_rule": "Switch funding to ad_47 if its confirmed failed guide delivery rate is at or below 8.0% and either its cost per unique confirmed guide download is lower than ad_46's or ad_46 no longer meets the delivery limit."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_46",
-    "detail": "In scope_1315, 80 confirmed downloads at $4.80 each; failed guide delivery rate was 4.08%."
+    "detail": "In scope_1315, 80 confirmed downloads at $4.80 each, with a 4.08% failed delivery rate."
    },
    {
     "source_id": "ad_47",
-    "detail": "In scope_1315, 64 confirmed downloads at $6.00 each; failed guide delivery rate was 6.12%. Its cheaper West Coast result is ineligible."
+    "detail": "In scope_1315, 64 confirmed downloads at $6.00 each, with a 6.12% failed delivery rate."
+   },
+   {
+    "source_id": "scope_1315",
+    "detail": "The only eligible scope, with a $120 spend cap."
    },
    {
     "source_id": "scope_1314",
-    "detail": "The ad_46 report is pending, and the scope is currently ineligible."
+    "detail": "Currently ineligible; the report for ad_46 is still pending."
    }
   ],
-  "rationale": "The stronger past result is not a usable benchmark: no peer evidence was returned to verify the same outcome and delivery metric or a comparable audience and reporting window. Using delivery_2286, put the full $120 on ad_46 in scope_1315 to minimize cost per unique confirmed AI factory guide download, crediting only the first confirmed delivery of the assigned guide after an eligible click. It costs $4.80 per download and passes the 8.0% failed-delivery limit at 4.08%, though its 95% interval of 1.88–8.62% crosses the limit. Switch to ad_47 if ad_46's cost rises above $6.00 or its failed-delivery rate exceeds 8.0%, provided ad_47 still passes the limit; reassess scope_1314 once its pending report posts and only if it becomes eligible.",
+  "rationale": "Using delivery_2286, spend the full $120 on ad_46 in scope_1315 to minimize cost per unique confirmed AI factory guide download, counting only the first confirmed delivery of the assigned guide after an eligible click. It cost $4.80 per download and passed the 8.0% failed delivery limit at 4.08%, though its 95% interval of 1.88%–8.62% crosses the limit. The past report is not a usable benchmark because the extract does not establish that its outcome, failed delivery metric, audience, and reporting window match. Revisit funding if ad_46 exceeds the 8.0% limit or the pending scope_1314 report posts; shift to ad_47 in scope_1315 if ad_46's cost rises above $6.00 and ad_47 still meets the limit.",
   "override_evidence": [],
   "asks_for": [
-   "benchmark_check",
-   "allocation"
+   "allocation",
+   "benchmark_check"
   ]
  },
  "asks_declared_by_planner": false,
  "parsed": {
-  "question_type": "benchmark_check",
+  "question_type": "allocation",
   "asks_for": [
-   "benchmark_check",
-   "allocation"
+   "allocation",
+   "benchmark_check"
   ],
   "per_ad_unit_values": [],
   "min_confirmed_outcomes": null,
@@ -166,8 +147,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1123,
    "cached_tokens": 0,
-   "output_tokens": 282,
-   "cost_usd": 0.005066,
+   "output_tokens": 260,
+   "cost_usd": 0.004846,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -175,29 +156,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2760,
-   "cached_tokens": 1709,
-   "output_tokens": 68,
-   "cost_usd": 0.002953,
-   "fallback_used": false,
-   "cache_hit": false
-  },
-  {
-   "purpose": "plan",
-   "provider": "openai",
-   "model": "gpt-6.2-sol",
-   "input_tokens": 2828,
-   "cached_tokens": 2757,
-   "output_tokens": 648,
-   "cost_usd": 0.006898,
+   "input_tokens": 2780,
+   "cached_tokens": 1733,
+   "output_tokens": 463,
+   "cost_usd": 0.006897,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 6711,
-  "output": 998,
-  "cost_usd": 0.014917
+  "input": 3903,
+  "output": 723,
+  "cost_usd": 0.011743
  },
  "final_row": {
   "case_id": "case_485",
@@ -354,24 +324,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_46 (current choice)",
-     "ad_47 (challenger)"
-    ],
-    "varied": [
-     "Full ad: image, copy, and CTA"
-    ],
-    "held_fixed": [
-     "scope_1315 audience and placement",
-     "Reporting window",
-     "Guide delivery and attribution rules"
-    ],
-    "decision_rule": "Switch funding to ad_47 if its confirmed failed guide delivery rate is at or below 8.0% and either its cost per unique confirmed guide download is lower than ad_46's or ad_46 no longer meets the delivery limit."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_485",
@@ -431,14 +384,14 @@
    },
    {
     "source_id": "ad_46",
-    "detail": "In scope_1315, 80 confirmed downloads at $4.80 each; failed guide delivery rate was 4.08%."
+    "detail": "In scope_1315, 80 confirmed downloads at $4.80 each, with a 4.08% failed delivery rate."
    },
    {
     "source_id": "ad_47",
-    "detail": "In scope_1315, 64 confirmed downloads at $6.00 each; failed guide delivery rate was 6.12%. Its cheaper West Coast result is ineligible."
+    "detail": "In scope_1315, 64 confirmed downloads at $6.00 each, with a 6.12% failed delivery rate."
    }
   ],
-  "rationale": "The stronger past result is not a usable benchmark: no peer evidence was returned to verify the same outcome and delivery metric or a comparable audience and reporting window. Using delivery_2286, put the full $120 on ad_46 in scope_1315 to minimize cost per unique confirmed AI factory guide download, crediting only the first confirmed delivery of the assigned guide after an eligible click. It costs $4.80 per download and passes the 8.0% failed-delivery limit at 4.08%, though its 95% interval of 1.88–8.62% crosses the limit. Switch to ad_47 if ad_46's cost rises above $6.00 or its failed-delivery rate exceeds 8.0%, provided ad_47 still passes the limit; reassess scope_1314 once its pending report posts and only if it becomes eligible."
+  "rationale": "Using delivery_2286, spend the full $120 on ad_46 in scope_1315 to minimize cost per unique confirmed AI factory guide download, counting only the first confirmed delivery of the assigned guide after an eligible click. It cost $4.80 per download and passed the 8.0% failed delivery limit at 4.08%, though its 95% interval of 1.88%–8.62% crosses the limit. The past report is not a usable benchmark because the extract does not establish that its outcome, failed delivery metric, audience, and reporting window match. Revisit funding if ad_46 exceeds the 8.0% limit or the pending scope_1314 report posts; shift to ad_47 in scope_1315 if ad_46's cost rises above $6.00 and ad_47 still meets the limit."
  },
- "seconds": 15.3
+ "seconds": 10.7
 }

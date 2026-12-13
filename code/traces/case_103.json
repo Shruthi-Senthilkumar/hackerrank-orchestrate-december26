@@ -1,7 +1,7 @@
 {
  "case_id": "case_103",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -92,18 +92,18 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_54",
-    "element": "Artwork qualifier",
-    "proposed_change": "Keep “See spend by team, project or key where available.” unchanged.",
-    "reference": "On-image line: “See spend by team, project or key where available.”",
-    "reason": "The line explains the ownership benefit while preserving the qualifier “where available.” The supplied evidence shows the artwork but does not verify its sign-off.",
+    "element": "Artwork headline and qualifier",
+    "proposed_change": "Keep “AI costs. Clearer ownership.” and retain “where available” in the supporting line. Verify both lines against the current sign-off before launch.",
+    "reference": "Artwork: “AI costs. Clearer ownership.” and “See spend by team, project or key where available.”",
+    "reason": "The qualifier keeps the artwork from promising that every spend breakdown is available. The supplied evidence shows the artwork but does not establish approval.",
     "source_id": "ad_54"
    },
    {
     "ad_variant_id": "ad_54",
     "element": "LinkedIn CTA",
-    "proposed_change": "Keep “Learn More” as the control and test “Request a demo” as the only edit. Verify current sign-off on the exact artwork and CTA pairing before launch.",
-    "reference": "Platform CTA: “Learn More,” separate from the image artwork.",
-    "reason": "The more explicit CTA sets an expectation of a demo. A CTA-only test can show whether that improves cost per attended demo without raising no-shows above the limit; the supplied evidence does not verify CTA sign-off.",
+    "proposed_change": "Keep “Learn More” for the reserved version, pending sign-off. If approved, test “Request a demo” as a CTA-only edit without changing the artwork.",
+    "reference": "The configured CTA is “Learn More” and does not appear in the artwork.",
+    "reason": "The current sign-off record is not supplied. Testing only the CTA would show whether a direct demo invitation helps without attributing differences between the two supplied ads to the button alone.",
     "source_id": "ad_54"
    }
   ],
@@ -111,40 +111,45 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_54 control — Learn More",
-     "ad_54 variant — Request a demo"
+     "Control: ad_54 with Learn More",
+     "Variant: ad_54 with Request a demo"
     ],
     "varied": [
      "LinkedIn CTA label"
     ],
     "held_fixed": [
-     "Artwork, including the on-image qualifier",
-     "Primary ad copy",
-     "Northeast audience and LinkedIn feed placement",
-     "Landing page, delivery settings and test window",
-     "Outcome counting: one attended qualified Token Spend Management demo per qualifying company"
+     "ad_54 artwork and body copy",
+     "Northeast LinkedIn audience and placement",
+     "Landing page and reporting window",
+     "Count one attended qualified Token Spend Management demo per qualifying company"
     ],
-    "decision_rule": "Switch to “Request a demo” if it delivers a lower confirmed cost per attended qualified Token Spend Management demo than “Learn More” and its confirmed qualified_demo_no_show_rate is at or below 20.0%. Pending or unavailable results do not qualify."
+    "decision_rule": "After sign-off and once attendance is confirmed, switch to “Request a demo” only if its cost per confirmed attended qualified Token Spend Management demo is lower than the control’s and its confirmed qualified demo no-show rate is at or below 20.0%."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "scope_1115",
-    "detail": "Eligible Northeast LinkedIn feed scope with a $130 spend cap."
+    "detail": "Northeast is eligible and capped at $130."
    },
    {
     "source_id": "ad_54",
-    "detail": "24 confirmed outcomes at $13.15 each; 17.74% qualified-demo no-show rate. The creative record shows the exact artwork qualifier and the separate “Learn More” CTA, but no approval record."
+    "detail": "The artwork shows the qualified ownership claim, and the configured CTA is Learn More. The supplied evidence does not include a sign-off record."
    },
    {
     "source_id": "ad_55",
-    "detail": "Northeast fallback at $13.15 per confirmed outcome and 16.98% qualified-demo no-shows, with a $108 cap. Its artwork and copy also differ from ad_54, so the supplied results do not isolate its CTA."
+    "detail": "The Northeast alternative ties at $13.15 per confirmed outcome, passes the no-show limit at 16.98%, and is capped at $108. Its artwork, body copy, and CTA differ from ad_54."
+   },
+   {
+    "source_id": "scope_1116",
+    "detail": "West Coast is ineligible for this reservation."
    }
   ],
-  "rationale": "Reserve the $130 Northeast slot for ad_54 to minimize cost per attended qualified Token Spend Management demo, counted once per qualifying company; it delivered 24 at $13.15 each. Its 17.74% no-show rate passes the 20.0% limit, but the 95% interval of 10.21–29.04% crosses it. Verify sign-off on both the exact artwork and the “Learn More” CTA before launch. Keep ad_54 funded while its confirmed no-show rate stays at or below 20.0% and its cost stays at or below $13.15; shift to ad_55 within its cap if ad_54’s cost rises above $13.15 and ad_55 still meets the limit.",
+  "rationale": "Reserve the $130 Northeast budget for ad_54 to minimize cost per confirmed attended demo, counted once per qualifying company, at $13.15. Its 17.74% qualified demo no-show rate passes the 20.0% limit, but the 95% interval of 10.21–29.04% crosses it (n=62). The spend is eligible, but launch still requires sign-off on both the artwork and CTA. Stop funding ad_54 if its no-show rate exceeds 20.0%, and favor eligible ad_55 if ad_54’s cost per outcome rises above $13.15 while ad_55 still meets the limit.",
   "override_evidence": [],
   "asks_for": [
-   "creative_edit"
+   "creative_edit",
+   "allocation",
+   "ab_test_proposal"
   ]
  },
  "asks_declared_by_planner": false,
@@ -170,7 +175,7 @@
   "ads_named": [],
   "constraints": [
    "Reserve the Northeast Ramp follow-up before the review closes.",
-   "Check the current sign-off against both the artwork and the CTA.",
+   "Check both the artwork and CTA against the current sign-off.",
    "Count an attended Token Spend Management demo once per qualifying company."
   ]
  },
@@ -190,8 +195,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1117,
    "cached_tokens": 0,
-   "output_tokens": 344,
-   "cost_usd": 0.005674,
+   "output_tokens": 374,
+   "cost_usd": 0.005974,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -199,10 +204,10 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2839,
-   "cached_tokens": 1709,
-   "output_tokens": 120,
-   "cost_usd": 0.003631,
+   "input_tokens": 2862,
+   "cached_tokens": 1733,
+   "output_tokens": 175,
+   "cost_usd": 0.004181,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -210,18 +215,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3244,
-   "cached_tokens": 2836,
-   "output_tokens": 928,
-   "cost_usd": 0.01038,
+   "input_tokens": 3267,
+   "cached_tokens": 2859,
+   "output_tokens": 1058,
+   "cost_usd": 0.011682,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 7200,
-  "output": 1392,
-  "cost_usd": 0.019685
+  "input": 7246,
+  "output": 1607,
+  "cost_usd": 0.021837
  },
  "final_row": {
   "case_id": "case_103",
@@ -351,18 +356,18 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_54",
-    "element": "Artwork qualifier",
-    "proposed_change": "Keep “See spend by team, project or key where available.” unchanged.",
-    "reference": "On-image line: “See spend by team, project or key where available.”",
-    "reason": "The line explains the ownership benefit while preserving the qualifier “where available.” The supplied evidence shows the artwork but does not verify its sign-off.",
+    "element": "Artwork headline and qualifier",
+    "proposed_change": "Keep “AI costs. Clearer ownership.” and retain “where available” in the supporting line. Verify both lines against the current sign-off before launch.",
+    "reference": "Artwork: “AI costs. Clearer ownership.” and “See spend by team, project or key where available.”",
+    "reason": "The qualifier keeps the artwork from promising that every spend breakdown is available. The supplied evidence shows the artwork but does not establish approval.",
     "source_id": "ad_54"
    },
    {
     "ad_variant_id": "ad_54",
     "element": "LinkedIn CTA",
-    "proposed_change": "Keep “Learn More” as the control and test “Request a demo” as the only edit. Verify current sign-off on the exact artwork and CTA pairing before launch.",
-    "reference": "Platform CTA: “Learn More,” separate from the image artwork.",
-    "reason": "The more explicit CTA sets an expectation of a demo. A CTA-only test can show whether that improves cost per attended demo without raising no-shows above the limit; the supplied evidence does not verify CTA sign-off.",
+    "proposed_change": "Keep “Learn More” for the reserved version, pending sign-off. If approved, test “Request a demo” as a CTA-only edit without changing the artwork.",
+    "reference": "The configured CTA is “Learn More” and does not appear in the artwork.",
+    "reason": "The current sign-off record is not supplied. Testing only the CTA would show whether a direct demo invitation helps without attributing differences between the two supplied ads to the button alone.",
     "source_id": "ad_54"
    }
   ],
@@ -370,20 +375,19 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_54 control — Learn More",
-     "ad_54 variant — Request a demo"
+     "Control: ad_54 with Learn More",
+     "Variant: ad_54 with Request a demo"
     ],
     "varied": [
      "LinkedIn CTA label"
     ],
     "held_fixed": [
-     "Artwork, including the on-image qualifier",
-     "Primary ad copy",
-     "Northeast audience and LinkedIn feed placement",
-     "Landing page, delivery settings and test window",
-     "Outcome counting: one attended qualified Token Spend Management demo per qualifying company"
+     "ad_54 artwork and body copy",
+     "Northeast LinkedIn audience and placement",
+     "Landing page and reporting window",
+     "Count one attended qualified Token Spend Management demo per qualifying company"
     ],
-    "decision_rule": "Switch to “Request a demo” if it delivers a lower confirmed cost per attended qualified Token Spend Management demo than “Learn More” and its confirmed qualified_demo_no_show_rate is at or below 20.0%. Pending or unavailable results do not qualify."
+    "decision_rule": "After sign-off and once attendance is confirmed, switch to “Request a demo” only if its cost per confirmed attended qualified Token Spend Management demo is lower than the control’s and its confirmed qualified demo no-show rate is at or below 20.0%."
    }
   ],
   "evidence_refs_json": [
@@ -445,14 +449,14 @@
    },
    {
     "source_id": "ad_54",
-    "detail": "24 confirmed outcomes at $13.15 each; 17.74% qualified-demo no-show rate. The creative record shows the exact artwork qualifier and the separate “Learn More” CTA, but no approval record."
+    "detail": "The artwork shows the qualified ownership claim, and the configured CTA is Learn More. The supplied evidence does not include a sign-off record."
    },
    {
     "source_id": "ad_55",
-    "detail": "Northeast fallback at $13.15 per confirmed outcome and 16.98% qualified-demo no-shows, with a $108 cap. Its artwork and copy also differ from ad_54, so the supplied results do not isolate its CTA."
+    "detail": "The Northeast alternative ties at $13.15 per confirmed outcome, passes the no-show limit at 16.98%, and is capped at $108. Its artwork, body copy, and CTA differ from ad_54."
    }
   ],
-  "rationale": "Reserve the $130 Northeast slot for ad_54 to minimize cost per attended qualified Token Spend Management demo, counted once per qualifying company; it delivered 24 at $13.15 each. Its 17.74% no-show rate passes the 20.0% limit, but the 95% interval of 10.21–29.04% crosses it. Verify sign-off on both the exact artwork and the “Learn More” CTA before launch. Keep ad_54 funded while its confirmed no-show rate stays at or below 20.0% and its cost stays at or below $13.15; shift to ad_55 within its cap if ad_54’s cost rises above $13.15 and ad_55 still meets the limit."
+  "rationale": "Reserve the $130 Northeast budget for ad_54 to minimize cost per confirmed attended demo, counted once per qualifying company, at $13.15. Its 17.74% qualified demo no-show rate passes the 20.0% limit, but the 95% interval of 10.21–29.04% crosses it (n=62). The spend is eligible, but launch still requires sign-off on both the artwork and CTA. Stop funding ad_54 if its no-show rate exceeds 20.0%, and favor eligible ad_55 if ad_54’s cost per outcome rises above $13.15 while ad_55 still meets the limit."
  },
- "seconds": 19.2
+ "seconds": 21.9
 }

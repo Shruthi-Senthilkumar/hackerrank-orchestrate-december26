@@ -1,7 +1,7 @@
 {
  "case_id": "case_160",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -12,7 +12,9 @@
    "groq:openai/gpt-oss-20b"
   ]
  },
- "parser_drops": [],
+ "parser_drops": [
+  "ad 'Lindt' not valid"
+ ],
  "pack_tokens": 1654,
  "pack_sections": [
   "peers"
@@ -80,52 +82,33 @@
   ],
   "creative_recommendations": [
    {
-    "element": "Opening copy",
-    "proposed_change": "Scene: Keep ad_21’s purple Secret Santa postal window opening. Copy: “Send someone a free Cadbury bar, in secret. Scan the QR code on a participating poster to claim.” CTA: Keep “Learn More.”",
+    "element": "Gift-delivery message",
+    "proposed_change": "Scene: Show a shopper scanning a participating Secret Santa poster, then show the claim confirmation. Copy: “Send a free Cadbury bar in secret. Your claim counts once we confirm it’ll be sent.” CTA: “Find a participating poster.”",
     "reference": "Lindt copy: “Wrapped, ready and delivered straight to their door.”",
-    "reason": "Borrow Lindt’s plain-language explanation of what the recipient gets, not its paid-order promise or performance target.",
+    "reason": "Borrow Lindt’s emphasis on what the recipient gets, but make the free-gift claim and its confirmation step clear.",
     "source_id": "ad_20"
    }
   ],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_21 — original opening copy",
-     "ad_21 variant — direct gift and QR claim copy"
-    ],
-    "varied": [
-     "Opening copy"
-    ],
-    "held_fixed": [
-     "Postal-window video and timing",
-     "Learn More CTA and destination",
-     "Greater London Facebook Feed iOS audience",
-     "Test window",
-     "Outcome and rejection-rate definitions"
-    ],
-    "decision_rule": "Switch to the new copy only if its confirmed cost per confirmed eligible gift claim is lower than the control’s and its confirmed rejected eligible-area claim rate is at or below 8.0%. Count a claim only when an eligible participant receives confirmation that their bar will be sent."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
+    "source_id": "ad_20",
+    "detail": "Lindt is not comparable for setting an engagement target: the supplied results measure fulfilled paid gift orders and late fulfillment, not engagement, confirmed eligible free-gift claims, or eligible-area claim rejections. The requested delivery_2050 extract is not in the pack; the creative idea uses the supplied Lindt copy only."
+   },
+   {
     "source_id": "ad_21",
-    "detail": "The Greater London row has 140 confirmed eligible gift claims at $8.11 per claim and a 4.0% rejected eligible-area claim rate."
+    "detail": "In Greater London, ad_21 produced 140 confirmed eligible gift claims at $8.11 each, with a 4.0% rejected eligible-area claim rate."
    },
    {
     "source_id": "ad_23",
-    "detail": "The eligible Greater London fallback costs $11.35 per confirmed claim at a 5.77% rejection rate; the West Midlands row is ineligible."
+    "detail": "In Greater London, ad_23 produced 100 confirmed eligible gift claims at $11.35 each, with a 5.77% rejected eligible-area claim rate."
    },
    {
-    "source_id": "scope_1144",
-    "detail": "Greater London is eligible and has a $135 spend cap."
-   },
-   {
-    "source_id": "ad_20",
-    "detail": "The supplied Lindt extracts track fulfilled paid gift orders and late fulfillment, not engagement, confirmed free-gift claims, or rejected eligible-area claims; audience and window comparability are not established. The copy is useful as inspiration only."
+    "source_id": "scope_1145",
+    "detail": "The West Midlands scope is ineligible for this allocation."
    }
   ],
-  "rationale": "Spend the full $135 on ad_21 in Greater London to minimize cost per confirmed eligible gift claim: $8.11 per claim with a 4.0% rejection rate against an 8.0% limit. Lindt is not a comparable engagement benchmark, and the requested delivery_2050 extract is not in the pack. Shift funding to ad_23 if ad_21’s cost per claim rises above $11.35 or its rejection rate exceeds 8.0%, provided ad_23 still meets the limit.",
+  "rationale": "To minimise cost per confirmed eligible gift claim, put the full $135 budget on ad_21 in Greater London: $8.11 per claim and a 4.0% rejection rate against an 8.0% ceiling. Count a claim only when an eligible participant receives confirmation that their bar will be sent. Revisit funding if ad_21 exceeds the 8.0% ceiling, or switch to ad_23 in Greater London if ad_21’s cost rises above $11.35 and ad_23 still meets the limit.",
   "override_evidence": [],
   "asks_for": [
    "benchmark_check",
@@ -155,13 +138,19 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Use delivery_2050 as the reference extract for this review.",
+   "Use delivery_2050 as the reference extract.",
    "Suggest one idea from the peer creative and cite the detail that inspired it.",
-   "A gift claim counts once an eligible participant receives confirmation that their bar will be sent."
+   "Count a gift claim only once an eligible participant receives confirmation that their bar will be sent."
   ]
  },
- "violations_initial": [],
- "repair_used": false,
+ "violations_initial": [
+  {
+   "rule": "required.proposed_test",
+   "item": "comparisons",
+   "message": "a creative edit needs a proposed test (or an analyzed one covering it)"
+  }
+ ],
+ "repair_used": true,
  "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
@@ -176,8 +165,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1135,
    "cached_tokens": 0,
-   "output_tokens": 392,
-   "cost_usd": 0.00619,
+   "output_tokens": 335,
+   "cost_usd": 0.00562,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -185,18 +174,29 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3025,
-   "cached_tokens": 1709,
-   "output_tokens": 793,
-   "cost_usd": 0.010733,
+   "input_tokens": 3047,
+   "cached_tokens": 1733,
+   "output_tokens": 795,
+   "cost_usd": 0.010751,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1253,
+   "cached_tokens": 0,
+   "output_tokens": 765,
+   "cost_usd": 0.010156,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4160,
-  "output": 1185,
-  "cost_usd": 0.016923
+  "input": 5435,
+  "output": 1895,
+  "cost_usd": 0.026527
  },
  "final_row": {
   "case_id": "case_160",
@@ -325,10 +325,10 @@
   ],
   "creative_recommendations_json": [
    {
-    "element": "Opening copy",
-    "proposed_change": "Scene: Keep ad_21’s purple Secret Santa postal window opening. Copy: “Send someone a free Cadbury bar, in secret. Scan the QR code on a participating poster to claim.” CTA: Keep “Learn More.”",
+    "element": "Gift-delivery message",
+    "proposed_change": "Scene: Show a shopper scanning a participating Secret Santa poster, then show the claim confirmation. Copy: “Send a free Cadbury bar in secret. Your claim counts once we confirm it’ll be sent.” CTA: “Find a participating poster.”",
     "reference": "Lindt copy: “Wrapped, ready and delivered straight to their door.”",
-    "reason": "Borrow Lindt’s plain-language explanation of what the recipient gets, not its paid-order promise or performance target.",
+    "reason": "Borrow Lindt’s emphasis on what the recipient gets, but make the free-gift claim and its confirmation step clear.",
     "source_id": "ad_20"
    }
   ],
@@ -336,20 +336,19 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_21 — original opening copy",
-     "ad_21 variant — direct gift and QR claim copy"
+     "ad_21 unchanged",
+     "ad_21 with the recommended gift-delivery scene, copy, and CTA"
     ],
     "varied": [
-     "Opening copy"
+     "Gift-delivery scene, copy, and CTA as a single creative edit"
     ],
     "held_fixed": [
-     "Postal-window video and timing",
-     "Learn More CTA and destination",
-     "Greater London Facebook Feed iOS audience",
-     "Test window",
-     "Outcome and rejection-rate definitions"
+     "Greater London scope and audience eligibility",
+     "Placements, schedule, and bidding strategy",
+     "Equal budget per arm and random assignment",
+     "Claim confirmation process and measurement"
     ],
-    "decision_rule": "Switch to the new copy only if its confirmed cost per confirmed eligible gift claim is lower than the control’s and its confirmed rejected eligible-area claim rate is at or below 8.0%. Count a claim only when an eligible participant receives confirmation that their bar will be sent."
+    "decision_rule": "Adopt the edit only if it lowers cost per confirmed eligible gift claim relative to unchanged ad_21 and keeps the rejected eligible-area claim rate at or below 8.0%."
    }
   ],
   "evidence_refs_json": [
@@ -402,19 +401,19 @@
     "detail": "rejected_eligible_area_claim_rate for ad_23 in scope_1145: 60 of 1140 (5.26%), status confirmed."
    },
    {
+    "source_id": "ad_20",
+    "detail": "Lindt is not comparable for setting an engagement target: the supplied results measure fulfilled paid gift orders and late fulfillment, not engagement, confirmed eligible free-gift claims, or eligible-area claim rejections. The requested delivery_2050 extract is not in the pack; the creative idea uses the supplied Lindt copy only."
+   },
+   {
     "source_id": "ad_21",
-    "detail": "The Greater London row has 140 confirmed eligible gift claims at $8.11 per claim and a 4.0% rejected eligible-area claim rate."
+    "detail": "In Greater London, ad_21 produced 140 confirmed eligible gift claims at $8.11 each, with a 4.0% rejected eligible-area claim rate."
    },
    {
     "source_id": "ad_23",
-    "detail": "The eligible Greater London fallback costs $11.35 per confirmed claim at a 5.77% rejection rate; the West Midlands row is ineligible."
-   },
-   {
-    "source_id": "ad_20",
-    "detail": "The supplied Lindt extracts track fulfilled paid gift orders and late fulfillment, not engagement, confirmed free-gift claims, or rejected eligible-area claims; audience and window comparability are not established. The copy is useful as inspiration only."
+    "detail": "In Greater London, ad_23 produced 100 confirmed eligible gift claims at $11.35 each, with a 5.77% rejected eligible-area claim rate."
    }
   ],
-  "rationale": "Spend the full $135 on ad_21 in Greater London to minimize cost per confirmed eligible gift claim: $8.11 per claim with a 4.0% rejection rate against an 8.0% limit. Lindt is not a comparable engagement benchmark, and the requested delivery_2050 extract is not in the pack. Shift funding to ad_23 if ad_21’s cost per claim rises above $11.35 or its rejection rate exceeds 8.0%, provided ad_23 still meets the limit."
+  "rationale": "To minimise cost per confirmed eligible gift claim, put the full $135 budget on ad_21 in Greater London: $8.11 per claim and a 4.0% rejection rate against an 8.0% ceiling. Count a claim only when an eligible participant receives confirmation that their bar will be sent. Revisit funding if ad_21 exceeds the 8.0% ceiling, or switch to ad_23 in Greater London if ad_21’s cost rises above $11.35 and ad_23 still meets the limit."
  },
- "seconds": 15.9
+ "seconds": 25.3
 }

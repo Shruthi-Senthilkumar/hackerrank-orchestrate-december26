@@ -1,7 +1,7 @@
 {
  "case_id": "case_550",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -78,10 +78,10 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_145",
-    "element": "Opening caption line",
-    "proposed_change": "Use ad_145 in the next Twin Cities flight with the tested pickup-availability line before the existing Apple Watch copy. Keep the image, offer, and Shop Now CTA unchanged.",
+    "element": "Opening line of the ad copy",
+    "proposed_change": "Before the next Twin Cities flight, use the tested version with the pickup-availability line at the start of the caption. Keep the product image, offer, remaining copy, and Shop Now CTA unchanged.",
     "reference": "“Check holiday pickup availability for this Apple Watch before you order.”",
-    "reason": "The A/B test isolated this line: the treatment delivered 154 confirmed net fulfilled featured Apple units versus 91 for the control, and both arms met the late gift fulfillment limit.",
+    "reason": "The opening line was the only tested change. The treatment recorded 154 confirmed net fulfilled featured Apple units versus 91 for the control, and both met the late gift fulfillment limit.",
     "source_id": "ad_145"
    }
   ],
@@ -94,11 +94,11 @@
      "arm_02"
     ],
     "varied": [
-     "Opening pickup-availability line: absent in arm_01, present in arm_02"
+     "Addition of the holiday pickup availability opening line"
     ],
     "held_fixed": [
      "Audience eligibility",
-     "Facebook Feed placement",
+     "Platform and placement",
      "Delivery dates",
      "Media asset",
      "Offer",
@@ -106,58 +106,36 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "Control arm_01 (ad_09) recorded 91 confirmed net fulfilled featured Apple units and 5.49% late gift fulfillment (35 of 637). Treatment arm_02 (ad_145) recorded 154 units and 5.36% late gift fulfillment (42 of 784). Both met the 6.0% limit; the opening line was the only tested change."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_09 — original caption without pickup line",
-     "ad_145 — caption with tested pickup line"
-    ],
-    "varied": [
-     "Presence of the opening line: “Check holiday pickup availability for this Apple Watch before you order.”"
-    ],
-    "held_fixed": [
-     "Twin Cities audience eligibility",
-     "Facebook Feed placement",
-     "Delivery window",
-     "Media asset",
-     "Offer",
-     "Original body copy",
-     "Shop Now CTA",
-     "Equal arm spend",
-     "Outcome counting rules"
-    ],
-    "decision_rule": "Switch to ad_09 if its confirmed late gift fulfillment rate is at or below 6.0% and it produces more confirmed net fulfilled featured Apple units than ad_145, or if ad_145 no longer establishes a confirmed rate at or below 6.0%. Count individual paid and fulfilled featured Apple units, deducting canceled or returned units. If neither arm establishes that it meets the limit, fund neither."
+    "finding": "Control arm_01 recorded 91 confirmed net fulfilled featured Apple units and 5.49% late gift fulfillment (35 of 637). Treatment arm_02 recorded 154 confirmed units and 5.36% late gift fulfillment (42 of 784). Both met the 6.0% limit, and the treatment with the pickup-availability opener delivered more confirmed units."
    }
   ],
   "evidence_refs": [
    {
-    "source_id": "ad_145",
-    "detail": "Contains the exact tested opening line to use before the next flight."
+    "source_id": "ab-test_550",
+    "detail": "The Twin Cities A/B test isolated the opening line and measured confirmed units and late gift fulfillment for both arms."
    },
    {
-    "source_id": "ab-test_550",
-    "detail": "Isolated the opening caption line and showed more confirmed net fulfilled units for the treatment; both arms passed the fulfillment limit."
+    "source_id": "ad_145",
+    "detail": "The treatment caption opens with the tested holiday pickup availability line."
    },
    {
     "source_id": "scope_131",
-    "detail": "Eligible Twin Cities Facebook Feed scope with a $125 spend cap."
+    "detail": "Twin Cities is eligible and has a $125 spend cap."
    }
   ],
-  "rationale": "Use the tested edit before the next Twin Cities flight and put the full $125 budget on ad_145 to maximize confirmed net fulfilled featured Apple units: 154 versus 91 for ad_09. Its 5.36% late gift fulfillment rate passes the 6.0% limit, but the 95% interval of 3.99–7.16% crosses it. Revisit funding if ad_145 no longer establishes a rate at or below 6.0%, and shift to ad_09 if ad_145 falls below 91 confirmed units and ad_09 still meets the limit.",
+  "rationale": "Apply the tested edit before the next Twin Cities flight and put the full $125 budget behind ad_145 to maximize confirmed paid-and-fulfilled featured Apple units, net of cancellations and returns. It recorded 154 units and 5.36% late gift fulfillment, passing the 6.0% limit. Its 95% interval of 3.99%–7.16% crosses that limit. Revisit funding if late gift fulfillment exceeds 6.0%, or shift to ad_09 if ad_145 falls below 91 confirmed units and ad_09 still meets the limit.",
   "override_evidence": [],
   "asks_for": [
-   "creative_edit",
-   "completed_test_analysis"
+   "completed_test_analysis",
+   "creative_edit"
   ]
  },
  "asks_declared_by_planner": false,
  "parsed": {
   "question_type": "creative_edit",
   "asks_for": [
-   "creative_edit",
-   "completed_test_analysis"
+   "completed_test_analysis",
+   "creative_edit"
   ],
   "per_ad_unit_values": [],
   "min_confirmed_outcomes": null,
@@ -193,29 +171,29 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
-   "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "input_tokens": 1112,
+   "cached_tokens": 1109,
+   "output_tokens": 180,
+   "cost_usd": 0.001917,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3062,
-   "cached_tokens": 1709,
-   "output_tokens": 898,
-   "cost_usd": 0.011857,
+   "input_tokens": 3086,
+   "cached_tokens": 1733,
+   "output_tokens": 828,
+   "cost_usd": 0.011159,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3062,
-  "output": 898,
-  "cost_usd": 0.011857
+  "input": 4198,
+  "output": 1008,
+  "cost_usd": 0.013076
  },
  "final_row": {
   "case_id": "case_550",
@@ -345,10 +323,10 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_145",
-    "element": "Opening caption line",
-    "proposed_change": "Use ad_145 in the next Twin Cities flight with the tested pickup-availability line before the existing Apple Watch copy. Keep the image, offer, and Shop Now CTA unchanged.",
+    "element": "Opening line of the ad copy",
+    "proposed_change": "Before the next Twin Cities flight, use the tested version with the pickup-availability line at the start of the caption. Keep the product image, offer, remaining copy, and Shop Now CTA unchanged.",
     "reference": "“Check holiday pickup availability for this Apple Watch before you order.”",
-    "reason": "The A/B test isolated this line: the treatment delivered 154 confirmed net fulfilled featured Apple units versus 91 for the control, and both arms met the late gift fulfillment limit.",
+    "reason": "The opening line was the only tested change. The treatment recorded 154 confirmed net fulfilled featured Apple units versus 91 for the control, and both met the late gift fulfillment limit.",
     "source_id": "ad_145"
    }
   ],
@@ -361,11 +339,11 @@
      "arm_02"
     ],
     "varied": [
-     "Opening pickup-availability line: absent in arm_01, present in arm_02"
+     "Addition of the holiday pickup availability opening line"
     ],
     "held_fixed": [
      "Audience eligibility",
-     "Facebook Feed placement",
+     "Platform and placement",
      "Delivery dates",
      "Media asset",
      "Offer",
@@ -373,31 +351,7 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "Control arm_01 (ad_09) recorded 91 confirmed net fulfilled featured Apple units and 5.49% late gift fulfillment (35 of 637). Treatment arm_02 (ad_145) recorded 154 units and 5.36% late gift fulfillment (42 of 784). Both met the 6.0% limit; the opening line was the only tested change."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_09 — original caption without pickup line",
-     "ad_145 — caption with tested pickup line"
-    ],
-    "varied": [
-     "Presence of the opening line: “Check holiday pickup availability for this Apple Watch before you order.”"
-    ],
-    "held_fixed": [
-     "Twin Cities audience eligibility",
-     "Facebook Feed placement",
-     "Delivery window",
-     "Media asset",
-     "Offer",
-     "Original body copy",
-     "Shop Now CTA",
-     "Equal arm spend",
-     "Outcome counting rules"
-    ],
-    "decision_rule": "Switch to ad_09 if its confirmed late gift fulfillment rate is at or below 6.0% and it produces more confirmed net fulfilled featured Apple units than ad_145, or if ad_145 no longer establishes a confirmed rate at or below 6.0%. Count individual paid and fulfilled featured Apple units, deducting canceled or returned units. If neither arm establishes that it meets the limit, fund neither.",
-    "sample_size_per_arm": 1059,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.047 vs 0.077), alpha 0.05, power 0.8"
+    "finding": "Control arm_01 recorded 91 confirmed net fulfilled featured Apple units and 5.49% late gift fulfillment (35 of 637). Treatment arm_02 recorded 154 confirmed units and 5.36% late gift fulfillment (42 of 784). Both met the 6.0% limit, and the treatment with the pickup-availability opener delivered more confirmed units."
    }
   ],
   "evidence_refs_json": [
@@ -450,15 +404,15 @@
     "detail": "late_gift_fulfillment_rate for ad_145 in scope_131: 42 of 784 (5.36%), status confirmed."
    },
    {
-    "source_id": "ad_145",
-    "detail": "Contains the exact tested opening line to use before the next flight."
+    "source_id": "ab-test_550",
+    "detail": "The Twin Cities A/B test isolated the opening line and measured confirmed units and late gift fulfillment for both arms."
    },
    {
-    "source_id": "ab-test_550",
-    "detail": "Isolated the opening caption line and showed more confirmed net fulfilled units for the treatment; both arms passed the fulfillment limit."
+    "source_id": "ad_145",
+    "detail": "The treatment caption opens with the tested holiday pickup availability line."
    }
   ],
-  "rationale": "Use the tested edit before the next Twin Cities flight and put the full $125 budget on ad_145 to maximize confirmed net fulfilled featured Apple units: 154 versus 91 for ad_09. Its 5.36% late gift fulfillment rate passes the 6.0% limit, but the 95% interval of 3.99–7.16% crosses it. Revisit funding if ad_145 no longer establishes a rate at or below 6.0%, and shift to ad_09 if ad_145 falls below 91 confirmed units and ad_09 still meets the limit."
+  "rationale": "Apply the tested edit before the next Twin Cities flight and put the full $125 budget behind ad_145 to maximize confirmed paid-and-fulfilled featured Apple units, net of cancellations and returns. It recorded 154 units and 5.36% late gift fulfillment, passing the 6.0% limit. Its 95% interval of 3.99%–7.16% crosses that limit. Revisit funding if late gift fulfillment exceeds 6.0%, or shift to ad_09 if ad_145 falls below 91 confirmed units and ad_09 still meets the limit."
  },
- "seconds": 11.9
+ "seconds": 14.0
 }

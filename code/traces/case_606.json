@@ -1,7 +1,7 @@
 {
  "case_id": "case_606",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -84,56 +84,38 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_50 — Cozy Cottage",
-     "ad_51 — Country Home"
-    ],
-    "varied": [
-     "Full ad and featured playset"
-    ],
-    "held_fixed": [
-     "scope_1364 audience and placement",
-     "Delivery window",
-     "Spend per arm",
-     "Order eligibility and return-window measurement"
-    ],
-    "decision_rule": "Switch to ad_51 if it delivers higher net contribution per dollar than ad_50 on paid, fulfilled eligible playset orders kept through the return window, and its late gift delivery rate is at or below 8.0%."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_50",
-    "detail": "In delivery_2352, the eligible row recorded 180 confirmed retained eligible playset orders, $3,359.50 in net contribution, and a 4.44% late gift delivery rate."
+    "detail": "In scope_1364, Cozy Cottage recorded 180 confirmed retained eligible playset orders, $3,359.50 in net contribution, and a 4.44% late gift delivery rate."
    },
    {
     "source_id": "ad_51",
-    "detail": "In the same eligible scope, this row recorded 140 confirmed retained eligible playset orders, $2,319.50 in net contribution, and a 6.52% late gift delivery rate."
+    "detail": "In scope_1364, Country Home recorded 140 confirmed retained eligible playset orders, $2,319.50 in net contribution, and a 6.52% late gift delivery rate."
    },
    {
     "source_id": "scope_1364",
-    "detail": "Only eligible scope, with a $125 spend cap."
+    "detail": "The eligible Northeast scope has a $125 spend cap."
    },
    {
     "source_id": "scope_1363",
-    "detail": "Currently ineligible; the ad_50 report is pending and does not establish compliance with the delivery limit."
+    "detail": "This scope is ineligible, and its report is still pending."
    }
   ],
-  "rationale": "Using delivery_2352, put the full $125 into ad_50 in scope_1364 to maximize net contribution from paid, fulfilled eligible playset orders kept through the return window. It led the eligible rows at $3,359.50 in net contribution, with a 4.44% late gift delivery rate against the 8.0% limit. The past campaign is not a usable benchmark: no peer report was returned to verify that the order definition, delivery metric, audience, and reporting window match. Revisit the plan if ad_50 exceeds the delivery limit or its net contribution per dollar falls below ad_51’s 1.757 (currently 2.544 for ad_50), or if the pending scope_1363 report posts and that scope becomes eligible.",
+  "rationale": "Using delivery_2352 as the reference, spend the full $125 on Cozy Cottage in the eligible Northeast scope to maximize net contribution from paid, fulfilled eligible playset orders kept through the return window. Cozy Cottage led Country Home in that scope ($3,359.50 vs. $2,319.50), and both met the 8.0% late gift delivery limit (4.44% and 6.52%). The past campaign report is not a usable benchmark: the benchmark lookup returned no records to verify a matching order definition, delivery metric, audience, or reporting window. Switch to Country Home if Cozy Cottage exceeds the delivery limit or its net contribution per dollar falls below 1.757 (now 2.544), provided Country Home still meets the limit; revisit the pending Northeast report only if that scope becomes eligible.",
   "override_evidence": [],
   "asks_for": [
-   "allocation",
-   "benchmark_check"
+   "benchmark_check",
+   "allocation"
   ]
  },
  "asks_declared_by_planner": false,
  "parsed": {
   "question_type": "allocation",
   "asks_for": [
-   "allocation",
-   "benchmark_check"
+   "benchmark_check",
+   "allocation"
   ],
   "per_ad_unit_values": [],
   "min_confirmed_outcomes": null,
@@ -149,7 +131,7 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Use delivery_2352 as the reference extract.",
+   "delivery_2352 is the reference extract for the review.",
    "Count only paid, fulfilled orders for eligible playsets that customers keep through the return window."
   ]
  },
@@ -169,8 +151,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1121,
    "cached_tokens": 0,
-   "output_tokens": 264,
-   "cost_usd": 0.004882,
+   "output_tokens": 315,
+   "cost_usd": 0.005392,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -178,10 +160,10 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2761,
-   "cached_tokens": 1709,
-   "output_tokens": 124,
-   "cost_usd": 0.003515,
+   "input_tokens": 2787,
+   "cached_tokens": 1733,
+   "output_tokens": 98,
+   "cost_usd": 0.003261,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -189,18 +171,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2829,
-   "cached_tokens": 2758,
-   "output_tokens": 698,
-   "cost_usd": 0.007398,
+   "input_tokens": 2855,
+   "cached_tokens": 2784,
+   "output_tokens": 475,
+   "cost_usd": 0.00517,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 6711,
-  "output": 1086,
-  "cost_usd": 0.015795
+  "input": 6763,
+  "output": 888,
+  "cost_usd": 0.013823
  },
  "final_row": {
   "case_id": "case_606",
@@ -345,25 +327,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_50 — Cozy Cottage",
-     "ad_51 — Country Home"
-    ],
-    "varied": [
-     "Full ad and featured playset"
-    ],
-    "held_fixed": [
-     "scope_1364 audience and placement",
-     "Delivery window",
-     "Spend per arm",
-     "Order eligibility and return-window measurement"
-    ],
-    "decision_rule": "Switch to ad_51 if it delivers higher net contribution per dollar than ad_50 on paid, fulfilled eligible playset orders kept through the return window, and its late gift delivery rate is at or below 8.0%."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_606",
@@ -423,14 +387,14 @@
    },
    {
     "source_id": "ad_50",
-    "detail": "In delivery_2352, the eligible row recorded 180 confirmed retained eligible playset orders, $3,359.50 in net contribution, and a 4.44% late gift delivery rate."
+    "detail": "In scope_1364, Cozy Cottage recorded 180 confirmed retained eligible playset orders, $3,359.50 in net contribution, and a 4.44% late gift delivery rate."
    },
    {
     "source_id": "ad_51",
-    "detail": "In the same eligible scope, this row recorded 140 confirmed retained eligible playset orders, $2,319.50 in net contribution, and a 6.52% late gift delivery rate."
+    "detail": "In scope_1364, Country Home recorded 140 confirmed retained eligible playset orders, $2,319.50 in net contribution, and a 6.52% late gift delivery rate."
    }
   ],
-  "rationale": "Using delivery_2352, put the full $125 into ad_50 in scope_1364 to maximize net contribution from paid, fulfilled eligible playset orders kept through the return window. It led the eligible rows at $3,359.50 in net contribution, with a 4.44% late gift delivery rate against the 8.0% limit. The past campaign is not a usable benchmark: no peer report was returned to verify that the order definition, delivery metric, audience, and reporting window match. Revisit the plan if ad_50 exceeds the delivery limit or its net contribution per dollar falls below ad_51’s 1.757 (currently 2.544 for ad_50), or if the pending scope_1363 report posts and that scope becomes eligible."
+  "rationale": "Using delivery_2352 as the reference, spend the full $125 on Cozy Cottage in the eligible Northeast scope to maximize net contribution from paid, fulfilled eligible playset orders kept through the return window. Cozy Cottage led Country Home in that scope ($3,359.50 vs. $2,319.50), and both met the 8.0% late gift delivery limit (4.44% and 6.52%). The past campaign report is not a usable benchmark: the benchmark lookup returned no records to verify a matching order definition, delivery metric, audience, or reporting window. Switch to Country Home if Cozy Cottage exceeds the delivery limit or its net contribution per dollar falls below 1.757 (now 2.544), provided Country Home still meets the limit; revisit the pending Northeast report only if that scope becomes eligible."
  },
- "seconds": 18.0
+ "seconds": 13.5
 }

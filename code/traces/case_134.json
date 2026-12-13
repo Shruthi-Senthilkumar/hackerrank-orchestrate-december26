@@ -1,7 +1,7 @@
 {
  "case_id": "case_134",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -13,11 +13,11 @@
   ]
  },
  "parser_drops": [],
- "pack_tokens": 2175,
+ "pack_tokens": 1983,
  "pack_sections": [
   "video"
  ],
- "model_view_tokens": 1142,
+ "model_view_tokens": 950,
  "evidence_ids": [
   "ab-test_134",
   "ad_148",
@@ -36,14 +36,7 @@
   "scope_143",
   "secondary-report_636",
   "secondary-report_637",
-  "secondary-report_638",
-  "video-segment_463",
-  "video-segment_464",
-  "video-segment_465",
-  "video-segment_466",
-  "video-segment_467",
-  "video-segment_500",
-  "video-segment_501"
+  "secondary-report_638"
  ],
  "suggested_allocations": [
   {
@@ -84,11 +77,11 @@
   ],
   "creative_recommendations": [
    {
-    "ad_variant_id": "ad_21",
+    "ad_variant_id": "ad_148",
     "element": "Caption opening",
-    "proposed_change": "For the retest, open with “Find a participating Secret Santa poster to start your gift claim.” Keep the CTA identical in both arms.",
+    "proposed_change": "Keep the poster-first opening when repeating the treatment in Greater London.",
     "reference": "“Find a participating Secret Santa poster to start your gift claim.”",
-    "reason": "The treatment performed better in Greater London, but the listed CTAs differ. A matched CTA would clarify whether the caption opening drove the improvement.",
+    "reason": "The completed test identifies the caption opening as the edit and supports repeating the treatment in the same audience and placement. Verify which CTA labels actually ran before attributing the entire improvement to the opening line alone.",
     "source_id": "ad_148"
    }
   ],
@@ -101,7 +94,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opening, the element identified in the test report"
+     "Caption opening: gift-first question versus poster-first instruction"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -112,54 +105,32 @@
      "Original body copy",
      "Total arm spend"
     ],
-    "finding": "At $506.16 per arm, arm_01 recorded 66 confirmed eligible gift claims at $7.67 each, with 7.27% rejected (48/660); arm_02 recorded 150 at $3.37 each, with 6.54% rejected (42/642). Both met the 8.0% limit on their observed rates. The test report identifies the caption opening as the isolated edit, but the ad records list different CTAs (“Learn More” and “See Details”), so the better result is established for the treatment as run, not conclusively for the caption alone. A claim counts only after an eligible participant receives confirmation that their bar will be sent."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Control: question-led caption",
-     "Treatment: poster-first caption"
-    ],
-    "varied": [
-     "Caption opening only"
-    ],
-    "held_fixed": [
-     "CTA button label",
-     "Video",
-     "Remaining caption copy",
-     "Offer",
-     "Claim confirmation flow",
-     "Greater London iOS Facebook Feed audience",
-     "Delivery window",
-     "Arm spend"
-    ],
-    "finding": "Repeat in the eligible Greater London scope. Test the West Midlands separately only if it becomes eligible; the existing West Midlands result is not a replication.",
-    "decision_rule": "Switch to the question-led opening if it has a lower confirmed cost per confirmed eligible gift claim and a confirmed rejected eligible-area claim rate at or below 8.0%, or if it meets that limit and the poster-first arm fails or cannot establish it. Do not fund either arm that fails or cannot establish the limit."
+    "finding": "The gift-first control (arm_01) recorded 66 confirmed eligible gift claims at $7.67 per claim and a 7.27% rejection rate; the poster-first treatment (arm_02) recorded 150 at $3.37 per claim and a 6.54% rejection rate. Both met the 8.0% limit. The test identifies the opening line as the isolated edit, but the ad records also list different CTA labels, so verify what actually ran before claiming the line alone caused the lift. A claim counts only once an eligible participant receives confirmation that their bar will be sent."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ab-test_134",
-    "detail": "Completed equal-spend Greater London comparison; identifies the caption opening as the isolated edit."
+    "detail": "Completed Greater London comparison identifies the opening line as the tested edit."
    },
    {
     "source_id": "ad_148",
-    "detail": "Poster-first caption; listed CTA is “See Details.”"
+    "detail": "Poster-first treatment; the ad record lists See Details as its CTA."
    },
    {
     "source_id": "ad_21",
-    "detail": "Question-led caption; listed CTA is “Learn More.”"
+    "detail": "Gift-first control; the ad record lists Learn More as its CTA."
    },
    {
     "source_id": "scope_142",
-    "detail": "Eligible repeat scope: Greater London, iOS, Facebook Feed."
+    "detail": "Repeat in the tested setting: Greater London adults near participating posters, on Facebook Feed for iOS."
    },
    {
     "source_id": "scope_143",
-    "detail": "The West Midlands Android scope is ineligible, and its result comes from a different ad rather than a repeat of the test. No comparable peer benchmark is supplied."
+    "detail": "West Midlands Android is ineligible for spend and does not establish that the edit transfers."
    }
   ],
-  "rationale": "Put the $135 budget on ad_148 in Greater London to minimize cost per confirmed eligible gift claim ($3.37) while keeping the rejected eligible-area claim rate at or below 8.0%. Its observed 6.54% passes, but the 95% interval of 4.88%–8.73% (n=642) crosses the limit. Stop funding ad_148 if its rejection rate exceeds 8.0%, and shift to ad_21 if ad_148’s cost per claim rises above $7.67 and ad_21 still meets the limit.",
+  "rationale": "To minimize cost per confirmed eligible gift claim, put the full $135 behind ad_148 in Greater London at $3.37 per claim. Its 6.54% rejection rate meets the 8.0% limit, but the 95% interval of 4.88%–8.73% crosses it. Reassess if rejection exceeds 8.0%, and switch to ad_21 if ad_148’s cost per claim rises above $7.67 while both still meet the limit.",
   "override_evidence": [],
   "asks_for": [
    "completed_test_analysis"
@@ -185,17 +156,11 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "A gift claim counts once an eligible participant receives confirmation that their bar will be sent."
+   "Count a gift claim once an eligible participant receives confirmation that their bar will be sent."
   ]
  },
- "violations_initial": [
-  {
-   "rule": "creative.quote_not_found",
-   "item": "creative_recommendations[0]",
-   "message": "quoted text not found in ad copy or on-screen text: Find a participating Secret Santa poster to start your gift "
-  }
- ],
- "repair_used": true,
+ "violations_initial": [],
+ "repair_used": false,
  "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
@@ -208,40 +173,29 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
-   "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "input_tokens": 1107,
+   "cached_tokens": 1104,
+   "output_tokens": 251,
+   "cost_usd": 0.002626,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3221,
-   "cached_tokens": 1709,
-   "output_tokens": 1166,
-   "cost_usd": 0.014855,
-   "fallback_used": false,
-   "cache_hit": false
-  },
-  {
-   "purpose": "repair",
-   "provider": "openai",
-   "model": "gpt-6.2-sol",
-   "input_tokens": 1576,
-   "cached_tokens": 0,
-   "output_tokens": 933,
-   "cost_usd": 0.012482,
+   "input_tokens": 3006,
+   "cached_tokens": 1733,
+   "output_tokens": 830,
+   "cost_usd": 0.011019,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4797,
-  "output": 2099,
-  "cost_usd": 0.027337
+  "input": 4113,
+  "output": 1081,
+  "cost_usd": 0.013645
  },
  "final_row": {
   "case_id": "case_134",
@@ -370,10 +324,11 @@
   ],
   "creative_recommendations_json": [
    {
-    "ad_variant_id": "ad_21",
+    "ad_variant_id": "ad_148",
     "element": "Caption opening",
-    "proposed_change": "For the retest, use the poster-first caption opening from ad_148. Keep the CTA identical in both arms.",
-    "reason": "The treatment performed better in Greater London, but the listed CTAs differ. A matched CTA would clarify whether the caption opening drove the improvement.",
+    "proposed_change": "Keep the poster-first opening when repeating the treatment in Greater London.",
+    "reference": "“Find a participating Secret Santa poster to start your gift claim.”",
+    "reason": "The completed test identifies the caption opening as the edit and supports repeating the treatment in the same audience and placement. Verify which CTA labels actually ran before attributing the entire improvement to the opening line alone.",
     "source_id": "ad_148"
    }
   ],
@@ -386,7 +341,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opening, the element identified in the test report"
+     "Caption opening: gift-first question versus poster-first instruction"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -397,31 +352,7 @@
      "Original body copy",
      "Total arm spend"
     ],
-    "finding": "At $506.16 per arm, arm_01 recorded 66 confirmed eligible gift claims at $7.67 each, with 7.27% rejected (48/660); arm_02 recorded 150 at $3.37 each, with 6.54% rejected (42/642). Both met the 8.0% limit on their observed rates. The test report identifies the caption opening as the isolated edit, but the ad records list different CTAs (“Learn More” and “See Details”), so the better result is established for the treatment as run, not conclusively for the caption alone. A claim counts only after an eligible participant receives confirmation that their bar will be sent."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Control: question-led caption",
-     "Treatment: poster-first caption"
-    ],
-    "varied": [
-     "Caption opening only"
-    ],
-    "held_fixed": [
-     "CTA button label",
-     "Video",
-     "Remaining caption copy",
-     "Offer",
-     "Claim confirmation flow",
-     "Greater London iOS Facebook Feed audience",
-     "Delivery window",
-     "Arm spend"
-    ],
-    "finding": "Repeat in the eligible Greater London scope. Test the West Midlands separately only if it becomes eligible; the existing West Midlands result is not a replication.",
-    "decision_rule": "Switch to the question-led opening if it has a lower confirmed cost per confirmed eligible gift claim and a confirmed rejected eligible-area claim rate at or below 8.0%, or if it meets that limit and the poster-first arm fails or cannot establish it. Do not fund either arm that fails or cannot establish the limit.",
-    "sample_size_per_arm": 444,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.041 vs 0.086), alpha 0.05, power 0.8"
+    "finding": "The gift-first control (arm_01) recorded 66 confirmed eligible gift claims at $7.67 per claim and a 7.27% rejection rate; the poster-first treatment (arm_02) recorded 150 at $3.37 per claim and a 6.54% rejection rate. Both met the 8.0% limit. The test identifies the opening line as the isolated edit, but the ad records also list different CTA labels, so verify what actually ran before claiming the line alone caused the lift. A claim counts only once an eligible participant receives confirmation that their bar will be sent."
    }
   ],
   "evidence_refs_json": [
@@ -475,18 +406,18 @@
    },
    {
     "source_id": "ab-test_134",
-    "detail": "Completed equal-spend Greater London comparison; identifies the caption opening as the isolated edit."
+    "detail": "Completed Greater London comparison identifies the opening line as the tested edit."
    },
    {
     "source_id": "ad_148",
-    "detail": "Poster-first caption; listed CTA is “See Details.”"
+    "detail": "Poster-first treatment; the ad record lists See Details as its CTA."
    },
    {
     "source_id": "ad_21",
-    "detail": "Question-led caption; listed CTA is “Learn More.”"
+    "detail": "Gift-first control; the ad record lists Learn More as its CTA."
    }
   ],
-  "rationale": "Put the $135 budget on ad_148 in Greater London to minimize cost per confirmed eligible gift claim ($3.37) while keeping the rejected eligible-area claim rate at or below 8.0%. Its observed 6.54% passes, but the 95% interval of 4.88%–8.73% (n=642) crosses the limit. Stop funding ad_148 if its rejection rate exceeds 8.0%, and shift to ad_21 if ad_148’s cost per claim rises above $7.67 and ad_21 still meets the limit."
+  "rationale": "To minimize cost per confirmed eligible gift claim, put the full $135 behind ad_148 in Greater London at $3.37 per claim. Its 6.54% rejection rate meets the 8.0% limit, but the 95% interval of 4.88%–8.73% crosses it. Reassess if rejection exceeds 8.0%, and switch to ad_21 if ad_148’s cost per claim rises above $7.67 while both still meet the limit."
  },
- "seconds": 25.4
+ "seconds": 14.5
 }

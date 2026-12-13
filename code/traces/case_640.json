@@ -1,7 +1,7 @@
 {
  "case_id": "case_640",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -85,7 +85,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption language: English control versus Telugu translation"
+     "Caption language: English control vs. Telugu translation"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -97,54 +97,29 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "At equal spend ($706.79 per arm), the English control produced 98 confirmed first orders at $7.21 per order, while the Telugu translation produced 196 at $3.61 per order. First-order delivery failures were 60 of 660 (9.09%) for English and 77 of 847 (9.09%) for Telugu; both met the 10.0% limit. Because the test isolated caption language, the team can credit the better first-order results in this Hyderabad test to the Telugu translation, but not a reduction in delivery failures."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "English caption control (ad_85)",
-     "Telugu caption treatment (ad_189)"
-    ],
-    "varied": [
-     "Caption language only"
-    ],
-    "held_fixed": [
-     "Hyderabad audience eligibility",
-     "Instagram feed placement",
-     "Delivery dates",
-     "Media asset",
-     "Offer",
-     "Destination",
-     "CTA label",
-     "Equal arm spend",
-     "Attributed-click definition of a paid, delivered, eligible first app order"
-    ],
-    "decision_rule": "Keep funding Telugu if it has the lower confirmed cost per paid, delivered, eligible first app order and its confirmed first-order delivery failure rate is at or below 10.0%. Switch to English if its confirmed failure rate is at or below 10.0% and Telugu either costs more per confirmed first order or fails to establish that it meets the failure-rate limit; fund neither if neither establishes compliance."
+    "finding": "In Hyderabad, the English control (arm_01) delivered 98 confirmed first orders at $7.21 per order, with a 9.09% delivery failure rate (60 of 660). The Telugu translation (arm_02) delivered 196 at $3.61 per order, with a 9.09% failure rate (77 of 847). Both met the ≤10.0% limit. The test isolated caption language, so the lower observed cost per confirmed first order can be credited to the Telugu translation in this test, but not an improvement in delivery failure rate."
    }
   ],
   "evidence_refs": [
    {
-    "source_id": "ab-test_640",
-    "detail": "The Hyderabad test isolated caption language at equal spend, supporting credit to the translation for the observed improvement in first-order results."
+    "source_id": "scope_1458",
+    "detail": "Hyderabad is eligible and has a $120 spend cap."
    },
    {
     "source_id": "ad_189",
-    "detail": "The Telugu ad has the lowest confirmed cost per qualifying first order in the eligible scope and meets the delivery failure limit on the reported estimate."
+    "detail": "Lowest eligible cost per confirmed first order: $3.61, with a 9.09% delivery failure rate."
    },
    {
-    "source_id": "ad_85",
-    "detail": "The English ad is the eligible fallback at $7.21 per qualifying first order and a 9.09% delivery failure rate."
-   },
-   {
-    "source_id": "scope_1458",
-    "detail": "The eligible Hyderabad scope supports the full $120 allocation."
+    "source_id": "ab-test_640",
+    "detail": "The completed test isolated the caption translation while holding the media asset, CTA, and other test conditions fixed."
    }
   ],
-  "rationale": "Put the full $120 Hyderabad budget into Telugu to minimize cost per paid, delivered, eligible first app order: $3.61 versus $7.21 for English. Telugu’s 9.09% first-order delivery failure rate meets the 10.0% limit, but its 95% interval (7.34%–11.22%; n=847) crosses the threshold. Switch to English if Telugu’s cost per order rises above $7.21 or Telugu no longer meets the 10.0% failure limit, provided English still qualifies.",
+  "rationale": "Put the full $120 Hyderabad budget into the Telugu ad to minimize cost per paid, delivered, eligible first app order after an attributed click: $3.61 versus $7.21 for English. Its 9.09% delivery failure rate meets the ≤10.0% limit, but the 95% interval (7.34%–11.22%) crosses it. Keep funding Telugu while it meets the limit, but shift to English if Telugu’s cost per confirmed first order rises above $7.21 and English still meets the limit.",
   "override_evidence": [],
   "asks_for": [
    "allocation",
-   "completed_test_analysis"
+   "completed_test_analysis",
+   "diagnosis"
   ]
  },
  "asks_declared_by_planner": false,
@@ -152,7 +127,8 @@
   "question_type": "allocation",
   "asks_for": [
    "allocation",
-   "completed_test_analysis"
+   "completed_test_analysis",
+   "diagnosis"
   ],
   "per_ad_unit_values": [],
   "min_confirmed_outcomes": null,
@@ -170,7 +146,7 @@
   ],
   "ads_named": [],
   "constraints": [
-   "A first app order counts after an attributed ad click only if it is paid, delivered, and eligible."
+   "A first app order counts after an attributed ad click only if the order is paid, delivered, and eligible."
   ]
  },
  "violations_initial": [],
@@ -189,8 +165,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1117,
    "cached_tokens": 0,
-   "output_tokens": 172,
-   "cost_usd": 0.003954,
+   "output_tokens": 386,
+   "cost_usd": 0.006094,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -198,18 +174,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3001,
-   "cached_tokens": 1709,
-   "output_tokens": 842,
-   "cost_usd": 0.011175,
+   "input_tokens": 3029,
+   "cached_tokens": 1733,
+   "output_tokens": 575,
+   "cost_usd": 0.008515,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4118,
-  "output": 1014,
-  "cost_usd": 0.015129
+  "input": 4146,
+  "output": 961,
+  "cost_usd": 0.014609
  },
  "final_row": {
   "case_id": "case_640",
@@ -346,7 +322,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption language: English control versus Telugu translation"
+     "Caption language: English control vs. Telugu translation"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -358,31 +334,7 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "At equal spend ($706.79 per arm), the English control produced 98 confirmed first orders at $7.21 per order, while the Telugu translation produced 196 at $3.61 per order. First-order delivery failures were 60 of 660 (9.09%) for English and 77 of 847 (9.09%) for Telugu; both met the 10.0% limit. Because the test isolated caption language, the team can credit the better first-order results in this Hyderabad test to the Telugu translation, but not a reduction in delivery failures."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "English caption control (ad_85)",
-     "Telugu caption treatment (ad_189)"
-    ],
-    "varied": [
-     "Caption language only"
-    ],
-    "held_fixed": [
-     "Hyderabad audience eligibility",
-     "Instagram feed placement",
-     "Delivery dates",
-     "Media asset",
-     "Offer",
-     "Destination",
-     "CTA label",
-     "Equal arm spend",
-     "Attributed-click definition of a paid, delivered, eligible first app order"
-    ],
-    "decision_rule": "Keep funding Telugu if it has the lower confirmed cost per paid, delivered, eligible first app order and its confirmed first-order delivery failure rate is at or below 10.0%. Switch to English if its confirmed failure rate is at or below 10.0% and Telugu either costs more per confirmed first order or fails to establish that it meets the failure-rate limit; fund neither if neither establishes compliance.",
-    "sample_size_per_arm": 925,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.027 vs 0.052), alpha 0.05, power 0.8"
+    "finding": "In Hyderabad, the English control (arm_01) delivered 98 confirmed first orders at $7.21 per order, with a 9.09% delivery failure rate (60 of 660). The Telugu translation (arm_02) delivered 196 at $3.61 per order, with a 9.09% failure rate (77 of 847). Both met the ≤10.0% limit. The test isolated caption language, so the lower observed cost per confirmed first order can be credited to the Telugu translation in this test, but not an improvement in delivery failure rate."
    }
   ],
   "evidence_refs_json": [
@@ -435,19 +387,15 @@
     "detail": "first_order_delivery_failure_rate for ad_86 in scope_1459: 63 of 679 (9.28%), status confirmed."
    },
    {
-    "source_id": "ab-test_640",
-    "detail": "The Hyderabad test isolated caption language at equal spend, supporting credit to the translation for the observed improvement in first-order results."
-   },
-   {
     "source_id": "ad_189",
-    "detail": "The Telugu ad has the lowest confirmed cost per qualifying first order in the eligible scope and meets the delivery failure limit on the reported estimate."
+    "detail": "Lowest eligible cost per confirmed first order: $3.61, with a 9.09% delivery failure rate."
    },
    {
-    "source_id": "ad_85",
-    "detail": "The English ad is the eligible fallback at $7.21 per qualifying first order and a 9.09% delivery failure rate."
+    "source_id": "ab-test_640",
+    "detail": "The completed test isolated the caption translation while holding the media asset, CTA, and other test conditions fixed."
    }
   ],
-  "rationale": "Put the full $120 Hyderabad budget into Telugu to minimize cost per paid, delivered, eligible first app order: $3.61 versus $7.21 for English. Telugu’s 9.09% first-order delivery failure rate meets the 10.0% limit, but its 95% interval (7.34%–11.22%; n=847) crosses the threshold. Switch to English if Telugu’s cost per order rises above $7.21 or Telugu no longer meets the 10.0% failure limit, provided English still qualifies."
+  "rationale": "Put the full $120 Hyderabad budget into the Telugu ad to minimize cost per paid, delivered, eligible first app order after an attributed click: $3.61 versus $7.21 for English. Its 9.09% delivery failure rate meets the ≤10.0% limit, but the 95% interval (7.34%–11.22%) crosses it. Keep funding Telugu while it meets the limit, but shift to English if Telugu’s cost per confirmed first order rises above $7.21 and English still meets the limit."
  },
- "seconds": 14.2
+ "seconds": 13.4
 }

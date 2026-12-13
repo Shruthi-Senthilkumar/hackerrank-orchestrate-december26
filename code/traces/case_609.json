@@ -1,7 +1,7 @@
 {
  "case_id": "case_609",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -65,35 +65,22 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_140",
-     "ad_139"
-    ],
-    "varied": [
-     "Full ad creative"
-    ],
-    "held_fixed": [
-     "Northeast LinkedIn iOS audience",
-     "Delivery window",
-     "Attribution and workflow verification rules"
-    ],
-    "decision_rule": "Prioritize ad_139 if it records at least 10 confirmed first verified assigned workflows after attributed new installs, costs less than ad_140's current $8.84 per outcome, and has a confirmed workflow verification failure rate at or below 12.0%. Do not fund either arm if it cannot establish that it meets the failure-rate limit."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_140",
-    "detail": "12 confirmed outcomes at $8.84 each; workflow verification failure rate is 9.82% and the ad cap is $65."
+    "detail": "12 confirmed first verified workflows at $8.84 each, with a 9.82% verification failure rate and a $65 spend cap."
    },
    {
     "source_id": "ad_139",
-    "detail": "The 10.53% failure rate meets the limit, but the outcome count and cost per outcome are pending until November 15, after the booking deadline."
+    "detail": "The 10.53% verification failure rate passes, but the confirmed outcome count is pending, so the ad has not established that it meets the 10-outcome minimum."
+   },
+   {
+    "source_id": "scope_646",
+    "detail": "Eligible Northeast LinkedIn scope with a $130 spend ceiling."
    }
   ],
-  "rationale": "To minimize cost per first verified assigned workflow after an attributed new install, commit $65 of the $130 budget to ad_140 at its cap and leave the rest unallocated. It delivered 12 confirmed outcomes at $8.84 each and passes the 12.0% failure-rate limit at 9.82%, though its 95% interval of 5.57–16.73% crosses the limit. Remove ad_140 if its confirmed failure rate exceeds 12.0%, and reconsider ad_139 when its November 15 report posts if it confirms at least 10 outcomes, a lower cost per outcome, and a passing failure rate.",
+  "rationale": "To minimize cost per first verified assigned workflow after an attributed install, commit $65 of the $130 budget to ad_140 and leave the rest unallocated; it has 12 confirmed outcomes at $8.84 each. Its 9.82% verification failure rate passes the 12.0% limit, though the 95% interval of 5.57–16.73% crosses it. Revisit the allocation if ad_140 exceeds the failure limit or when ad_139’s outcome report posts on November 15, after the booking deadline.",
   "override_evidence": [],
   "asks_for": [
    "allocation"
@@ -150,18 +137,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2605,
-   "cached_tokens": 1709,
-   "output_tokens": 547,
-   "cost_usd": 0.007433,
+   "input_tokens": 2629,
+   "cached_tokens": 1733,
+   "output_tokens": 360,
+   "cost_usd": 0.005565,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3727,
-  "output": 745,
-  "cost_usd": 0.011657
+  "input": 3751,
+  "output": 558,
+  "cost_usd": 0.009789
  },
  "final_row": {
   "case_id": "case_609",
@@ -248,24 +235,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_140",
-     "ad_139"
-    ],
-    "varied": [
-     "Full ad creative"
-    ],
-    "held_fixed": [
-     "Northeast LinkedIn iOS audience",
-     "Delivery window",
-     "Attribution and workflow verification rules"
-    ],
-    "decision_rule": "Prioritize ad_139 if it records at least 10 confirmed first verified assigned workflows after attributed new installs, costs less than ad_140's current $8.84 per outcome, and has a confirmed workflow verification failure rate at or below 12.0%. Do not fund either arm if it cannot establish that it meets the failure-rate limit."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_609",
@@ -305,14 +275,14 @@
    },
    {
     "source_id": "ad_140",
-    "detail": "12 confirmed outcomes at $8.84 each; workflow verification failure rate is 9.82% and the ad cap is $65."
+    "detail": "12 confirmed first verified workflows at $8.84 each, with a 9.82% verification failure rate and a $65 spend cap."
    },
    {
     "source_id": "ad_139",
-    "detail": "The 10.53% failure rate meets the limit, but the outcome count and cost per outcome are pending until November 15, after the booking deadline."
+    "detail": "The 10.53% verification failure rate passes, but the confirmed outcome count is pending, so the ad has not established that it meets the 10-outcome minimum."
    }
   ],
-  "rationale": "To minimize cost per first verified assigned workflow after an attributed new install, commit $65 of the $130 budget to ad_140 at its cap and leave the rest unallocated. It delivered 12 confirmed outcomes at $8.84 each and passes the 12.0% failure-rate limit at 9.82%, though its 95% interval of 5.57–16.73% crosses the limit. Remove ad_140 if its confirmed failure rate exceeds 12.0%, and reconsider ad_139 when its November 15 report posts if it confirms at least 10 outcomes, a lower cost per outcome, and a passing failure rate."
+  "rationale": "To minimize cost per first verified assigned workflow after an attributed install, commit $65 of the $130 budget to ad_140 and leave the rest unallocated; it has 12 confirmed outcomes at $8.84 each. Its 9.82% verification failure rate passes the 12.0% limit, though the 95% interval of 5.57–16.73% crosses it. Revisit the allocation if ad_140 exceeds the failure limit or when ad_139’s outcome report posts on November 15, after the booking deadline."
  },
- "seconds": 11.8
+ "seconds": 9.0
 }

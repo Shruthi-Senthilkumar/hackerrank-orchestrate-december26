@@ -1,7 +1,7 @@
 {
  "case_id": "case_502",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -86,33 +86,15 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_01",
-     "ad_05"
-    ],
-    "varied": [
-     "Full ad creative"
-    ],
-    "held_fixed": [
-     "scope_1321 audience and placement",
-     "Reporting window and attribution rules",
-     "Count each eligible kit request once, only after fulfillment confirms it",
-     "Kit eligibility rejection-rate definition"
-    ],
-    "decision_rule": "Switch funding to ad_05 if its cost per fulfillment-confirmed eligible kit request is lower than ad_01's, or if ad_01 no longer meets the limit, provided ad_05 has a confirmed kit eligibility rejection rate of 12.0% or less. Do not fund either arm if neither establishes that it meets the limit."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_01",
-    "detail": "In scope_1321, the cost per confirmed eligible kit request was $5.34 and the kit eligibility rejection rate was 9.09%."
+    "detail": "In scope_1321, 64 unique, fulfillment-confirmed eligible kit requests at $5.34 each, with a 9.09% eligibility rejection rate."
    },
    {
     "source_id": "ad_05",
-    "detail": "In scope_1321, the cost per confirmed eligible kit request was $7.12 and the rejection rate was 9.23%; the lower-cost Chicago row was ineligible."
+    "detail": "In scope_1321, $7.12 per confirmed eligible kit request and a 9.23% rejection rate; the lower-cost Chicago row is ineligible for funding."
    },
    {
     "source_id": "scope_1321",
@@ -120,10 +102,10 @@
    },
    {
     "source_id": "scope_1320",
-    "detail": "Currently ineligible, with a report still pending."
+    "detail": "Currently ineligible, with its report still pending."
    }
   ],
-  "rationale": "Using delivery_2294, put the full $120 into ad_01 in scope_1321 to minimize cost per fulfillment-confirmed eligible kit request ($5.34), counting each request once. Its 9.09% rejection rate meets the 12.0% limit, but its 95% interval of 5.67–14.26% crosses it. The past report is not a usable benchmark: no peer result was available to verify a matching outcome, rejection metric, audience, and reporting window. Revisit the plan if ad_01 exceeds the rejection limit, its cost rises above ad_05’s $7.12 while ad_05 still meets the limit, or the pending scope_1320 report posts.",
+  "rationale": "Using delivery_2294 as the reference, spend the full $120 on ad_01 in scope_1321 to minimize cost per unique, fulfillment-confirmed eligible kit request ($5.34). Its 9.09% kit eligibility rejection rate passes the 12.0% limit, but the 95% interval (5.67%–14.26%) crosses it. The past report is not a usable benchmark: no peer evidence verifies a matching outcome, rejection metric, audience, and reporting window. Reassess if rejection exceeds 12.0% or the pending scope_1320 report posts, and shift to ad_05 in scope_1321 if ad_01’s cost rises above $7.12 and ad_05 still meets the rejection limit.",
   "override_evidence": [],
   "asks_for": [
    "benchmark_check",
@@ -151,8 +133,8 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Use delivery_2294 as the reference extract.",
-   "Count each eligible wall-anchoring kit request only once, after fulfillment confirms it."
+   "Use delivery_2294 as the reference extract for this review.",
+   "Count each eligible wall-anchoring kit request once, after fulfillment confirms it."
   ]
  },
  "violations_initial": [],
@@ -171,8 +153,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1120,
    "cached_tokens": 0,
-   "output_tokens": 228,
-   "cost_usd": 0.00452,
+   "output_tokens": 174,
+   "cost_usd": 0.00398,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -180,10 +162,10 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2759,
-   "cached_tokens": 1709,
+   "input_tokens": 2785,
+   "cached_tokens": 1733,
    "output_tokens": 73,
-   "cost_usd": 0.003001,
+   "cost_usd": 0.003007,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -191,18 +173,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2827,
-   "cached_tokens": 2756,
-   "output_tokens": 666,
-   "cost_usd": 0.007078,
+   "input_tokens": 2853,
+   "cached_tokens": 2782,
+   "output_tokens": 452,
+   "cost_usd": 0.00494,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 6706,
-  "output": 967,
-  "cost_usd": 0.014599
+  "input": 6758,
+  "output": 699,
+  "cost_usd": 0.011927
  },
  "final_row": {
   "case_id": "case_502",
@@ -359,25 +341,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_01",
-     "ad_05"
-    ],
-    "varied": [
-     "Full ad creative"
-    ],
-    "held_fixed": [
-     "scope_1321 audience and placement",
-     "Reporting window and attribution rules",
-     "Count each eligible kit request once, only after fulfillment confirms it",
-     "Kit eligibility rejection-rate definition"
-    ],
-    "decision_rule": "Switch funding to ad_05 if its cost per fulfillment-confirmed eligible kit request is lower than ad_01's, or if ad_01 no longer meets the limit, provided ad_05 has a confirmed kit eligibility rejection rate of 12.0% or less. Do not fund either arm if neither establishes that it meets the limit."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_502",
@@ -437,14 +401,14 @@
    },
    {
     "source_id": "ad_01",
-    "detail": "In scope_1321, the cost per confirmed eligible kit request was $5.34 and the kit eligibility rejection rate was 9.09%."
+    "detail": "In scope_1321, 64 unique, fulfillment-confirmed eligible kit requests at $5.34 each, with a 9.09% eligibility rejection rate."
    },
    {
     "source_id": "ad_05",
-    "detail": "In scope_1321, the cost per confirmed eligible kit request was $7.12 and the rejection rate was 9.23%; the lower-cost Chicago row was ineligible."
+    "detail": "In scope_1321, $7.12 per confirmed eligible kit request and a 9.23% rejection rate; the lower-cost Chicago row is ineligible for funding."
    }
   ],
-  "rationale": "Using delivery_2294, put the full $120 into ad_01 in scope_1321 to minimize cost per fulfillment-confirmed eligible kit request ($5.34), counting each request once. Its 9.09% rejection rate meets the 12.0% limit, but its 95% interval of 5.67–14.26% crosses it. The past report is not a usable benchmark: no peer result was available to verify a matching outcome, rejection metric, audience, and reporting window. Revisit the plan if ad_01 exceeds the rejection limit, its cost rises above ad_05’s $7.12 while ad_05 still meets the limit, or the pending scope_1320 report posts."
+  "rationale": "Using delivery_2294 as the reference, spend the full $120 on ad_01 in scope_1321 to minimize cost per unique, fulfillment-confirmed eligible kit request ($5.34). Its 9.09% kit eligibility rejection rate passes the 12.0% limit, but the 95% interval (5.67%–14.26%) crosses it. The past report is not a usable benchmark: no peer evidence verifies a matching outcome, rejection metric, audience, and reporting window. Reassess if rejection exceeds 12.0% or the pending scope_1320 report posts, and shift to ad_05 in scope_1321 if ad_01’s cost rises above $7.12 and ad_05 still meets the rejection limit."
  },
- "seconds": 15.5
+ "seconds": 11.7
 }

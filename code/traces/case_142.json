@@ -1,7 +1,7 @@
 {
  "case_id": "case_142",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -70,13 +70,7 @@
    "text": "ad_127@scope_1135 has a report still pending; the plan could change once it posts"
   }
  ],
- "tool_calls": [
-  {
-   "tool": "get_peer_benchmarks",
-   "args": {},
-   "error": null
-  }
- ],
+ "tool_calls": [],
  "raw_plan": {
   "allocations": [
    {
@@ -86,40 +80,26 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_127",
-     "ad_128"
-    ],
-    "varied": [
-     "Full ad variant"
-    ],
-    "held_fixed": [
-     "scope_1136 audience and placement",
-     "Delivery and measurement window",
-     "Paid and fulfilled orders that retain a featured Creme Bar after returns and substitutions",
-     "Featured-bar substitution measurement"
-    ],
-    "decision_rule": "Switch to ad_128 if its confirmed featured-bar substitution rate is at or below 10.0% and it either has a lower cost per confirmed retained featured Creme Bar order than ad_127 or ad_127 no longer establishes that it meets the substitution limit."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_127",
-    "detail": "In scope_1136, 330 confirmed retained featured Creme Bar orders at $4.74 per order; featured-bar substitution was 8.11%, within the limit."
+    "detail": "In scope_1136, the Affogato ad recorded 330 confirmed qualifying orders at $4.74 each, with an 8.11% featured-bar substitution rate."
    },
    {
     "source_id": "ad_128",
-    "detail": "In scope_1136, 270 confirmed retained featured Creme Bar orders at $5.79 per order and 7.81% substitution; the $3.84 result in scope_1137 is ineligible for spend."
+    "detail": "In scope_1136, the alternative recorded 270 confirmed qualifying orders at $5.79 each with a 7.81% substitution rate. Its lower-cost Midwest row is ineligible."
    },
    {
     "source_id": "scope_1136",
     "detail": "Eligible Northeast Facebook Feed scope with a $160 spend cap."
+   },
+   {
+    "source_id": "scope_1135",
+    "detail": "Currently ineligible, with the ad_127 report still pending."
    }
   ],
-  "rationale": "Using delivery_2039 as the reference, commit the full $160 to ad_127 in scope_1136: it has the lowest eligible cost per retained featured Creme Bar order ($4.74) and passes the 10.0% substitution limit at 8.11%, though its 95% interval (6.11–10.68%) crosses the limit. The past report is not a usable benchmark because no evidence confirms the same retained-order event and substitution metric or a comparable audience and measurement window. Revisit funding if ad_127 exceeds the substitution limit or its cost rises above ad_128’s $5.79 while ad_128 still passes, and review the pending scope_1135 report if that scope becomes eligible.",
+  "rationale": "Spend the full $160 on ad_127 in the eligible Northeast scope to minimize cost per paid, fulfilled order that still contains a featured Creme Bar after returns and substitutions ($4.74 per order). Its 8.11% substitution rate passes the 10.0% limit, but the 95% interval (6.11–10.68%, n=555) crosses it. The past report is not usable as a benchmark: the supplied evidence for the delivery_2039 review does not establish matching order and substitution definitions or a comparable audience and reporting window. Shift spend to ad_128 if ad_127’s substitution rate exceeds 10.0% or its cost per qualifying order rises above $5.79, provided ad_128 still meets the limit; revisit scope_1135 when its pending report posts if the scope becomes eligible.",
   "override_evidence": [],
   "asks_for": [
    "benchmark_check",
@@ -148,7 +128,7 @@
   "ads_named": [],
   "constraints": [
    "Use delivery_2039 as the reference extract for this review.",
-   "Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions."
+   "Count only paid and fulfilled orders that retain a featured Creme Bar after returns and substitutions."
   ]
  },
  "violations_initial": [],
@@ -167,8 +147,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1127,
    "cached_tokens": 0,
-   "output_tokens": 230,
-   "cost_usd": 0.004554,
+   "output_tokens": 258,
+   "cost_usd": 0.004834,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -176,29 +156,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2812,
-   "cached_tokens": 1709,
-   "output_tokens": 125,
-   "cost_usd": 0.003627,
-   "fallback_used": false,
-   "cache_hit": false
-  },
-  {
-   "purpose": "plan",
-   "provider": "openai",
-   "model": "gpt-6.2-sol",
-   "input_tokens": 2880,
-   "cached_tokens": 2809,
-   "output_tokens": 632,
-   "cost_usd": 0.006743,
+   "input_tokens": 2834,
+   "cached_tokens": 1733,
+   "output_tokens": 573,
+   "cost_usd": 0.008105,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 6819,
-  "output": 987,
-  "cost_usd": 0.014924
+  "input": 3961,
+  "output": 831,
+  "cost_usd": 0.012939
  },
  "final_row": {
   "case_id": "case_142",
@@ -355,25 +324,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_127",
-     "ad_128"
-    ],
-    "varied": [
-     "Full ad variant"
-    ],
-    "held_fixed": [
-     "scope_1136 audience and placement",
-     "Delivery and measurement window",
-     "Paid and fulfilled orders that retain a featured Creme Bar after returns and substitutions",
-     "Featured-bar substitution measurement"
-    ],
-    "decision_rule": "Switch to ad_128 if its confirmed featured-bar substitution rate is at or below 10.0% and it either has a lower cost per confirmed retained featured Creme Bar order than ad_127 or ad_127 no longer establishes that it meets the substitution limit."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_142",
@@ -433,14 +384,14 @@
    },
    {
     "source_id": "ad_127",
-    "detail": "In scope_1136, 330 confirmed retained featured Creme Bar orders at $4.74 per order; featured-bar substitution was 8.11%, within the limit."
+    "detail": "In scope_1136, the Affogato ad recorded 330 confirmed qualifying orders at $4.74 each, with an 8.11% featured-bar substitution rate."
    },
    {
     "source_id": "ad_128",
-    "detail": "In scope_1136, 270 confirmed retained featured Creme Bar orders at $5.79 per order and 7.81% substitution; the $3.84 result in scope_1137 is ineligible for spend."
+    "detail": "In scope_1136, the alternative recorded 270 confirmed qualifying orders at $5.79 each with a 7.81% substitution rate. Its lower-cost Midwest row is ineligible."
    }
   ],
-  "rationale": "Using delivery_2039 as the reference, commit the full $160 to ad_127 in scope_1136: it has the lowest eligible cost per retained featured Creme Bar order ($4.74) and passes the 10.0% substitution limit at 8.11%, though its 95% interval (6.11–10.68%) crosses the limit. The past report is not a usable benchmark because no evidence confirms the same retained-order event and substitution metric or a comparable audience and measurement window. Revisit funding if ad_127 exceeds the substitution limit or its cost rises above ad_128’s $5.79 while ad_128 still passes, and review the pending scope_1135 report if that scope becomes eligible."
+  "rationale": "Spend the full $160 on ad_127 in the eligible Northeast scope to minimize cost per paid, fulfilled order that still contains a featured Creme Bar after returns and substitutions ($4.74 per order). Its 8.11% substitution rate passes the 10.0% limit, but the 95% interval (6.11–10.68%, n=555) crosses it. The past report is not usable as a benchmark: the supplied evidence for the delivery_2039 review does not establish matching order and substitution definitions or a comparable audience and reporting window. Shift spend to ad_128 if ad_127’s substitution rate exceeds 10.0% or its cost per qualifying order rises above $5.79, provided ad_128 still meets the limit; revisit scope_1135 when its pending report posts if the scope becomes eligible."
  },
- "seconds": 14.7
+ "seconds": 11.7
 }

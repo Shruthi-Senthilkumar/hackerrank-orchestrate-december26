@@ -1,7 +1,7 @@
 {
  "case_id": "case_531",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -13,11 +13,11 @@
   ]
  },
  "parser_drops": [],
- "pack_tokens": 2084,
+ "pack_tokens": 1964,
  "pack_sections": [
   "video"
  ],
- "model_view_tokens": 1098,
+ "model_view_tokens": 978,
  "evidence_ids": [
   "ab-test_531",
   "ad_107",
@@ -36,11 +36,7 @@
   "scope_220",
   "secondary-report_758",
   "secondary-report_759",
-  "secondary-report_760",
-  "video-segment_243",
-  "video-segment_244",
-  "video-segment_261",
-  "video-segment_262"
+  "secondary-report_760"
  ],
  "suggested_allocations": [
   {
@@ -79,7 +75,16 @@
     "allocation_usd": 140.0
    }
   ],
-  "creative_recommendations": [],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_177",
+    "element": "Caption opening",
+    "proposed_change": "Keep the tested opening on US Eastern LinkedIn feed.",
+    "reference": "Open the assigned Payment Link in test mode before starting checkout.",
+    "reason": "The completed test isolated this opening line and found a lower cost per confirmed first checkout on the assigned Payment Link in test mode.",
+    "source_id": "ad_177"
+   }
+  ],
   "comparisons": [
    {
     "status": "analyzed",
@@ -89,7 +94,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opener: the treatment added “Open the assigned Payment Link in test mode before starting checkout.”"
+     "Caption opening: the treatment added an instruction to open the assigned Payment Link in test mode before checkout."
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -101,51 +106,28 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "At $689.70 per arm, arm_01 recorded 84 first completed checkouts on the merchant’s assigned test-mode Payment Link at $8.21 each, with 0.99% live-mode misrouting (6 of 606); arm_02 recorded 168 at $4.11 each, with 1.18% misrouting (6 of 510). Both met the 2.0% limit on their observed rates. The test isolates the caption opener, so it supports crediting that edit for the lower observed cost per qualifying checkout in the US Eastern LinkedIn feed, not for reducing misrouting or for an improvement in other markets."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Original caption opener (ad_107)",
-     "Assigned Payment Link reminder opener (ad_177)"
-    ],
-    "varied": [
-     "Caption opener only"
-    ],
-    "held_fixed": [
-     "US Eastern small-merchant audience eligibility",
-     "LinkedIn feed placement",
-     "Delivery dates",
-     "Media asset",
-     "Offer",
-     "Body copy",
-     "CTA label",
-     "Equal arm spend",
-     "Count only each merchant’s first completed checkout on the assigned Payment Link in test mode"
-    ],
-    "finding": "Repeat in the eligible US Eastern LinkedIn feed. Test US Pacific separately only if it becomes eligible; its existing ad is not a replication of the caption test.",
-    "decision_rule": "Keep the reminder opener if it has the lower cost per first completed assigned test-mode checkout and confirmed live-mode misrouting at or below 2.0%. Switch to the original if it meets the 2.0% limit and either has the lower cost per qualifying checkout or the reminder no longer establishes compliance. Fund neither if neither establishes compliance."
+    "finding": "On US Eastern LinkedIn feed, arm_01 (ad_107) recorded 84 confirmed first checkouts on the assigned Payment Link in test mode at $8.21 each, with 0.99% live-mode misrouting (6 of 606). Arm_02 (ad_177) recorded 168 at $4.11 each, with 1.18% misrouting (6 of 510). Both met the 2.0% limit on observed rates. The test supports crediting the added opening line for the lower cost in this setting, not for reducing misrouting or for performance in other markets."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ab-test_531",
-    "detail": "The completed US Eastern test isolated the caption opener at equal arm spend."
+    "detail": "The completed test isolated the caption opening and reported confirmed outcomes and observed misrouting for both arms."
    },
    {
     "source_id": "ad_177",
-    "detail": "The reminder opener had the lowest confirmed cost per qualifying checkout among eligible rows that met the observed misrouting limit."
+    "detail": "The treatment caption explicitly tells merchants to open the assigned Payment Link in test mode before checkout."
    },
    {
     "source_id": "scope_219",
-    "detail": "Eligible US Eastern LinkedIn feed; the closest setting for replication."
+    "detail": "US Eastern LinkedIn feed is eligible and matches the tested audience and placement."
    },
    {
     "source_id": "scope_220",
-    "detail": "US Pacific is currently ineligible. Its different ad is not a comparable benchmark for the caption effect, and no comparable peer benchmark was supplied."
+    "detail": "US Pacific is ineligible for this allocation; its results are not a replication of the caption test."
    }
   ],
-  "rationale": "Put the full $140 into ad_177 in US Eastern to minimize cost per first completed checkout on the merchant’s assigned test-mode Payment Link: $4.11 per checkout at 1.18% live-mode misrouting, within the 2.0% limit. The 95% interval of 0.54–2.54% crosses that limit (n=510). Reconsider funding if misrouting exceeds 2.0%, or switch to ad_107 if ad_177’s cost rises above $8.21 and ad_107 still meets the limit.",
+  "rationale": "To minimize cost per confirmed first checkout on the assigned Payment Link in test mode, put the $140 budget behind ad_177 on US Eastern LinkedIn feed at $4.11 per outcome. Its observed live-mode misrouting rate of 1.18% passes the 2.0% limit, but the 95% interval of 0.54–2.54% (n=510) crosses it. The tested edit can be reused in US Eastern; US Pacific is ineligible, and no peer benchmark was supplied. Keep ad_177 funded while misrouting stays at or below 2.0%, and shift to ad_107 if ad_177 rises above $8.21 per outcome.",
   "override_evidence": [],
   "asks_for": [
    "completed_test_analysis"
@@ -171,7 +153,7 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Credit only the merchant’s first completed checkout on the assigned Payment Link in test mode."
+   "Credit the merchant’s first completed checkout on the assigned Payment Link in test mode."
   ]
  },
  "violations_initial": [],
@@ -188,29 +170,29 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
-   "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "input_tokens": 1109,
+   "cached_tokens": 1106,
+   "output_tokens": 230,
+   "cost_usd": 0.002417,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3144,
-   "cached_tokens": 1709,
-   "output_tokens": 931,
-   "cost_usd": 0.012351,
+   "input_tokens": 3023,
+   "cached_tokens": 1733,
+   "output_tokens": 753,
+   "cost_usd": 0.010283,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3144,
-  "output": 931,
-  "cost_usd": 0.012351
+  "input": 4132,
+  "output": 983,
+  "cost_usd": 0.0127
  },
  "final_row": {
   "case_id": "case_531",
@@ -337,7 +319,16 @@
     }
    }
   ],
-  "creative_recommendations_json": [],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_177",
+    "element": "Caption opening",
+    "proposed_change": "Keep the tested opening on US Eastern LinkedIn feed.",
+    "reference": "Open the assigned Payment Link in test mode before starting checkout.",
+    "reason": "The completed test isolated this opening line and found a lower cost per confirmed first checkout on the assigned Payment Link in test mode.",
+    "source_id": "ad_177"
+   }
+  ],
   "comparisons_json": [
    {
     "status": "analyzed",
@@ -347,7 +338,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opener: the treatment added “Open the assigned Payment Link in test mode before starting checkout.”"
+     "Caption opening: the treatment added an instruction to open the assigned Payment Link in test mode before checkout."
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -359,32 +350,7 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "At $689.70 per arm, arm_01 recorded 84 first completed checkouts on the merchant’s assigned test-mode Payment Link at $8.21 each, with 0.99% live-mode misrouting (6 of 606); arm_02 recorded 168 at $4.11 each, with 1.18% misrouting (6 of 510). Both met the 2.0% limit on their observed rates. The test isolates the caption opener, so it supports crediting that edit for the lower observed cost per qualifying checkout in the US Eastern LinkedIn feed, not for reducing misrouting or for an improvement in other markets."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Original caption opener (ad_107)",
-     "Assigned Payment Link reminder opener (ad_177)"
-    ],
-    "varied": [
-     "Caption opener only"
-    ],
-    "held_fixed": [
-     "US Eastern small-merchant audience eligibility",
-     "LinkedIn feed placement",
-     "Delivery dates",
-     "Media asset",
-     "Offer",
-     "Body copy",
-     "CTA label",
-     "Equal arm spend",
-     "Count only each merchant’s first completed checkout on the assigned Payment Link in test mode"
-    ],
-    "finding": "Repeat in the eligible US Eastern LinkedIn feed. Test US Pacific separately only if it becomes eligible; its existing ad is not a replication of the caption test.",
-    "decision_rule": "Keep the reminder opener if it has the lower cost per first completed assigned test-mode checkout and confirmed live-mode misrouting at or below 2.0%. Switch to the original if it meets the 2.0% limit and either has the lower cost per qualifying checkout or the reminder no longer establishes compliance. Fund neither if neither establishes compliance.",
-    "sample_size_per_arm": 1985,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.069 vs 0.093), alpha 0.05, power 0.8"
+    "finding": "On US Eastern LinkedIn feed, arm_01 (ad_107) recorded 84 confirmed first checkouts on the assigned Payment Link in test mode at $8.21 each, with 0.99% live-mode misrouting (6 of 606). Arm_02 (ad_177) recorded 168 at $4.11 each, with 1.18% misrouting (6 of 510). Both met the 2.0% limit on observed rates. The test supports crediting the added opening line for the lower cost in this setting, not for reducing misrouting or for performance in other markets."
    }
   ],
   "evidence_refs_json": [
@@ -438,14 +404,14 @@
    },
    {
     "source_id": "ab-test_531",
-    "detail": "The completed US Eastern test isolated the caption opener at equal arm spend."
+    "detail": "The completed test isolated the caption opening and reported confirmed outcomes and observed misrouting for both arms."
    },
    {
     "source_id": "ad_177",
-    "detail": "The reminder opener had the lowest confirmed cost per qualifying checkout among eligible rows that met the observed misrouting limit."
+    "detail": "The treatment caption explicitly tells merchants to open the assigned Payment Link in test mode before checkout."
    }
   ],
-  "rationale": "Put the full $140 into ad_177 in US Eastern to minimize cost per first completed checkout on the merchant’s assigned test-mode Payment Link: $4.11 per checkout at 1.18% live-mode misrouting, within the 2.0% limit. The 95% interval of 0.54–2.54% crosses that limit (n=510). Reconsider funding if misrouting exceeds 2.0%, or switch to ad_107 if ad_177’s cost rises above $8.21 and ad_107 still meets the limit."
+  "rationale": "To minimize cost per confirmed first checkout on the assigned Payment Link in test mode, put the $140 budget behind ad_177 on US Eastern LinkedIn feed at $4.11 per outcome. Its observed live-mode misrouting rate of 1.18% passes the 2.0% limit, but the 95% interval of 0.54–2.54% (n=510) crosses it. The tested edit can be reused in US Eastern; US Pacific is ineligible, and no peer benchmark was supplied. Keep ad_177 funded while misrouting stays at or below 2.0%, and shift to ad_107 if ad_177 rises above $8.21 per outcome."
  },
- "seconds": 11.7
+ "seconds": 13.5
 }

@@ -1,7 +1,7 @@
 {
  "case_id": "case_393",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -85,8 +85,8 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opening: eligibility question versus model-check prompt",
-     "CTA labels differ in the ad records: Learn More versus See Details"
+     "Caption opening",
+     "Recorded CTA label: Learn More versus See Details"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -97,52 +97,32 @@
      "Original body copy",
      "Total arm spend"
     ],
-    "finding": "The New York City control (arm_01) recorded 60 unique, fulfillment-confirmed eligible kit requests at $7.74 each, with a 10.71% eligibility rejection rate. The treatment (arm_02) recorded 130 at $3.57 each, with a 10.89% rejection rate. Both met the 12.0% limit. The test record identifies the model-check caption opening as the isolated edit, but the ad records list different CTAs. The treatment performed better; credit the caption alone only if delivery records confirm that the CTA was held fixed."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "NYC control: eligibility-question opening",
-     "NYC treatment: model-check opening"
-    ],
-    "varied": [
-     "Caption opening only"
-    ],
-    "held_fixed": [
-     "CTA",
-     "Media asset",
-     "Offer",
-     "Remaining caption copy",
-     "New York City Instagram Feed audience on iOS",
-     "Delivery window",
-     "Arm spend"
-    ],
-    "decision_rule": "Switch from the model-check opening to the eligibility-question opening if the latter has a lower cost per unique, fulfillment-confirmed eligible kit request and its eligibility rejection rate is at or below 12.0%. Do not fund either arm if it cannot establish that it meets the rejection-rate limit."
+    "finding": "The New York City control (arm_01) recorded 60 confirmed eligible kit requests at $7.74 per request and a 10.71% eligibility rejection rate. The treatment (arm_02) recorded 130 at $3.57 per request and a 10.89% rejection rate. Both met the 12.0% limit. Count each eligible request once, only after fulfillment confirms it. The treatment ad performed better on cost, but the ad records list different CTA labels as well as different caption openings. Despite the isolation flag, the evidence does not establish that the caption edit alone drove the improvement."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ab-test_393",
-    "detail": "Completed New York City test with confirmed outcomes and rejection rates for both arms."
+    "detail": "Completed New York City test supports the treatment ad on cost per confirmed eligible kit request, with both arms under the rejection limit."
    },
    {
     "source_id": "ad_01",
-    "detail": "Control ad record lists the eligibility-question opening and Learn More CTA."
+    "detail": "Control record lists the Learn More CTA."
    },
    {
     "source_id": "ad_144",
-    "detail": "Treatment ad record lists the model-check opening and See Details CTA."
+    "detail": "Treatment record lists a model-check caption opening and the See Details CTA."
    },
    {
     "source_id": "scope_129",
-    "detail": "Repeat in the eligible New York City Instagram Feed iOS scope, with a $120 spend cap."
+    "detail": "Repeat the full treatment in the tested, eligible New York City Instagram Feed iOS scope."
    },
    {
     "source_id": "scope_130",
-    "detail": "Chicago Instagram Feed on Android is ineligible for this allocation and does not replicate the NYC test. No comparable peer benchmark was supplied."
+    "detail": "Chicago Instagram Feed Android is ineligible for this allocation. Its campaign result does not replicate the New York City test, and no comparable peer benchmark is supplied."
    }
   ],
-  "rationale": "Keep the suggested $120 allocation in New York City: ad_144 is the lowest-cost eligible option at $3.57 per unique, fulfillment-confirmed eligible kit request. Its 10.89% rejection rate meets the 12.0% limit, but the 95% interval of 8.46%–13.91% crosses it. Revisit funding if ad_144 no longer meets the 12.0% limit, and switch to ad_01 if ad_144’s cost per confirmed request rises above $7.74 while ad_01 still meets the limit.",
+  "rationale": "Put the $120 budget into the full New York City treatment to minimize cost per fulfillment-confirmed eligible kit request ($3.57). Its 10.89% rejection rate meets the 12.0% limit, but the 95% interval of 8.46–13.91% crosses it. Stop funding the treatment if its rejection rate exceeds 12.0%, or switch to the control if the treatment's cost rises above $7.74 and the control still meets the limit.",
   "override_evidence": [],
   "asks_for": [
    "completed_test_analysis"
@@ -187,8 +167,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1106,
    "cached_tokens": 0,
-   "output_tokens": 155,
-   "cost_usd": 0.003762,
+   "output_tokens": 230,
+   "cost_usd": 0.004512,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -196,18 +176,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2953,
-   "cached_tokens": 1709,
-   "output_tokens": 919,
-   "cost_usd": 0.011849,
+   "input_tokens": 2977,
+   "cached_tokens": 1733,
+   "output_tokens": 732,
+   "cost_usd": 0.009981,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4059,
-  "output": 1074,
-  "cost_usd": 0.015611
+  "input": 4083,
+  "output": 962,
+  "cost_usd": 0.014493
  },
  "final_row": {
   "case_id": "case_393",
@@ -344,8 +324,8 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opening: eligibility question versus model-check prompt",
-     "CTA labels differ in the ad records: Learn More versus See Details"
+     "Caption opening",
+     "Recorded CTA label: Learn More versus See Details"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -356,29 +336,7 @@
      "Original body copy",
      "Total arm spend"
     ],
-    "finding": "The New York City control (arm_01) recorded 60 unique, fulfillment-confirmed eligible kit requests at $7.74 each, with a 10.71% eligibility rejection rate. The treatment (arm_02) recorded 130 at $3.57 each, with a 10.89% rejection rate. Both met the 12.0% limit. The test record identifies the model-check caption opening as the isolated edit, but the ad records list different CTAs. The treatment performed better; credit the caption alone only if delivery records confirm that the CTA was held fixed."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "NYC control: eligibility-question opening",
-     "NYC treatment: model-check opening"
-    ],
-    "varied": [
-     "Caption opening only"
-    ],
-    "held_fixed": [
-     "CTA",
-     "Media asset",
-     "Offer",
-     "Remaining caption copy",
-     "New York City Instagram Feed audience on iOS",
-     "Delivery window",
-     "Arm spend"
-    ],
-    "decision_rule": "Switch from the model-check opening to the eligibility-question opening if the latter has a lower cost per unique, fulfillment-confirmed eligible kit request and its eligibility rejection rate is at or below 12.0%. Do not fund either arm if it cannot establish that it meets the rejection-rate limit.",
-    "sample_size_per_arm": 469,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.055 vs 0.104), alpha 0.05, power 0.8"
+    "finding": "The New York City control (arm_01) recorded 60 confirmed eligible kit requests at $7.74 per request and a 10.71% eligibility rejection rate. The treatment (arm_02) recorded 130 at $3.57 per request and a 10.89% rejection rate. Both met the 12.0% limit. Count each eligible request once, only after fulfillment confirms it. The treatment ad performed better on cost, but the ad records list different CTA labels as well as different caption openings. Despite the isolation flag, the evidence does not establish that the caption edit alone drove the improvement."
    }
   ],
   "evidence_refs_json": [
@@ -432,18 +390,18 @@
    },
    {
     "source_id": "ab-test_393",
-    "detail": "Completed New York City test with confirmed outcomes and rejection rates for both arms."
+    "detail": "Completed New York City test supports the treatment ad on cost per confirmed eligible kit request, with both arms under the rejection limit."
    },
    {
     "source_id": "ad_01",
-    "detail": "Control ad record lists the eligibility-question opening and Learn More CTA."
+    "detail": "Control record lists the Learn More CTA."
    },
    {
     "source_id": "ad_144",
-    "detail": "Treatment ad record lists the model-check opening and See Details CTA."
+    "detail": "Treatment record lists a model-check caption opening and the See Details CTA."
    }
   ],
-  "rationale": "Keep the suggested $120 allocation in New York City: ad_144 is the lowest-cost eligible option at $3.57 per unique, fulfillment-confirmed eligible kit request. Its 10.89% rejection rate meets the 12.0% limit, but the 95% interval of 8.46%–13.91% crosses it. Revisit funding if ad_144 no longer meets the 12.0% limit, and switch to ad_01 if ad_144’s cost per confirmed request rises above $7.74 while ad_01 still meets the limit."
+  "rationale": "Put the $120 budget into the full New York City treatment to minimize cost per fulfillment-confirmed eligible kit request ($3.57). Its 10.89% rejection rate meets the 12.0% limit, but the 95% interval of 8.46–13.91% crosses it. Stop funding the treatment if its rejection rate exceeds 12.0%, or switch to the control if the treatment's cost rises above $7.74 and the control still meets the limit."
  },
- "seconds": 14.3
+ "seconds": 13.1
 }

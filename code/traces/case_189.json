@@ -1,7 +1,7 @@
 {
  "case_id": "case_189",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -73,45 +73,26 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_139 (Northeast control)",
-     "ad_140 (Northeast challenger)"
-    ],
-    "varied": [
-     "Full ad creative"
-    ],
-    "held_fixed": [
-     "Northeast maintainer audience",
-     "YouTube in-feed placement",
-     "iOS",
-     "Attribution and audit windows",
-     "Workflow verification and audit rules"
-    ],
-    "decision_rule": "Switch to ad_140 if it delivers a lower cost per verified first completion than ad_139 and its confirmed audited correct-practice-organization share of first workflow starts is at least 82%, counting starts that never reach verification."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_139",
-    "detail": "In the Northeast, cost per verified first completion is $6.66 and 50 of 60 audited starts were in the assigned practice organization (83.33%)."
+    "detail": "The Northeast row has 84 confirmed first verified completions at $6.66 each. The audit counted 50 starts in the assigned practice organization out of all 60 audited first starts, including starts that never reached verification."
    },
    {
     "source_id": "ad_140",
-    "detail": "Northeast cost per verified first completion is lower at $5.18, but the audit is pending and is scheduled to settle on 2026-11-18, after the booking deadline."
+    "detail": "The Northeast row costs $5.18 per verified first completion, but its pending audit does not establish that it meets the 82% minimum."
    },
    {
     "source_id": "scope_415",
-    "detail": "Eligible Northeast scope with a $130 spend cap."
+    "detail": "This eligible Northeast scope has a $130 spending cap."
    },
    {
     "source_id": "scope_416",
-    "detail": "Warsaw is outside the requested market and ineligible."
+    "detail": "This Warsaw scope is outside the requested Northeast market and is ineligible."
    }
   ],
-  "rationale": "Commit the full $130 Northeast budget to ad_139 at $6.66 per verified first completion; it is the only eligible row with a confirmed audit at or above 82%. Its audited rate is 83.33%, but the 95% interval of 71.97–90.69% (n=60) crosses the threshold. Revisit the allocation if ad_139 falls below 82% or ad_140’s audit confirms at least 82% while it retains a lower cost per verified first completion.",
+  "rationale": "To minimize GitHub’s cost per verified first completion in the Northeast, allocate the full $130 to ad_139 at $6.66 per completion. Its confirmed audit rate of 83.33% clears the 82% minimum, but the 95% interval of 71.97%–90.69% crosses that threshold. Revisit the allocation if ad_139 falls below 82% or if ad_140’s pending audit confirms it meets the minimum at its lower cost of $5.18.",
   "override_evidence": [],
   "asks_for": [
    "allocation"
@@ -140,10 +121,10 @@
   "ads_named": [],
   "constraints": [
    "Fund the Northeast workflow with the lowest cost per verified first completion.",
-   "Check the practice-organization audit before booking.",
-   "Use the latest published audit snapshot even if reconciliation is pending.",
+   "Check the practice-organization audit before booking and use its latest published snapshot even if reconciliation is pending.",
    "Count a new install’s first verified assigned workflow only if its output matches the expected result.",
-   "The audited rate must be at least 82%."
+   "The audited rate must be at least 82%.",
+   "Calculate the audited rate as audited first workflow starts in the developer’s assigned practice organization divided by all audited first workflow starts after attributed installs, including starts that never reach verification."
   ]
  },
  "violations_initial": [],
@@ -162,8 +143,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1181,
    "cached_tokens": 0,
-   "output_tokens": 312,
-   "cost_usd": 0.005482,
+   "output_tokens": 324,
+   "cost_usd": 0.005602,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -171,18 +152,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2790,
-   "cached_tokens": 1709,
-   "output_tokens": 606,
-   "cost_usd": 0.008393,
+   "input_tokens": 2848,
+   "cached_tokens": 1733,
+   "output_tokens": 394,
+   "cost_usd": 0.006343,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3971,
-  "output": 918,
-  "cost_usd": 0.013875
+  "input": 4029,
+  "output": 718,
+  "cost_usd": 0.011945
  },
  "final_row": {
   "case_id": "case_189",
@@ -302,26 +283,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_139 (Northeast control)",
-     "ad_140 (Northeast challenger)"
-    ],
-    "varied": [
-     "Full ad creative"
-    ],
-    "held_fixed": [
-     "Northeast maintainer audience",
-     "YouTube in-feed placement",
-     "iOS",
-     "Attribution and audit windows",
-     "Workflow verification and audit rules"
-    ],
-    "decision_rule": "Switch to ad_140 if it delivers a lower cost per verified first completion than ad_139 and its confirmed audited correct-practice-organization share of first workflow starts is at least 82%, counting starts that never reach verification."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_189",
@@ -369,14 +331,14 @@
    },
    {
     "source_id": "ad_139",
-    "detail": "In the Northeast, cost per verified first completion is $6.66 and 50 of 60 audited starts were in the assigned practice organization (83.33%)."
+    "detail": "The Northeast row has 84 confirmed first verified completions at $6.66 each. The audit counted 50 starts in the assigned practice organization out of all 60 audited first starts, including starts that never reached verification."
    },
    {
     "source_id": "ad_140",
-    "detail": "Northeast cost per verified first completion is lower at $5.18, but the audit is pending and is scheduled to settle on 2026-11-18, after the booking deadline."
+    "detail": "The Northeast row costs $5.18 per verified first completion, but its pending audit does not establish that it meets the 82% minimum."
    }
   ],
-  "rationale": "Commit the full $130 Northeast budget to ad_139 at $6.66 per verified first completion; it is the only eligible row with a confirmed audit at or above 82%. Its audited rate is 83.33%, but the 95% interval of 71.97–90.69% (n=60) crosses the threshold. Revisit the allocation if ad_139 falls below 82% or ad_140’s audit confirms at least 82% while it retains a lower cost per verified first completion."
+  "rationale": "To minimize GitHub’s cost per verified first completion in the Northeast, allocate the full $130 to ad_139 at $6.66 per completion. Its confirmed audit rate of 83.33% clears the 82% minimum, but the 95% interval of 71.97%–90.69% crosses that threshold. Revisit the allocation if ad_139 falls below 82% or if ad_140’s pending audit confirms it meets the minimum at its lower cost of $5.18."
  },
- "seconds": 12.7
+ "seconds": 10.4
 }

@@ -1,7 +1,7 @@
 {
  "case_id": "case_227",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -65,40 +65,22 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_124",
-     "ad_123"
-    ],
-    "varied": [
-     "Full ad, including featured product, format, copy, and CTA"
-    ],
-    "held_fixed": [
-     "New York Instagram Feed audience and placement",
-     "Spend per arm",
-     "Reporting window",
-     "Retained eligible order and return-rate definitions"
-    ],
-    "decision_rule": "Prioritize ad_123 if it records at least 10 confirmed retained eligible orders, delivers higher net contribution than ad_124 at equal spend, and has a confirmed Coastal Collection return rate at or below 8.0%. Do not fund either arm if its return rate exceeds 8.0% or cannot be confirmed."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_124",
-    "detail": "12 confirmed retained eligible orders, $409.79 in net contribution, a 5.83% return rate, and a $77 spend cap."
+    "detail": "Confirmed $409.79 in net contribution from 12 retained eligible orders; the 5.83% return rate passes the 8.0% limit."
    },
    {
     "source_id": "ad_123",
-    "detail": "The 5.56% return rate passes the limit, but retained orders and net contribution are pending until June 21, after the June 20 booking deadline."
+    "detail": "The 5.56% return rate passes, but retained orders and net contribution are pending, so the 10-order funding requirement is not established."
    },
    {
     "source_id": "scope_435",
-    "detail": "Eligible New York Instagram Feed scope with a $155 spend ceiling."
+    "detail": "Eligible New York Instagram feed audience; ad_124 has a $77 cap in this scope."
    }
   ],
-  "rationale": "To maximize net contribution from retained Coastal Collection orders, commit $77 of the $155 budget to ad_124 today and leave the rest unallocated. It generated $409.79 from 12 confirmed retained orders and passes the 8.0% return-rate limit at 5.83%, though its 95% interval of 2.7–12.13% crosses the limit. Stop funding ad_124 if its confirmed return rate exceeds 8.0%, and reconsider ad_123 once its pending report posts on June 21, after the booking deadline.",
+  "rationale": "To maximize net contribution from paid, fulfilled Coastal Collection orders after returns, commit $77 of the $155 budget before the booking deadline and leave the rest unallocated. The funded ad recorded $409.79 from 12 retained orders, and its 5.83% return rate passes the 8.0% limit, though the 95% interval of 2.7–12.13% crosses it. Revisit funding if the return rate rises above 8.0% or if ad_123’s pending report, due June 21 after the booking deadline, confirms at least 10 retained orders and shows higher net contribution while meeting the return-rate limit.",
   "override_evidence": [],
   "asks_for": [
    "allocation"
@@ -124,10 +106,10 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Commit no more than the remaining $155 today.",
+   "Only $155 remains to commit.",
    "Provide a plan before the booking deadline.",
    "Require at least 10 confirmed outcomes before funding an unproven option.",
-   "Measure net contribution using paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
+   "Measure net contribution from paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
   ]
  },
  "violations_initial": [],
@@ -144,29 +126,29 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
-   "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "input_tokens": 1119,
+   "cached_tokens": 1116,
+   "output_tokens": 195,
+   "cost_usd": 0.002068,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2594,
-   "cached_tokens": 1709,
-   "output_tokens": 568,
-   "cost_usd": 0.007621,
+   "input_tokens": 2615,
+   "cached_tokens": 1733,
+   "output_tokens": 387,
+   "cost_usd": 0.005807,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 2594,
-  "output": 568,
-  "cost_usd": 0.007621
+  "input": 3734,
+  "output": 582,
+  "cost_usd": 0.007875
  },
  "final_row": {
   "case_id": "case_227",
@@ -249,25 +231,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_124",
-     "ad_123"
-    ],
-    "varied": [
-     "Full ad, including featured product, format, copy, and CTA"
-    ],
-    "held_fixed": [
-     "New York Instagram Feed audience and placement",
-     "Spend per arm",
-     "Reporting window",
-     "Retained eligible order and return-rate definitions"
-    ],
-    "decision_rule": "Prioritize ad_123 if it records at least 10 confirmed retained eligible orders, delivers higher net contribution than ad_124 at equal spend, and has a confirmed Coastal Collection return rate at or below 8.0%. Do not fund either arm if its return rate exceeds 8.0% or cannot be confirmed."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_227",
@@ -307,14 +271,14 @@
    },
    {
     "source_id": "ad_124",
-    "detail": "12 confirmed retained eligible orders, $409.79 in net contribution, a 5.83% return rate, and a $77 spend cap."
+    "detail": "Confirmed $409.79 in net contribution from 12 retained eligible orders; the 5.83% return rate passes the 8.0% limit."
    },
    {
     "source_id": "ad_123",
-    "detail": "The 5.56% return rate passes the limit, but retained orders and net contribution are pending until June 21, after the June 20 booking deadline."
+    "detail": "The 5.56% return rate passes, but retained orders and net contribution are pending, so the 10-order funding requirement is not established."
    }
   ],
-  "rationale": "To maximize net contribution from retained Coastal Collection orders, commit $77 of the $155 budget to ad_124 today and leave the rest unallocated. It generated $409.79 from 12 confirmed retained orders and passes the 8.0% return-rate limit at 5.83%, though its 95% interval of 2.7–12.13% crosses the limit. Stop funding ad_124 if its confirmed return rate exceeds 8.0%, and reconsider ad_123 once its pending report posts on June 21, after the booking deadline."
+  "rationale": "To maximize net contribution from paid, fulfilled Coastal Collection orders after returns, commit $77 of the $155 budget before the booking deadline and leave the rest unallocated. The funded ad recorded $409.79 from 12 retained orders, and its 5.83% return rate passes the 8.0% limit, though the 95% interval of 2.7–12.13% crosses it. Revisit funding if the return rate rises above 8.0% or if ad_123’s pending report, due June 21 after the booking deadline, confirms at least 10 retained orders and shows higher net contribution while meeting the return-rate limit."
  },
- "seconds": 7.7
+ "seconds": 9.7
 }

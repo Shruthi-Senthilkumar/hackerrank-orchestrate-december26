@@ -1,7 +1,7 @@
 {
  "case_id": "case_245",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -45,41 +45,22 @@
  "raw_plan": {
   "allocations": [],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_33 product photography",
-     "ad_34 lifestyle image"
-    ],
-    "varied": [
-     "Image creative"
-    ],
-    "held_fixed": [
-     "Mumbai Facebook Feed audience",
-     "Ad copy",
-     "$150 reservation price",
-     "$0.75 per-order incentive",
-     "Order eligibility and return-window rules"
-    ],
-    "decision_rule": "Once signed contribution per qualifying order and projected whole qualifying order counts are available for both ads, switch from no spend to at most one reservation: choose the ad with the highest positive projected net value after the incentive and reservation price, provided its settled eligible case return rate is at or below 10.0%."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
+    "source_id": "scope_449",
+    "detail": "Mumbai is eligible for the full $150 reservation."
+   },
+   {
     "source_id": "ad_33",
-    "detail": "Mumbai history: $661.25 in ad spend, 90 qualifying retained orders, and a confirmed 7.63% eligible case return rate. Net value is unavailable."
+    "detail": "Mumbai history: 90 qualifying kept orders on $661.25 in spend and a settled 7.63% return rate; signed contribution per qualifying order is not provided."
    },
    {
     "source_id": "ad_34",
-    "detail": "Mumbai history: $661.25 in ad spend, 110 qualifying retained orders, and a confirmed 7.25% eligible case return rate. Net value is unavailable."
-   },
-   {
-    "source_id": "scope_449",
-    "detail": "Eligible Mumbai scope with a $150 spend cap."
+    "detail": "Mumbai history: 110 qualifying kept orders on $661.25 in spend and a settled 7.25% return rate; signed contribution per qualifying order is not provided."
    }
   ],
-  "rationale": "Leave DailyObjects’ $150 Mumbai budget unallocated: neither reservation is shown to generate positive net value on kept Stack Leatherette orders. Both pass the 10.0% return-rate limit (ad_33 at 7.63% and ad_34 at 7.25%), but signed contribution per qualifying order is missing, so net value after the $0.75 per-order incentive is unknown. Fund one reservation only if the missing inputs establish positive net value, choosing the higher-value option if both qualify.",
+  "rationale": "Leave the $150 Mumbai budget unallocated: the goal is positive net contribution on kept Stack Leatherette orders, and neither reservation is shown to pay for itself. Both ads pass the 10.0% return-rate limit (ad_33: 7.63%; ad_34: 7.25%), but their signed per-order contributions are missing, so net value after the $0.75 offer credit and reservation cost is unavailable. With signed contributions and computed whole-order projections, fund only the eligible reservation with the highest positive net value.",
   "override_evidence": [],
   "asks_for": [
    "allocation"
@@ -108,10 +89,10 @@
   "ads_named": [],
   "constraints": [
    "Count only eligible Stack Leatherette orders that were paid, fulfilled, and kept after the return window.",
-   "Treat the reservations as full-budget alternatives and select at most one.",
-   "Leave the budget unallocated if neither reservation offers positive net value.",
-   "Project qualifying outcomes by multiplying the reservation price by historical qualifying outcomes per ad dollar and rounding down to a whole number.",
-   "Subtract the request's per-order incentive from the signed contribution per qualifying order, then subtract the reservation price from total contribution."
+   "Treat the reservations as full-budget alternatives and select at most one. Leave the budget unallocated if neither offers positive net value.",
+   "Project qualifying outcomes by multiplying the reservation price by historical outcomes per historical ad dollar and rounding down.",
+   "Use each ad form's signed contribution per qualifying order before incentives, subtract the request's per-order offer credit, and subtract the reservation price from total contribution.",
+   "Use the settled historical secondary rate to check eligibility."
   ]
  },
  "violations_initial": [],
@@ -130,8 +111,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1205,
    "cached_tokens": 0,
-   "output_tokens": 255,
-   "cost_usd": 0.00496,
+   "output_tokens": 377,
+   "cost_usd": 0.00618,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -139,18 +120,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2658,
-   "cached_tokens": 1709,
-   "output_tokens": 545,
-   "cost_usd": 0.007519,
+   "input_tokens": 2694,
+   "cached_tokens": 1733,
+   "output_tokens": 349,
+   "cost_usd": 0.005585,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3863,
-  "output": 800,
-  "cost_usd": 0.012479
+  "input": 3899,
+  "output": 726,
+  "cost_usd": 0.011765
  },
  "final_row": {
   "case_id": "case_245",
@@ -258,26 +239,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_33 product photography",
-     "ad_34 lifestyle image"
-    ],
-    "varied": [
-     "Image creative"
-    ],
-    "held_fixed": [
-     "Mumbai Facebook Feed audience",
-     "Ad copy",
-     "$150 reservation price",
-     "$0.75 per-order incentive",
-     "Order eligibility and return-window rules"
-    ],
-    "decision_rule": "Once signed contribution per qualifying order and projected whole qualifying order counts are available for both ads, switch from no spend to at most one reservation: choose the ad with the highest positive projected net value after the incentive and reservation price, provided its settled eligible case return rate is at or below 10.0%."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_245",
@@ -337,14 +299,14 @@
    },
    {
     "source_id": "ad_33",
-    "detail": "Mumbai history: $661.25 in ad spend, 90 qualifying retained orders, and a confirmed 7.63% eligible case return rate. Net value is unavailable."
+    "detail": "Mumbai history: 90 qualifying kept orders on $661.25 in spend and a settled 7.63% return rate; signed contribution per qualifying order is not provided."
    },
    {
     "source_id": "ad_34",
-    "detail": "Mumbai history: $661.25 in ad spend, 110 qualifying retained orders, and a confirmed 7.25% eligible case return rate. Net value is unavailable."
+    "detail": "Mumbai history: 110 qualifying kept orders on $661.25 in spend and a settled 7.25% return rate; signed contribution per qualifying order is not provided."
    }
   ],
-  "rationale": "Leave DailyObjects’ $150 Mumbai budget unallocated: neither reservation is shown to generate positive net value on kept Stack Leatherette orders. Both pass the 10.0% return-rate limit (ad_33 at 7.63% and ad_34 at 7.25%), but signed contribution per qualifying order is missing, so net value after the $0.75 per-order incentive is unknown. Fund one reservation only if the missing inputs establish positive net value, choosing the higher-value option if both qualify."
+  "rationale": "Leave the $150 Mumbai budget unallocated: the goal is positive net contribution on kept Stack Leatherette orders, and neither reservation is shown to pay for itself. Both ads pass the 10.0% return-rate limit (ad_33: 7.63%; ad_34: 7.25%), but their signed per-order contributions are missing, so net value after the $0.75 offer credit and reservation cost is unavailable. With signed contributions and computed whole-order projections, fund only the eligible reservation with the highest positive net value."
  },
- "seconds": 12.8
+ "seconds": 10.8
 }

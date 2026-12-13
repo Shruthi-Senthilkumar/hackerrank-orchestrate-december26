@@ -1,7 +1,7 @@
 {
  "case_id": "case_427",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -75,7 +75,16 @@
     "allocation_usd": 125.0
    }
   ],
-  "creative_recommendations": [],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_185",
+    "element": "Caption opening line",
+    "proposed_change": "Keep the test-first opening line when repeating the ad in the Northeast LinkedIn feed. Leave the rest of the ad unchanged.",
+    "reference": "Run the starter tests before submitting your first agent-change review.",
+    "reason": "The completed Northeast test isolated this line. The treatment lowered the cost per confirmed review, but it did not lower the first-exercise test failure rate.",
+    "source_id": "ad_185"
+   }
+  ],
   "comparisons": [
    {
     "status": "analyzed",
@@ -85,7 +94,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opening: model-first control versus tests-first treatment"
+     "Caption opening line: multi-model prompt in the control versus a reminder to run the starter tests before submitting a review in the treatment"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -97,55 +106,24 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "On Northeast LinkedIn feed, the model-first control (arm_01) recorded 36 confirmed reviews at $5.90 per review, with a 10.68% first-exercise test failure rate; the tests-first opening (arm_02) recorded 78 at $2.72 per review, with a 10.87% failure rate. Both met the 12.0% failure-rate limit on their observed results. Because the test isolated the opening line, the evidence supports crediting that edit for the lower cost and higher review count in this setting, but not for reducing failures or for results in other markets. Count only one review per eligible developer, after the assigned change passes its tests and the developer submits the review."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Model-first opening (ad_135)",
-     "Tests-first opening (ad_185)"
-    ],
-    "varied": [
-     "Caption opening only"
-    ],
-    "held_fixed": [
-     "Northeast LinkedIn feed placement",
-     "Eligible starter-repo developer audience",
-     "Media asset",
-     "Offer",
-     "Body copy",
-     "CTA label",
-     "Delivery window",
-     "Equal arm spend",
-     "One submitted review per eligible developer after the assigned change passes its tests"
-    ],
-    "finding": "Repeat the isolated comparison in the eligible Northeast scope. The West Coast is ineligible for this spend, and its separate ad result does not establish that the caption edit would work there.",
-    "decision_rule": "Keep the tests-first opening if it has the lower confirmed cost per first submitted review of a passing agent change and its confirmed first-exercise test failure rate is at or below 12.0%. Switch to the model-first opening if it meets the 12.0% limit and either has a lower confirmed cost per review or the tests-first opening cannot establish that it meets the limit. Fund neither arm if neither establishes that it meets the limit."
+    "finding": "At $212.49 per arm, control arm_01 (ad_135) recorded 36 confirmed reviews at $5.90 per review and a 10.68% first-exercise test failure rate (33/309). Treatment arm_02 (ad_185) recorded 78 confirmed reviews at $2.72 per review and a 10.87% failure rate (30/276). Both observed rates met the <= 12.0% limit. The test supports crediting the opening line for more confirmed reviews at lower cost in this Northeast LinkedIn feed test, not for reducing test failures or for improving results in other markets."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ab-test_427",
-    "detail": "The completed Northeast test isolated the caption opening and held total arm spend fixed."
-   },
-   {
-    "source_id": "ad_185",
-    "detail": "The tests-first opening led on confirmed cost per review in the eligible scope."
+    "detail": "The completed test isolated the caption opening line and compared both arms at equal spend."
    },
    {
     "source_id": "scope_244",
-    "detail": "The Northeast LinkedIn feed scope is eligible for the allocation and for a repeat test."
+    "detail": "The eligible setting for repeating the treatment is the Northeast LinkedIn feed for developers setting up the assigned Cursor starter repo."
    },
    {
     "source_id": "scope_245",
-    "detail": "The West Coast scope is ineligible for this allocation."
-   },
-   {
-    "source_id": "ad_136",
-    "detail": "The separate West Coast ad is not a comparable benchmark for the isolated caption edit."
+    "detail": "The West Coast is ineligible for spending, and its results do not establish that the caption edit would work there."
    }
   ],
-  "rationale": "To minimize cost per confirmed first submitted review of a passing agent change, put the $125 budget into the Northeast tests-first ad at $2.72 per review versus $5.90 for the control. Its observed first-exercise test failure rate of 10.87% meets the 12.0% limit, but the 95% interval (7.72%–15.09%) crosses it. Shift to the control if the tests-first ad’s cost rises above $5.90 or it can no longer establish that it meets the 12.0% limit, provided the control still qualifies.",
+  "rationale": "Put the $125 budget into ad_185 in the Northeast to minimize cost per confirmed review ($2.72), counting one review per eligible developer only after the assigned change passes the tests and the developer submits the review. Its observed first-exercise test failure rate of 10.87% meets the 12.0% limit, but the 95% interval of 7.72%–15.09% (n=276) crosses it. Repeat in the Northeast LinkedIn feed; the West Coast is ineligible and the edit’s effect there is unproven. Stop funding ad_185 if its failure rate exceeds 12.0%, or shift to ad_135 if ad_185’s cost per confirmed review rises above $5.90 and ad_135 still meets the limit.",
   "override_evidence": [],
   "asks_for": [
    "completed_test_analysis"
@@ -171,7 +149,7 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Credit one review per eligible developer only after the assigned change passes the tests and the developer submits the review."
+   "Credit one review per eligible developer once the assigned change passes the tests and the developer submits the review."
   ]
  },
  "violations_initial": [],
@@ -190,8 +168,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1114,
    "cached_tokens": 0,
-   "output_tokens": 238,
-   "cost_usd": 0.004608,
+   "output_tokens": 244,
+   "cost_usd": 0.004668,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -199,18 +177,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2975,
-   "cached_tokens": 1709,
-   "output_tokens": 968,
-   "cost_usd": 0.012383,
+   "input_tokens": 2998,
+   "cached_tokens": 1733,
+   "output_tokens": 771,
+   "cost_usd": 0.010413,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4089,
-  "output": 1206,
-  "cost_usd": 0.016991
+  "input": 4112,
+  "output": 1015,
+  "cost_usd": 0.015081
  },
  "final_row": {
   "case_id": "case_427",
@@ -337,7 +315,16 @@
     }
    }
   ],
-  "creative_recommendations_json": [],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_185",
+    "element": "Caption opening line",
+    "proposed_change": "Keep the test-first opening line when repeating the ad in the Northeast LinkedIn feed. Leave the rest of the ad unchanged.",
+    "reference": "Run the starter tests before submitting your first agent-change review.",
+    "reason": "The completed Northeast test isolated this line. The treatment lowered the cost per confirmed review, but it did not lower the first-exercise test failure rate.",
+    "source_id": "ad_185"
+   }
+  ],
   "comparisons_json": [
    {
     "status": "analyzed",
@@ -347,7 +334,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opening: model-first control versus tests-first treatment"
+     "Caption opening line: multi-model prompt in the control versus a reminder to run the starter tests before submitting a review in the treatment"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -359,32 +346,7 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "On Northeast LinkedIn feed, the model-first control (arm_01) recorded 36 confirmed reviews at $5.90 per review, with a 10.68% first-exercise test failure rate; the tests-first opening (arm_02) recorded 78 at $2.72 per review, with a 10.87% failure rate. Both met the 12.0% failure-rate limit on their observed results. Because the test isolated the opening line, the evidence supports crediting that edit for the lower cost and higher review count in this setting, but not for reducing failures or for results in other markets. Count only one review per eligible developer, after the assigned change passes its tests and the developer submits the review."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Model-first opening (ad_135)",
-     "Tests-first opening (ad_185)"
-    ],
-    "varied": [
-     "Caption opening only"
-    ],
-    "held_fixed": [
-     "Northeast LinkedIn feed placement",
-     "Eligible starter-repo developer audience",
-     "Media asset",
-     "Offer",
-     "Body copy",
-     "CTA label",
-     "Delivery window",
-     "Equal arm spend",
-     "One submitted review per eligible developer after the assigned change passes its tests"
-    ],
-    "finding": "Repeat the isolated comparison in the eligible Northeast scope. The West Coast is ineligible for this spend, and its separate ad result does not establish that the caption edit would work there.",
-    "decision_rule": "Keep the tests-first opening if it has the lower confirmed cost per first submitted review of a passing agent change and its confirmed first-exercise test failure rate is at or below 12.0%. Switch to the model-first opening if it meets the 12.0% limit and either has a lower confirmed cost per review or the tests-first opening cannot establish that it meets the limit. Fund neither arm if neither establishes that it meets the limit.",
-    "sample_size_per_arm": 2479,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.070 vs 0.092), alpha 0.05, power 0.8"
+    "finding": "At $212.49 per arm, control arm_01 (ad_135) recorded 36 confirmed reviews at $5.90 per review and a 10.68% first-exercise test failure rate (33/309). Treatment arm_02 (ad_185) recorded 78 confirmed reviews at $2.72 per review and a 10.87% failure rate (30/276). Both observed rates met the <= 12.0% limit. The test supports crediting the opening line for more confirmed reviews at lower cost in this Northeast LinkedIn feed test, not for reducing test failures or for improving results in other markets."
    }
   ],
   "evidence_refs_json": [
@@ -438,18 +400,10 @@
    },
    {
     "source_id": "ab-test_427",
-    "detail": "The completed Northeast test isolated the caption opening and held total arm spend fixed."
-   },
-   {
-    "source_id": "ad_185",
-    "detail": "The tests-first opening led on confirmed cost per review in the eligible scope."
-   },
-   {
-    "source_id": "ad_136",
-    "detail": "The separate West Coast ad is not a comparable benchmark for the isolated caption edit."
+    "detail": "The completed test isolated the caption opening line and compared both arms at equal spend."
    }
   ],
-  "rationale": "To minimize cost per confirmed first submitted review of a passing agent change, put the $125 budget into the Northeast tests-first ad at $2.72 per review versus $5.90 for the control. Its observed first-exercise test failure rate of 10.87% meets the 12.0% limit, but the 95% interval (7.72%–15.09%) crosses it. Shift to the control if the tests-first ad’s cost rises above $5.90 or it can no longer establish that it meets the 12.0% limit, provided the control still qualifies."
+  "rationale": "Put the $125 budget into ad_185 in the Northeast to minimize cost per confirmed review ($2.72), counting one review per eligible developer only after the assigned change passes the tests and the developer submits the review. Its observed first-exercise test failure rate of 10.87% meets the 12.0% limit, but the 95% interval of 7.72%–15.09% (n=276) crosses it. Repeat in the Northeast LinkedIn feed; the West Coast is ineligible and the edit’s effect there is unproven. Stop funding ad_185 if its failure rate exceeds 12.0%, or shift to ad_135 if ad_185’s cost per confirmed review rises above $5.90 and ad_135 still meets the limit."
  },
- "seconds": 16.1
+ "seconds": 13.9
 }

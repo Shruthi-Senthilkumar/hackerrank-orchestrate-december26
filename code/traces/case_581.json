@@ -1,7 +1,7 @@
 {
  "case_id": "case_581",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -14,9 +14,7 @@
  },
  "parser_drops": [],
  "pack_tokens": 1340,
- "pack_sections": [
-  "video"
- ],
+ "pack_sections": [],
  "model_view_tokens": 750,
  "evidence_ids": [
   "ad_67",
@@ -73,51 +71,29 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_67",
-    "element": "Retailer availability cue in the opening",
-    "proposed_change": "Keep the featured multipack visible at 00:00 and retain the festive get-together montage. Test showing “Look for the featured Red Bull multipack at a participating retailer.” before the montage without replacing the opening product shot.",
-    "reference": "Product at 00:00; existing copy: “Look for the featured Red Bull multipack at a participating retailer.”",
-    "reason": "The festive multipack video satisfies the placement requirement. Test whether an earlier retailer cue lowers the cost per fulfilled order before making it the default.",
+    "element": "Opening product shot, retailer availability and CTA",
+    "proposed_change": "Yes—show the retailer cue before the montage gets underway. Keep the featured Red Bull multipack visible at 00:00 and overlay “Check availability at a participating retailer.” Keep the festive get-together montage and the “Learn more” CTA at 00:04; don’t replace the opening with a retailer-only card.",
+    "reference": "Product at 00:00; CTA at 00:04; existing copy: “Look for the featured Red Bull multipack at a participating retailer.”",
+    "reason": "An opening overlay makes the stock check easy to spot without removing the festive multipack video required for placement approval or promising that stock is available.",
     "source_id": "ad_67"
    }
   ],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "Control: existing ad_67",
-     "Treatment: ad_67 with the existing retailer line shown on screen before the montage"
-    ],
-    "varied": [
-     "Presence of the retailer availability cue on screen before the montage"
-    ],
-    "held_fixed": [
-     "Opening multipack visibility and festive montage",
-     "Primary ad copy and Learn more CTA",
-     "Greater London audience, Facebook Feed placement, and test window",
-     "Count each paid featured-multipack order once it is fulfilled"
-    ],
-    "decision_rule": "Switch to the early-cue edit only if it has a lower confirmed cost per fulfilled featured-multipack order than the control and a confirmed stock-related cancellation rate at or below 8.0%."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_67",
-    "detail": "Festive get-together multipack video with the product visible at 00:00 and a participating-retailer line in the copy."
-   },
-   {
-    "source_id": "ad_68",
-    "detail": "Greater London fallback at $4.48 per fulfilled featured-multipack order and 6.0% stock-related cancellations."
+    "detail": "Festive get-together multipack video with the product at 00:00 and the CTA at 00:04; $4.48 per fulfilled order and 5.0% stock-related cancellations in Greater London."
    },
    {
     "source_id": "scope_1344",
-    "detail": "Eligible Greater London scope with a $145.0 spend cap."
+    "detail": "Eligible Greater London placement with a $145 spend cap."
    },
    {
-    "source_id": "scope_1345",
-    "detail": "West Midlands is ineligible for this allocation."
+    "source_id": "ad_68",
+    "detail": "Greater London alternative at $4.48 per fulfilled order and 6.0% stock-related cancellations."
    }
   ],
-  "rationale": "Use the $145 budget on ad_67 in Greater London to minimize cost per fulfilled featured-multipack order while meeting the festive-video requirement. It costs $4.48 per fulfilled order, with 5.0% stock-related cancellations against the 8.0% limit. Revisit funding if cancellations exceed 8.0%, or shift to ad_68 if ad_67’s cost rises above $4.48 and ad_68 remains eligible and within the limit.",
+  "rationale": "Put the full $145 into ad_67 in eligible Greater London to minimize cost per featured multipack order, counting each paid order once it is fulfilled. It ties ad_68 at $4.48 per fulfilled order and has fewer stock-related cancellations: 5.0% versus 6.0%, both below the 8.0% limit. Revisit funding if ad_67 exceeds the 8.0% cancellation limit, or shift to ad_68 if ad_67’s cost rises above $4.48 and ad_68 still meets the cancellation and placement requirements.",
   "override_evidence": [],
   "asks_for": [
    "allocation",
@@ -126,7 +102,7 @@
  },
  "asks_declared_by_planner": false,
  "parsed": {
-  "question_type": "creative_edit",
+  "question_type": "allocation",
   "asks_for": [
    "allocation",
    "creative_edit"
@@ -149,8 +125,14 @@
    "Count each paid order for the featured multipack once it is fulfilled."
   ]
  },
- "violations_initial": [],
- "repair_used": false,
+ "violations_initial": [
+  {
+   "rule": "required.proposed_test",
+   "item": "comparisons",
+   "message": "a creative edit needs a proposed test (or an analyzed one covering it)"
+  }
+ ],
+ "repair_used": true,
  "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
@@ -163,29 +145,40 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
+   "input_tokens": 1119,
    "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "output_tokens": 175,
+   "cost_usd": 0.003988,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2704,
-   "cached_tokens": 1709,
-   "output_tokens": 799,
-   "cost_usd": 0.010151,
+   "input_tokens": 2714,
+   "cached_tokens": 1733,
+   "output_tokens": 617,
+   "cost_usd": 0.008305,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1228,
+   "cached_tokens": 0,
+   "output_tokens": 757,
+   "cost_usd": 0.010026,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 2704,
-  "output": 799,
-  "cost_usd": 0.010151
+  "input": 5061,
+  "output": 1549,
+  "cost_usd": 0.022319
  },
  "final_row": {
   "case_id": "case_581",
@@ -315,10 +308,10 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_67",
-    "element": "Retailer availability cue in the opening",
-    "proposed_change": "Keep the featured multipack visible at 00:00 and retain the festive get-together montage. Test showing “Look for the featured Red Bull multipack at a participating retailer.” before the montage without replacing the opening product shot.",
-    "reference": "Product at 00:00; existing copy: “Look for the featured Red Bull multipack at a participating retailer.”",
-    "reason": "The festive multipack video satisfies the placement requirement. Test whether an earlier retailer cue lowers the cost per fulfilled order before making it the default.",
+    "element": "Opening product shot, retailer availability and CTA",
+    "proposed_change": "Yes—show the retailer cue before the montage gets underway. Keep the featured Red Bull multipack visible at 00:00 and overlay “Check availability at a participating retailer.” Keep the festive get-together montage and the “Learn more” CTA at 00:04; don’t replace the opening with a retailer-only card.",
+    "reference": "Product at 00:00; CTA at 00:04; existing copy: “Look for the featured Red Bull multipack at a participating retailer.”",
+    "reason": "An opening overlay makes the stock check easy to spot without removing the festive multipack video required for placement approval or promising that stock is available.",
     "source_id": "ad_67"
    }
   ],
@@ -326,19 +319,17 @@
    {
     "status": "proposed",
     "arms": [
-     "Control: existing ad_67",
-     "Treatment: ad_67 with the existing retailer line shown on screen before the montage"
+     "Control: ad_67 as currently shown.",
+     "Treatment: ad_67 with “Check availability at a participating retailer.” overlaid on the opening multipack shot at 00:00."
     ],
     "varied": [
-     "Presence of the retailer availability cue on screen before the montage"
+     "Presence of the retailer availability overlay at 00:00."
     ],
     "held_fixed": [
-     "Opening multipack visibility and festive montage",
-     "Primary ad copy and Learn more CTA",
-     "Greater London audience, Facebook Feed placement, and test window",
-     "Count each paid featured-multipack order once it is fulfilled"
+     "Opening multipack shot, festive get-together montage, existing ad copy, and “Learn more” CTA at 00:04.",
+     "Greater London audience eligibility, placement scope_1344, and bidding settings."
     ],
-    "decision_rule": "Switch to the early-cue edit only if it has a lower confirmed cost per fulfilled featured-multipack order than the control and a confirmed stock-related cancellation rate at or below 8.0%."
+    "decision_rule": "Randomly split eligible traffic between the two arms within the $145 cap. Adopt the overlay only if it lowers cost per fulfilled featured multipack order versus control and keeps stock-related cancellations below 8.0%; otherwise, retain the current creative."
    }
   ],
   "evidence_refs_json": [
@@ -392,14 +383,14 @@
    },
    {
     "source_id": "ad_67",
-    "detail": "Festive get-together multipack video with the product visible at 00:00 and a participating-retailer line in the copy."
+    "detail": "Festive get-together multipack video with the product at 00:00 and the CTA at 00:04; $4.48 per fulfilled order and 5.0% stock-related cancellations in Greater London."
    },
    {
     "source_id": "ad_68",
-    "detail": "Greater London fallback at $4.48 per fulfilled featured-multipack order and 6.0% stock-related cancellations."
+    "detail": "Greater London alternative at $4.48 per fulfilled order and 6.0% stock-related cancellations."
    }
   ],
-  "rationale": "Use the $145 budget on ad_67 in Greater London to minimize cost per fulfilled featured-multipack order while meeting the festive-video requirement. It costs $4.48 per fulfilled order, with 5.0% stock-related cancellations against the 8.0% limit. Revisit funding if cancellations exceed 8.0%, or shift to ad_68 if ad_67’s cost rises above $4.48 and ad_68 remains eligible and within the limit."
+  "rationale": "Put the full $145 into ad_67 in eligible Greater London to minimize cost per featured multipack order, counting each paid order once it is fulfilled. It ties ad_68 at $4.48 per fulfilled order and has fewer stock-related cancellations: 5.0% versus 6.0%, both below the 8.0% limit. Revisit funding if ad_67 exceeds the 8.0% cancellation limit, or shift to ad_68 if ad_67’s cost rises above $4.48 and ad_68 still meets the cancellation and placement requirements."
  },
- "seconds": 12.2
+ "seconds": 21.1
 }

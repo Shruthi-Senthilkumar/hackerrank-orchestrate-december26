@@ -1,7 +1,7 @@
 {
  "case_id": "case_643",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -87,57 +87,40 @@
      "Primary ad copy language: English versus Spanish"
     ],
     "held_fixed": [
-     "Video",
      "Audience eligibility",
-     "Facebook feed placement in US Eastern",
+     "US Eastern Facebook feed placement",
      "Delivery dates",
+     "Video",
      "Offer",
      "Destination",
      "CTA label"
     ],
-    "finding": "The English arm, ad_107, confirmed 14 first completed assigned test-mode checkouts at $8.05 each and met the 2.0% misrouting limit at 0.99% (1 of 101). The Spanish arm, ad_191, confirmed 28 at $4.03 each, but its misrouting report is pending and the latest audit does not establish a pass under the worst-case rule. The test isolated copy language, not video."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "English copy control (ad_107)",
-     "Spanish copy treatment (ad_191)"
-    ],
-    "varied": [
-     "Primary ad copy language"
-    ],
-    "held_fixed": [
-     "Video",
-     "US Eastern audience eligibility",
-     "Facebook feed placement",
-     "Delivery window",
-     "Offer",
-     "Destination",
-     "CTA",
-     "Outcome and routing definitions"
-    ],
-    "decision_rule": "For a future allocation, switch to Spanish if its confirmed cost per first completed assigned test-mode checkout is lower than English's and its audited worst-case live-mode misrouting rate is at or below 2.0%."
+    "finding": "English recorded 14 confirmed first assigned test-mode checkouts at $8.05 each and met the 2.0% misrouting limit at 0.99% (1 of 101). Spanish recorded 28 at $4.03 each, but its test misrouting result is pending. The fixed-cohort audit puts Spanish at 1 misroute per 100 checkouts in the best case and (1 + 2) misroutes per 100 in the worst case, above the limit; it can tolerate at most 1 additional misroute. The test isolated copy language, so the lower observed checkout cost favors the Spanish copy, but that arm does not qualify for spend today."
    }
   ],
   "evidence_refs": [
    {
-    "source_id": "ad_191",
-    "detail": "The Spanish audit has a fixed denominator of 100 checkouts: 98 adjudicated, one recorded misroute, and two unresolved. Best case: 1 misroute per 100 if neither unresolved checkout was misrouted. Worst case: the recorded misroute plus both unresolved checkouts per 100, above 2%. Spanish can tolerate at most one additional misroute."
+    "source_id": "ad_107",
+    "detail": "US Eastern English: $140 allocated against a $140 row cap, leaving $0 of row headroom."
    },
    {
-    "source_id": "ad_107",
-    "detail": "The English control passes on its observed 0.99% misrouting rate, but its 95% interval of 0.17–5.4% (n=101) crosses the limit."
+    "source_id": "ad_191",
+    "detail": "US Eastern Spanish: $140 of unused row cap, but $0 available under the shared placement ceiling and no authorization under the fixed-cohort audit."
    },
    {
     "source_id": "scope_1464",
-    "detail": "US Eastern is eligible and its $140 cap supports the full allocation."
+    "detail": "US Eastern Facebook feed: the $140 allocation fills the $140 shared ceiling, leaving $0."
+   },
+   {
+    "source_id": "scope_1465",
+    "detail": "US Pacific Facebook feed: ineligible, with a $0 row cap and $0 available."
    },
    {
     "source_id": "ab-test_643",
-    "detail": "The two arms used the same video; the isolated change was primary copy language."
+    "detail": "The English-versus-Spanish comparison held the video fixed and isolated primary copy language."
    }
   ],
-  "rationale": "Commit the $140 US Eastern budget to ad_107 to minimize cost per first completed assigned test-mode checkout while keeping live-mode misrouting at or below 2.0%. English passes at 0.99%, though its 95% interval crosses the limit; Spanish is not authorized at today's cutoff because its audit allows a worst case above 2.0%. For a future allocation, reconsider English if its rate rises above 2.0%, or switch to Spanish if routing evidence clears at least one unresolved checkout, establishing a worst case at or below 2.0%, and Spanish retains its lower confirmed cost.",
+  "rationale": "Commit the $140 US Eastern budget to English to minimize cost per first completed checkout on the merchant’s assigned Payment Link in test mode, subject to live-mode misrouting at or below 2.0%. English reports $8.05 per checkout and 0.99% misrouting, though its 95% interval of 0.17–5.4% crosses the limit. Spanish costs $4.03 per checkout but fails today’s worst-case audit requirement, with no new reports assumed after cutoff. For a later decision, favor Spanish if its pending report and resolved audit establish misrouting at or below 2.0% and its checkout cost remains lower; stop funding English if its measured rate exceeds 2.0%.",
   "override_evidence": [],
   "asks_for": [
    "allocation"
@@ -145,7 +128,7 @@
  },
  "asks_declared_by_planner": false,
  "parsed": {
-  "question_type": "allocation",
+  "question_type": "capacity_check",
   "asks_for": [
    "allocation"
   ],
@@ -165,11 +148,11 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Commit today's budget for the Payment Link rollout.",
-   "Both language arms used the same video.",
-   "Use the latest Spanish routing audit: the cohort denominator is fixed at 100 checkouts, 98 have been adjudicated, one misroute was recorded among those adjudicated, and two checkouts remain unresolved.",
+   "Authorize spending on the Spanish variant today only if its worst-case misrouting rate is at or below 2%.",
+   "Use the latest Spanish delivery routing audit: the cohort and denominator are fixed at 100 checkouts, with 1 misroute among 98 adjudicated checkouts and 2 unresolved checkouts.",
    "Each unresolved checkout can add at most one misroute.",
-   "Authorize Spanish spend today only if the worst-case misrouting rate is at or below 2%."
+   "Assume no new reports after the request cutoff for today's authorization.",
+   "Credit only the merchant's first completed checkout on the assigned Payment Link in test mode."
   ]
  },
  "violations_initial": [],
@@ -188,8 +171,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1237,
    "cached_tokens": 0,
-   "output_tokens": 548,
-   "cost_usd": 0.007954,
+   "output_tokens": 527,
+   "cost_usd": 0.007744,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -197,18 +180,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3207,
-   "cached_tokens": 1709,
-   "output_tokens": 991,
-   "cost_usd": 0.013077,
+   "input_tokens": 3246,
+   "cached_tokens": 1733,
+   "output_tokens": 1001,
+   "cost_usd": 0.013209,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4444,
-  "output": 1539,
-  "cost_usd": 0.021031
+  "input": 4483,
+  "output": 1528,
+  "cost_usd": 0.020953
  },
  "final_row": {
   "case_id": "case_643",
@@ -344,38 +327,15 @@
      "Primary ad copy language: English versus Spanish"
     ],
     "held_fixed": [
-     "Video",
      "Audience eligibility",
-     "Facebook feed placement in US Eastern",
+     "US Eastern Facebook feed placement",
      "Delivery dates",
+     "Video",
      "Offer",
      "Destination",
      "CTA label"
     ],
-    "finding": "The English arm, ad_107, confirmed 14 first completed assigned test-mode checkouts at $8.05 each and met the 2.0% misrouting limit at 0.99% (1 of 101). The Spanish arm, ad_191, confirmed 28 at $4.03 each, but its misrouting report is pending and the latest audit does not establish a pass under the worst-case rule. The test isolated copy language, not video."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "English copy control (ad_107)",
-     "Spanish copy treatment (ad_191)"
-    ],
-    "varied": [
-     "Primary ad copy language"
-    ],
-    "held_fixed": [
-     "Video",
-     "US Eastern audience eligibility",
-     "Facebook feed placement",
-     "Delivery window",
-     "Offer",
-     "Destination",
-     "CTA",
-     "Outcome and routing definitions"
-    ],
-    "decision_rule": "For a future allocation, switch to Spanish if its confirmed cost per first completed assigned test-mode checkout is lower than English's and its audited worst-case live-mode misrouting rate is at or below 2.0%.",
-    "sample_size_per_arm": 778,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.053 vs 0.090), alpha 0.05, power 0.8"
+    "finding": "English recorded 14 confirmed first assigned test-mode checkouts at $8.05 each and met the 2.0% misrouting limit at 0.99% (1 of 101). Spanish recorded 28 at $4.03 each, but its test misrouting result is pending. The fixed-cohort audit puts Spanish at 1 misroute per 100 checkouts in the best case and (1 + 2) misroutes per 100 in the worst case, above the limit; it can tolerate at most 1 additional misroute. The test isolated copy language, so the lower observed checkout cost favors the Spanish copy, but that arm does not qualify for spend today."
    }
   ],
   "evidence_refs_json": [
@@ -428,19 +388,19 @@
     "detail": "live_mode_misrouting_rate for ad_191 in scope_1464: None of None (None%), status pending."
    },
    {
-    "source_id": "ad_191",
-    "detail": "The Spanish audit has a fixed denominator of 100 checkouts: 98 adjudicated, one recorded misroute, and two unresolved. Best case: 1 misroute per 100 if neither unresolved checkout was misrouted. Worst case: the recorded misroute plus both unresolved checkouts per 100, above 2%. Spanish can tolerate at most one additional misroute."
+    "source_id": "ad_107",
+    "detail": "US Eastern English: $140 allocated against a $140 row cap, leaving $0 of row headroom."
    },
    {
-    "source_id": "ad_107",
-    "detail": "The English control passes on its observed 0.99% misrouting rate, but its 95% interval of 0.17–5.4% (n=101) crosses the limit."
+    "source_id": "ad_191",
+    "detail": "US Eastern Spanish: $140 of unused row cap, but $0 available under the shared placement ceiling and no authorization under the fixed-cohort audit."
    },
    {
     "source_id": "ab-test_643",
-    "detail": "The two arms used the same video; the isolated change was primary copy language."
+    "detail": "The English-versus-Spanish comparison held the video fixed and isolated primary copy language."
    }
   ],
-  "rationale": "Commit the $140 US Eastern budget to ad_107 to minimize cost per first completed assigned test-mode checkout while keeping live-mode misrouting at or below 2.0%. English passes at 0.99%, though its 95% interval crosses the limit; Spanish is not authorized at today's cutoff because its audit allows a worst case above 2.0%. For a future allocation, reconsider English if its rate rises above 2.0%, or switch to Spanish if routing evidence clears at least one unresolved checkout, establishing a worst case at or below 2.0%, and Spanish retains its lower confirmed cost."
+  "rationale": "Commit the $140 US Eastern budget to English to minimize cost per first completed checkout on the merchant’s assigned Payment Link in test mode, subject to live-mode misrouting at or below 2.0%. English reports $8.05 per checkout and 0.99% misrouting, though its 95% interval of 0.17–5.4% crosses the limit. Spanish costs $4.03 per checkout but fails today’s worst-case audit requirement, with no new reports assumed after cutoff. For a later decision, favor Spanish if its pending report and resolved audit establish misrouting at or below 2.0% and its checkout cost remains lower; stop funding English if its measured rate exceeds 2.0%."
  },
- "seconds": 19.4
+ "seconds": 19.8
 }

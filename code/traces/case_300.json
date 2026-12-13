@@ -1,7 +1,7 @@
 {
  "case_id": "case_300",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -97,56 +97,41 @@
   ],
   "creative_recommendations": [
    {
-    "element": "Opening copy",
-    "proposed_change": "Scene: Open with a screen recording of the assigned Payment Link with the test-mode label visible. Copy: “Try your assigned Payment Link as a customer. Complete your first checkout in test mode.” CTA: “Sign Up.”",
-    "reference": "Square ad copy: “Sign up and start selling today.”",
-    "reason": "Borrow Square’s direct next-step wording, not its results. Name the exact action that counts and make clear that no live payment is needed.",
-    "source_id": "ad_110"
+    "element": "Benefit-first opening",
+    "proposed_change": "Scene: Open on the assigned Payment Link in Stripe test mode, then show a customer completing a test checkout. Copy: “See what your customers see. Complete your first test checkout on your assigned Payment Link in test mode.” CTA: “Try your test checkout.”",
+    "reference": "Square copy: “which means you get paid faster.”",
+    "reason": "Borrow Square’s direct statement of the merchant benefit, not its promise of faster payment. The idea comes from the available peer copy, not the unavailable reference extract.",
+    "source_id": "ad_109"
    }
   ],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "Control: ad_107 with its current opening copy",
-     "Challenger: ad_107 with the assigned-link test-mode opening copy"
-    ],
-    "varied": [
-     "Opening copy only"
-    ],
-    "held_fixed": [
-     "Opening footage and remaining video",
-     "Sign Up CTA",
-     "US Eastern Facebook Feed audience",
-     "Assigned Payment Link exercise and outcome attribution",
-     "Measurement window"
-    ],
-    "decision_rule": "Switch to the challenger if its confirmed cost per merchant’s first completed checkout on the assigned Payment Link in test mode is lower than the control’s and its confirmed live-mode misrouting rate is at or below 2.0%. Do not switch on pending or unavailable results."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_107",
-    "detail": "US Eastern: 108 confirmed first completed assigned test-mode checkouts at $4.35 each and 0.0% live-mode misrouting."
+    "detail": "In US Eastern, 108 confirmed first completed checkouts on assigned test-mode Payment Links at $4.35 each, with 0.0% live-mode misrouting."
    },
    {
     "source_id": "ad_108",
-    "detail": "US Eastern: 84 confirmed outcomes at $5.60 each and 0.0% live-mode misrouting. The US Pacific row costs $3.30 per outcome but is ineligible."
+    "detail": "The eligible US Eastern alternative delivered 84 confirmed outcomes at $5.60 each, with 0.0% live-mode misrouting."
    },
    {
     "source_id": "scope_1223",
-    "detail": "Eligible US Eastern Facebook Feed scope with a $140 spend cap."
+    "detail": "Eligible US Eastern scope with a $140 spend cap."
+   },
+   {
+    "source_id": "scope_1224",
+    "detail": "US Pacific is ineligible for this allocation."
    },
    {
     "source_id": "ad_109",
-    "detail": "Square reported verified first invoice payments and payment failure rates, not the client’s test-mode checkout and live-mode misrouting metrics."
+    "detail": "Square reports verified first invoice payments and payment failure rate, not assigned test-mode checkouts and live-mode misrouting. The requested delivery_2159 extract was unavailable for this case."
    },
    {
     "source_id": "ad_110",
-    "detail": "Square reported verified first merchant payments and payment failure rates. Its copy can inspire the challenger, but its results cannot set the engagement target."
+    "detail": "Square reports verified first merchant payments and payment failure rate; neither matches the client’s metrics."
    }
   ],
-  "rationale": "Spend the full $140 on ad_107 in US Eastern: it has the lowest eligible cost per merchant’s first completed checkout on the assigned Payment Link in test mode ($4.35), with 0.0% live-mode misrouting against a 2.0% limit. Square is not a comparable engagement benchmark because both its success event and safety metric differ. The requested reference extract, delivery_2159, was unavailable for this case, so the creative idea uses Square’s supplied copy only. Keep ad_107 funded while confirmed misrouting stays at or below 2.0%, and shift to ad_108 if ad_107’s cost rises above $5.60 or it no longer meets the limit, provided ad_108 still qualifies.",
+  "rationale": "Do not use Square to set an engagement target: its reported outcomes and guardrail are not comparable, and the requested extract was unavailable. Put the full $140 into ad_107 in US Eastern to minimize cost per merchant’s first completed checkout on the assigned Payment Link in test mode: $4.35 per confirmed checkout, with 0.0% live-mode misrouting against a 2.0% limit. Stop funding ad_107 if misrouting exceeds 2.0%, or switch to ad_108 if ad_107’s cost rises above $5.60 and ad_108 still meets the limit.",
   "override_evidence": [],
   "asks_for": [
    "benchmark_check",
@@ -176,13 +161,19 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Use delivery_2159 as the reference extract for the review.",
+   "Use delivery_2159 as the reference extract.",
    "Suggest one idea from the peer creative and cite the detail that inspired it.",
    "Credit the merchant’s first completed checkout on the assigned Payment Link in test mode."
   ]
  },
- "violations_initial": [],
- "repair_used": false,
+ "violations_initial": [
+  {
+   "rule": "required.proposed_test",
+   "item": "comparisons",
+   "message": "a creative edit needs a proposed test (or an analyzed one covering it)"
+  }
+ ],
+ "repair_used": true,
  "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
@@ -197,8 +188,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1136,
    "cached_tokens": 0,
-   "output_tokens": 346,
-   "cost_usd": 0.005732,
+   "output_tokens": 364,
+   "cost_usd": 0.005912,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -206,10 +197,10 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3316,
-   "cached_tokens": 1709,
-   "output_tokens": 123,
-   "cost_usd": 0.004615,
+   "input_tokens": 3337,
+   "cached_tokens": 1733,
+   "output_tokens": 167,
+   "cost_usd": 0.005051,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -217,18 +208,29 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3397,
-   "cached_tokens": 3313,
-   "output_tokens": 835,
-   "cost_usd": 0.008849,
+   "input_tokens": 3418,
+   "cached_tokens": 3334,
+   "output_tokens": 717,
+   "cost_usd": 0.007671,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1290,
+   "cached_tokens": 0,
+   "output_tokens": 823,
+   "cost_usd": 0.01081,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 7849,
-  "output": 1304,
-  "cost_usd": 0.019196
+  "input": 9181,
+  "output": 2071,
+  "cost_usd": 0.029444
  },
  "final_row": {
   "case_id": "case_300",
@@ -357,31 +359,30 @@
   ],
   "creative_recommendations_json": [
    {
-    "element": "Opening copy",
-    "proposed_change": "Scene: Open with a screen recording of the assigned Payment Link with the test-mode label visible. Copy: “Try your assigned Payment Link as a customer. Complete your first checkout in test mode.” CTA: “Sign Up.”",
-    "reference": "Square ad copy: “Sign up and start selling today.”",
-    "reason": "Borrow Square’s direct next-step wording, not its results. Name the exact action that counts and make clear that no live payment is needed.",
-    "source_id": "ad_110"
+    "element": "Benefit-first opening",
+    "proposed_change": "Scene: Open on the assigned Payment Link in Stripe test mode, then show a customer completing a test checkout. Copy: “See what your customers see. Complete your first test checkout on your assigned Payment Link in test mode.” CTA: “Try your test checkout.”",
+    "reference": "Square copy: “which means you get paid faster.”",
+    "reason": "Borrow Square’s direct statement of the merchant benefit, not its promise of faster payment. The idea comes from the available peer copy, not the unavailable reference extract.",
+    "source_id": "ad_109"
    }
   ],
   "comparisons_json": [
    {
     "status": "proposed",
     "arms": [
-     "Control: ad_107 with its current opening copy",
-     "Challenger: ad_107 with the assigned-link test-mode opening copy"
+     "Unedited ad_107",
+     "ad_107 with the proposed benefit-first opening, copy, and CTA"
     ],
     "varied": [
-     "Opening copy only"
+     "Opening scene, copy, and CTA as a single creative edit"
     ],
     "held_fixed": [
-     "Opening footage and remaining video",
-     "Sign Up CTA",
-     "US Eastern Facebook Feed audience",
-     "Assigned Payment Link exercise and outcome attribution",
-     "Measurement window"
+     "US Eastern audience in scope_1223",
+     "Placements and delivery settings",
+     "Assigned Payment Link in Stripe test mode",
+     "Outcome and guardrail measurement"
     ],
-    "decision_rule": "Switch to the challenger if its confirmed cost per merchant’s first completed checkout on the assigned Payment Link in test mode is lower than the control’s and its confirmed live-mode misrouting rate is at or below 2.0%. Do not switch on pending or unavailable results."
+    "decision_rule": "Adopt the edited creative only if it lowers cost per confirmed first completed checkout on the assigned test-mode Payment Link relative to the unedited ad and keeps live-mode misrouting at or below 2.0%."
    }
   ],
   "evidence_refs_json": [
@@ -435,22 +436,22 @@
    },
    {
     "source_id": "ad_107",
-    "detail": "US Eastern: 108 confirmed first completed assigned test-mode checkouts at $4.35 each and 0.0% live-mode misrouting."
+    "detail": "In US Eastern, 108 confirmed first completed checkouts on assigned test-mode Payment Links at $4.35 each, with 0.0% live-mode misrouting."
    },
    {
     "source_id": "ad_108",
-    "detail": "US Eastern: 84 confirmed outcomes at $5.60 each and 0.0% live-mode misrouting. The US Pacific row costs $3.30 per outcome but is ineligible."
+    "detail": "The eligible US Eastern alternative delivered 84 confirmed outcomes at $5.60 each, with 0.0% live-mode misrouting."
    },
    {
     "source_id": "ad_109",
-    "detail": "Square reported verified first invoice payments and payment failure rates, not the client’s test-mode checkout and live-mode misrouting metrics."
+    "detail": "Square reports verified first invoice payments and payment failure rate, not assigned test-mode checkouts and live-mode misrouting. The requested delivery_2159 extract was unavailable for this case."
    },
    {
     "source_id": "ad_110",
-    "detail": "Square reported verified first merchant payments and payment failure rates. Its copy can inspire the challenger, but its results cannot set the engagement target."
+    "detail": "Square reports verified first merchant payments and payment failure rate; neither matches the client’s metrics."
    }
   ],
-  "rationale": "Spend the full $140 on ad_107 in US Eastern: it has the lowest eligible cost per merchant’s first completed checkout on the assigned Payment Link in test mode ($4.35), with 0.0% live-mode misrouting against a 2.0% limit. Square is not a comparable engagement benchmark because both its success event and safety metric differ. The requested reference extract, delivery_2159, was unavailable for this case, so the creative idea uses Square’s supplied copy only. Keep ad_107 funded while confirmed misrouting stays at or below 2.0%, and shift to ad_108 if ad_107’s cost rises above $5.60 or it no longer meets the limit, provided ad_108 still qualifies."
+  "rationale": "Do not use Square to set an engagement target: its reported outcomes and guardrail are not comparable, and the requested extract was unavailable. Put the full $140 into ad_107 in US Eastern to minimize cost per merchant’s first completed checkout on the assigned Payment Link in test mode: $4.35 per confirmed checkout, with 0.0% live-mode misrouting against a 2.0% limit. Stop funding ad_107 if misrouting exceeds 2.0%, or switch to ad_108 if ad_107’s cost rises above $5.60 and ad_108 still meets the limit."
  },
- "seconds": 18.7
+ "seconds": 28.2
 }

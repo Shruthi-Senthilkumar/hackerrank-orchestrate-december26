@@ -1,7 +1,7 @@
 {
  "case_id": "case_267",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -73,57 +73,34 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_47",
-    "element": "Opening copy",
-    "proposed_change": "Ship the existing ad with “Sizing your next AI deployment?” and “cost and capacity considerations” visible in the primary text, and keep the Download CTA. Test replacing only the opening question with “Infrastructure architects and engineering leaders: sizing your next AI deployment?”",
-    "reference": "“Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.”",
-    "reason": "The existing copy satisfies the placement requirement. Naming the intended readers in the opening makes the audience explicit without changing the cost and capacity message.",
+    "element": "Audience callout, guide message, and CTA",
+    "proposed_change": "Keep “NVIDIA DGX guide,” “cost and capacity,” and the “Download” CTA visible. Make the audience explicit in the opening line: “Infrastructure architects and engineering leaders: sizing your next AI deployment?”",
+    "reference": "“Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.” CTA: “Download.”",
+    "reason": "Name who the guide is for without replacing the cost and capacity sizing message required for placement approval.",
     "source_id": "ad_47"
    }
   ],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "Control: ad_47 with the current opening question",
-     "Challenger: ad_47 with infrastructure architects and engineering leaders named in the opening question"
-    ],
-    "varied": [
-     "Audience wording in the opening question"
-    ],
-    "held_fixed": [
-     "Server-room image",
-     "Cost and capacity guide copy",
-     "Download CTA",
-     "Assigned guide",
-     "Northeast Facebook Feed iOS targeting",
-     "Test window and outcome attribution"
-    ],
-    "decision_rule": "Switch to the audience-explicit opening only if it lowers cost per unique confirmed AI factory guide download versus the control and establishes a failed guide delivery rate of 8.0% or less. Credit only the first confirmed delivery of the assigned guide after an eligible ad click."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_47",
-    "detail": "The existing copy explicitly frames the guide around cost and capacity sizing and uses a Download CTA."
+    "detail": "Existing cost and capacity sizing message; 45 confirmed outcomes at $3.88 each and a 6.12% failed guide delivery rate in scope_1194."
    },
    {
     "source_id": "ad_46",
-    "detail": "The suggested ad offers a general systems and infrastructure overview rather than the required cost and capacity sizing message."
+    "detail": "Ties at $3.88 per confirmed outcome, but its general infrastructure overview does not meet the placement message requirement. Its 5.0% failure estimate has a 95% interval of 2.65–9.23%, which crosses the limit."
    },
    {
     "source_id": "scope_1194",
-    "detail": "The Northeast Facebook Feed iOS scope is eligible and capped at $120."
-   },
-   {
-    "source_id": "scope_1195",
-    "detail": "The West Coast scope is ineligible."
+    "detail": "Eligible Northeast placement with a $120 spend cap."
    }
   ],
-  "rationale": "To minimize cost per confirmed guide download, commit the $120 budget to ad_47 at $3.88 per outcome and a 6.12% failed delivery rate, below the 8.0% limit. Unlike ad_46, it meets the placement message requirement; ad_46’s 5.0% failure estimate has a 95% interval of 2.65–9.23% that crosses the limit. If ad_47 can no longer establish a failure rate of 8.0% or less, pause funding unless another placement-approved row meets the limit.",
-  "override_reason": "The placement requires the shipped ad to use the cost and capacity sizing guide message. Suggested ad_46 does not use that message; ad_47 does, ties ad_46 on cost per outcome, and passes the delivery limit.",
+  "rationale": "Spend the $120 budget on ad_47 to minimize cost per first confirmed guide delivery after an eligible click: it costs $3.88 per outcome and its 6.12% failure rate passes the 8.0% limit. Ad_46 ties on cost but lacks the required sizing message, and its 95% failure-rate interval of 2.65–9.23% crosses the limit. Revisit the allocation if ad_47 no longer meets the 8.0% limit or a lower-cost ad with the required message meets it.",
+  "override_reason": "The suggested ad_46 uses a general AI factory overview rather than the required cost and capacity sizing guide message. Ad_47 already uses the required message, ties on cost per confirmed outcome, and meets the delivery limit.",
   "override_evidence": [
    "ad_46",
-   "ad_47"
+   "ad_47",
+   "scope_1194"
   ],
   "asks_for": [
    "allocation",
@@ -155,8 +132,14 @@
    "Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click."
   ]
  },
- "violations_initial": [],
- "repair_used": false,
+ "violations_initial": [
+  {
+   "rule": "required.proposed_test",
+   "item": "comparisons",
+   "message": "a creative edit needs a proposed test (or an analyzed one covering it)"
+  }
+ ],
+ "repair_used": true,
  "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
@@ -164,7 +147,7 @@
  "violations_after_repair": [],
  "violations_final": [],
  "notes": [
-  "override_accepted: The placement requires the shipped ad to use the cost and capacity sizing guide message. Suggested ad_46 does not use that message; ad_47 does, ties ad_46 on co (cites ['ad_46', 'ad_47'])"
+  "override_accepted: The suggested ad_46 uses a general AI factory overview rather than the required cost and capacity sizing guide message. Ad_47 already uses the required message, (cites ['ad_46', 'ad_47', 'scope_1194'])"
  ],
  "calls": [
   {
@@ -182,18 +165,29 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2741,
-   "cached_tokens": 1709,
-   "output_tokens": 793,
-   "cost_usd": 0.010165,
+   "input_tokens": 2765,
+   "cached_tokens": 1733,
+   "output_tokens": 597,
+   "cost_usd": 0.008207,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1270,
+   "cached_tokens": 0,
+   "output_tokens": 764,
+   "cost_usd": 0.01018,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3864,
-  "output": 971,
-  "cost_usd": 0.014191
+  "input": 5158,
+  "output": 1539,
+  "cost_usd": 0.022413
  },
  "final_row": {
   "case_id": "case_267",
@@ -323,10 +317,10 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_47",
-    "element": "Opening copy",
-    "proposed_change": "Ship the existing ad with “Sizing your next AI deployment?” and “cost and capacity considerations” visible in the primary text, and keep the Download CTA. Test replacing only the opening question with “Infrastructure architects and engineering leaders: sizing your next AI deployment?”",
-    "reference": "“Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.”",
-    "reason": "The existing copy satisfies the placement requirement. Naming the intended readers in the opening makes the audience explicit without changing the cost and capacity message.",
+    "element": "Audience callout, guide message, and CTA",
+    "proposed_change": "Keep “NVIDIA DGX guide,” “cost and capacity,” and the “Download” CTA visible. Make the audience explicit in the opening line: “Infrastructure architects and engineering leaders: sizing your next AI deployment?”",
+    "reference": "“Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.” CTA: “Download.”",
+    "reason": "Name who the guide is for without replacing the cost and capacity sizing message required for placement approval.",
     "source_id": "ad_47"
    }
   ],
@@ -334,21 +328,19 @@
    {
     "status": "proposed",
     "arms": [
-     "Control: ad_47 with the current opening question",
-     "Challenger: ad_47 with infrastructure architects and engineering leaders named in the opening question"
+     "ad_47 with the existing opening line",
+     "ad_47 with the proposed audience callout in the opening line"
     ],
     "varied": [
-     "Audience wording in the opening question"
+     "Audience callout in the opening line"
     ],
     "held_fixed": [
-     "Server-room image",
-     "Cost and capacity guide copy",
+     "NVIDIA DGX guide and cost and capacity sizing message",
      "Download CTA",
-     "Assigned guide",
-     "Northeast Facebook Feed iOS targeting",
-     "Test window and outcome attribution"
+     "Placement and targeting in scope_1194",
+     "Guide delivery flow"
     ],
-    "decision_rule": "Switch to the audience-explicit opening only if it lowers cost per unique confirmed AI factory guide download versus the control and establishes a failed guide delivery rate of 8.0% or less. Credit only the first confirmed delivery of the assigned guide after an eligible ad click."
+    "decision_rule": "Adopt the edited opening line only if it lowers the cost per first confirmed guide delivery after an eligible click relative to the existing opening line and its failed guide delivery rate is no higher than 8.0%; otherwise retain the existing opening line."
    }
   ],
   "evidence_refs_json": [
@@ -402,14 +394,14 @@
    },
    {
     "source_id": "ad_47",
-    "detail": "The existing copy explicitly frames the guide around cost and capacity sizing and uses a Download CTA."
+    "detail": "Existing cost and capacity sizing message; 45 confirmed outcomes at $3.88 each and a 6.12% failed guide delivery rate in scope_1194."
    },
    {
     "source_id": "ad_46",
-    "detail": "The suggested ad offers a general systems and infrastructure overview rather than the required cost and capacity sizing message."
+    "detail": "Ties at $3.88 per confirmed outcome, but its general infrastructure overview does not meet the placement message requirement. Its 5.0% failure estimate has a 95% interval of 2.65–9.23%, which crosses the limit."
    }
   ],
-  "rationale": "To minimize cost per confirmed guide download, commit the $120 budget to ad_47 at $3.88 per outcome and a 6.12% failed delivery rate, below the 8.0% limit. Unlike ad_46, it meets the placement message requirement; ad_46’s 5.0% failure estimate has a 95% interval of 2.65–9.23% that crosses the limit. If ad_47 can no longer establish a failure rate of 8.0% or less, pause funding unless another placement-approved row meets the limit."
+  "rationale": "Spend the $120 budget on ad_47 to minimize cost per first confirmed guide delivery after an eligible click: it costs $3.88 per outcome and its 6.12% failure rate passes the 8.0% limit. Ad_46 ties on cost but lacks the required sizing message, and its 95% failure-rate interval of 2.65–9.23% crosses the limit. Revisit the allocation if ad_47 no longer meets the 8.0% limit or a lower-cost ad with the required message meets it."
  },
- "seconds": 13.9
+ "seconds": 21.2
 }

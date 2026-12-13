@@ -1,7 +1,7 @@
 {
  "case_id": "case_422",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -67,42 +67,22 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_01",
-     "ad_05"
-    ],
-    "varied": [
-     "Full ad creative"
-    ],
-    "held_fixed": [
-     "New York City audience",
-     "Facebook Feed placement",
-     "iOS",
-     "Learn More CTA",
-     "Measurement window",
-     "Fulfillment confirmation and deduplication rules"
-    ],
-    "decision_rule": "Switch to ad_05 up to its cap if it has at least 9 confirmed eligible kit requests and a kit eligibility rejection rate of 12.0% or less, and either its cost per confirmed eligible kit request is lower than ad_01's or ad_01 exceeds the 12.0% rejection limit."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_01",
-    "detail": "20 confirmed eligible kit requests at $4.18 each; 9.52% rejection passes the 12.0% limit, but the 95% interval of 5.26–16.65% crosses it."
+    "detail": "20 confirmed eligible kit requests at $4.18 each; 9.52% eligibility rejection."
    },
    {
     "source_id": "ad_05",
-    "detail": "11 confirmed eligible kit requests at $7.59 each; 9.88% rejection passes the limit, and spend is capped at $60."
+    "detail": "Fallback with 11 confirmed eligible kit requests at $7.59 each, 9.88% eligibility rejection, and a $60 cap."
    },
    {
     "source_id": "scope_547",
-    "detail": "Eligible New York City Facebook Feed audience: dresser owners who opened the model checker."
+    "detail": "Eligible New York City audience of dresser owners who opened the model checker."
    }
   ],
-  "rationale": "Commit the remaining $120 today to ad_01, the lowest-cost option at $4.18 per confirmed eligible kit request. Its 20 confirmed requests clear the 9-outcome minimum; count each eligible request only once, after fulfillment confirms it. Its 9.52% rejection rate passes the 12.0% limit, but the 95% interval of 5.26–16.65% crosses it. If ad_01’s rejection rate exceeds 12.0% or its cost per confirmed request rises above $7.59, shift funding to ad_05 up to its $60 cap, provided ad_05 still meets the rejection limit.",
+  "rationale": "Commit the remaining $120 today to ad_01, the lowest-cost option at $4.18 per eligible kit request, counting each request once after fulfillment confirms it. Its 20 confirmed requests clear the minimum of 9. The observed rejection rate of 9.52% passes the 12.0% limit, but its 95% interval of 5.26–16.65% crosses that limit. Stop funding ad_01 if rejection exceeds 12.0%, or shift funding to ad_05 up to its $60 cap if ad_01’s cost per confirmed request rises above $7.59 and ad_05 still passes the rejection limit.",
   "override_evidence": [],
   "asks_for": [
    "allocation"
@@ -128,10 +108,10 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Commitment is for the remaining $120 today.",
+   "Commit the remaining $120 today.",
    "Provide a plan before the booking deadline.",
    "Require at least 9 confirmed outcomes before funding an unproven option.",
-   "Count each eligible wall-anchoring kit request only once and only after fulfillment confirms it."
+   "Count each eligible wall-anchoring kit request once, only after fulfillment confirms it."
   ]
  },
  "violations_initial": [],
@@ -150,8 +130,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1118,
    "cached_tokens": 0,
-   "output_tokens": 197,
-   "cost_usd": 0.004206,
+   "output_tokens": 193,
+   "cost_usd": 0.004166,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -159,18 +139,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2577,
-   "cached_tokens": 1709,
-   "output_tokens": 622,
-   "cost_usd": 0.008127,
+   "input_tokens": 2597,
+   "cached_tokens": 1733,
+   "output_tokens": 370,
+   "cost_usd": 0.005601,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3695,
-  "output": 819,
-  "cost_usd": 0.012333
+  "input": 3715,
+  "output": 563,
+  "cost_usd": 0.009767
  },
  "final_row": {
   "case_id": "case_422",
@@ -261,27 +241,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_01",
-     "ad_05"
-    ],
-    "varied": [
-     "Full ad creative"
-    ],
-    "held_fixed": [
-     "New York City audience",
-     "Facebook Feed placement",
-     "iOS",
-     "Learn More CTA",
-     "Measurement window",
-     "Fulfillment confirmation and deduplication rules"
-    ],
-    "decision_rule": "Switch to ad_05 up to its cap if it has at least 9 confirmed eligible kit requests and a kit eligibility rejection rate of 12.0% or less, and either its cost per confirmed eligible kit request is lower than ad_01's or ad_01 exceeds the 12.0% rejection limit."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_422",
@@ -321,14 +281,14 @@
    },
    {
     "source_id": "ad_01",
-    "detail": "20 confirmed eligible kit requests at $4.18 each; 9.52% rejection passes the 12.0% limit, but the 95% interval of 5.26–16.65% crosses it."
+    "detail": "20 confirmed eligible kit requests at $4.18 each; 9.52% eligibility rejection."
    },
    {
     "source_id": "ad_05",
-    "detail": "11 confirmed eligible kit requests at $7.59 each; 9.88% rejection passes the limit, and spend is capped at $60."
+    "detail": "Fallback with 11 confirmed eligible kit requests at $7.59 each, 9.88% eligibility rejection, and a $60 cap."
    }
   ],
-  "rationale": "Commit the remaining $120 today to ad_01, the lowest-cost option at $4.18 per confirmed eligible kit request. Its 20 confirmed requests clear the 9-outcome minimum; count each eligible request only once, after fulfillment confirms it. Its 9.52% rejection rate passes the 12.0% limit, but the 95% interval of 5.26–16.65% crosses it. If ad_01’s rejection rate exceeds 12.0% or its cost per confirmed request rises above $7.59, shift funding to ad_05 up to its $60 cap, provided ad_05 still meets the rejection limit."
+  "rationale": "Commit the remaining $120 today to ad_01, the lowest-cost option at $4.18 per eligible kit request, counting each request once after fulfillment confirms it. Its 20 confirmed requests clear the minimum of 9. The observed rejection rate of 9.52% passes the 12.0% limit, but its 95% interval of 5.26–16.65% crosses that limit. Stop funding ad_01 if rejection exceeds 12.0%, or shift funding to ad_05 up to its $60 cap if ad_01’s cost per confirmed request rises above $7.59 and ad_05 still passes the rejection limit."
  },
- "seconds": 11.5
+ "seconds": 9.0
 }

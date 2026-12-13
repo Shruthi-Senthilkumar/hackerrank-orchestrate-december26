@@ -1,7 +1,7 @@
 {
  "case_id": "case_240",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -86,56 +86,34 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_135",
-     "ad_136"
-    ],
-    "varied": [
-     "Full ad variant"
-    ],
-    "held_fixed": [
-     "Northeast audience in scope_1184",
-     "Facebook Feed placement",
-     "Verification window",
-     "One first submitted review per eligible developer, counted only after the assigned change passes the tests and the review is submitted"
-    ],
-    "decision_rule": "Switch to ad_136 if its confirmed first-exercise test failure rate is at or below 12.0% and it either has a lower confirmed cost per first submitted review of a passing change than ad_135 or ad_135 no longer establishes that it meets the failure-rate limit."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_135",
-    "detail": "In scope_1184, 76 confirmed reviews at $5.60 each and a 10.0% first-exercise test failure rate (16 of 160)."
+    "detail": "In the requested delivery_2106 reference extract, the eligible Northeast row recorded 76 confirmed first submitted reviews of passing agent changes at $5.60 each, with a 10.0% first-exercise test failure rate."
    },
    {
     "source_id": "ad_136",
-    "detail": "In scope_1184, 60 confirmed reviews at $7.09 each and a 9.8% first-exercise test failure rate (20 of 204)."
+    "detail": "The eligible Northeast row recorded 60 confirmed reviews at $7.09 each and a 9.8% first-exercise test failure rate; its lower-cost West Coast row is ineligible."
    },
    {
     "source_id": "scope_1184",
-    "detail": "Eligible Northeast scope with a $125 spend cap."
-   },
-   {
-    "source_id": "scope_1183",
-    "detail": "Currently ineligible, with the ad_135 report still pending."
+    "detail": "This eligible Northeast scope has a $125 spending cap."
    }
   ],
-  "rationale": "For the delivery_2106 review, put the full $125 into ad_135 in scope_1184 to minimize cost per first submitted review of a passing change, at $5.60 versus $7.09 for ad_136. Its 10.0% first-exercise test failure rate meets the 12.0% limit, but the 95% interval of 6.25%–15.63% crosses it. The past report is not a usable benchmark: no peer data was returned to verify matching metrics and a comparable audience and window. Switch to ad_136 if it still qualifies and ad_135 exceeds 12.0% failure or its cost rises above $7.09; revisit scope_1183 if its pending report posts and the scope becomes eligible.",
+  "rationale": "Spend the full $125 on ad_135 in the eligible Northeast scope: it has the lowest eligible cost at $5.60 per first submitted review of a passing agent change, counting one review per eligible developer only after the assigned change passes the tests and the review is submitted. Its 10.0% first-exercise test failure rate meets the 12.0% limit, but the 95% interval of 6.25%–15.63% crosses it. The past report is not a usable benchmark: no peer results were returned to verify a match on the outcome, failure metric, audience, or reporting window. Reassess if ad_135’s failure rate exceeds 12.0%, its cost per review rises above ad_136’s $7.09, or the pending Northeast report posts.",
   "override_evidence": [],
   "asks_for": [
-   "benchmark_check",
-   "allocation"
+   "allocation",
+   "benchmark_check"
   ]
  },
  "asks_declared_by_planner": false,
  "parsed": {
   "question_type": "allocation",
   "asks_for": [
-   "benchmark_check",
-   "allocation"
+   "allocation",
+   "benchmark_check"
   ],
   "per_ad_unit_values": [],
   "min_confirmed_outcomes": null,
@@ -152,7 +130,7 @@
   "ads_named": [],
   "constraints": [
    "Use delivery_2106 as the reference extract.",
-   "Credit only the first submitted review per eligible developer, and only once the assigned change passes the tests and the developer submits the review."
+   "Credit one review per eligible developer only after the assigned change passes the tests and the developer submits the review."
   ]
  },
  "violations_initial": [],
@@ -171,8 +149,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1128,
    "cached_tokens": 0,
-   "output_tokens": 216,
-   "cost_usd": 0.004416,
+   "output_tokens": 247,
+   "cost_usd": 0.004726,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -180,10 +158,10 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2787,
-   "cached_tokens": 1709,
-   "output_tokens": 87,
-   "cost_usd": 0.003197,
+   "input_tokens": 2806,
+   "cached_tokens": 1733,
+   "output_tokens": 78,
+   "cost_usd": 0.003099,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -191,18 +169,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2855,
-   "cached_tokens": 2784,
-   "output_tokens": 717,
-   "cost_usd": 0.00759,
+   "input_tokens": 2874,
+   "cached_tokens": 2803,
+   "output_tokens": 439,
+   "cost_usd": 0.004812,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 6770,
-  "output": 1020,
-  "cost_usd": 0.015203
+  "input": 6808,
+  "output": 764,
+  "cost_usd": 0.012637
  },
  "final_row": {
   "case_id": "case_240",
@@ -359,25 +337,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_135",
-     "ad_136"
-    ],
-    "varied": [
-     "Full ad variant"
-    ],
-    "held_fixed": [
-     "Northeast audience in scope_1184",
-     "Facebook Feed placement",
-     "Verification window",
-     "One first submitted review per eligible developer, counted only after the assigned change passes the tests and the review is submitted"
-    ],
-    "decision_rule": "Switch to ad_136 if its confirmed first-exercise test failure rate is at or below 12.0% and it either has a lower confirmed cost per first submitted review of a passing change than ad_135 or ad_135 no longer establishes that it meets the failure-rate limit."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_240",
@@ -437,14 +397,14 @@
    },
    {
     "source_id": "ad_135",
-    "detail": "In scope_1184, 76 confirmed reviews at $5.60 each and a 10.0% first-exercise test failure rate (16 of 160)."
+    "detail": "In the requested delivery_2106 reference extract, the eligible Northeast row recorded 76 confirmed first submitted reviews of passing agent changes at $5.60 each, with a 10.0% first-exercise test failure rate."
    },
    {
     "source_id": "ad_136",
-    "detail": "In scope_1184, 60 confirmed reviews at $7.09 each and a 9.8% first-exercise test failure rate (20 of 204)."
+    "detail": "The eligible Northeast row recorded 60 confirmed reviews at $7.09 each and a 9.8% first-exercise test failure rate; its lower-cost West Coast row is ineligible."
    }
   ],
-  "rationale": "For the delivery_2106 review, put the full $125 into ad_135 in scope_1184 to minimize cost per first submitted review of a passing change, at $5.60 versus $7.09 for ad_136. Its 10.0% first-exercise test failure rate meets the 12.0% limit, but the 95% interval of 6.25%–15.63% crosses it. The past report is not a usable benchmark: no peer data was returned to verify matching metrics and a comparable audience and window. Switch to ad_136 if it still qualifies and ad_135 exceeds 12.0% failure or its cost rises above $7.09; revisit scope_1183 if its pending report posts and the scope becomes eligible."
+  "rationale": "Spend the full $125 on ad_135 in the eligible Northeast scope: it has the lowest eligible cost at $5.60 per first submitted review of a passing agent change, counting one review per eligible developer only after the assigned change passes the tests and the review is submitted. Its 10.0% first-exercise test failure rate meets the 12.0% limit, but the 95% interval of 6.25%–15.63% crosses it. The past report is not a usable benchmark: no peer results were returned to verify a match on the outcome, failure metric, audience, or reporting window. Reassess if ad_135’s failure rate exceeds 12.0%, its cost per review rises above ad_136’s $7.09, or the pending Northeast report posts."
  },
- "seconds": 15.1
+ "seconds": 14.5
 }

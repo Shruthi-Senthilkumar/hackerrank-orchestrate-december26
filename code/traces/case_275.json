@@ -1,7 +1,7 @@
 {
  "case_id": "case_275",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -13,41 +13,21 @@
   ]
  },
  "parser_drops": [],
- "pack_tokens": 1945,
- "pack_sections": [
-  "peers"
- ],
- "model_view_tokens": 1363,
+ "pack_tokens": 1288,
+ "pack_sections": [],
+ "model_view_tokens": 706,
  "evidence_ids": [
   "ad_75",
   "ad_76",
-  "ad_77",
-  "ad_78",
   "case_275",
   "delivery_719",
   "delivery_720",
   "delivery_721",
-  "delivery_730",
-  "delivery_731",
-  "delivery_732",
-  "delivery_733",
-  "outcome-report_1062",
-  "outcome-report_1064",
-  "outcome-report_1066",
-  "outcome-report_1068",
   "outcome-report_1494",
   "outcome-report_1496",
   "outcome-report_1498",
   "scope_257",
   "scope_258",
-  "scope_267",
-  "scope_268",
-  "scope_269",
-  "scope_270",
-  "secondary-report_592",
-  "secondary-report_593",
-  "secondary-report_594",
-  "secondary-report_595",
   "secondary-report_816",
   "secondary-report_817",
   "secondary-report_818"
@@ -72,7 +52,13 @@
    "text": "ad_76@scope_257 stays funded while dealer_no_show_rate stays <= 18.0% (now 13.64%, margin 4.36 points)"
   }
  ],
- "tool_calls": [],
+ "tool_calls": [
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "error": null
+  }
+ ],
  "raw_plan": {
   "allocations": [
    {
@@ -83,64 +69,40 @@
   ],
   "creative_recommendations": [
    {
-    "element": "New still-image ad: workday scene and test-drive invitation",
-    "proposed_change": "Scene: Show the featured Kangoo E-Tech trim parked at a Greater London job site, with a small-fleet owner loading tool cases through the open side door. Keep the van and cargo opening clearly visible. Image headline: “Would it work on your route?” Ad copy: “Run a small fleet in Greater London? Book a test drive in the featured Renault Kangoo E-Tech electric trim at a participating dealer. See how it fits your route and the kit you carry.” CTA: “Book Now.”",
-    "reference": "Ford Pro UK’s Ranger copy: “Take the road less paved. Experience a 72-hour test drive in the Ranger Plug-In Hybrid.”",
-    "reason": "Borrow Ford’s invitation to try the vehicle in a recognizable driving scenario, not its 72-hour offer. Renault’s studio ad shows the van but sends readers to “Learn More”; the street ad already speaks to small fleets and asks them to book. The new still keeps that direct CTA and gives owners a specific reason to attend: to judge whether the featured trim suits their route and daily load.",
+    "element": "Still image, copy and CTA",
+    "proposed_change": "Scene: Show the featured Kangoo E-Tech electric trim parked at a Greater London job stop, with the side door open and work crates visible so small-fleet owners can picture a real loading stop. Headline: “Picture it on your London round.” Body: “Run a small fleet in Greater London? Book a test drive in the featured Renault Kangoo E-Tech electric trim at a participating dealer. See how it fits your workday.” CTA: “Book Now.”",
+    "reference": "Ford Pro UK: “Experience a 72-hour test drive in the Ranger Plug-In Hybrid.”",
+    "reason": "Borrow Ford’s concrete description of the drive, not its 72-hour promise: show the work task owners can assess and name the van they’ll drive. This builds on Renault’s outdoor workday framing and direct booking CTA in ad_76, rather than the studio shot and Learn More CTA in ad_75. A clearer picture of what the appointment offers may help eligible owners decide it’s worth booking and attending.",
     "source_id": "ad_77"
    }
   ],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "Current street still and booking copy (ad_76)",
-     "New job-site still and route-and-load copy"
-    ],
-    "varied": [
-     "Still image",
-     "Headline and body copy"
-    ],
-    "held_fixed": [
-     "Greater London eligible owner-operator and small-fleet audience",
-     "Facebook Feed on iOS",
-     "Book Now CTA and dealer booking flow",
-     "Featured Kangoo E-Tech trim, eligibility rules, and measurement window"
-    ],
-    "decision_rule": "Switch future spend to the new ad only if it has a lower confirmed cost per attended eligible Kangoo E-Tech test drive than ad_76 and a confirmed dealer no-show rate of 18.0% or less. Count one attended drive in the featured trim per eligible business."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
-    "source_id": "ad_75",
-    "detail": "Renault’s studio still uses a Learn More CTA. In Greater London it cost $10.00 per confirmed eligible attended drive and failed the limit with a 33.33% dealer no-show rate."
+    "source_id": "ad_76",
+    "detail": "The outdoor van image, workday copy and Book Now CTA inform the new still. In Greater London, the current ad recorded 19 confirmed outcomes at $6.32 each and a 13.64% dealer no-show rate."
    },
    {
-    "source_id": "ad_76",
-    "detail": "Renault’s outdoor still directly addresses small fleets and uses Book Now. In Greater London it recorded 19 confirmed outcomes at $6.32 each and passed the no-show limit at 13.64%."
+    "source_id": "ad_75",
+    "detail": "The studio image and Learn More CTA offer a less direct booking prompt. Its Greater London row recorded $10.00 per outcome and a 33.33% dealer no-show rate, above the 18.0% limit."
    },
    {
     "source_id": "scope_257",
     "detail": "Greater London is eligible and capped at $130."
    },
    {
-    "source_id": "scope_258",
-    "detail": "West Midlands is ineligible for this request."
-   },
-   {
     "source_id": "ad_77",
-    "detail": "Ford’s Ranger copy is useful creative inspiration, but its attended Ranger drive and test-drive no-show metric are not comparable performance benchmarks."
+    "detail": "Ford’s specific Ranger test-drive offer is a creative reference only: neither its outcome event nor its secondary metric matches Renault’s, so performance is not comparable."
    },
    {
     "source_id": "ad_78",
-    "detail": "Ford’s E-Transit copy leads with a workhorse claim and a grant; its qualified enquiry and invalid-enquiry rate are not comparable performance benchmarks."
+    "detail": "Ford’s grant-led E-Transit copy promotes a quote enquiry rather than a test drive. Neither its outcome event nor its secondary metric matches Renault’s, so performance is not comparable."
    }
   ],
-  "rationale": "To minimize cost per attended eligible Kangoo E-Tech drive in Greater London, put $130 of the $155 budget into ad_76 and leave the rest unallocated. It cost $6.32 per confirmed drive and was the only eligible row to pass the 18.0% dealer no-show limit, at 13.64%. Its 95% interval of 4.75%–33.34% (n=22) crosses the limit. Keep ad_76 funded while its confirmed dealer no-show rate stays at or below 18.0%; stop funding it if the rate rises above that limit.",
+  "rationale": "Minimise cost per attended test drive in the featured Kangoo E-Tech trim, counting one per eligible business, with a dealer no-show limit of 18.0%. Put $130 of the $155 budget into the current ad_76 in Greater London at $6.32 per outcome and leave the rest unallocated. Its 13.64% no-show rate passes, but the 95% interval of 4.75–33.34% (n=22) crosses the limit. Withdraw funding if the confirmed no-show rate rises above 18.0% or can no longer be established.",
   "override_evidence": [],
   "asks_for": [
    "new_creative_brief",
-   "benchmark_check",
    "allocation"
   ]
  },
@@ -149,7 +111,6 @@
   "question_type": "allocation",
   "asks_for": [
    "new_creative_brief",
-   "benchmark_check",
    "allocation"
   ],
   "per_ad_unit_values": [],
@@ -168,13 +129,20 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Brief one new still-image ad for small-fleet owners.",
+   "Brief one new still-image ad for small-fleet owners in Greater London.",
+   "Review Renault’s existing ads and Ford Pro UK’s creative, identify a detail worth borrowing, and explain how it might encourage eligible test drives.",
    "Give the spend recommendation for the current ads separately.",
    "Count one attended Kangoo E-Tech test drive in the featured trim per eligible business."
   ]
  },
- "violations_initial": [],
- "repair_used": false,
+ "violations_initial": [
+  {
+   "rule": "required.proposed_test",
+   "item": "comparisons",
+   "message": "a creative edit needs a proposed test (or an analyzed one covering it)"
+  }
+ ],
+ "repair_used": true,
  "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
@@ -189,8 +157,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1164,
    "cached_tokens": 0,
-   "output_tokens": 344,
-   "cost_usd": 0.005768,
+   "output_tokens": 415,
+   "cost_usd": 0.006478,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -198,18 +166,40 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3400,
-   "cached_tokens": 1709,
-   "output_tokens": 1026,
-   "cost_usd": 0.013813,
+   "input_tokens": 2753,
+   "cached_tokens": 1733,
+   "output_tokens": 58,
+   "cost_usd": 0.002793,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3517,
+   "cached_tokens": 2750,
+   "output_tokens": 766,
+   "cost_usd": 0.009469,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1409,
+   "cached_tokens": 0,
+   "output_tokens": 967,
+   "cost_usd": 0.012488,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4564,
-  "output": 1370,
-  "cost_usd": 0.019581
+  "input": 8843,
+  "output": 2206,
+  "cost_usd": 0.031228
  },
  "final_row": {
   "case_id": "case_275",
@@ -338,10 +328,10 @@
   ],
   "creative_recommendations_json": [
    {
-    "element": "New still-image ad: workday scene and test-drive invitation",
-    "proposed_change": "Scene: Show the featured Kangoo E-Tech trim parked at a Greater London job site, with a small-fleet owner loading tool cases through the open side door. Keep the van and cargo opening clearly visible. Image headline: “Would it work on your route?” Ad copy: “Run a small fleet in Greater London? Book a test drive in the featured Renault Kangoo E-Tech electric trim at a participating dealer. See how it fits your route and the kit you carry.” CTA: “Book Now.”",
-    "reference": "Ford Pro UK’s Ranger copy: “Take the road less paved. Experience a 72-hour test drive in the Ranger Plug-In Hybrid.”",
-    "reason": "Borrow Ford’s invitation to try the vehicle in a recognizable driving scenario, not its 72-hour offer. Renault’s studio ad shows the van but sends readers to “Learn More”; the street ad already speaks to small fleets and asks them to book. The new still keeps that direct CTA and gives owners a specific reason to attend: to judge whether the featured trim suits their route and daily load.",
+    "element": "Still image, copy and CTA",
+    "proposed_change": "Scene: Show the featured Kangoo E-Tech electric trim parked at a Greater London job stop, with the side door open and work crates visible so small-fleet owners can picture a real loading stop. Headline: “Picture it on your London round.” Body: “Run a small fleet in Greater London? Book a test drive in the featured Renault Kangoo E-Tech electric trim at a participating dealer. See how it fits your workday.” CTA: “Book Now.”",
+    "reference": "Ford Pro UK: “Experience a 72-hour test drive in the Ranger Plug-In Hybrid.”",
+    "reason": "Borrow Ford’s concrete description of the drive, not its 72-hour promise: show the work task owners can assess and name the van they’ll drive. This builds on Renault’s outdoor workday framing and direct booking CTA in ad_76, rather than the studio shot and Learn More CTA in ad_75. A clearer picture of what the appointment offers may help eligible owners decide it’s worth booking and attending.",
     "source_id": "ad_77"
    }
   ],
@@ -349,20 +339,20 @@
    {
     "status": "proposed",
     "arms": [
-     "Current street still and booking copy (ad_76)",
-     "New job-site still and route-and-load copy"
+     "Current ad_76",
+     "Proposed Kangoo E-Tech still image and copy"
     ],
     "varied": [
-     "Still image",
-     "Headline and body copy"
+     "Still image, headline and body copy as one creative package"
     ],
     "held_fixed": [
-     "Greater London eligible owner-operator and small-fleet audience",
-     "Facebook Feed on iOS",
-     "Book Now CTA and dealer booking flow",
-     "Featured Kangoo E-Tech trim, eligibility rules, and measurement window"
+     "Greater London scope (scope_257) and small-fleet eligibility",
+     "Featured Kangoo E-Tech electric trim and participating-dealer test-drive offer",
+     "Book Now CTA and booking flow",
+     "Placements, schedule and spend per arm",
+     "Outcome tracking, counting one attended test drive per eligible business"
     ],
-    "decision_rule": "Switch future spend to the new ad only if it has a lower confirmed cost per attended eligible Kangoo E-Tech test drive than ad_76 and a confirmed dealer no-show rate of 18.0% or less. Count one attended drive in the featured trim per eligible business."
+    "decision_rule": "Randomly split eligible businesses between arms. Adopt the proposed creative only if it lowers cost per attended test drive relative to ad_76 and its confirmed dealer no-show rate is at or below 18.0%. Treat the result as inconclusive if either condition cannot be established."
    }
   ],
   "evidence_refs_json": [
@@ -415,23 +405,23 @@
     "detail": "dealer_no_show_rate for ad_76 in scope_258: 1 of 26 (3.85%), status confirmed."
    },
    {
-    "source_id": "ad_75",
-    "detail": "Renault’s studio still uses a Learn More CTA. In Greater London it cost $10.00 per confirmed eligible attended drive and failed the limit with a 33.33% dealer no-show rate."
+    "source_id": "ad_76",
+    "detail": "The outdoor van image, workday copy and Book Now CTA inform the new still. In Greater London, the current ad recorded 19 confirmed outcomes at $6.32 each and a 13.64% dealer no-show rate."
    },
    {
-    "source_id": "ad_76",
-    "detail": "Renault’s outdoor still directly addresses small fleets and uses Book Now. In Greater London it recorded 19 confirmed outcomes at $6.32 each and passed the no-show limit at 13.64%."
+    "source_id": "ad_75",
+    "detail": "The studio image and Learn More CTA offer a less direct booking prompt. Its Greater London row recorded $10.00 per outcome and a 33.33% dealer no-show rate, above the 18.0% limit."
    },
    {
     "source_id": "ad_77",
-    "detail": "Ford’s Ranger copy is useful creative inspiration, but its attended Ranger drive and test-drive no-show metric are not comparable performance benchmarks."
+    "detail": "Ford’s specific Ranger test-drive offer is a creative reference only: neither its outcome event nor its secondary metric matches Renault’s, so performance is not comparable."
    },
    {
     "source_id": "ad_78",
-    "detail": "Ford’s E-Transit copy leads with a workhorse claim and a grant; its qualified enquiry and invalid-enquiry rate are not comparable performance benchmarks."
+    "detail": "Ford’s grant-led E-Transit copy promotes a quote enquiry rather than a test drive. Neither its outcome event nor its secondary metric matches Renault’s, so performance is not comparable."
    }
   ],
-  "rationale": "To minimize cost per attended eligible Kangoo E-Tech drive in Greater London, put $130 of the $155 budget into ad_76 and leave the rest unallocated. It cost $6.32 per confirmed drive and was the only eligible row to pass the 18.0% dealer no-show limit, at 13.64%. Its 95% interval of 4.75%–33.34% (n=22) crosses the limit. Keep ad_76 funded while its confirmed dealer no-show rate stays at or below 18.0%; stop funding it if the rate rises above that limit."
+  "rationale": "Minimise cost per attended test drive in the featured Kangoo E-Tech trim, counting one per eligible business, with a dealer no-show limit of 18.0%. Put $130 of the $155 budget into the current ad_76 in Greater London at $6.32 per outcome and leave the rest unallocated. Its 13.64% no-show rate passes, but the 95% interval of 4.75–33.34% (n=22) crosses the limit. Withdraw funding if the confirmed no-show rate rises above 18.0% or can no longer be established."
  },
- "seconds": 18.0
+ "seconds": 29.6
 }

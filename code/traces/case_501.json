@@ -1,7 +1,7 @@
 {
  "case_id": "case_501",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -75,7 +75,16 @@
     "allocation_usd": 140.0
    }
   ],
-  "creative_recommendations": [],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_164",
+    "element": "Caption opening",
+    "proposed_change": "Reuse the eligibility-first opening in designated area A on Facebook Feed for iOS; keep the image, offer, body copy, and Install Now CTA unchanged.",
+    "reference": "“Eligible adults can open the fantasy app to see the Battle Royale format.”",
+    "reason": "The completed test isolated the caption opening. The treatment lowered the observed cost per eligible attributed first app open in this scope, but the result does not establish that the edit will work in other markets or on Android.",
+    "source_id": "ab-test_501"
+   }
+  ],
   "comparisons": [
    {
     "status": "analyzed",
@@ -85,7 +94,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opener: question-first control versus eligibility-first treatment"
+     "Caption opening: question-first control versus eligibility-first treatment"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -97,47 +106,28 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "The test isolated the caption opener, so it supports crediting that edit for the observed improvement in this setting. At $516.84 per arm, arm_01 recorded 78 eligible attributed first app opens at $6.63 each, with a 3.66% install eligibility rejection rate (12/328); arm_02 recorded 162 at $3.19 each, with a 3.74% rejection rate (12/321). Both met the 5.0% limit on their observed rates. Count one eligible first app open following a new install attributed to the ad. The result does not establish that the lift will repeat elsewhere."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Question-first opener (ad_63)",
-     "Eligibility-first opener (ad_164)"
-    ],
-    "varied": [
-     "Caption opener only"
-    ],
-    "held_fixed": [
-     "Designated area A",
-     "Eligible adults exploring their first fantasy football app",
-     "Facebook Feed on iOS",
-     "Delivery window",
-     "Media asset",
-     "Offer",
-     "Body copy",
-     "Install Now CTA",
-     "Equal arm spend",
-     "Eligible attributed first app open counting rule"
-    ],
-    "decision_rule": "Keep the eligibility-first opener if it has the lower confirmed cost per eligible attributed first app open among arms with a confirmed install eligibility rejection rate at or below 5.0%. Switch to the question-first opener if it meets that limit and either has a lower confirmed cost per eligible attributed first app open or the eligibility-first opener fails to establish that it meets the limit. Fund neither if neither establishes that it meets the limit."
+    "finding": "At $516.84 in spend per arm, the question-first control recorded 78 eligible attributed first app opens at $6.63 each, with a 3.66% install eligibility rejection rate. The eligibility-first treatment recorded 162 at $3.19 each, with a 3.74% rejection rate. Both met the 5.0% rejection limit on their observed rates. The test supports crediting the caption opening for the observed improvement in designated area A on Facebook Feed for iOS, not for a reduction in rejections or for performance elsewhere."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ab-test_501",
-    "detail": "The completed test isolates the caption opener. No comparable peer benchmark was supplied."
+    "detail": "The completed test isolated the caption opening and matched spend across arms."
+   },
+   {
+    "source_id": "ad_164",
+    "detail": "The eligibility-first treatment had the lowest confirmed cost per eligible attributed first app open in the eligible scope."
    },
    {
     "source_id": "scope_181",
-    "detail": "Repeat in designated area A on Facebook Feed for eligible iOS adults exploring their first fantasy football app, matching the tested setting."
+    "detail": "Designated area A on Facebook Feed for iOS is eligible and is where the caption result was observed."
    },
    {
     "source_id": "scope_182",
-    "detail": "Designated area B on Android is ineligible for this request and was not part of the isolated test."
+    "detail": "Designated area B on Android is ineligible and provides no evidence that the caption edit transfers there."
    }
   ],
-  "rationale": "Put the $140 budget on ad_164 in area A to minimize cost per eligible attributed first app open: $3.19 versus $6.63 for ad_63. Its 3.74% install eligibility rejection rate passes the 5.0% limit, but the 95% interval of 2.15–6.42% (n=321) crosses it. Shift to ad_63 if it still meets the limit and ad_164 no longer establishes compliance or its cost per eligible attributed first app open rises above $6.63.",
+  "rationale": "Put the full $140 into the eligibility-first ad in designated area A to minimize cost per eligible attributed first app open: it delivered at $3.19 versus $6.63 for the control. Its observed install eligibility rejection rate of 3.74% passes the 5.0% limit, but the 95% interval of 2.15–6.42% (n=321) crosses it. Revisit funding if rejection rises above 5.0%, and switch to the control if the treatment’s cost per eligible attributed first app open rises above $6.63 and the control still meets the limit.",
   "override_evidence": [],
   "asks_for": [
    "completed_test_analysis"
@@ -180,29 +170,29 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
-   "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "input_tokens": 1106,
+   "cached_tokens": 1103,
+   "output_tokens": 274,
+   "cost_usd": 0.002856,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3022,
-   "cached_tokens": 1709,
-   "output_tokens": 872,
-   "cost_usd": 0.011517,
+   "input_tokens": 3046,
+   "cached_tokens": 1733,
+   "output_tokens": 771,
+   "cost_usd": 0.010509,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3022,
-  "output": 872,
-  "cost_usd": 0.011517
+  "input": 4152,
+  "output": 1045,
+  "cost_usd": 0.013365
  },
  "final_row": {
   "case_id": "case_501",
@@ -329,7 +319,16 @@
     }
    }
   ],
-  "creative_recommendations_json": [],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_164",
+    "element": "Caption opening",
+    "proposed_change": "Reuse the eligibility-first opening in designated area A on Facebook Feed for iOS; keep the image, offer, body copy, and Install Now CTA unchanged.",
+    "reference": "“Eligible adults can open the fantasy app to see the Battle Royale format.”",
+    "reason": "The completed test isolated the caption opening. The treatment lowered the observed cost per eligible attributed first app open in this scope, but the result does not establish that the edit will work in other markets or on Android.",
+    "source_id": "ab-test_501"
+   }
+  ],
   "comparisons_json": [
    {
     "status": "analyzed",
@@ -339,7 +338,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opener: question-first control versus eligibility-first treatment"
+     "Caption opening: question-first control versus eligibility-first treatment"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -351,32 +350,7 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "The test isolated the caption opener, so it supports crediting that edit for the observed improvement in this setting. At $516.84 per arm, arm_01 recorded 78 eligible attributed first app opens at $6.63 each, with a 3.66% install eligibility rejection rate (12/328); arm_02 recorded 162 at $3.19 each, with a 3.74% rejection rate (12/321). Both met the 5.0% limit on their observed rates. Count one eligible first app open following a new install attributed to the ad. The result does not establish that the lift will repeat elsewhere."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Question-first opener (ad_63)",
-     "Eligibility-first opener (ad_164)"
-    ],
-    "varied": [
-     "Caption opener only"
-    ],
-    "held_fixed": [
-     "Designated area A",
-     "Eligible adults exploring their first fantasy football app",
-     "Facebook Feed on iOS",
-     "Delivery window",
-     "Media asset",
-     "Offer",
-     "Body copy",
-     "Install Now CTA",
-     "Equal arm spend",
-     "Eligible attributed first app open counting rule"
-    ],
-    "decision_rule": "Keep the eligibility-first opener if it has the lower confirmed cost per eligible attributed first app open among arms with a confirmed install eligibility rejection rate at or below 5.0%. Switch to the question-first opener if it meets that limit and either has a lower confirmed cost per eligible attributed first app open or the eligibility-first opener fails to establish that it meets the limit. Fund neither if neither establishes that it meets the limit.",
-    "sample_size_per_arm": 481,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.058 vs 0.108), alpha 0.05, power 0.8"
+    "finding": "At $516.84 in spend per arm, the question-first control recorded 78 eligible attributed first app opens at $6.63 each, with a 3.66% install eligibility rejection rate. The eligibility-first treatment recorded 162 at $3.19 each, with a 3.74% rejection rate. Both met the 5.0% rejection limit on their observed rates. The test supports crediting the caption opening for the observed improvement in designated area A on Facebook Feed for iOS, not for a reduction in rejections or for performance elsewhere."
    }
   ],
   "evidence_refs_json": [
@@ -430,10 +404,14 @@
    },
    {
     "source_id": "ab-test_501",
-    "detail": "The completed test isolates the caption opener. No comparable peer benchmark was supplied."
+    "detail": "The completed test isolated the caption opening and matched spend across arms."
+   },
+   {
+    "source_id": "ad_164",
+    "detail": "The eligibility-first treatment had the lowest confirmed cost per eligible attributed first app open in the eligible scope."
    }
   ],
-  "rationale": "Put the $140 budget on ad_164 in area A to minimize cost per eligible attributed first app open: $3.19 versus $6.63 for ad_63. Its 3.74% install eligibility rejection rate passes the 5.0% limit, but the 95% interval of 2.15–6.42% (n=321) crosses it. Shift to ad_63 if it still meets the limit and ad_164 no longer establishes compliance or its cost per eligible attributed first app open rises above $6.63."
+  "rationale": "Put the full $140 into the eligibility-first ad in designated area A to minimize cost per eligible attributed first app open: it delivered at $3.19 versus $6.63 for the control. Its observed install eligibility rejection rate of 3.74% passes the 5.0% limit, but the 95% interval of 2.15–6.42% (n=321) crosses it. Revisit funding if rejection rises above 5.0%, and switch to the control if the treatment’s cost per eligible attributed first app open rises above $6.63 and the control still meets the limit."
  },
- "seconds": 11.5
+ "seconds": 14.4
 }

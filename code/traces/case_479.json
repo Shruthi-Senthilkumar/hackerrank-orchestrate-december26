@@ -1,7 +1,7 @@
 {
  "case_id": "case_479",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -13,11 +13,11 @@
   ]
  },
  "parser_drops": [],
- "pack_tokens": 2038,
+ "pack_tokens": 1917,
  "pack_sections": [
   "video"
  ],
- "model_view_tokens": 1043,
+ "model_view_tokens": 921,
  "evidence_ids": [
   "ab-test_479",
   "ad_117",
@@ -36,11 +36,7 @@
   "scope_228",
   "secondary-report_770",
   "secondary-report_771",
-  "secondary-report_772",
-  "video-segment_303",
-  "video-segment_304",
-  "video-segment_305",
-  "video-segment_306"
+  "secondary-report_772"
  ],
  "suggested_allocations": [
   {
@@ -82,10 +78,10 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_181",
-    "element": "Opening caption line",
-    "proposed_change": "Use the tested caption edit before the next California flight: add “See how the clip sits around your ear before choosing a pair.” ahead of the original body copy. Keep the video, offer, and “Shop now” CTA unchanged.",
+    "element": "Caption opening line",
+    "proposed_change": "Apply the tested edit before the next California flight by running ad_181 as tested. Keep its added opening line and leave the original body copy, video, and “Shop now” CTA unchanged.",
     "reference": "“See how the clip sits around your ear before choosing a pair.”",
-    "reason": "The A/B test isolated this line. The edited caption had the lower cost per retained order, and both arms met the return-rate limit.",
+    "reason": "The completed test isolated this added line. The edited caption lowered cost per retained order from $10.28 to $5.87, and both arms met the return-rate limit.",
     "source_id": "ad_181"
    }
   ],
@@ -98,61 +94,67 @@
      "arm_02"
     ],
     "varied": [
-     "Addition of the fit-focused opening caption line in arm_02"
+     "Added opening line in arm_02; original caption without the added line in arm_01"
     ],
     "held_fixed": [
      "Audience eligibility",
-     "Platform and placement",
-     "Delivery dates",
-     "Video asset",
-     "Offer",
-     "Original body copy",
+     "platform and placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
      "CTA label",
-     "Total arm spend"
+     "total arm spend"
     ],
-    "finding": "The original caption (arm_01, ad_117) generated 108 confirmed retained orders at $10.28 per order, with a 9.32% eligible return rate. The added opening line (arm_02, ad_181) generated 189 confirmed retained orders at $5.87 per order, with an 8.74% eligible return rate. Both arms met the 10.0% return-rate limit; the test isolated the opening line."
+    "finding": "The California control, arm_01 (ad_117), recorded 108 confirmed retained orders at $10.28 per order and a 9.32% eligible Soundgear Clips return rate (44/472). The edited caption, arm_02 (ad_181), recorded 189 at $5.87 per order and an 8.74% return rate (54/618). Both met the 10.0% limit; the isolated opening-line edit had the lower cost per retained order."
    },
    {
     "status": "proposed",
     "arms": [
-     "Original caption without the added opening line (ad_117)",
-     "Caption with the tested fit-focused opening line (ad_181)"
+     "ad_117 — original caption",
+     "ad_181 — caption with the tested opening line"
     ],
     "varied": [
-     "Presence of the tested opening caption line"
+     "Presence of “See how the clip sits around your ear before choosing a pair.” at the start of the caption"
     ],
     "held_fixed": [
-     "California Instagram Feed audience and placement",
-     "Video asset",
-     "Offer",
-     "Original body copy",
+     "California audience eligibility",
+     "Instagram Feed placement",
+     "delivery window",
+     "video",
+     "offer",
+     "original body copy",
      "Shop now CTA",
-     "Delivery window",
-     "Equal arm spend",
-     "Order eligibility and return-window measurement"
+     "arm spend"
     ],
-    "decision_rule": "After the return window closes, switch to the original caption if its confirmed eligible Soundgear Clips return rate is at or below 10.0% and it either has a lower cost per retained order than the edited caption or the edited caption exceeds the return-rate limit. Count only paid, fulfilled Soundgear Clips orders that customers keep through the return window; do not fund either arm if neither establishes that it meets the limit."
+    "decision_rule": "After the return window closes, count only paid, fulfilled Soundgear Clips orders that customers kept. Switch to the original caption if its confirmed eligible Soundgear Clips return rate is at or below 10.0% and it either has a lower confirmed cost per retained order than the edited caption or is the only arm with confirmed results that meets the limit. Fund neither arm if neither can establish that it meets the limit."
    }
   ],
   "evidence_refs": [
    {
-    "source_id": "ab-test_479",
-    "detail": "The California A/B test isolated the new opening caption line and reported confirmed retained-order costs and eligible return rates for both arms."
+    "source_id": "scope_227",
+    "detail": "Eligible California scope for the next flight."
    },
    {
     "source_id": "ad_181",
-    "detail": "Source for the exact fit-focused opening line and the Shop now CTA."
+    "detail": "Contains the exact tested caption opener and has the lowest confirmed cost per retained order among eligible ads."
    },
    {
-    "source_id": "scope_227",
-    "detail": "Eligible California Instagram Feed scope with a $150 spend cap."
+    "source_id": "ad_117",
+    "detail": "Original-caption California control and fallback that meets the return-rate limit."
+   },
+   {
+    "source_id": "ab-test_479",
+    "detail": "Completed California test isolates the added caption opening line."
    }
   ],
-  "rationale": "Use the edited caption and allocate the full $150 California budget to ad_181 to minimize cost per retained order ($5.87). Its 8.74% eligible return rate meets the 10.0% limit, but the 95% interval (6.76–11.23%; n=618) crosses it. Stop funding ad_181 if it no longer meets the return-rate limit, or switch to ad_117 if ad_181’s cost per retained order rises above $10.28 and ad_117 still meets the limit.",
+  "rationale": "Fund ad_181 with the full $150 California budget to minimize cost per paid, fulfilled Soundgear Clips order kept through the return window: $5.87 versus $10.28 for ad_117. Its 8.74% return rate meets the 10.0% limit, but the 95% interval of 6.76%–11.23% (n=618) crosses it. Reassess funding if ad_181 can no longer meet the 10.0% limit, or switch to ad_117 if ad_181’s cost per retained order rises above $10.28 and ad_117 still meets the limit.",
   "override_evidence": [],
   "asks_for": [
+   "allocation",
    "creative_edit",
-   "completed_test_analysis"
+   "completed_test_analysis",
+   "ab_test_proposal"
   ]
  },
  "asks_declared_by_planner": false,
@@ -196,29 +198,29 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
-   "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "input_tokens": 1108,
+   "cached_tokens": 1105,
+   "output_tokens": 177,
+   "cost_usd": 0.001886,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3138,
-   "cached_tokens": 1709,
-   "output_tokens": 896,
-   "cost_usd": 0.011989,
+   "input_tokens": 3016,
+   "cached_tokens": 1733,
+   "output_tokens": 975,
+   "cost_usd": 0.012489,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3138,
-  "output": 896,
-  "cost_usd": 0.011989
+  "input": 4124,
+  "output": 1152,
+  "cost_usd": 0.014375
  },
  "final_row": {
   "case_id": "case_479",
@@ -348,10 +350,10 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_181",
-    "element": "Opening caption line",
-    "proposed_change": "Use the tested caption edit before the next California flight: add “See how the clip sits around your ear before choosing a pair.” ahead of the original body copy. Keep the video, offer, and “Shop now” CTA unchanged.",
+    "element": "Caption opening line",
+    "proposed_change": "Apply the tested edit before the next California flight by running ad_181 as tested. Keep its added opening line and leave the original body copy, video, and “Shop now” CTA unchanged.",
     "reference": "“See how the clip sits around your ear before choosing a pair.”",
-    "reason": "The A/B test isolated this line. The edited caption had the lower cost per retained order, and both arms met the return-rate limit.",
+    "reason": "The completed test isolated this added line. The edited caption lowered cost per retained order from $10.28 to $5.87, and both arms met the return-rate limit.",
     "source_id": "ad_181"
    }
   ],
@@ -364,40 +366,40 @@
      "arm_02"
     ],
     "varied": [
-     "Addition of the fit-focused opening caption line in arm_02"
+     "Added opening line in arm_02; original caption without the added line in arm_01"
     ],
     "held_fixed": [
      "Audience eligibility",
-     "Platform and placement",
-     "Delivery dates",
-     "Video asset",
-     "Offer",
-     "Original body copy",
+     "platform and placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
      "CTA label",
-     "Total arm spend"
+     "total arm spend"
     ],
-    "finding": "The original caption (arm_01, ad_117) generated 108 confirmed retained orders at $10.28 per order, with a 9.32% eligible return rate. The added opening line (arm_02, ad_181) generated 189 confirmed retained orders at $5.87 per order, with an 8.74% eligible return rate. Both arms met the 10.0% return-rate limit; the test isolated the opening line."
+    "finding": "The California control, arm_01 (ad_117), recorded 108 confirmed retained orders at $10.28 per order and a 9.32% eligible Soundgear Clips return rate (44/472). The edited caption, arm_02 (ad_181), recorded 189 at $5.87 per order and an 8.74% return rate (54/618). Both met the 10.0% limit; the isolated opening-line edit had the lower cost per retained order."
    },
    {
     "status": "proposed",
     "arms": [
-     "Original caption without the added opening line (ad_117)",
-     "Caption with the tested fit-focused opening line (ad_181)"
+     "ad_117 — original caption",
+     "ad_181 — caption with the tested opening line"
     ],
     "varied": [
-     "Presence of the tested opening caption line"
+     "Presence of “See how the clip sits around your ear before choosing a pair.” at the start of the caption"
     ],
     "held_fixed": [
-     "California Instagram Feed audience and placement",
-     "Video asset",
-     "Offer",
-     "Original body copy",
+     "California audience eligibility",
+     "Instagram Feed placement",
+     "delivery window",
+     "video",
+     "offer",
+     "original body copy",
      "Shop now CTA",
-     "Delivery window",
-     "Equal arm spend",
-     "Order eligibility and return-window measurement"
+     "arm spend"
     ],
-    "decision_rule": "After the return window closes, switch to the original caption if its confirmed eligible Soundgear Clips return rate is at or below 10.0% and it either has a lower cost per retained order than the edited caption or the edited caption exceeds the return-rate limit. Count only paid, fulfilled Soundgear Clips orders that customers keep through the return window; do not fund either arm if neither establishes that it meets the limit.",
+    "decision_rule": "After the return window closes, count only paid, fulfilled Soundgear Clips orders that customers kept. Switch to the original caption if its confirmed eligible Soundgear Clips return rate is at or below 10.0% and it either has a lower confirmed cost per retained order than the edited caption or is the only arm with confirmed results that meets the limit. Fund neither arm if neither can establish that it meets the limit.",
     "sample_size_per_arm": 1423,
     "power_basis": "two-proportion test on outcomes per click (observed 0.042 vs 0.065), alpha 0.05, power 0.8"
    }
@@ -452,15 +454,19 @@
     "detail": "eligible_soundgear_clips_return_rate for ad_181 in scope_227: 54 of 618 (8.74%), status confirmed."
    },
    {
-    "source_id": "ab-test_479",
-    "detail": "The California A/B test isolated the new opening caption line and reported confirmed retained-order costs and eligible return rates for both arms."
+    "source_id": "ad_181",
+    "detail": "Contains the exact tested caption opener and has the lowest confirmed cost per retained order among eligible ads."
    },
    {
-    "source_id": "ad_181",
-    "detail": "Source for the exact fit-focused opening line and the Shop now CTA."
+    "source_id": "ad_117",
+    "detail": "Original-caption California control and fallback that meets the return-rate limit."
+   },
+   {
+    "source_id": "ab-test_479",
+    "detail": "Completed California test isolates the added caption opening line."
    }
   ],
-  "rationale": "Use the edited caption and allocate the full $150 California budget to ad_181 to minimize cost per retained order ($5.87). Its 8.74% eligible return rate meets the 10.0% limit, but the 95% interval (6.76–11.23%; n=618) crosses it. Stop funding ad_181 if it no longer meets the return-rate limit, or switch to ad_117 if ad_181’s cost per retained order rises above $10.28 and ad_117 still meets the limit."
+  "rationale": "Fund ad_181 with the full $150 California budget to minimize cost per paid, fulfilled Soundgear Clips order kept through the return window: $5.87 versus $10.28 for ad_117. Its 8.74% return rate meets the 10.0% limit, but the 95% interval of 6.76%–11.23% (n=618) crosses it. Reassess funding if ad_181 can no longer meet the 10.0% limit, or switch to ad_117 if ad_181’s cost per retained order rises above $10.28 and ad_117 still meets the limit."
  },
- "seconds": 11.4
+ "seconds": 15.2
 }

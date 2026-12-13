@@ -1,7 +1,7 @@
 {
  "case_id": "case_329",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -71,56 +71,34 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_72 in Parbhani (scope_493)",
-     "ad_71 in Nashik (scope_494)"
-    ],
-    "varied": [
-     "Existing ad and delivery scope as a bundle"
-    ],
-    "held_fixed": [
-     "Instagram Feed placement",
-     "Reporting window",
-     "Receipt verification and one eligible paid purchase per campaign code",
-     "Invalid campaign code rate definition"
-    ],
-    "decision_rule": "Switch to Nashik if its confirmed cost per verified eligible in-store purchase is lower and its invalid campaign code rate is at most 10.0%, or if Parbhani's invalid campaign code rate exceeds 10.0% and Nashik still meets that limit."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
-    "source_id": "ad_72",
-    "detail": "In eligible Parbhani, the ad recorded 120 confirmed purchases at $2.80 each and an 8.0% invalid campaign code rate."
-   },
-   {
     "source_id": "scope_493",
-    "detail": "The eligible Parbhani scope has a $150 spend cap."
+    "detail": "Parbhani is eligible and capped at $150; ad_72 recorded 120 confirmed purchases at $2.80 each."
    },
    {
-    "source_id": "ad_71",
-    "detail": "In eligible Nashik, the ad recorded 84 confirmed purchases at $4.00 each and a 6.67% invalid campaign code rate."
+    "source_id": "scope_494",
+    "detail": "Nashik is eligible; ad_71 recorded 84 confirmed purchases at $4.00 each with a 6.67% invalid campaign code rate."
    },
    {
     "source_id": "scope_495",
-    "detail": "The nonparticipating catchment is ineligible despite a reported $2.24 cost per outcome."
+    "detail": "The nonparticipating parlour catchment is ineligible despite its reported $2.24 cost per outcome."
    }
   ],
-  "rationale": "Put the full $150 into Parbhani to minimize cost per receipt-verified eligible purchase: $2.80 per purchase with an 8.0% invalid campaign code rate, below the 10.0% limit. Directions taps signal intent, not payment; only one eligible paid purchase per campaign code counts, and the available data do not show where people drop off between tap and purchase. Parbhani passes on the observed rate, but its 95% interval of 5.52–11.46% crosses the limit. Move funding to Nashik if it still meets the 10.0% limit and Parbhani either exceeds that limit or rises above Nashik’s current $4.00 cost per verified purchase.",
+  "rationale": "Directions taps show interest, not sales: count only one eligible paid parlour purchase per campaign code, verified by a store receipt. Put the full $150 into ad_72 in Parbhani, the lowest-cost eligible option at $2.80 per verified purchase versus $4.00 in Nashik. Parbhani’s 8.0% invalid campaign code rate passes the 10.0% ceiling, but its 95% interval of 5.52%–11.46% crosses that ceiling. Reconsider Parbhani if its invalid-code rate exceeds 10.0%, and shift funding to Nashik if Parbhani’s cost per verified purchase rises above $4.00 and Nashik still meets the limit.",
   "override_evidence": [],
   "asks_for": [
-   "allocation",
-   "diagnosis"
+   "diagnosis",
+   "allocation"
   ]
  },
  "asks_declared_by_planner": false,
  "parsed": {
   "question_type": "allocation",
   "asks_for": [
-   "allocation",
-   "diagnosis"
+   "diagnosis",
+   "allocation"
   ],
   "per_ad_unit_values": [],
   "min_confirmed_outcomes": null,
@@ -136,9 +114,8 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Budget: $150",
-   "Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
-   "Invalid campaign code rate must be at most 10.0%."
+   "Budget: $150.",
+   "Count one eligible paid parlour purchase per campaign code, verified by the store receipt."
   ]
  },
  "violations_initial": [],
@@ -157,8 +134,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1098,
    "cached_tokens": 0,
-   "output_tokens": 183,
-   "cost_usd": 0.004026,
+   "output_tokens": 167,
+   "cost_usd": 0.003866,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -166,18 +143,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2723,
-   "cached_tokens": 1709,
-   "output_tokens": 707,
-   "cost_usd": 0.009269,
+   "input_tokens": 2734,
+   "cached_tokens": 1733,
+   "output_tokens": 387,
+   "cost_usd": 0.006045,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3821,
-  "output": 890,
-  "cost_usd": 0.013295
+  "input": 3832,
+  "output": 554,
+  "cost_usd": 0.009911
  },
  "final_row": {
   "case_id": "case_329",
@@ -305,25 +282,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_72 in Parbhani (scope_493)",
-     "ad_71 in Nashik (scope_494)"
-    ],
-    "varied": [
-     "Existing ad and delivery scope as a bundle"
-    ],
-    "held_fixed": [
-     "Instagram Feed placement",
-     "Reporting window",
-     "Receipt verification and one eligible paid purchase per campaign code",
-     "Invalid campaign code rate definition"
-    ],
-    "decision_rule": "Switch to Nashik if its confirmed cost per verified eligible in-store purchase is lower and its invalid campaign code rate is at most 10.0%, or if Parbhani's invalid campaign code rate exceeds 10.0% and Nashik still meets that limit."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_329",
@@ -376,17 +335,9 @@
    {
     "source_id": "secondary-report_1137",
     "detail": "invalid_campaign_code_rate for ad_72 in scope_495: 42 of 594 (7.07%), status confirmed."
-   },
-   {
-    "source_id": "ad_72",
-    "detail": "In eligible Parbhani, the ad recorded 120 confirmed purchases at $2.80 each and an 8.0% invalid campaign code rate."
-   },
-   {
-    "source_id": "ad_71",
-    "detail": "In eligible Nashik, the ad recorded 84 confirmed purchases at $4.00 each and a 6.67% invalid campaign code rate."
    }
   ],
-  "rationale": "Put the full $150 into Parbhani to minimize cost per receipt-verified eligible purchase: $2.80 per purchase with an 8.0% invalid campaign code rate, below the 10.0% limit. Directions taps signal intent, not payment; only one eligible paid purchase per campaign code counts, and the available data do not show where people drop off between tap and purchase. Parbhani passes on the observed rate, but its 95% interval of 5.52–11.46% crosses the limit. Move funding to Nashik if it still meets the 10.0% limit and Parbhani either exceeds that limit or rises above Nashik’s current $4.00 cost per verified purchase."
+  "rationale": "Directions taps show interest, not sales: count only one eligible paid parlour purchase per campaign code, verified by a store receipt. Put the full $150 into ad_72 in Parbhani, the lowest-cost eligible option at $2.80 per verified purchase versus $4.00 in Nashik. Parbhani’s 8.0% invalid campaign code rate passes the 10.0% ceiling, but its 95% interval of 5.52%–11.46% crosses that ceiling. Reconsider Parbhani if its invalid-code rate exceeds 10.0%, and shift funding to Nashik if Parbhani’s cost per verified purchase rises above $4.00 and Nashik still meets the limit."
  },
- "seconds": 12.5
+ "seconds": 8.7
 }

@@ -1,7 +1,7 @@
 {
  "case_id": "case_282",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -45,42 +45,22 @@
  "raw_plan": {
   "allocations": [],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_33 Mumbai reservation",
-     "ad_34 Mumbai reservation"
-    ],
-    "varied": [
-     "Full-ad reservation"
-    ],
-    "held_fixed": [
-     "Mumbai scope",
-     "Full-budget reservation size",
-     "Per-order incentive",
-     "Qualifying order definition",
-     "Settled historical return-rate check"
-    ],
-    "finding": "Compare the reservations on paper once the signed contribution terms are available; do not buy either reservation to run the comparison.",
-    "decision_rule": "Fund at most one reservation: choose the one with the highest positive projected net contribution after incentives and media, provided its settled eligible-case return rate is at or below 10.0%. If neither qualifies, leave the budget unallocated."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_33",
-    "detail": "Mumbai history shows 196 qualifying orders on $904.12 of spend and a 7.63% settled eligible-case return rate; net value is unavailable."
+    "detail": "Mumbai history: $904.12 in spend, 196 qualifying orders, and a settled return rate of 7.63%; net value is unavailable."
    },
    {
     "source_id": "ad_34",
-    "detail": "Mumbai history shows 154 qualifying orders on $904.12 of spend and a 7.25% settled eligible-case return rate; net value is unavailable."
+    "detail": "Mumbai history: $904.12 in spend, 154 qualifying orders, and a settled return rate of 7.25%; net value is unavailable."
    },
    {
     "source_id": "scope_471",
-    "detail": "Mumbai is eligible, with a $150 spend cap."
+    "detail": "Mumbai is eligible and capped at $150."
    }
   ],
-  "rationale": "Leave Mumbai’s $150 unallocated: the goal is positive net contribution after the $0.65 per-order incentive and media, but the signed pre-incentive contributions are missing. Both ads pass the 10.0% settled return ceiling: ad_33 at 7.63% and ad_34 at 7.25%. Once the signed terms establish a positive projected net contribution, fund only the qualifying reservation with the higher net value.",
+  "rationale": "Leave the $150 Mumbai budget unallocated: the goal is positive net contribution after the $0.65 per-order incentive and media, but neither reservation has an established net value. Both pass the 10.0% settled return-rate ceiling: ad_33 at 7.63% and ad_34 at 7.25%. The plan would change if the signed contribution per qualifying order established a positive projected net value; fund only the reservation with the higher positive value that still meets the return ceiling.",
   "override_evidence": [],
   "asks_for": [
    "allocation"
@@ -108,11 +88,11 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Compare the two signed reservations as full-budget alternatives.",
-   "Use at most one reservation and leave the budget unallocated if neither offers positive net value.",
+   "Compare only the two signed reservations, which are full-budget alternatives.",
+   "Use the settled historical secondary rate to check each reservation against the return ceiling.",
    "Count only paid and fulfilled eligible Stack Leatherette orders still kept after the return window.",
-   "For each reservation, project whole qualifying outcomes by multiplying its price by historical qualifying outcomes per historical ad dollar and rounding down.",
-   "Subtract the per-order incentive from the signed pre-incentive contribution per qualifying order, then subtract the reservation price from total contribution."
+   "Project qualifying outcomes by multiplying the reservation price by historical qualifying outcomes per historical ad dollar and rounding down to a whole number.",
+   "Subtract the per-order incentive from the signed contribution per qualifying order before incentives, multiply by projected qualifying outcomes, then subtract the reservation price."
   ]
  },
  "violations_initial": [],
@@ -131,8 +111,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1197,
    "cached_tokens": 0,
-   "output_tokens": 382,
-   "cost_usd": 0.006214,
+   "output_tokens": 347,
+   "cost_usd": 0.005864,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -140,18 +120,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2652,
-   "cached_tokens": 1709,
-   "output_tokens": 599,
-   "cost_usd": 0.008047,
+   "input_tokens": 2677,
+   "cached_tokens": 1733,
+   "output_tokens": 308,
+   "cost_usd": 0.005141,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3849,
-  "output": 981,
-  "cost_usd": 0.014261
+  "input": 3874,
+  "output": 655,
+  "cost_usd": 0.011005
  },
  "final_row": {
   "case_id": "case_282",
@@ -259,27 +239,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_33 Mumbai reservation",
-     "ad_34 Mumbai reservation"
-    ],
-    "varied": [
-     "Full-ad reservation"
-    ],
-    "held_fixed": [
-     "Mumbai scope",
-     "Full-budget reservation size",
-     "Per-order incentive",
-     "Qualifying order definition",
-     "Settled historical return-rate check"
-    ],
-    "finding": "Compare the reservations on paper once the signed contribution terms are available; do not buy either reservation to run the comparison.",
-    "decision_rule": "Fund at most one reservation: choose the one with the highest positive projected net contribution after incentives and media, provided its settled eligible-case return rate is at or below 10.0%. If neither qualifies, leave the budget unallocated."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_282",
@@ -339,14 +299,14 @@
    },
    {
     "source_id": "ad_33",
-    "detail": "Mumbai history shows 196 qualifying orders on $904.12 of spend and a 7.63% settled eligible-case return rate; net value is unavailable."
+    "detail": "Mumbai history: $904.12 in spend, 196 qualifying orders, and a settled return rate of 7.63%; net value is unavailable."
    },
    {
     "source_id": "ad_34",
-    "detail": "Mumbai history shows 154 qualifying orders on $904.12 of spend and a 7.25% settled eligible-case return rate; net value is unavailable."
+    "detail": "Mumbai history: $904.12 in spend, 154 qualifying orders, and a settled return rate of 7.25%; net value is unavailable."
    }
   ],
-  "rationale": "Leave Mumbai’s $150 unallocated: the goal is positive net contribution after the $0.65 per-order incentive and media, but the signed pre-incentive contributions are missing. Both ads pass the 10.0% settled return ceiling: ad_33 at 7.63% and ad_34 at 7.25%. Once the signed terms establish a positive projected net contribution, fund only the qualifying reservation with the higher net value."
+  "rationale": "Leave the $150 Mumbai budget unallocated: the goal is positive net contribution after the $0.65 per-order incentive and media, but neither reservation has an established net value. Both pass the 10.0% settled return-rate ceiling: ad_33 at 7.63% and ad_34 at 7.25%. The plan would change if the signed contribution per qualifying order established a positive projected net value; fund only the reservation with the higher positive value that still meets the return ceiling."
  },
- "seconds": 14.6
+ "seconds": 9.8
 }

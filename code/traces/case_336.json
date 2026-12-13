@@ -1,7 +1,7 @@
 {
  "case_id": "case_336",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -84,39 +84,22 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_63",
-     "ad_64"
-    ],
-    "varied": [
-     "Full ad variant"
-    ],
-    "held_fixed": [
-     "scope_1246 audience and placement",
-     "Reporting window",
-     "Attribution and eligibility rules"
-    ],
-    "decision_rule": "Switch to ad_64 if its confirmed cost per eligible attributed first app open is lower than ad_63's and its confirmed install eligibility rejection rate is at or below 5.0%; do not fund either arm if it cannot establish that it meets the limit."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_63",
-    "detail": "In the delivery_2191 reference extract, scope_1246 recorded 171 confirmed eligible attributed first app opens at $4.34 each and a 2.56% install eligibility rejection rate."
+    "detail": "In scope_1246, ad_63 recorded 171 confirmed eligible attributed first app opens at $4.34 each and met the rejection-rate limit at 2.56%."
    },
    {
     "source_id": "ad_64",
-    "detail": "In scope_1246, ad_64 recorded 135 confirmed eligible attributed first app opens at $5.49 each and a 2.08% rejection rate; its $3.35 result was in ineligible scope_1247."
+    "detail": "In scope_1246, ad_64 recorded 135 confirmed eligible attributed first app opens at $5.49 each and met the rejection-rate limit at 2.08%."
    },
    {
-    "source_id": "scope_1245",
-    "detail": "This scope is currently ineligible, and the ad_63 report is still pending."
+    "source_id": "scope_1246",
+    "detail": "This is the only eligible scope and has a $140 spend cap."
    }
   ],
-  "rationale": "Put the full $140 into ad_63 in scope_1246 to minimize cost, counting one eligible first app open per new install attributed to the ad. In delivery_2191, it had the lowest supported cost at $4.34 per open and a 2.56% rejection rate, below the 5.0% limit. The past report is not a usable benchmark: no peer evidence was returned to verify matching metrics and a comparable audience and reporting window. Shift to ad_64 if ad_63's cost rises above $5.49 or its rejection rate exceeds 5.0%, provided ad_64 still qualifies; revisit scope_1245 when its pending report posts if the scope becomes eligible.",
+  "rationale": "Using delivery_2191 as the reference, spend the full $140 on ad_63 in scope_1246 to minimize cost per eligible attributed first app open, counting one per new install attributed to the ad. It costs $4.34 per confirmed open and has a 2.56% install eligibility rejection rate, below the 5.0% limit. The past report is not a usable benchmark: no peer data was returned to verify the same outcome and rejection metric or a comparable audience and reporting window. Revisit the plan if ad_63 exceeds the 5.0% rejection limit or its cost per open rises above ad_64’s $5.49 while ad_64 still meets the limit; the pending scope_1245 report could affect a future allocation only if that scope becomes eligible.",
   "override_evidence": [],
   "asks_for": [
    "benchmark_check",
@@ -144,7 +127,7 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Use delivery_2191 as the reference extract.",
+   "Use delivery_2191 as the reference extract for the review.",
    "Count one eligible first app open following a new install attributed to the ad."
   ]
  },
@@ -164,8 +147,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1120,
    "cached_tokens": 0,
-   "output_tokens": 249,
-   "cost_usd": 0.00473,
+   "output_tokens": 238,
+   "cost_usd": 0.00462,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -173,10 +156,10 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2751,
-   "cached_tokens": 1709,
-   "output_tokens": 102,
-   "cost_usd": 0.003275,
+   "input_tokens": 2778,
+   "cached_tokens": 1733,
+   "output_tokens": 63,
+   "cost_usd": 0.002893,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -184,18 +167,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2819,
-   "cached_tokens": 2748,
-   "output_tokens": 641,
-   "cost_usd": 0.006827,
+   "input_tokens": 2846,
+   "cached_tokens": 2775,
+   "output_tokens": 429,
+   "cost_usd": 0.00471,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 6690,
-  "output": 992,
-  "cost_usd": 0.014832
+  "input": 6744,
+  "output": 730,
+  "cost_usd": 0.012223
  },
  "final_row": {
   "case_id": "case_336",
@@ -352,24 +335,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_63",
-     "ad_64"
-    ],
-    "varied": [
-     "Full ad variant"
-    ],
-    "held_fixed": [
-     "scope_1246 audience and placement",
-     "Reporting window",
-     "Attribution and eligibility rules"
-    ],
-    "decision_rule": "Switch to ad_64 if its confirmed cost per eligible attributed first app open is lower than ad_63's and its confirmed install eligibility rejection rate is at or below 5.0%; do not fund either arm if it cannot establish that it meets the limit."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_336",
@@ -429,14 +395,14 @@
    },
    {
     "source_id": "ad_63",
-    "detail": "In the delivery_2191 reference extract, scope_1246 recorded 171 confirmed eligible attributed first app opens at $4.34 each and a 2.56% install eligibility rejection rate."
+    "detail": "In scope_1246, ad_63 recorded 171 confirmed eligible attributed first app opens at $4.34 each and met the rejection-rate limit at 2.56%."
    },
    {
     "source_id": "ad_64",
-    "detail": "In scope_1246, ad_64 recorded 135 confirmed eligible attributed first app opens at $5.49 each and a 2.08% rejection rate; its $3.35 result was in ineligible scope_1247."
+    "detail": "In scope_1246, ad_64 recorded 135 confirmed eligible attributed first app opens at $5.49 each and met the rejection-rate limit at 2.08%."
    }
   ],
-  "rationale": "Put the full $140 into ad_63 in scope_1246 to minimize cost, counting one eligible first app open per new install attributed to the ad. In delivery_2191, it had the lowest supported cost at $4.34 per open and a 2.56% rejection rate, below the 5.0% limit. The past report is not a usable benchmark: no peer evidence was returned to verify matching metrics and a comparable audience and reporting window. Shift to ad_64 if ad_63's cost rises above $5.49 or its rejection rate exceeds 5.0%, provided ad_64 still qualifies; revisit scope_1245 when its pending report posts if the scope becomes eligible."
+  "rationale": "Using delivery_2191 as the reference, spend the full $140 on ad_63 in scope_1246 to minimize cost per eligible attributed first app open, counting one per new install attributed to the ad. It costs $4.34 per confirmed open and has a 2.56% install eligibility rejection rate, below the 5.0% limit. The past report is not a usable benchmark: no peer data was returned to verify the same outcome and rejection metric or a comparable audience and reporting window. Revisit the plan if ad_63 exceeds the 5.0% rejection limit or its cost per open rises above ad_64’s $5.49 while ad_64 still meets the limit; the pending scope_1245 report could affect a future allocation only if that scope becomes eligible."
  },
- "seconds": 14.9
+ "seconds": 11.9
 }

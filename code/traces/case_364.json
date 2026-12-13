@@ -1,7 +1,7 @@
 {
  "case_id": "case_364",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -84,33 +84,15 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_123 (current choice)",
-     "ad_124 (challenger)"
-    ],
-    "varied": [
-     "Full ad"
-    ],
-    "held_fixed": [
-     "scope_1258 audience and placement",
-     "Spend per arm",
-     "Reporting window and returns follow-up",
-     "Eligible order definition and attribution"
-    ],
-    "decision_rule": "Switch to ad_124 if its confirmed net contribution per dollar from paid, fulfilled featured Coastal Collection orders after returns exceeds ad_123's and its Coastal Collection return rate is at or below 8.0%. Do not fund either arm if its return rate exceeds 8.0% or is unconfirmed."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_123",
-    "detail": "In delivery_2207, the eligible New York row recorded 266 retained eligible orders, $10,023.72 in net contribution, and a 4.55% return rate."
+    "detail": "In delivery_2207, the eligible New York row recorded 266 confirmed retained Coastal Collection orders, $10,023.72 in net contribution, and a 4.55% return rate."
    },
    {
     "source_id": "ad_124",
-    "detail": "In the same eligible scope, the challenger recorded 210 retained eligible orders, $7,671.72 in net contribution, and a 6.35% return rate."
+    "detail": "In the same eligible scope, ad_124 recorded 210 confirmed retained Coastal Collection orders, $7,671.72 in net contribution, and a 6.35% return rate."
    },
    {
     "source_id": "scope_1258",
@@ -118,10 +100,10 @@
    },
    {
     "source_id": "scope_1257",
-    "detail": "Currently ineligible, with the ad_123 report still pending."
+    "detail": "Ineligible for funding, with the ad_123 report still pending."
    }
   ],
-  "rationale": "Using delivery_2207, put the full $155 into ad_123 in scope_1258 to maximize net contribution from paid, fulfilled featured Coastal Collection orders after returns. It leads eligible rows at $8.729 in net contribution per dollar and meets the 8.0% return-rate limit at 4.55%. The past report is not a usable benchmark: no peer data verified a matching order definition, return metric, audience, and reporting window. Revisit if ad_123's return rate exceeds 8.0% or its net contribution per dollar drops below ad_124's current $6.681, or if scope_1257 becomes eligible and its pending report supports funding.",
+  "rationale": "Using delivery_2207, put the full $155 into ad_123 in scope_1258 to maximize net contribution from paid, fulfilled orders for featured Coastal Collection products that were kept after returns. It led the eligible rows at $10,023.72 in net contribution and a 4.55% return rate, below the 8.0% limit. No peer benchmark was returned, so the past report is not usable as a benchmark without a matching order definition, return metric, audience, and reporting window. Reassess if ad_123’s return rate exceeds 8.0%, if its net contribution per dollar falls below 6.681 from 8.729 (favoring ad_124 if it still meets the limit), or if the pending scope_1257 report posts and that scope becomes eligible.",
   "override_evidence": [],
   "asks_for": [
    "benchmark_check",
@@ -130,7 +112,7 @@
  },
  "asks_declared_by_planner": false,
  "parsed": {
-  "question_type": "allocation",
+  "question_type": "net_value",
   "asks_for": [
    "benchmark_check",
    "allocation"
@@ -150,7 +132,7 @@
   "ads_named": [],
   "constraints": [
    "Use delivery_2207 as the reference extract.",
-   "Count only paid, fulfilled orders for a featured Coastal Collection product, after accounting for returns."
+   "Count only paid, fulfilled orders for a featured Coastal Collection product that are retained after accounting for returns."
   ]
  },
  "violations_initial": [],
@@ -169,8 +151,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1121,
    "cached_tokens": 0,
-   "output_tokens": 308,
-   "cost_usd": 0.005322,
+   "output_tokens": 176,
+   "cost_usd": 0.004002,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -178,10 +160,10 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2726,
-   "cached_tokens": 1709,
-   "output_tokens": 59,
-   "cost_usd": 0.002795,
+   "input_tokens": 2760,
+   "cached_tokens": 1733,
+   "output_tokens": 84,
+   "cost_usd": 0.003067,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -189,18 +171,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2794,
-   "cached_tokens": 2723,
-   "output_tokens": 701,
-   "cost_usd": 0.007424,
+   "input_tokens": 2828,
+   "cached_tokens": 2757,
+   "output_tokens": 472,
+   "cost_usd": 0.005138,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 6641,
-  "output": 1068,
-  "cost_usd": 0.015541
+  "input": 6709,
+  "output": 732,
+  "cost_usd": 0.012207
  },
  "final_row": {
   "case_id": "case_364",
@@ -345,25 +327,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_123 (current choice)",
-     "ad_124 (challenger)"
-    ],
-    "varied": [
-     "Full ad"
-    ],
-    "held_fixed": [
-     "scope_1258 audience and placement",
-     "Spend per arm",
-     "Reporting window and returns follow-up",
-     "Eligible order definition and attribution"
-    ],
-    "decision_rule": "Switch to ad_124 if its confirmed net contribution per dollar from paid, fulfilled featured Coastal Collection orders after returns exceeds ad_123's and its Coastal Collection return rate is at or below 8.0%. Do not fund either arm if its return rate exceeds 8.0% or is unconfirmed."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_364",
@@ -423,14 +387,14 @@
    },
    {
     "source_id": "ad_123",
-    "detail": "In delivery_2207, the eligible New York row recorded 266 retained eligible orders, $10,023.72 in net contribution, and a 4.55% return rate."
+    "detail": "In delivery_2207, the eligible New York row recorded 266 confirmed retained Coastal Collection orders, $10,023.72 in net contribution, and a 4.55% return rate."
    },
    {
     "source_id": "ad_124",
-    "detail": "In the same eligible scope, the challenger recorded 210 retained eligible orders, $7,671.72 in net contribution, and a 6.35% return rate."
+    "detail": "In the same eligible scope, ad_124 recorded 210 confirmed retained Coastal Collection orders, $7,671.72 in net contribution, and a 6.35% return rate."
    }
   ],
-  "rationale": "Using delivery_2207, put the full $155 into ad_123 in scope_1258 to maximize net contribution from paid, fulfilled featured Coastal Collection orders after returns. It leads eligible rows at $8.729 in net contribution per dollar and meets the 8.0% return-rate limit at 4.55%. The past report is not a usable benchmark: no peer data verified a matching order definition, return metric, audience, and reporting window. Revisit if ad_123's return rate exceeds 8.0% or its net contribution per dollar drops below ad_124's current $6.681, or if scope_1257 becomes eligible and its pending report supports funding."
+  "rationale": "Using delivery_2207, put the full $155 into ad_123 in scope_1258 to maximize net contribution from paid, fulfilled orders for featured Coastal Collection products that were kept after returns. It led the eligible rows at $10,023.72 in net contribution and a 4.55% return rate, below the 8.0% limit. No peer benchmark was returned, so the past report is not usable as a benchmark without a matching order definition, return metric, audience, and reporting window. Reassess if ad_123’s return rate exceeds 8.0%, if its net contribution per dollar falls below 6.681 from 8.729 (favoring ad_124 if it still meets the limit), or if the pending scope_1257 report posts and that scope becomes eligible."
  },
- "seconds": 16.0
+ "seconds": 11.6
 }

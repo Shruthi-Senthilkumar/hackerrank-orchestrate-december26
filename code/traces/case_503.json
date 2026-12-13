@@ -1,7 +1,7 @@
 {
  "case_id": "case_503",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -85,7 +85,7 @@
      "arm_02"
     ],
     "varied": [
-     "Opening caption: model-selection message versus a reminder to run the starter tests before submitting the first review"
+     "Caption opener: model choice versus running the starter tests before submitting a review"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -96,53 +96,32 @@
      "Original body copy",
      "Total arm spend"
     ],
-    "finding": "In the Northeast LinkedIn feed test, arm_01 recorded 48 confirmed reviews at $6.76 per review and a 10.68% first-exercise test failure rate; arm_02 recorded 104 at $3.12 per review and an 11.46% failure rate. Both met the 12.0% limit on their point estimates. The test record identifies the opening caption as the isolated edit, but the ad records list different CTAs. The treatment performed better on cost per review; credit the caption alone only if delivery records confirm that the CTA was unchanged."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Northeast control: model-selection opening",
-     "Northeast treatment: starter-tests-first opening"
-    ],
-    "varied": [
-     "Opening caption only"
-    ],
-    "held_fixed": [
-     "CTA",
-     "Media asset",
-     "Body copy",
-     "Offer",
-     "Northeast LinkedIn feed audience and placement",
-     "Delivery window and arm spend",
-     "Count one review per eligible developer only after the assigned change passes the tests and the developer submits the review"
-    ],
-    "finding": "Repeat in the eligible Northeast LinkedIn feed scope. The West Coast scope is ineligible for this request.",
-    "decision_rule": "Keep the starter-tests-first opening if it has the lower confirmed cost per first submitted review of a passing agent change and its first-exercise test failure rate is at or below 12.0%. Switch to the control if its failure rate is at or below 12.0% and it has a lower confirmed cost per review or the treatment fails or cannot establish the limit. Fund neither if neither establishes the limit."
+    "finding": "In the Northeast LinkedIn feed test, control arm_01 recorded 48 confirmed reviews at $6.76 per review and a 10.68% first-exercise test failure rate; treatment arm_02 recorded 104 confirmed reviews at $3.12 per review and an 11.46% failure rate. Both met the 12.0% limit. A confirmed review counts once per eligible developer, only after the assigned change passes the tests and the developer submits the review. The test report identifies the caption opener as the isolated edit, but the ad records list different CTAs. The treatment outperformed the control on cost per review; credit the opener alone only if the CTA shown to viewers was held fixed."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ab-test_503",
-    "detail": "The completed Northeast test reports lower cost per confirmed review for the treatment and identifies the opening caption as the isolated edit."
+    "detail": "Completed Northeast comparison with confirmed review costs and first-exercise test failure rates for both arms."
    },
    {
     "source_id": "ad_135",
-    "detail": "The control ad record lists the CTA “Open the starter exercise.”"
+    "detail": "Control ad record lists the CTA as “Open the starter exercise.”"
    },
    {
     "source_id": "ad_186",
-    "detail": "The treatment ad record lists the CTA “Learn More,” which should be reconciled with the test record before crediting the caption alone."
+    "detail": "Treatment ad opens with the test-first message and lists the CTA as “Learn More.”"
    },
    {
     "source_id": "scope_246",
-    "detail": "Eligible Northeast LinkedIn feed scope for the allocation and repeat test."
+    "detail": "The eligible Northeast LinkedIn feed audience is the supported setting for repeating the treatment."
    },
    {
     "source_id": "scope_247",
-    "detail": "The West Coast scope is not eligible for this request."
+    "detail": "The West Coast scope is ineligible, and its different ad does not establish that the caption edit would repeat the result there."
    }
   ],
-  "rationale": "Put the $125 budget into ad_186 in the Northeast to minimize cost per confirmed first submitted review of a passing change: $3.12 versus $6.76. Its first-exercise test failure rate of 11.46% meets the 12.0% limit, but the 95% interval of 8.65–15.03% crosses it. Shift funding to ad_135 if ad_186 exceeds the 12.0% failure limit or its cost per confirmed review rises above $6.76, provided ad_135 still meets the failure limit.",
+  "rationale": "To minimize cost per confirmed first review of a passing change, spend the $125 budget on ad_186 in the eligible Northeast LinkedIn feed, where it cost $3.12 per review. Its 11.46% first-exercise test failure rate meets the 12.0% limit, but the 95% interval of 8.65–15.03% (n=384) crosses it. Repeat in the Northeast; the West Coast is ineligible and has no comparable result for this edit. Stop funding ad_186 if its failure rate exceeds 12.0%, or switch to ad_135 if ad_186’s cost per review rises above $6.76 and ad_135 still meets the limit.",
   "override_evidence": [],
   "asks_for": [
    "completed_test_analysis"
@@ -168,7 +147,7 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Credit one review per eligible developer only after the assigned change passes the tests and the developer submits the review."
+   "Credit one review per eligible developer only after their assigned change passes the tests and they submit the review."
   ]
  },
  "violations_initial": [],
@@ -185,29 +164,29 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
-   "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "input_tokens": 1114,
+   "cached_tokens": 1111,
+   "output_tokens": 215,
+   "cost_usd": 0.002267,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2973,
-   "cached_tokens": 1709,
-   "output_tokens": 960,
-   "cost_usd": 0.012299,
+   "input_tokens": 2996,
+   "cached_tokens": 1733,
+   "output_tokens": 822,
+   "cost_usd": 0.010919,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 2973,
-  "output": 960,
-  "cost_usd": 0.012299
+  "input": 4110,
+  "output": 1037,
+  "cost_usd": 0.013186
  },
  "final_row": {
   "case_id": "case_503",
@@ -344,7 +323,7 @@
      "arm_02"
     ],
     "varied": [
-     "Opening caption: model-selection message versus a reminder to run the starter tests before submitting the first review"
+     "Caption opener: model choice versus running the starter tests before submitting a review"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -355,30 +334,7 @@
      "Original body copy",
      "Total arm spend"
     ],
-    "finding": "In the Northeast LinkedIn feed test, arm_01 recorded 48 confirmed reviews at $6.76 per review and a 10.68% first-exercise test failure rate; arm_02 recorded 104 at $3.12 per review and an 11.46% failure rate. Both met the 12.0% limit on their point estimates. The test record identifies the opening caption as the isolated edit, but the ad records list different CTAs. The treatment performed better on cost per review; credit the caption alone only if delivery records confirm that the CTA was unchanged."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Northeast control: model-selection opening",
-     "Northeast treatment: starter-tests-first opening"
-    ],
-    "varied": [
-     "Opening caption only"
-    ],
-    "held_fixed": [
-     "CTA",
-     "Media asset",
-     "Body copy",
-     "Offer",
-     "Northeast LinkedIn feed audience and placement",
-     "Delivery window and arm spend",
-     "Count one review per eligible developer only after the assigned change passes the tests and the developer submits the review"
-    ],
-    "finding": "Repeat in the eligible Northeast LinkedIn feed scope. The West Coast scope is ineligible for this request.",
-    "decision_rule": "Keep the starter-tests-first opening if it has the lower confirmed cost per first submitted review of a passing agent change and its first-exercise test failure rate is at or below 12.0%. Switch to the control if its failure rate is at or below 12.0% and it has a lower confirmed cost per review or the treatment fails or cannot establish the limit. Fund neither if neither establishes the limit.",
-    "sample_size_per_arm": 689,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.070 vs 0.114), alpha 0.05, power 0.8"
+    "finding": "In the Northeast LinkedIn feed test, control arm_01 recorded 48 confirmed reviews at $6.76 per review and a 10.68% first-exercise test failure rate; treatment arm_02 recorded 104 confirmed reviews at $3.12 per review and an 11.46% failure rate. Both met the 12.0% limit. A confirmed review counts once per eligible developer, only after the assigned change passes the tests and the developer submits the review. The test report identifies the caption opener as the isolated edit, but the ad records list different CTAs. The treatment outperformed the control on cost per review; credit the opener alone only if the CTA shown to viewers was held fixed."
    }
   ],
   "evidence_refs_json": [
@@ -432,18 +388,18 @@
    },
    {
     "source_id": "ab-test_503",
-    "detail": "The completed Northeast test reports lower cost per confirmed review for the treatment and identifies the opening caption as the isolated edit."
+    "detail": "Completed Northeast comparison with confirmed review costs and first-exercise test failure rates for both arms."
    },
    {
     "source_id": "ad_135",
-    "detail": "The control ad record lists the CTA “Open the starter exercise.”"
+    "detail": "Control ad record lists the CTA as “Open the starter exercise.”"
    },
    {
     "source_id": "ad_186",
-    "detail": "The treatment ad record lists the CTA “Learn More,” which should be reconciled with the test record before crediting the caption alone."
+    "detail": "Treatment ad opens with the test-first message and lists the CTA as “Learn More.”"
    }
   ],
-  "rationale": "Put the $125 budget into ad_186 in the Northeast to minimize cost per confirmed first submitted review of a passing change: $3.12 versus $6.76. Its first-exercise test failure rate of 11.46% meets the 12.0% limit, but the 95% interval of 8.65–15.03% crosses it. Shift funding to ad_135 if ad_186 exceeds the 12.0% failure limit or its cost per confirmed review rises above $6.76, provided ad_135 still meets the failure limit."
+  "rationale": "To minimize cost per confirmed first review of a passing change, spend the $125 budget on ad_186 in the eligible Northeast LinkedIn feed, where it cost $3.12 per review. Its 11.46% first-exercise test failure rate meets the 12.0% limit, but the 95% interval of 8.65–15.03% (n=384) crosses it. Repeat in the Northeast; the West Coast is ineligible and has no comparable result for this edit. Stop funding ad_186 if its failure rate exceeds 12.0%, or switch to ad_135 if ad_186’s cost per review rises above $6.76 and ad_135 still meets the limit."
  },
- "seconds": 12.5
+ "seconds": 14.2
 }

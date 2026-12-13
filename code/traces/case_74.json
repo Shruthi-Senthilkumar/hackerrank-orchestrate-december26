@@ -1,7 +1,7 @@
 {
  "case_id": "case_74",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -67,40 +67,22 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_127",
-     "ad_128"
-    ],
-    "varied": [
-     "Full ad creative, including the featured flavor, visuals and copy"
-    ],
-    "held_fixed": [
-     "Northeast Instagram Feed audience on iOS",
-     "Shop Now CTA",
-     "Measurement window",
-     "Retained-order definition and substitution rate reporting"
-    ],
-    "decision_rule": "Switch funding to ad_128 if it has at least 11 confirmed retained orders, a featured-bar substitution rate at or below 10.0%, and a lower cost per confirmed retained order than ad_127, or if ad_127 no longer meets the substitution limit and ad_128 still qualifies."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_127",
-    "detail": "Lowest cost per confirmed retained order: $3.53 across 22 outcomes, with a 7.27% featured-bar substitution rate."
+    "detail": "Lowest supported cost at $3.53 per retained order, with 22 confirmed orders and a 7.27% featured-bar substitution rate."
    },
    {
     "source_id": "ad_128",
-    "detail": "Qualifying fallback: $5.97 per confirmed retained order across 13 outcomes, with an 8.11% substitution rate and an $80 cap."
+    "detail": "Eligible fallback at $5.97 per retained order, with 13 confirmed orders, an 8.11% substitution rate, and an $80 cap."
    },
    {
     "source_id": "scope_352",
-    "detail": "Eligible Northeast Instagram Feed audience of Creme Bars store-finder users on iOS."
+    "detail": "Eligible Northeast Instagram Feed audience."
    }
   ],
-  "rationale": "Commit the full $160 to ad_127 today: it has the lowest cost at $3.53 per confirmed retained order, with 22 outcomes against the 11-outcome minimum. Count only paid, fulfilled orders that still contain a featured Creme Bar after returns and substitutions. Its 7.27% substitution rate passes the 10.0% limit, but the 95% interval of 2.86–17.26% (n=55) crosses it. Shift funding to ad_128 up to its $80 cap if ad_127 exceeds the 10.0% substitution limit or its cost rises above ad_128’s current $5.97, provided ad_128 still qualifies.",
+  "rationale": "Commit the remaining $160 today to ad_127 to minimize cost per paid, fulfilled order that still contains a featured Creme Bar after returns and substitutions. It has 22 confirmed orders at $3.53 each and passes the 10.0% substitution limit at 7.27%, though its 95% interval of 2.86–17.26% crosses the limit. Stop funding ad_127 if its substitution rate exceeds 10.0%, or shift funding to ad_128 up to its $80 cap if ad_127's cost per retained order rises above $5.97 and ad_128 still meets the limit.",
   "override_evidence": [],
   "asks_for": [
    "allocation"
@@ -126,10 +108,10 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Commit no more than the remaining $160 today.",
+   "Commit the remaining $160 today.",
    "Provide a plan before the booking deadline.",
    "Require at least 11 confirmed outcomes before funding an unproven option.",
-   "Count only paid and fulfilled orders that retain a featured Creme Bar after returns and substitutions."
+   "Count only paid and fulfilled orders that still contain a featured Creme Bar after returns and substitutions."
   ]
  },
  "violations_initial": [],
@@ -148,8 +130,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1125,
    "cached_tokens": 0,
-   "output_tokens": 196,
-   "cost_usd": 0.00421,
+   "output_tokens": 194,
+   "cost_usd": 0.00419,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -157,18 +139,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2607,
-   "cached_tokens": 1709,
-   "output_tokens": 553,
-   "cost_usd": 0.007497,
+   "input_tokens": 2629,
+   "cached_tokens": 1733,
+   "output_tokens": 368,
+   "cost_usd": 0.005645,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3732,
-  "output": 749,
-  "cost_usd": 0.011707
+  "input": 3754,
+  "output": 562,
+  "cost_usd": 0.009835
  },
  "final_row": {
   "case_id": "case_74",
@@ -259,25 +241,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_127",
-     "ad_128"
-    ],
-    "varied": [
-     "Full ad creative, including the featured flavor, visuals and copy"
-    ],
-    "held_fixed": [
-     "Northeast Instagram Feed audience on iOS",
-     "Shop Now CTA",
-     "Measurement window",
-     "Retained-order definition and substitution rate reporting"
-    ],
-    "decision_rule": "Switch funding to ad_128 if it has at least 11 confirmed retained orders, a featured-bar substitution rate at or below 10.0%, and a lower cost per confirmed retained order than ad_127, or if ad_127 no longer meets the substitution limit and ad_128 still qualifies."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_74",
@@ -317,14 +281,14 @@
    },
    {
     "source_id": "ad_127",
-    "detail": "Lowest cost per confirmed retained order: $3.53 across 22 outcomes, with a 7.27% featured-bar substitution rate."
+    "detail": "Lowest supported cost at $3.53 per retained order, with 22 confirmed orders and a 7.27% featured-bar substitution rate."
    },
    {
     "source_id": "ad_128",
-    "detail": "Qualifying fallback: $5.97 per confirmed retained order across 13 outcomes, with an 8.11% substitution rate and an $80 cap."
+    "detail": "Eligible fallback at $5.97 per retained order, with 13 confirmed orders, an 8.11% substitution rate, and an $80 cap."
    }
   ],
-  "rationale": "Commit the full $160 to ad_127 today: it has the lowest cost at $3.53 per confirmed retained order, with 22 outcomes against the 11-outcome minimum. Count only paid, fulfilled orders that still contain a featured Creme Bar after returns and substitutions. Its 7.27% substitution rate passes the 10.0% limit, but the 95% interval of 2.86–17.26% (n=55) crosses it. Shift funding to ad_128 up to its $80 cap if ad_127 exceeds the 10.0% substitution limit or its cost rises above ad_128’s current $5.97, provided ad_128 still qualifies."
+  "rationale": "Commit the remaining $160 today to ad_127 to minimize cost per paid, fulfilled order that still contains a featured Creme Bar after returns and substitutions. It has 22 confirmed orders at $3.53 each and passes the 10.0% substitution limit at 7.27%, though its 95% interval of 2.86–17.26% crosses the limit. Stop funding ad_127 if its substitution rate exceeds 10.0%, or shift funding to ad_128 up to its $80 cap if ad_127's cost per retained order rises above $5.97 and ad_128 still meets the limit."
  },
- "seconds": 10.8
+ "seconds": 8.9
 }

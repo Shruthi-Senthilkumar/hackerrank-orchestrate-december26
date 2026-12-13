@@ -1,7 +1,7 @@
 {
  "case_id": "case_59",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -45,41 +45,22 @@
  "raw_plan": {
   "allocations": [],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_101 Los Angeles reservation",
-     "ad_102 Los Angeles reservation"
-    ],
-    "varied": [
-     "Ad reservation and its signed whole-basket contribution per qualifying order"
-    ],
-    "held_fixed": [
-     "Los Angeles pickup placement",
-     "$135 reservation price",
-     "$0.55 incentive per qualifying order",
-     "Count each paid featured tiramisu drink order once, after fulfillment",
-     "Project orders using historical qualifying orders per ad dollar and round down"
-    ],
-    "decision_rule": "Once the signed terms and code-computed projections are available, book only the reservation with the highest positive projected net value after incentives and reservation cost, provided its settled paid pickup cancellation rate is at or below 8.0%; otherwise leave the budget unallocated."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
+    "source_id": "scope_340",
+    "detail": "The eligible Los Angeles pickup placement has a $135 spend cap."
+   },
+   {
     "source_id": "ad_101",
-    "detail": "Los Angeles history shows 160 qualifying orders on $1,024.20 in spend and a settled cancellation rate of 6.19%; net value is unavailable."
+    "detail": "Los Angeles recorded 160 qualifying orders on $1,024.20 in historical spend. The settled cancellation rate was 6.19%; net value is unavailable."
    },
    {
     "source_id": "ad_102",
-    "detail": "Los Angeles history shows 220 qualifying orders on $1,024.20 in spend and a settled cancellation rate of 5.88%; net value is unavailable."
-   },
-   {
-    "source_id": "scope_340",
-    "detail": "Los Angeles is the eligible scope and has a $135 spend cap."
+    "detail": "Los Angeles recorded 220 qualifying orders on $1,024.20 in historical spend. The settled cancellation rate was 5.88%; net value is unavailable."
    }
   ],
-  "rationale": "The goal is to maximize whole-basket net value from one Los Angeles pickup booking with a $135 budget. Both reservations meet the 8.0% cancellation ceiling (6.19% and 5.88%), but the signed contribution terms are missing, so the budget stays unallocated. Book the higher-value eligible reservation only if the signed terms establish positive projected net value after the $0.55 per-order incentive and reservation cost.",
+  "rationale": "Leave the $135 Los Angeles pickup budget unallocated: the goal is positive whole-basket net value, and the signed per-order contributions needed to establish it are missing. Both ads meet the 8.0% paid pickup cancellation ceiling, at 6.19% for ad_101 and 5.88% for ad_102. Book only the higher-net-value reservation if the signed terms establish a positive result after the $0.55 per-order incentive and the reservation price.",
   "override_evidence": [],
   "asks_for": [
    "allocation"
@@ -107,11 +88,11 @@
   ],
   "ads_named": [],
   "constraints": [
-   "There is one pickup placement. The reservations are full-budget alternatives; book at most one.",
-   "Leave the budget unallocated if neither reservation offers positive net value.",
-   "Count each paid featured tiramisu drink order once, and only after fulfillment.",
-   "For each reservation, multiply its price by historical qualifying outcomes per historical ad dollar and round down to whole outcomes.",
-   "Use signed whole-basket contribution per qualifying order before incentives, deduct the per-order incentive, and subtract the reservation price from total contribution."
+   "Use the single Los Angeles pickup placement.",
+   "Count each paid featured tiramisu drink order once, after fulfillment.",
+   "Treat the reservations as full-budget alternatives: book at most one and leave the budget unallocated if neither has positive net value.",
+   "Project qualifying orders by multiplying each reservation price by historical outcomes per historical ad dollar and rounding down to a whole number.",
+   "Subtract the per-order incentive from the signed whole-basket contribution per qualifying order before incentives, then subtract the reservation price from total contribution."
   ]
  },
  "violations_initial": [],
@@ -130,8 +111,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1202,
    "cached_tokens": 0,
-   "output_tokens": 351,
-   "cost_usd": 0.005914,
+   "output_tokens": 386,
+   "cost_usd": 0.006264,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -139,18 +120,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2724,
-   "cached_tokens": 1709,
-   "output_tokens": 524,
-   "cost_usd": 0.007441,
+   "input_tokens": 2749,
+   "cached_tokens": 1733,
+   "output_tokens": 312,
+   "cost_usd": 0.005325,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3926,
-  "output": 875,
-  "cost_usd": 0.013355
+  "input": 3951,
+  "output": 698,
+  "cost_usd": 0.011589
  },
  "final_row": {
   "case_id": "case_59",
@@ -258,26 +239,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_101 Los Angeles reservation",
-     "ad_102 Los Angeles reservation"
-    ],
-    "varied": [
-     "Ad reservation and its signed whole-basket contribution per qualifying order"
-    ],
-    "held_fixed": [
-     "Los Angeles pickup placement",
-     "$135 reservation price",
-     "$0.55 incentive per qualifying order",
-     "Count each paid featured tiramisu drink order once, after fulfillment",
-     "Project orders using historical qualifying orders per ad dollar and round down"
-    ],
-    "decision_rule": "Once the signed terms and code-computed projections are available, book only the reservation with the highest positive projected net value after incentives and reservation cost, provided its settled paid pickup cancellation rate is at or below 8.0%; otherwise leave the budget unallocated."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_59",
@@ -337,14 +299,14 @@
    },
    {
     "source_id": "ad_101",
-    "detail": "Los Angeles history shows 160 qualifying orders on $1,024.20 in spend and a settled cancellation rate of 6.19%; net value is unavailable."
+    "detail": "Los Angeles recorded 160 qualifying orders on $1,024.20 in historical spend. The settled cancellation rate was 6.19%; net value is unavailable."
    },
    {
     "source_id": "ad_102",
-    "detail": "Los Angeles history shows 220 qualifying orders on $1,024.20 in spend and a settled cancellation rate of 5.88%; net value is unavailable."
+    "detail": "Los Angeles recorded 220 qualifying orders on $1,024.20 in historical spend. The settled cancellation rate was 5.88%; net value is unavailable."
    }
   ],
-  "rationale": "The goal is to maximize whole-basket net value from one Los Angeles pickup booking with a $135 budget. Both reservations meet the 8.0% cancellation ceiling (6.19% and 5.88%), but the signed contribution terms are missing, so the budget stays unallocated. Book the higher-value eligible reservation only if the signed terms establish positive projected net value after the $0.55 per-order incentive and reservation cost."
+  "rationale": "Leave the $135 Los Angeles pickup budget unallocated: the goal is positive whole-basket net value, and the signed per-order contributions needed to establish it are missing. Both ads meet the 8.0% paid pickup cancellation ceiling, at 6.19% for ad_101 and 5.88% for ad_102. Book only the higher-net-value reservation if the signed terms establish a positive result after the $0.55 per-order incentive and the reservation price."
  },
- "seconds": 12.3
+ "seconds": 10.4
 }

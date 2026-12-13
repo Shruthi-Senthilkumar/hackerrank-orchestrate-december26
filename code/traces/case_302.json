@@ -1,7 +1,7 @@
 {
  "case_id": "case_302",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -13,11 +13,11 @@
   ]
  },
  "parser_drops": [],
- "pack_tokens": 2019,
+ "pack_tokens": 1898,
  "pack_sections": [
   "video"
  ],
- "model_view_tokens": 1041,
+ "model_view_tokens": 919,
  "evidence_ids": [
   "ab-test_302",
   "ad_117",
@@ -36,11 +36,7 @@
   "scope_230",
   "secondary-report_773",
   "secondary-report_774",
-  "secondary-report_776",
-  "video-segment_303",
-  "video-segment_304",
-  "video-segment_305",
-  "video-segment_306"
+  "secondary-report_776"
  ],
  "suggested_allocations": [
   {
@@ -80,10 +76,10 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_117",
-    "element": "Caption opener",
-    "proposed_change": "Keep the current opener for the next California flight. For the follow-up test, prepend “See how the clip sits around your ear before choosing a pair.” to the existing caption without changing the original body copy or the “Shop now” CTA.",
-    "reference": "Control opener: “Curious what open-ear clips look like on?” Treatment opener: “See how the clip sits around your ear before choosing a pair.”",
-    "reason": "The isolated opener edit lowered the confirmed cost per retained order, but the treatment’s return rate is pending and is scheduled to settle after the decision deadline.",
+    "element": "Opening caption line",
+    "proposed_change": "Keep the current opener for the next California flight. Do not add the treatment opener, “See how the clip sits around your ear before choosing a pair,” by the decision deadline.",
+    "reference": "“Curious what open-ear clips look like on?”",
+    "reason": "The test isolated the caption opener. The treatment lowered cost per retained order, but its pending return-rate report means it has not established that it meets the limit.",
     "source_id": "ab-test_302"
    }
   ],
@@ -96,7 +92,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opener: original opening question versus a prepended fit-focused line"
+     "Opening caption line"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -108,62 +104,36 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "arm_01 (ad_117) recorded 84 confirmed retained orders at $10.67 each and a 9.32% return rate (55 of 590), meeting the 10.0% limit. arm_02 (ad_181) recorded 147 confirmed retained orders at $6.10 each; its return rate is pending, so it has not established that it meets the limit. The test isolates the caption opener, which improved the primary metric but is not yet cleared for rollout."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Control: ad_117 original caption opener",
-     "Treatment: ad_181 fit-focused caption opener"
-    ],
-    "varied": [
-     "Prepend “See how the clip sits around your ear before choosing a pair.” in the treatment only"
-    ],
-    "held_fixed": [
-     "Eligible California audience",
-     "Instagram Feed placement",
-     "Delivery window",
-     "Media asset",
-     "Offer",
-     "Original body copy",
-     "Shop now CTA",
-     "Equal arm spend",
-     "Order and return measurement rules"
-    ],
-    "decision_rule": "Switch the California allocation to the edited opener only if it has a lower confirmed cost per paid, fulfilled Soundgear Clips order kept through the return window than the control and its confirmed eligible Soundgear Clips return rate is at or below 10.0%. A pending return rate does not qualify."
+    "finding": "Control arm_01 produced 84 confirmed retained orders at $10.67 each and met the return-rate limit at 9.32% (55 of 590). Treatment arm_02 produced 147 confirmed retained orders at $6.10 each, but its return rate is pending, so it has not established that it meets the 10.0% limit."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "scope_229",
-    "detail": "California is eligible and capped at $150."
+    "detail": "California is eligible and has a $150.0 spending cap."
    },
    {
     "source_id": "ad_117",
-    "detail": "The California control is the only eligible row with a confirmed return rate within the limit."
-   },
-   {
-    "source_id": "ad_181",
-    "detail": "The fit-focused treatment has a lower confirmed cost per retained order, but its return report is pending and is scheduled to settle on 2026-07-21."
+    "detail": "The control is the only California ad with a confirmed return rate within the limit."
    },
    {
     "source_id": "ab-test_302",
-    "detail": "The completed comparison isolates the caption opener."
+    "detail": "The test isolated the opening caption line; the treatment's return-rate report is still pending."
    }
   ],
-  "rationale": "To minimize cost per paid, fulfilled Soundgear Clips order kept through the return window, put the $150 California budget on the unedited ad_117 at $10.67 per retained order. Its 9.32% return rate meets the 10.0% limit, but the 95% interval of 7.23%–11.94% crosses that limit. Do not apply the edit before the next flight: the treatment’s return report is due July 21, after the July 20 decision deadline. Revisit the plan if the control exceeds 10.0% or the treatment report confirms a return rate at or below 10.0% while the treatment retains its $6.10 cost advantage.",
+  "rationale": "Fund the California control with the $150.0 budget to minimize cost per paid, fulfilled Soundgear Clips order kept through the return window. It costs $10.67 per retained order and meets the 10.0% return-rate limit at 9.32%, though its 95% interval of 7.23–11.94% crosses the limit. Do not apply the edit by the 2026-07-20 decision deadline because the treatment’s return rate is still pending. Switch to the lower-cost treatment if its report, due 2026-07-21, confirms a return rate at or below 10.0%, and stop funding the control if its confirmed rate rises above that limit.",
   "override_evidence": [],
   "asks_for": [
-   "creative_edit",
-   "completed_test_analysis"
+   "completed_test_analysis",
+   "creative_edit"
   ]
  },
  "asks_declared_by_planner": false,
  "parsed": {
   "question_type": "creative_edit",
   "asks_for": [
-   "creative_edit",
-   "completed_test_analysis"
+   "completed_test_analysis",
+   "creative_edit"
   ],
   "per_ad_unit_values": [],
   "min_confirmed_outcomes": null,
@@ -185,14 +155,8 @@
    "Count only paid, fulfilled Soundgear Clips orders that customers keep through the return window."
   ]
  },
- "violations_initial": [
-  {
-   "rule": "creative.quote_not_found",
-   "item": "creative_recommendations[0]",
-   "message": "quoted text not found in ad copy or on-screen text: See how the clip sits around your ear before choosing a pair"
-  }
- ],
- "repair_used": true,
+ "violations_initial": [],
+ "repair_used": false,
  "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
@@ -216,29 +180,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3120,
-   "cached_tokens": 1709,
-   "output_tokens": 976,
-   "cost_usd": 0.012753,
-   "fallback_used": false,
-   "cache_hit": false
-  },
-  {
-   "purpose": "repair",
-   "provider": "openai",
-   "model": "gpt-6.2-sol",
-   "input_tokens": 1580,
-   "cached_tokens": 0,
-   "output_tokens": 981,
-   "cost_usd": 0.01297,
+   "input_tokens": 2998,
+   "cached_tokens": 1733,
+   "output_tokens": 1077,
+   "cost_usd": 0.013473,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 5808,
-  "output": 2134,
-  "cost_usd": 0.029709
+  "input": 4106,
+  "output": 1254,
+  "cost_usd": 0.017459
  },
  "final_row": {
   "case_id": "case_302",
@@ -364,10 +317,10 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_117",
-    "element": "Caption opener",
-    "proposed_change": "Keep the current opener for the next California flight. For the follow-up test, prepend a fit-focused line that invites shoppers to see how the clip fits around the ear before choosing a pair, without changing the original body copy or the “Shop now” CTA.",
-    "reference": "Control opener: “Curious what open-ear clips look like on?” Treatment opener: the fit-focused line prepended to the caption.",
-    "reason": "The isolated opener edit lowered the confirmed cost per retained order, but the treatment’s return rate is pending and is scheduled to settle after the decision deadline.",
+    "element": "Opening caption line",
+    "proposed_change": "Keep the current opener for the next California flight. Do not add the treatment opener, “See how the clip sits around your ear before choosing a pair,” by the decision deadline.",
+    "reference": "“Curious what open-ear clips look like on?”",
+    "reason": "The test isolated the caption opener. The treatment lowered cost per retained order, but its pending return-rate report means it has not established that it meets the limit.",
     "source_id": "ab-test_302"
    }
   ],
@@ -380,7 +333,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opener: original opening question versus a prepended fit-focused line"
+     "Opening caption line"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -392,31 +345,7 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "arm_01 (ad_117) recorded 84 confirmed retained orders at $10.67 each and a 9.32% return rate (55 of 590), meeting the 10.0% limit. arm_02 (ad_181) recorded 147 confirmed retained orders at $6.10 each; its return rate is pending, so it has not established that it meets the limit. The test isolates the caption opener, which improved the primary metric but is not yet cleared for rollout."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Control: ad_117 original caption opener",
-     "Treatment: ad_181 fit-focused caption opener"
-    ],
-    "varied": [
-     "Prepend “See how the clip sits around your ear before choosing a pair.” in the treatment only"
-    ],
-    "held_fixed": [
-     "Eligible California audience",
-     "Instagram Feed placement",
-     "Delivery window",
-     "Media asset",
-     "Offer",
-     "Original body copy",
-     "Shop now CTA",
-     "Equal arm spend",
-     "Order and return measurement rules"
-    ],
-    "decision_rule": "Switch the California allocation to the edited opener only if it has a lower confirmed cost per paid, fulfilled Soundgear Clips order kept through the return window than the control and its confirmed eligible Soundgear Clips return rate is at or below 10.0%. A pending return rate does not qualify.",
-    "sample_size_per_arm": 2310,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.041 vs 0.059), alpha 0.05, power 0.8"
+    "finding": "Control arm_01 produced 84 confirmed retained orders at $10.67 each and met the return-rate limit at 9.32% (55 of 590). Treatment arm_02 produced 147 confirmed retained orders at $6.10 each, but its return rate is pending, so it has not established that it meets the 10.0% limit."
    }
   ],
   "evidence_refs_json": [
@@ -470,18 +399,14 @@
    },
    {
     "source_id": "ad_117",
-    "detail": "The California control is the only eligible row with a confirmed return rate within the limit."
-   },
-   {
-    "source_id": "ad_181",
-    "detail": "The fit-focused treatment has a lower confirmed cost per retained order, but its return report is pending and is scheduled to settle on 2026-07-21."
+    "detail": "The control is the only California ad with a confirmed return rate within the limit."
    },
    {
     "source_id": "ab-test_302",
-    "detail": "The completed comparison isolates the caption opener."
+    "detail": "The test isolated the opening caption line; the treatment's return-rate report is still pending."
    }
   ],
-  "rationale": "To minimize cost per paid, fulfilled Soundgear Clips order kept through the return window, put the $150 California budget on the unedited ad_117 at $10.67 per retained order. Its 9.32% return rate meets the 10.0% limit, but the 95% interval of 7.23%–11.94% crosses that limit. Do not apply the edit before the next flight: the treatment’s return report is due July 21, after the July 20 decision deadline. Revisit the plan if the control exceeds 10.0% or the treatment report confirms a return rate at or below 10.0% while the treatment retains its $6.10 cost advantage."
+  "rationale": "Fund the California control with the $150.0 budget to minimize cost per paid, fulfilled Soundgear Clips order kept through the return window. It costs $10.67 per retained order and meets the 10.0% return-rate limit at 9.32%, though its 95% interval of 7.23–11.94% crosses the limit. Do not apply the edit by the 2026-07-20 decision deadline because the treatment’s return rate is still pending. Switch to the lower-cost treatment if its report, due 2026-07-21, confirms a return rate at or below 10.0%, and stop funding the control if its confirmed rate rises above that limit."
  },
- "seconds": 27.4
+ "seconds": 16.1
 }

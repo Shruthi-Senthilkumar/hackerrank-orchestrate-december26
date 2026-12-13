@@ -1,7 +1,7 @@
 {
  "case_id": "case_244",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -85,7 +85,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opening (the reported test variable)"
+     "Caption opening, as recorded in the test"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -96,53 +96,32 @@
      "Original body copy",
      "Total arm spend"
     ],
-    "finding": "The treatment (arm_02) recorded 156 unique confirmed downloads of the advertised guide at $3.10 each, with a 6.84% failed guide delivery rate. The control (arm_01) recorded 72 at $6.73 each, with a 7.45% failure rate. Both met the 8.0% limit. The test is marked as isolating the caption opening, but the ad records list different CTAs: Learn More for the treatment and Download for the control. The treatment performed better; credit the opening alone only if delivery records confirm the CTA was identical in both arms."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Original duplicate-API opening",
-     "API-ownership opening"
-    ],
-    "varied": [
-     "Caption opening only"
-    ],
-    "held_fixed": [
-     "CTA, verified as identical in delivery",
-     "Media asset",
-     "Body copy",
-     "Advertised guide",
-     "US LinkedIn feed audience on iOS",
-     "Delivery window",
-     "Arm spend",
-     "One confirmed delivery of the advertised guide per eligible person"
-    ],
-    "decision_rule": "Switch to the original opening if it costs less per unique confirmed download of the advertised guide and its failed guide delivery rate is at or below 8.0%. Do not fund either arm if it fails or cannot establish that limit."
+    "finding": "Control arm_01 (ad_24) recorded 72 unique confirmed intended-guide downloads at $6.73 each and a 7.45% failed guide delivery rate (28 of 376). Treatment arm_02 (ad_150) recorded 156 at $3.10 each and a 6.84% failed guide delivery rate (40 of 585). Both met the 8.0% limit. These results count at most one download per eligible person and only when delivery of the advertised guide was confirmed. The treatment performed better in the tested US scope. The test record identifies the caption opening as the isolated edit, but the ad records also list different CTAs ('Download' versus 'Learn More'); verify which CTAs actually ran before crediting the opening alone."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ab-test_244",
-    "detail": "Completed comparison identifies the caption opening as the isolated variable and reports confirmed outcomes and delivery failures for both arms."
-   },
-   {
-    "source_id": "ad_150",
-    "detail": "The treatment opens with “Find out who owns each API before your next platform review.” Its ad record lists Learn More."
+    "detail": "Completed US comparison: the treatment recorded more confirmed intended-guide downloads at lower cost, and both arms met the delivery limit."
    },
    {
     "source_id": "ad_24",
-    "detail": "The control opens with “Teams building the same API twice?” Its ad record lists Download."
+    "detail": "Control ad record lists the CTA as 'Download'."
+   },
+   {
+    "source_id": "ad_150",
+    "detail": "Treatment ad record lists the CTA as 'Learn More'."
    },
    {
     "source_id": "scope_146",
-    "detail": "Repeat with US platform engineering leads reviewing API ownership on LinkedIn feed, iOS, in en-US—the eligible scope tested."
+    "detail": "Repeat the treatment with US platform engineering leads reviewing API ownership on LinkedIn feed for iOS."
    },
    {
     "source_id": "scope_147",
-    "detail": "Canada is ineligible for this budget. Its Android scope and financial-services guide do not establish that the US result would repeat there."
+    "detail": "The Canadian Android scope is ineligible and does not establish that the US result transfers."
    }
   ],
-  "rationale": "Keep the full $140 on ad_150 in the tested US scope to minimize cost per unique confirmed download of the advertised guide: $3.10 versus $6.73. Its 6.84% failed guide delivery rate passes the 8.0% limit, but the 95% interval of 5.06–9.18% crosses it. Reassess if the failure rate exceeds 8.0%, and shift to ad_24 if ad_150’s cost rises above $6.73 and ad_24 still meets the limit.",
+  "rationale": "To minimize cost per unique confirmed intended-guide download, put the $140 budget into ad_150 in the tested US scope at $3.10 per download. Its 6.84% failed delivery rate passes the 8.0% limit, but the 95% interval of 5.06%–9.18% (n=585) crosses it. Revisit funding if failed delivery exceeds 8.0%, and switch to ad_24 if ad_150's cost per download rises above $6.73 while ad_24 still meets the delivery limit.",
   "override_evidence": [],
   "asks_for": [
    "completed_test_analysis"
@@ -168,7 +147,7 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Credit one download per eligible person only when delivery of the guide advertised to that person is confirmed."
+   "Credit at most one download per eligible person, and only when delivery of the guide advertised to that person is confirmed."
   ]
  },
  "violations_initial": [],
@@ -187,8 +166,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1107,
    "cached_tokens": 0,
-   "output_tokens": 232,
-   "cost_usd": 0.004534,
+   "output_tokens": 243,
+   "cost_usd": 0.004644,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -196,18 +175,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3012,
-   "cached_tokens": 1709,
-   "output_tokens": 941,
-   "cost_usd": 0.012187,
+   "input_tokens": 3040,
+   "cached_tokens": 1733,
+   "output_tokens": 773,
+   "cost_usd": 0.010517,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4119,
-  "output": 1173,
-  "cost_usd": 0.016721
+  "input": 4147,
+  "output": 1016,
+  "cost_usd": 0.015161
  },
  "final_row": {
   "case_id": "case_244",
@@ -344,7 +323,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opening (the reported test variable)"
+     "Caption opening, as recorded in the test"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -355,30 +334,7 @@
      "Original body copy",
      "Total arm spend"
     ],
-    "finding": "The treatment (arm_02) recorded 156 unique confirmed downloads of the advertised guide at $3.10 each, with a 6.84% failed guide delivery rate. The control (arm_01) recorded 72 at $6.73 each, with a 7.45% failure rate. Both met the 8.0% limit. The test is marked as isolating the caption opening, but the ad records list different CTAs: Learn More for the treatment and Download for the control. The treatment performed better; credit the opening alone only if delivery records confirm the CTA was identical in both arms."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Original duplicate-API opening",
-     "API-ownership opening"
-    ],
-    "varied": [
-     "Caption opening only"
-    ],
-    "held_fixed": [
-     "CTA, verified as identical in delivery",
-     "Media asset",
-     "Body copy",
-     "Advertised guide",
-     "US LinkedIn feed audience on iOS",
-     "Delivery window",
-     "Arm spend",
-     "One confirmed delivery of the advertised guide per eligible person"
-    ],
-    "decision_rule": "Switch to the original opening if it costs less per unique confirmed download of the advertised guide and its failed guide delivery rate is at or below 8.0%. Do not fund either arm if it fails or cannot establish that limit.",
-    "sample_size_per_arm": 658,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.058 vs 0.100), alpha 0.05, power 0.8"
+    "finding": "Control arm_01 (ad_24) recorded 72 unique confirmed intended-guide downloads at $6.73 each and a 7.45% failed guide delivery rate (28 of 376). Treatment arm_02 (ad_150) recorded 156 at $3.10 each and a 6.84% failed guide delivery rate (40 of 585). Both met the 8.0% limit. These results count at most one download per eligible person and only when delivery of the advertised guide was confirmed. The treatment performed better in the tested US scope. The test record identifies the caption opening as the isolated edit, but the ad records also list different CTAs ('Download' versus 'Learn More'); verify which CTAs actually ran before crediting the opening alone."
    }
   ],
   "evidence_refs_json": [
@@ -432,18 +388,18 @@
    },
    {
     "source_id": "ab-test_244",
-    "detail": "Completed comparison identifies the caption opening as the isolated variable and reports confirmed outcomes and delivery failures for both arms."
-   },
-   {
-    "source_id": "ad_150",
-    "detail": "The treatment opens with “Find out who owns each API before your next platform review.” Its ad record lists Learn More."
+    "detail": "Completed US comparison: the treatment recorded more confirmed intended-guide downloads at lower cost, and both arms met the delivery limit."
    },
    {
     "source_id": "ad_24",
-    "detail": "The control opens with “Teams building the same API twice?” Its ad record lists Download."
+    "detail": "Control ad record lists the CTA as 'Download'."
+   },
+   {
+    "source_id": "ad_150",
+    "detail": "Treatment ad record lists the CTA as 'Learn More'."
    }
   ],
-  "rationale": "Keep the full $140 on ad_150 in the tested US scope to minimize cost per unique confirmed download of the advertised guide: $3.10 versus $6.73. Its 6.84% failed guide delivery rate passes the 8.0% limit, but the 95% interval of 5.06–9.18% crosses it. Reassess if the failure rate exceeds 8.0%, and shift to ad_24 if ad_150’s cost rises above $6.73 and ad_24 still meets the limit."
+  "rationale": "To minimize cost per unique confirmed intended-guide download, put the $140 budget into ad_150 in the tested US scope at $3.10 per download. Its 6.84% failed delivery rate passes the 8.0% limit, but the 95% interval of 5.06%–9.18% (n=585) crosses it. Revisit funding if failed delivery exceeds 8.0%, and switch to ad_24 if ad_150's cost per download rises above $6.73 while ad_24 still meets the delivery limit."
  },
- "seconds": 17.0
+ "seconds": 15.6
 }

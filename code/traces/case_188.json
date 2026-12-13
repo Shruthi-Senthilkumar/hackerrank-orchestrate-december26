@@ -1,7 +1,7 @@
 {
  "case_id": "case_188",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -65,15 +65,7 @@
    "text": "funding shifts from ad_33@scope_1156 to ad_34@scope_1156 if the top row's cost per outcome rises above 4.21 (now 4.21)"
   }
  ],
- "tool_calls": [
-  {
-   "tool": "get_creative",
-   "args": {
-    "ad_id": "ad_33"
-   },
-   "error": null
-  }
- ],
+ "tool_calls": [],
  "raw_plan": {
   "allocations": [
    {
@@ -85,47 +77,29 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_33",
-    "element": "Diagonal, overlapping case arrangement",
-    "proposed_change": "Keep the diagonal case cascade as the hero of the new still. Test a tighter crop for the Mumbai mobile feed without changing the product or caption.",
-    "reference": "Signed render: the top wide shot shows overlapping cases in a diagonal cascade on white; the two close-ups below show the camera cutouts and material texture.",
-    "reason": "The cascade is the product arrangement in the funded render. Preserve it and test the crop separately; the current results do not show that the arrangement itself drove performance.",
+    "element": "On-image product name",
+    "proposed_change": "Keep “Stack Leatherette” on the new still and make sure it remains legible at Mumbai mobile-feed size. Leave the shared caption unchanged.",
+    "reference": "On-image line: “Stack Leatherette”",
+    "reason": "The line identifies the case directly on the still. Keep it for clarity, not because the results isolate its effect: both Mumbai ads recorded the same cost per retained order.",
     "source_id": "ad_33"
    }
   ],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "Control: ad_33 signed still with original framing",
-     "Challenger: ad_33 still with a tighter mobile crop that preserves the diagonal case cascade"
-    ],
-    "varied": [
-     "Image crop"
-    ],
-    "held_fixed": [
-     "Stack Leatherette product and diagonal case arrangement",
-     "Caption, on-image copy, and CTA configuration",
-     "Mumbai Instagram iOS feed audience and placement",
-     "Delivery window, attribution, and order and return eligibility rules"
-    ],
-    "decision_rule": "Switch to the tighter crop only if its confirmed cost per retained eligible Stack Leatherette order is lower than the control's and its confirmed eligible case return rate is at or below 10.0%. Count only eligible orders that were paid, fulfilled, and kept after the return window closed."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_33",
-    "detail": "Signed render shows the diagonal case cascade and two product close-ups. The Mumbai row reports $4.21 per retained eligible order and an 8.0% eligible case return rate."
+    "detail": "The still displays “Stack Leatherette.” The ad recorded 128 confirmed retained orders at $4.21 each and an 8.0% eligible case return rate."
    },
    {
     "source_id": "ad_34",
-    "detail": "Mumbai fallback at $4.21 per retained eligible order and a 7.55% eligible case return rate, with a $118 cap."
+    "detail": "The alternate Mumbai still recorded 128 confirmed retained orders at $4.21 each and a 7.55% eligible case return rate, with a $118 spend cap."
    },
    {
     "source_id": "scope_1156",
-    "detail": "Eligible Mumbai Instagram iOS feed placement with a $150 spending cap."
+    "detail": "Eligible Mumbai Instagram feed placement on iOS, with a $150 spend cap."
    }
   ],
-  "rationale": "Put the $150 Mumbai mobile budget into ad_33 to minimize cost per eligible Stack Leatherette order paid, fulfilled, and kept after the return window closes. It ties ad_34 at $4.21 per retained order, can take the full budget, and passes the 10.0% return-rate limit at 8.0%. Its 95% return-rate interval of 5.72–11.08% (n=400) crosses the limit. Shift funding to ad_34 within its cap if ad_33's cost rises above $4.21 or its return rate exceeds 10.0%, provided ad_34 still passes the limit.",
+  "rationale": "Put the $150 Mumbai mobile budget into ad_33 to minimize cost per eligible Stack Leatherette order paid, fulfilled, and kept after returns close; its confirmed cost is $4.21. Its 8.0% return rate meets the 10.0% limit, but the 95% interval of 5.72%–11.08% crosses it. Shift funding to ad_34 within its cap if ad_33’s cost rises above $4.21 or its return rate exceeds 10.0%, provided ad_34 still meets the return limit.",
   "override_evidence": [],
   "asks_for": [
    "creative_edit"
@@ -153,14 +127,20 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Make the recommendation for the mobile placement before trafficking.",
+   "Recommendation is for the mobile placement and is needed before trafficking.",
    "The product and caption are shared.",
-   "Use the signed render to identify what should stay if design creates a new still.",
-   "Count only eligible Stack Leatherette orders that were paid, fulfilled, and kept after the return window closed."
+   "Use the signed render to assess what should stay if design creates a new still.",
+   "Count only eligible Stack Leatherette orders that are paid, fulfilled, and kept after returns close."
   ]
  },
- "violations_initial": [],
- "repair_used": false,
+ "violations_initial": [
+  {
+   "rule": "required.proposed_test",
+   "item": "comparisons",
+   "message": "a creative edit needs a proposed test (or an analyzed one covering it)"
+  }
+ ],
+ "repair_used": true,
  "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
@@ -175,8 +155,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1115,
    "cached_tokens": 0,
-   "output_tokens": 295,
-   "cost_usd": 0.00518,
+   "output_tokens": 282,
+   "cost_usd": 0.00505,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -184,29 +164,29 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2799,
-   "cached_tokens": 1709,
-   "output_tokens": 93,
-   "cost_usd": 0.003281,
+   "input_tokens": 2823,
+   "cached_tokens": 1733,
+   "output_tokens": 693,
+   "cost_usd": 0.009283,
    "fallback_used": false,
    "cache_hit": false
   },
   {
-   "purpose": "plan",
+   "purpose": "repair",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3000,
-   "cached_tokens": 2796,
-   "output_tokens": 806,
-   "cost_usd": 0.008748,
+   "input_tokens": 1175,
+   "cached_tokens": 0,
+   "output_tokens": 679,
+   "cost_usd": 0.00914,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 6914,
-  "output": 1194,
-  "cost_usd": 0.017209
+  "input": 5113,
+  "output": 1654,
+  "cost_usd": 0.023473
  },
  "final_row": {
   "case_id": "case_188",
@@ -336,10 +316,10 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_33",
-    "element": "Diagonal, overlapping case arrangement",
-    "proposed_change": "Keep the diagonal case cascade as the hero of the new still. Test a tighter crop for the Mumbai mobile feed without changing the product or caption.",
-    "reference": "Signed render: the top wide shot shows overlapping cases in a diagonal cascade on white; the two close-ups below show the camera cutouts and material texture.",
-    "reason": "The cascade is the product arrangement in the funded render. Preserve it and test the crop separately; the current results do not show that the arrangement itself drove performance.",
+    "element": "On-image product name",
+    "proposed_change": "Keep “Stack Leatherette” on the new still and make sure it remains legible at Mumbai mobile-feed size. Leave the shared caption unchanged.",
+    "reference": "On-image line: “Stack Leatherette”",
+    "reason": "The line identifies the case directly on the still. Keep it for clarity, not because the results isolate its effect: both Mumbai ads recorded the same cost per retained order.",
     "source_id": "ad_33"
    }
   ],
@@ -347,19 +327,20 @@
    {
     "status": "proposed",
     "arms": [
-     "Control: ad_33 signed still with original framing",
-     "Challenger: ad_33 still with a tighter mobile crop that preserves the diagonal case cascade"
+     "Current ad_33 still",
+     "ad_33 still with “Stack Leatherette” adjusted for legibility at mobile-feed size"
     ],
     "varied": [
-     "Image crop"
+     "Mobile-feed legibility of the on-image product name"
     ],
     "held_fixed": [
-     "Stack Leatherette product and diagonal case arrangement",
-     "Caption, on-image copy, and CTA configuration",
-     "Mumbai Instagram iOS feed audience and placement",
-     "Delivery window, attribution, and order and return eligibility rules"
+     "On-image product name wording",
+     "Other still elements",
+     "Shared caption",
+     "Eligible Mumbai Instagram feed placement on iOS (scope_1156)",
+     "Audience eligibility and budget per arm"
     ],
-    "decision_rule": "Switch to the tighter crop only if its confirmed cost per retained eligible Stack Leatherette order is lower than the control's and its confirmed eligible case return rate is at or below 10.0%. Count only eligible orders that were paid, fulfilled, and kept after the return window closed."
+    "decision_rule": "After returns close, adopt the legibility edit only if its cost per eligible retained order is no higher than the current still’s and its eligible case return rate is at or below 10.0%."
    }
   ],
   "evidence_refs_json": [
@@ -421,14 +402,14 @@
    },
    {
     "source_id": "ad_33",
-    "detail": "Signed render shows the diagonal case cascade and two product close-ups. The Mumbai row reports $4.21 per retained eligible order and an 8.0% eligible case return rate."
+    "detail": "The still displays “Stack Leatherette.” The ad recorded 128 confirmed retained orders at $4.21 each and an 8.0% eligible case return rate."
    },
    {
     "source_id": "ad_34",
-    "detail": "Mumbai fallback at $4.21 per retained eligible order and a 7.55% eligible case return rate, with a $118 cap."
+    "detail": "The alternate Mumbai still recorded 128 confirmed retained orders at $4.21 each and a 7.55% eligible case return rate, with a $118 spend cap."
    }
   ],
-  "rationale": "Put the $150 Mumbai mobile budget into ad_33 to minimize cost per eligible Stack Leatherette order paid, fulfilled, and kept after the return window closes. It ties ad_34 at $4.21 per retained order, can take the full budget, and passes the 10.0% return-rate limit at 8.0%. Its 95% return-rate interval of 5.72–11.08% (n=400) crosses the limit. Shift funding to ad_34 within its cap if ad_33's cost rises above $4.21 or its return rate exceeds 10.0%, provided ad_34 still passes the limit."
+  "rationale": "Put the $150 Mumbai mobile budget into ad_33 to minimize cost per eligible Stack Leatherette order paid, fulfilled, and kept after returns close; its confirmed cost is $4.21. Its 8.0% return rate meets the 10.0% limit, but the 95% interval of 5.72%–11.08% crosses it. Shift funding to ad_34 within its cap if ad_33’s cost rises above $4.21 or its return rate exceeds 10.0%, provided ad_34 still meets the return limit."
  },
- "seconds": 17.4
+ "seconds": 22.1
 }

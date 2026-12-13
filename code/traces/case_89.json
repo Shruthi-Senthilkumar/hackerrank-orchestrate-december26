@@ -1,7 +1,7 @@
 {
  "case_id": "case_89",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -66,21 +66,15 @@
  ],
  "tool_calls": [],
  "raw_plan": {
-  "allocations": [
-   {
-    "ad_variant_id": "ad_33",
-    "scope_id": "scope_154",
-    "allocation_usd": 150.0
-   }
-  ],
+  "allocations": [],
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_153",
-    "element": "Opening caption line",
-    "proposed_change": "Prepare the model-check opener before the next flight: “Check your iPhone model before choosing a Stack Leatherette color.” Keep the original body copy, image, offer, and CTA unchanged. Use the edit in the test variant, not in the funded control.",
-    "reference": "Control caption: “Find the Stack Leatherette case for your phone model and pick the colour that suits you.”",
-    "reason": "The opening line was the only element changed in the completed test. The treatment had a lower cost per retained eligible order, but its return rate is still pending.",
-    "source_id": "ab-test_89"
+    "element": "Caption opener",
+    "proposed_change": "Prepend “Check your iPhone model before choosing a Stack Leatherette color.” to the existing caption. Hold the edited version from paid delivery until its return rate is confirmed at or below 10.0%.",
+    "reference": "Treatment caption opener: “Check your iPhone model before choosing a Stack Leatherette color.”",
+    "reason": "The isolated opener lowered cost per retained eligible order from $8.17 to $4.97, but the treatment’s return rate is still pending.",
+    "source_id": "ad_153"
    }
   ],
   "comparisons": [
@@ -92,7 +86,7 @@
      "arm_02"
     ],
     "varied": [
-     "Opening caption line"
+     "Caption opener only: original opener versus the model-check opener"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -104,56 +98,68 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "Control arm_01 cost $8.17 per retained eligible order (84 confirmed) and met the return-rate limit at 8.74% (54 of 618). Treatment arm_02 cost $4.97 per retained eligible order (138 confirmed), but its return rate is pending, so it has not established that it meets the 10.0% limit."
+    "finding": "The control (arm_01, ad_33) had 84 retained eligible orders at $8.17 per order and met the return-rate limit at 8.74% (54 of 618). The model-check opener (arm_02, ad_153) had 138 retained eligible orders at $4.97 per order, but its return rate is pending, so it has not established that it meets the 10.0% limit."
    },
    {
     "status": "proposed",
     "arms": [
-     "Mumbai control: original caption opener (ad_33)",
-     "Mumbai treatment: model-check caption opener (ad_153)"
+     "Control: ad_33 original caption",
+     "Treatment: ad_153 with the model-check opener"
     ],
     "varied": [
-     "Opening caption line only"
+     "Whether the caption begins with the model-check sentence"
     ],
     "held_fixed": [
-     "Mumbai Instagram Feed audience eligibility and placement",
-     "Delivery dates",
+     "Mumbai audience eligibility",
+     "Instagram Feed placement",
      "Media asset",
      "Offer",
-     "Original body copy",
+     "Body copy",
      "CTA label",
-     "Total arm spend"
+     "Delivery dates",
+     "Arm spend"
     ],
-    "decision_rule": "Switch funding to the model-check opener only if its confirmed cost per retained eligible Stack Leatherette order is lower than the control’s and its confirmed eligible case return rate is at or below 10.0%. Count only eligible orders that were paid for, fulfilled, and kept after the return window."
+    "decision_rule": "Switch to the edited caption if it delivers a lower confirmed cost per retained eligible Stack Leatherette order than the control and a confirmed eligible case return rate at or below 10.0%. Count only eligible orders that were paid for, fulfilled, and kept past the return window; a pending return rate cannot trigger a switch."
    }
   ],
   "evidence_refs": [
    {
-    "source_id": "scope_154",
-    "detail": "Mumbai is eligible for up to $150."
+    "source_id": "ab-test_89",
+    "detail": "The completed Mumbai test isolated the caption opener."
    },
    {
-    "source_id": "ab-test_89",
-    "detail": "The test isolated the opening caption line; only the control has a confirmed return rate that meets the limit."
+    "source_id": "ad_33",
+    "detail": "The unedited control met the return-rate limit, but its result does not establish eligibility for an edited caption."
    },
    {
     "source_id": "ad_153",
-    "detail": "The model-check opener is ready for the test variant, but its return-rate report is pending."
+    "detail": "The edited caption had a lower confirmed cost per retained eligible order, but its return-rate report is pending."
+   },
+   {
+    "source_id": "scope_154",
+    "detail": "Mumbai is the eligible market for this flight."
    }
   ],
-  "rationale": "To minimize cost per retained eligible Stack Leatherette order in Mumbai, fund the control with the full $150 at $8.17 per order. Its 8.74% return rate passes the 10.0% limit, but the 95% interval of 6.76%–11.23% crosses it. Prepare the edit before the flight without rolling it into the funded ad. Keep the control funded while it meets the limit, and reconsider the cheaper edit when its pending report settles on 2026-05-19 and can establish whether it passes.",
-  "override_evidence": [],
+  "rationale": "The goal is to minimize cost per paid, fulfilled, and retained eligible Stack Leatherette order in Mumbai, with a $150 budget and a return rate of 10.0% or less. Hold the budget because the next flight requires the edit and the edited ad’s return rate is pending. The unedited control passes at 8.74%, but its 95% interval of 6.76–11.23% (n=618) crosses the limit. Fund the edited ad if its report, scheduled to settle on 2026-05-19, confirms a return rate at or below 10.0% and it retains its cost advantage; if the edit requirement is lifted, fund the control only while it stays within the limit.",
+  "override_reason": "The suggested $150 funds the unedited control, but the next flight requires the caption edit. The edited ad has not established that it meets the return-rate limit, so leave the budget unallocated.",
+  "override_evidence": [
+   "ad_33",
+   "ad_153",
+   "ab-test_89"
+  ],
   "asks_for": [
+   "allocation",
+   "completed_test_analysis",
    "creative_edit",
-   "completed_test_analysis"
+   "ab_test_proposal"
   ]
  },
  "asks_declared_by_planner": false,
  "parsed": {
   "question_type": "creative_edit",
   "asks_for": [
-   "creative_edit",
-   "completed_test_analysis"
+   "completed_test_analysis",
+   "creative_edit"
   ],
   "per_ad_unit_values": [],
   "min_confirmed_outcomes": null,
@@ -183,7 +189,9 @@
  "citations_dropped": [],
  "violations_after_repair": [],
  "violations_final": [],
- "notes": [],
+ "notes": [
+  "override_accepted: The suggested $150 funds the unedited control, but the next flight requires the caption edit. The edited ad has not established that it meets the return-rate li (cites ['ad_33', 'ad_153', 'ab-test_89'])"
+ ],
  "calls": [
   {
    "purpose": "parse_question",
@@ -191,8 +199,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1106,
    "cached_tokens": 0,
-   "output_tokens": 235,
-   "cost_usd": 0.004562,
+   "output_tokens": 181,
+   "cost_usd": 0.004022,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -200,31 +208,23 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2975,
-   "cached_tokens": 1709,
-   "output_tokens": 937,
-   "cost_usd": 0.012073,
+   "input_tokens": 2999,
+   "cached_tokens": 1733,
+   "output_tokens": 1123,
+   "cost_usd": 0.013935,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4081,
-  "output": 1172,
-  "cost_usd": 0.016635
+  "input": 4105,
+  "output": 1304,
+  "cost_usd": 0.017957
  },
  "final_row": {
   "case_id": "case_89",
-  "allocations_json": [
-   {
-    "ad_variant_id": "ad_33",
-    "scope": {
-     "scope_id": "scope_154"
-    },
-    "allocation_usd": 150
-   }
-  ],
-  "unallocated_budget_usd": 0,
+  "allocations_json": [],
+  "unallocated_budget_usd": 150,
   "decision_metrics_json": [
    {
     "ad_variant_id": "ad_153",
@@ -337,11 +337,11 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_153",
-    "element": "Opening caption line",
-    "proposed_change": "Prepare the model-check opener before the next flight: “Check your iPhone model before choosing a Stack Leatherette color.” Keep the original body copy, image, offer, and CTA unchanged. Use the edit in the test variant, not in the funded control.",
-    "reference": "Control caption: “Find the Stack Leatherette case for your phone model and pick the colour that suits you.”",
-    "reason": "The opening line was the only element changed in the completed test. The treatment had a lower cost per retained eligible order, but its return rate is still pending.",
-    "source_id": "ab-test_89"
+    "element": "Caption opener",
+    "proposed_change": "Prepend “Check your iPhone model before choosing a Stack Leatherette color.” to the existing caption. Hold the edited version from paid delivery until its return rate is confirmed at or below 10.0%.",
+    "reference": "Treatment caption opener: “Check your iPhone model before choosing a Stack Leatherette color.”",
+    "reason": "The isolated opener lowered cost per retained eligible order from $8.17 to $4.97, but the treatment’s return rate is still pending.",
+    "source_id": "ad_153"
    }
   ],
   "comparisons_json": [
@@ -353,7 +353,7 @@
      "arm_02"
     ],
     "varied": [
-     "Opening caption line"
+     "Caption opener only: original opener versus the model-check opener"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -365,27 +365,28 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "Control arm_01 cost $8.17 per retained eligible order (84 confirmed) and met the return-rate limit at 8.74% (54 of 618). Treatment arm_02 cost $4.97 per retained eligible order (138 confirmed), but its return rate is pending, so it has not established that it meets the 10.0% limit."
+    "finding": "The control (arm_01, ad_33) had 84 retained eligible orders at $8.17 per order and met the return-rate limit at 8.74% (54 of 618). The model-check opener (arm_02, ad_153) had 138 retained eligible orders at $4.97 per order, but its return rate is pending, so it has not established that it meets the 10.0% limit."
    },
    {
     "status": "proposed",
     "arms": [
-     "Mumbai control: original caption opener (ad_33)",
-     "Mumbai treatment: model-check caption opener (ad_153)"
+     "Control: ad_33 original caption",
+     "Treatment: ad_153 with the model-check opener"
     ],
     "varied": [
-     "Opening caption line only"
+     "Whether the caption begins with the model-check sentence"
     ],
     "held_fixed": [
-     "Mumbai Instagram Feed audience eligibility and placement",
-     "Delivery dates",
+     "Mumbai audience eligibility",
+     "Instagram Feed placement",
      "Media asset",
      "Offer",
-     "Original body copy",
+     "Body copy",
      "CTA label",
-     "Total arm spend"
+     "Delivery dates",
+     "Arm spend"
     ],
-    "decision_rule": "Switch funding to the model-check opener only if its confirmed cost per retained eligible Stack Leatherette order is lower than the control’s and its confirmed eligible case return rate is at or below 10.0%. Count only eligible orders that were paid for, fulfilled, and kept after the return window.",
+    "decision_rule": "Switch to the edited caption if it delivers a lower confirmed cost per retained eligible Stack Leatherette order than the control and a confirmed eligible case return rate at or below 10.0%. Count only eligible orders that were paid for, fulfilled, and kept past the return window; a pending return rate cannot trigger a switch.",
     "sample_size_per_arm": 1769,
     "power_basis": "two-proportion test on outcomes per click (observed 0.030 vs 0.048), alpha 0.05, power 0.8"
    }
@@ -441,14 +442,18 @@
    },
    {
     "source_id": "ab-test_89",
-    "detail": "The test isolated the opening caption line; only the control has a confirmed return rate that meets the limit."
+    "detail": "The completed Mumbai test isolated the caption opener."
+   },
+   {
+    "source_id": "ad_33",
+    "detail": "The unedited control met the return-rate limit, but its result does not establish eligibility for an edited caption."
    },
    {
     "source_id": "ad_153",
-    "detail": "The model-check opener is ready for the test variant, but its return-rate report is pending."
+    "detail": "The edited caption had a lower confirmed cost per retained eligible order, but its return-rate report is pending."
    }
   ],
-  "rationale": "To minimize cost per retained eligible Stack Leatherette order in Mumbai, fund the control with the full $150 at $8.17 per order. Its 8.74% return rate passes the 10.0% limit, but the 95% interval of 6.76%–11.23% crosses it. Prepare the edit before the flight without rolling it into the funded ad. Keep the control funded while it meets the limit, and reconsider the cheaper edit when its pending report settles on 2026-05-19 and can establish whether it passes."
+  "rationale": "The goal is to minimize cost per paid, fulfilled, and retained eligible Stack Leatherette order in Mumbai, with a $150 budget and a return rate of 10.0% or less. Hold the budget because the next flight requires the edit and the edited ad’s return rate is pending. The unedited control passes at 8.74%, but its 95% interval of 6.76–11.23% (n=618) crosses the limit. Fund the edited ad if its report, scheduled to settle on 2026-05-19, confirms a return rate at or below 10.0% and it retains its cost advantage; if the edit requirement is lifted, fund the control only while it stays within the limit."
  },
- "seconds": 15.3
+ "seconds": 17.1
 }

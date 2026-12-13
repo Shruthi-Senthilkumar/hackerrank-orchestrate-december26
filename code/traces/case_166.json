@@ -1,7 +1,7 @@
 {
  "case_id": "case_166",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -13,11 +13,11 @@
   ]
  },
  "parser_drops": [],
- "pack_tokens": 2090,
+ "pack_tokens": 1968,
  "pack_sections": [
   "video"
  ],
- "model_view_tokens": 1082,
+ "model_view_tokens": 960,
  "evidence_ids": [
   "ab-test_166",
   "ad_113",
@@ -36,11 +36,7 @@
   "scope_224",
   "secondary-report_764",
   "secondary-report_765",
-  "secondary-report_766",
-  "video-segment_279",
-  "video-segment_280",
-  "video-segment_293",
-  "video-segment_294"
+  "secondary-report_766"
  ],
  "suggested_allocations": [
   {
@@ -79,7 +75,16 @@
     "allocation_usd": 145.0
    }
   ],
-  "creative_recommendations": [],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_179",
+    "element": "Caption opening",
+    "proposed_change": "Keep the workflow-first opening for the Northeast YouTube in-feed iOS audience, with the rest of the ad unchanged.",
+    "reference": "“Run the required workflow before publishing your first project.”",
+    "reason": "The completed test isolated this opening and found a lower cost per verified first published working project. The result does not establish that the same edit would work on the West Coast.",
+    "source_id": "ab-test_166"
+   }
+  ],
   "comparisons": [
    {
     "status": "analyzed",
@@ -89,7 +94,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opening: the control asks if the builder is ready to share; the treatment leads with a reminder to run the required workflow before publishing."
+     "Caption opening: share-first control versus workflow-first treatment"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -101,51 +106,24 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "The Northeast test isolated the caption opening. At $1,050.30 per arm, arm_01 (ad_113) recorded 99 confirmed outcomes at $10.61 each and an 8.8% post-publish verification failure rate; arm_02 (ad_179) recorded 225 at $4.67 each and an 8.54% failure rate. Both met the 10.0% limit on their observed rates. The test supports crediting the opening line for the lower observed cost in this placement, not assuming the lift will carry over to other markets or devices. Count only one first published project per builder after verifying its URL and prescribed workflow."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Control: original ad_113 caption opening",
-     "Treatment: ad_179 workflow-first caption opening"
-    ],
-    "varied": [
-     "Caption opening only"
-    ],
-    "held_fixed": [
-     "Northeast new-builder audience on YouTube in-feed for iOS",
-     "Starter brief",
-     "Delivery window",
-     "Media asset",
-     "Offer",
-     "Original body copy",
-     "CTA label",
-     "Equal arm spend",
-     "One first published project per builder after URL and workflow verification"
-    ],
-    "finding": "Repeat in the eligible Northeast placement to check whether the cost advantage holds and clarify uncertainty around the failure-rate limit. West Coast Android is ineligible for this spend and does not replicate the caption test.",
-    "decision_rule": "Keep the workflow-first opening if it has lower cost per confirmed verified first published working project and establishes a post-publish verification failure rate at or below 10.0%. Switch to the control if it establishes the same limit and is cheaper, or if it is the only arm that establishes the limit; fund neither if neither establishes the limit."
+    "finding": "At equal spend in the Northeast, arm_01 delivered 99 verified first published working projects at $10.61 each, with an 8.8% post-publish verification failure rate. Arm_02 delivered 225 at $4.67 each, with an 8.54% failure rate. Both met the 10.0% limit on their observed rates. The test supports crediting the caption opening for the improvement in this audience and placement, not assuming it will carry over to other markets or devices."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ab-test_166",
-    "detail": "The completed Northeast test isolated the caption opening and reported confirmed cost and verification failure rates for both arms."
+    "detail": "The completed test isolated the caption opening at equal arm spend."
    },
    {
     "source_id": "scope_223",
-    "detail": "Eligible Northeast YouTube in-feed iOS placement for new builders; supports a repeat under matching conditions."
+    "detail": "The tested and eligible repeat setting is Northeast new builders on YouTube in-feed on iOS."
    },
    {
     "source_id": "scope_224",
-    "detail": "West Coast YouTube in-feed Android is ineligible and is not a same-setting replication."
-   },
-   {
-    "source_id": "ad_179",
-    "detail": "Lowest eligible confirmed cost per outcome; its observed failure rate passes, but the 95% interval crosses the limit."
+    "detail": "The West Coast Android scope is ineligible and was not part of the isolated test; its campaign result is not a comparable benchmark for the edit."
    }
   ],
-  "rationale": "Put the $145 budget on ad_179 in the Northeast to minimize cost per verified first published working project: $4.67 versus $10.61 for ad_113. Its 8.54% post-publish verification failure rate passes the 10.0% limit, but the 95% interval of 6.73–10.77% (n=738) crosses it. Stop funding ad_179 if it no longer meets the limit, and shift to ad_113 if ad_179’s cost rises above $10.61 while ad_113 still qualifies.",
+  "rationale": "Put the $145 budget behind ad_179 in the Northeast to minimize cost per verified first published working project ($4.67), counting one per builder only after its URL and prescribed workflow are verified. Its 8.54% post-publish verification failure rate meets the 10.0% limit, but the 95% interval of 6.73–10.77% crosses it. Keep ad_179 funded while it meets the limit, and switch to ad_113 if ad_179’s cost per outcome rises above $10.61 and ad_113 still meets the limit.",
   "override_evidence": [],
   "asks_for": [
    "completed_test_analysis"
@@ -171,7 +149,7 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Count one first published project per builder after its URL and prescribed workflow are verified."
+   "Count one first published project per builder only after verifying its URL and prescribed workflow."
   ]
  },
  "violations_initial": [],
@@ -190,8 +168,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1107,
    "cached_tokens": 0,
-   "output_tokens": 230,
-   "cost_usd": 0.004514,
+   "output_tokens": 227,
+   "cost_usd": 0.004484,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -199,18 +177,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3132,
-   "cached_tokens": 1709,
-   "output_tokens": 891,
-   "cost_usd": 0.011927,
+   "input_tokens": 3009,
+   "cached_tokens": 1733,
+   "output_tokens": 671,
+   "cost_usd": 0.009435,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4239,
-  "output": 1121,
-  "cost_usd": 0.016441
+  "input": 4116,
+  "output": 898,
+  "cost_usd": 0.013919
  },
  "final_row": {
   "case_id": "case_166",
@@ -337,7 +315,16 @@
     }
    }
   ],
-  "creative_recommendations_json": [],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_179",
+    "element": "Caption opening",
+    "proposed_change": "Keep the workflow-first opening for the Northeast YouTube in-feed iOS audience, with the rest of the ad unchanged.",
+    "reference": "“Run the required workflow before publishing your first project.”",
+    "reason": "The completed test isolated this opening and found a lower cost per verified first published working project. The result does not establish that the same edit would work on the West Coast.",
+    "source_id": "ab-test_166"
+   }
+  ],
   "comparisons_json": [
    {
     "status": "analyzed",
@@ -347,7 +334,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opening: the control asks if the builder is ready to share; the treatment leads with a reminder to run the required workflow before publishing."
+     "Caption opening: share-first control versus workflow-first treatment"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -359,32 +346,7 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "The Northeast test isolated the caption opening. At $1,050.30 per arm, arm_01 (ad_113) recorded 99 confirmed outcomes at $10.61 each and an 8.8% post-publish verification failure rate; arm_02 (ad_179) recorded 225 at $4.67 each and an 8.54% failure rate. Both met the 10.0% limit on their observed rates. The test supports crediting the opening line for the lower observed cost in this placement, not assuming the lift will carry over to other markets or devices. Count only one first published project per builder after verifying its URL and prescribed workflow."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Control: original ad_113 caption opening",
-     "Treatment: ad_179 workflow-first caption opening"
-    ],
-    "varied": [
-     "Caption opening only"
-    ],
-    "held_fixed": [
-     "Northeast new-builder audience on YouTube in-feed for iOS",
-     "Starter brief",
-     "Delivery window",
-     "Media asset",
-     "Offer",
-     "Original body copy",
-     "CTA label",
-     "Equal arm spend",
-     "One first published project per builder after URL and workflow verification"
-    ],
-    "finding": "Repeat in the eligible Northeast placement to check whether the cost advantage holds and clarify uncertainty around the failure-rate limit. West Coast Android is ineligible for this spend and does not replicate the caption test.",
-    "decision_rule": "Keep the workflow-first opening if it has lower cost per confirmed verified first published working project and establishes a post-publish verification failure rate at or below 10.0%. Switch to the control if it establishes the same limit and is cheaper, or if it is the only arm that establishes the limit; fund neither if neither establishes the limit.",
-    "sample_size_per_arm": 815,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.026 vs 0.054), alpha 0.05, power 0.8"
+    "finding": "At equal spend in the Northeast, arm_01 delivered 99 verified first published working projects at $10.61 each, with an 8.8% post-publish verification failure rate. Arm_02 delivered 225 at $4.67 each, with an 8.54% failure rate. Both met the 10.0% limit on their observed rates. The test supports crediting the caption opening for the improvement in this audience and placement, not assuming it will carry over to other markets or devices."
    }
   ],
   "evidence_refs_json": [
@@ -438,14 +400,10 @@
    },
    {
     "source_id": "ab-test_166",
-    "detail": "The completed Northeast test isolated the caption opening and reported confirmed cost and verification failure rates for both arms."
-   },
-   {
-    "source_id": "ad_179",
-    "detail": "Lowest eligible confirmed cost per outcome; its observed failure rate passes, but the 95% interval crosses the limit."
+    "detail": "The completed test isolated the caption opening at equal arm spend."
    }
   ],
-  "rationale": "Put the $145 budget on ad_179 in the Northeast to minimize cost per verified first published working project: $4.67 versus $10.61 for ad_113. Its 8.54% post-publish verification failure rate passes the 10.0% limit, but the 95% interval of 6.73–10.77% (n=738) crosses it. Stop funding ad_179 if it no longer meets the limit, and shift to ad_113 if ad_179’s cost rises above $10.61 while ad_113 still qualifies."
+  "rationale": "Put the $145 budget behind ad_179 in the Northeast to minimize cost per verified first published working project ($4.67), counting one per builder only after its URL and prescribed workflow are verified. Its 8.54% post-publish verification failure rate meets the 10.0% limit, but the 95% interval of 6.73–10.77% crosses it. Keep ad_179 funded while it meets the limit, and switch to ad_113 if ad_179’s cost per outcome rises above $10.61 and ad_113 still meets the limit."
  },
- "seconds": 15.8
+ "seconds": 12.7
 }

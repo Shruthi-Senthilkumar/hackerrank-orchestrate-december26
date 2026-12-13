@@ -333,7 +333,12 @@ def write_report(path, results, calib, args, usage_note=""):
               "`varied` entry even when that entry said the full ad changed. The fallback then dropped the model's "
               "analyzed comparison. The rule now accepts full-ad wording. The 11 affected cases (case_52, 58, 107, 161, "
               "219, 355, 412, 449, 457, 565, 579) were rerun with `--fresh` as run id `5b-full-9b`. All now carry "
-              "the analyzed comparison, and their allocations are unchanged."]
+              "the analyzed comparison, and their allocations are unchanged.",
+              "- Phase 10: the planner prompt no longer asks for a proposed test unless the request asks for one. "
+              "In the 37 worked plans, a test appears exactly when it is asked for. On two fresh sample runs each, "
+              "comparison accuracy went from 17-18/36 to 36/36 with no other field worse (case_09 excluded as "
+              "ambiguous). The 188 submitted cases whose row carried an unrequested test were rerun with `--fresh` as "
+              "run id `tune-500`. This is a planner change, not an evaluator change."]
     lines += ["", "## Cases", ""]
     for r in results:
         bad = [s for s in r["steps"] if s.status != "ok"]

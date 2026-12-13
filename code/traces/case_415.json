@@ -1,7 +1,7 @@
 {
  "case_id": "case_415",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -78,10 +78,10 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_166",
-    "element": "Caption opening line",
-    "proposed_change": "Apply the tested edit before the Greater London flight: lead with “Check participating retailers for the featured multipack before the holidays.” Keep the original body copy, video, and “Learn more” CTA unchanged. Fund ad_166, which already contains the edit.",
-    "reference": "Opening caption line: “Check participating retailers for the featured multipack before the holidays.”",
-    "reason": "The A/B test isolated the opening line. The edited caption delivered a lower cost per fulfilled featured multipack order, and both arms met the cancellation limit.",
+    "element": "Caption opening",
+    "proposed_change": "Before the next Greater London flight, replace the control’s holiday-question opener with “Check participating retailers for the featured multipack before the holidays.” Keep the original body copy, video and “Learn more” CTA unchanged.",
+    "reference": "ad_166 opening line: “Check participating retailers for the featured multipack before the holidays.”",
+    "reason": "The caption opener was the only element varied in the completed test, and the retailer-first opener lowered cost per fulfilled order while meeting the cancellation limit.",
     "source_id": "ad_166"
    }
   ],
@@ -94,7 +94,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opening line"
+     "Caption opening: holiday question versus participating-retailer prompt"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -106,50 +106,24 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "Control arm_01 (ad_67) delivered 84 fulfilled featured multipack orders at $6.96 per order, with 7.29% stock-related cancellations (42 of 576). Edited arm_02 (ad_166) delivered 138 at $4.24 per order, with 6.6% stock-related cancellations (42 of 636). Both met the 8.0% limit, and the test isolated the caption opening line."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Holiday-question opener (ad_67)",
-     "Retailer-first opener (ad_166)"
-    ],
-    "varied": [
-     "Caption opening line only"
-    ],
-    "held_fixed": [
-     "Greater London audience eligibility",
-     "Instagram feed placement on iOS",
-     "Delivery dates",
-     "Video",
-     "Offer",
-     "Original body copy",
-     "Learn more CTA",
-     "Equal arm spend",
-     "Count each paid featured multipack order once, on fulfillment"
-    ],
-    "decision_rule": "Switch to the holiday-question opener if its confirmed stock-related cancellation rate is at or below 8.0% and it either has a lower confirmed cost per fulfilled featured multipack order or the retailer-first opener does not establish that it meets the 8.0% limit. Fund neither arm if neither establishes that it meets the limit."
+    "finding": "Control arm_01 (ad_67) recorded 84 fulfilled orders at $6.96 each and a 7.29% stock-related cancellation rate. Treatment arm_02 (ad_166) recorded 138 fulfilled orders at $4.24 each and a 6.6% stock-related cancellation rate. Both met the 8.0% limit; the retailer-first caption opener lowered cost per fulfilled order."
    }
   ],
   "evidence_refs": [
    {
-    "source_id": "scope_185",
-    "detail": "Greater London is eligible and has a $145 spend cap."
+    "source_id": "ab-test_415",
+    "detail": "The completed test isolated the caption opener and measured cost per fulfilled order and stock-related cancellations in both arms."
    },
    {
     "source_id": "ad_166",
-    "detail": "Already uses the retailer-first opening line recommended for the next flight."
+    "detail": "Provides the exact retailer-first opening line to use before the next flight."
    },
    {
-    "source_id": "ad_67",
-    "detail": "Uses the holiday-question opening line and is the supported Greater London fallback."
-   },
-   {
-    "source_id": "ab-test_415",
-    "detail": "The test isolated the caption opener; the retailer-first arm had the lower cost per fulfilled order, and both arms met the cancellation limit."
+    "source_id": "scope_185",
+    "detail": "Eligible Greater London scope with a $145 spend cap."
    }
   ],
-  "rationale": "Put the full $145 into ad_166 in Greater London because it already uses the tested edit and has the lowest eligible cost per fulfilled featured multipack order at $4.24. Its stock-related cancellation rate of 6.6% meets the 8.0% limit, but the 95% interval of 4.92–8.81% crosses that limit. Switch to ad_67 if ad_166 exceeds the cancellation limit or its cost per fulfilled order rises above $6.96, provided ad_67 still meets the limit.",
+  "rationale": "Use the edited ad for the full $145 Greater London budget to minimize cost per fulfilled featured multipack order ($4.24), counting each paid order once it is fulfilled. Stock-related cancellations are at 6.6%, below the 8.0% limit, but the 95% interval of 4.92%–8.81% crosses it. Reassess funding if cancellations exceed 8.0%, or switch to ad_67 if ad_166’s cost per fulfilled order rises above $6.96 and ad_67 still meets the limit.",
   "override_evidence": [],
   "asks_for": [
    "creative_edit",
@@ -197,29 +171,29 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
+   "input_tokens": 1103,
    "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "output_tokens": 175,
+   "cost_usd": 0.003956,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2979,
-   "cached_tokens": 1709,
-   "output_tokens": 913,
-   "cost_usd": 0.011841,
+   "input_tokens": 3003,
+   "cached_tokens": 1733,
+   "output_tokens": 908,
+   "cost_usd": 0.011793,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 2979,
-  "output": 913,
-  "cost_usd": 0.011841
+  "input": 4106,
+  "output": 1083,
+  "cost_usd": 0.015749
  },
  "final_row": {
   "case_id": "case_415",
@@ -349,10 +323,10 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_166",
-    "element": "Caption opening line",
-    "proposed_change": "Apply the tested edit before the Greater London flight: lead with “Check participating retailers for the featured multipack before the holidays.” Keep the original body copy, video, and “Learn more” CTA unchanged. Fund ad_166, which already contains the edit.",
-    "reference": "Opening caption line: “Check participating retailers for the featured multipack before the holidays.”",
-    "reason": "The A/B test isolated the opening line. The edited caption delivered a lower cost per fulfilled featured multipack order, and both arms met the cancellation limit.",
+    "element": "Caption opening",
+    "proposed_change": "Before the next Greater London flight, replace the control’s holiday-question opener with “Check participating retailers for the featured multipack before the holidays.” Keep the original body copy, video and “Learn more” CTA unchanged.",
+    "reference": "ad_166 opening line: “Check participating retailers for the featured multipack before the holidays.”",
+    "reason": "The caption opener was the only element varied in the completed test, and the retailer-first opener lowered cost per fulfilled order while meeting the cancellation limit.",
     "source_id": "ad_166"
    }
   ],
@@ -365,7 +339,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opening line"
+     "Caption opening: holiday question versus participating-retailer prompt"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -377,31 +351,7 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "Control arm_01 (ad_67) delivered 84 fulfilled featured multipack orders at $6.96 per order, with 7.29% stock-related cancellations (42 of 576). Edited arm_02 (ad_166) delivered 138 at $4.24 per order, with 6.6% stock-related cancellations (42 of 636). Both met the 8.0% limit, and the test isolated the caption opening line."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Holiday-question opener (ad_67)",
-     "Retailer-first opener (ad_166)"
-    ],
-    "varied": [
-     "Caption opening line only"
-    ],
-    "held_fixed": [
-     "Greater London audience eligibility",
-     "Instagram feed placement on iOS",
-     "Delivery dates",
-     "Video",
-     "Offer",
-     "Original body copy",
-     "Learn more CTA",
-     "Equal arm spend",
-     "Count each paid featured multipack order once, on fulfillment"
-    ],
-    "decision_rule": "Switch to the holiday-question opener if its confirmed stock-related cancellation rate is at or below 8.0% and it either has a lower confirmed cost per fulfilled featured multipack order or the retailer-first opener does not establish that it meets the 8.0% limit. Fund neither arm if neither establishes that it meets the limit.",
-    "sample_size_per_arm": 3335,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.042 vs 0.057), alpha 0.05, power 0.8"
+    "finding": "Control arm_01 (ad_67) recorded 84 fulfilled orders at $6.96 each and a 7.29% stock-related cancellation rate. Treatment arm_02 (ad_166) recorded 138 fulfilled orders at $4.24 each and a 6.6% stock-related cancellation rate. Both met the 8.0% limit; the retailer-first caption opener lowered cost per fulfilled order."
    }
   ],
   "evidence_refs_json": [
@@ -454,19 +404,15 @@
     "detail": "stock_related_cancellation_rate for ad_68 in scope_186: 42 of 642 (6.54%), status confirmed."
    },
    {
-    "source_id": "ad_166",
-    "detail": "Already uses the retailer-first opening line recommended for the next flight."
-   },
-   {
-    "source_id": "ad_67",
-    "detail": "Uses the holiday-question opening line and is the supported Greater London fallback."
-   },
-   {
     "source_id": "ab-test_415",
-    "detail": "The test isolated the caption opener; the retailer-first arm had the lower cost per fulfilled order, and both arms met the cancellation limit."
+    "detail": "The completed test isolated the caption opener and measured cost per fulfilled order and stock-related cancellations in both arms."
+   },
+   {
+    "source_id": "ad_166",
+    "detail": "Provides the exact retailer-first opening line to use before the next flight."
    }
   ],
-  "rationale": "Put the full $145 into ad_166 in Greater London because it already uses the tested edit and has the lowest eligible cost per fulfilled featured multipack order at $4.24. Its stock-related cancellation rate of 6.6% meets the 8.0% limit, but the 95% interval of 4.92–8.81% crosses that limit. Switch to ad_67 if ad_166 exceeds the cancellation limit or its cost per fulfilled order rises above $6.96, provided ad_67 still meets the limit."
+  "rationale": "Use the edited ad for the full $145 Greater London budget to minimize cost per fulfilled featured multipack order ($4.24), counting each paid order once it is fulfilled. Stock-related cancellations are at 6.6%, below the 8.0% limit, but the 95% interval of 4.92%–8.81% crosses it. Reassess funding if cancellations exceed 8.0%, or switch to ad_67 if ad_166’s cost per fulfilled order rises above $6.96 and ad_67 still meets the limit."
  },
- "seconds": 13.0
+ "seconds": 15.0
 }

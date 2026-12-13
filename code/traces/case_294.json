@@ -1,7 +1,7 @@
 {
  "case_id": "case_294",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -13,11 +13,11 @@
   ]
  },
  "parser_drops": [],
- "pack_tokens": 2113,
+ "pack_tokens": 2051,
  "pack_sections": [
   "video"
  ],
- "model_view_tokens": 1080,
+ "model_view_tokens": 1017,
  "evidence_ids": [
   "ab-test_294",
   "ad_152",
@@ -36,9 +36,7 @@
   "scope_151",
   "secondary-report_648",
   "secondary-report_649",
-  "secondary-report_650",
-  "video-segment_83",
-  "video-segment_84"
+  "secondary-report_650"
  ],
  "suggested_allocations": [
   {
@@ -87,65 +85,43 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opening: eligibility-first in arm_01 versus device-check-first in arm_02",
-     "CTA differs in the ad records: Shop Now in arm_01 versus Learn More in arm_02"
+     "Caption opening, as recorded in the test"
     ],
     "held_fixed": [
      "Audience eligibility",
-     "Instagram Feed placement in Dallas–Fort Worth",
+     "Platform and placement",
      "Delivery dates",
      "Media asset",
      "Offer",
      "Original body copy",
      "Total arm spend"
     ],
-    "finding": "At $621.54 per arm, arm_01 recorded 78 confirmed households at $7.97 each and an 8.57% number transfer failure rate (21/245); arm_02 recorded 162 at $3.84 each and an 8.66% failure rate (33/381). Both met the 10.0% limit on observed rates. The treatment lowered observed cost per confirmed household, but although the test is marked as isolating the caption opening, the ad records list different CTAs. Verify the delivered CTAs before crediting the opening alone."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Eligibility-first opening + Learn More",
-     "Device-check-first opening + Learn More"
-    ],
-    "varied": [
-     "Caption opening only"
-    ],
-    "held_fixed": [
-     "Learn More CTA",
-     "Media asset",
-     "Remaining body copy",
-     "Offer",
-     "Dallas–Fort Worth Instagram Feed iOS audience",
-     "Delivery window",
-     "Equal arm spend",
-     "Seven-day household outcome definition"
-    ],
-    "decision_rule": "Switch to the eligibility-first opening if it meets the number transfer failure rate limit of 10.0% or less and either delivers a lower cost per confirmed household than the device-check-first opening or is the only arm that meets the limit. Credit the device-check-first opening only if it has a lower cost per confirmed household and meets the same limit. Fund neither arm if neither establishes compliance."
+    "finding": "Treatment arm_02 (ad_152) recorded 162 confirmed households at $3.84 per outcome versus 78 at $7.97 for control arm_01 (ad_28). Transfer failure was 8.66% for treatment and 8.57% for control; both met the 10.0% limit. The test identifies the device-check opening as the isolated edit, but the ad records list different CTAs. Verify that the delivered CTA was identical before crediting the opening alone. The treatment lowered cost per outcome in this test; it did not lower transfer failures."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ab-test_294",
-    "detail": "The completed test supports an observed cost advantage for the treatment in Dallas–Fort Worth, not a claim that it reduced transfer failures."
-   },
-   {
-    "source_id": "ad_28",
-    "detail": "The control record lists Shop Now, so verify the delivered CTA before attributing the result to the caption alone."
+    "detail": "Completed Dallas–Fort Worth Instagram Feed comparison; the test identifies the caption opening as the isolated edit."
    },
    {
     "source_id": "ad_152",
-    "detail": "The treatment record lists Learn More and the device-check-first opening."
+    "detail": "Treatment opens with “Check all four devices before you start switching your household.” The listed CTA is Learn More."
+   },
+   {
+    "source_id": "ad_28",
+    "detail": "Control lists Shop Now as its CTA, so the delivered CTA should be verified before attributing the result solely to the caption."
    },
    {
     "source_id": "scope_150",
-    "detail": "Repeat in eligible Dallas–Fort Worth Instagram Feed on iOS, with the CTA held fixed."
+    "detail": "Repeat delivery in the tested eligible scope: Dallas–Fort Worth Instagram Feed on iOS, for households checking whether four unlocked phones can switch."
    },
    {
     "source_id": "scope_151",
-    "detail": "Houston is ineligible and uses Android, so its result is not a comparable benchmark for this test. No comparable peer benchmark is supplied."
+    "detail": "Houston Android delivery is ineligible for this spend, and the Dallas–Fort Worth test does not establish that the edit would work there."
    }
   ],
-  "rationale": "Allocate the $145 budget to ad_152 in Dallas–Fort Worth at $3.84 per confirmed household, counting each eligible household once when four distinct lines are active and required transfers are complete within seven days of the click. Its observed transfer failure rate of 8.66% meets the 10.0% limit, but the 95% interval of 6.23–11.91% (n=381) crosses it. Reconsider funding if the failure rate exceeds 10.0%; if ad_152's cost rises above $7.97 per confirmed household, shift to ad_28 provided it still meets the limit.",
+  "rationale": "Use the $145 budget in Dallas–Fort Worth to minimize cost per eligible household with four distinct active lines and completed transfers within seven days of the ad click. The treatment costs $3.84 per confirmed household and its 8.66% transfer-failure rate meets the 10.0% limit, though the 95% interval of 6.23–11.91% crosses that limit. Shift funding to ad_28 if ad_152’s cost per outcome rises above $7.97 while ad_28 still meets the limit, and stop funding ad_152 if its failure rate exceeds 10.0%.",
   "override_evidence": [],
   "asks_for": [
    "completed_test_analysis"
@@ -190,8 +166,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1117,
    "cached_tokens": 0,
-   "output_tokens": 219,
-   "cost_usd": 0.004424,
+   "output_tokens": 232,
+   "cost_usd": 0.004554,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -199,18 +175,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3087,
-   "cached_tokens": 1709,
-   "output_tokens": 1001,
-   "cost_usd": 0.012937,
+   "input_tokens": 3032,
+   "cached_tokens": 1733,
+   "output_tokens": 825,
+   "cost_usd": 0.011021,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4204,
-  "output": 1220,
-  "cost_usd": 0.017361
+  "input": 4149,
+  "output": 1057,
+  "cost_usd": 0.015575
  },
  "final_row": {
   "case_id": "case_294",
@@ -347,42 +323,18 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opening: eligibility-first in arm_01 versus device-check-first in arm_02",
-     "CTA differs in the ad records: Shop Now in arm_01 versus Learn More in arm_02"
+     "Caption opening, as recorded in the test"
     ],
     "held_fixed": [
      "Audience eligibility",
-     "Instagram Feed placement in Dallas–Fort Worth",
+     "Platform and placement",
      "Delivery dates",
      "Media asset",
      "Offer",
      "Original body copy",
      "Total arm spend"
     ],
-    "finding": "At $621.54 per arm, arm_01 recorded 78 confirmed households at $7.97 each and an 8.57% number transfer failure rate (21/245); arm_02 recorded 162 at $3.84 each and an 8.66% failure rate (33/381). Both met the 10.0% limit on observed rates. The treatment lowered observed cost per confirmed household, but although the test is marked as isolating the caption opening, the ad records list different CTAs. Verify the delivered CTAs before crediting the opening alone."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Eligibility-first opening + Learn More",
-     "Device-check-first opening + Learn More"
-    ],
-    "varied": [
-     "Caption opening only"
-    ],
-    "held_fixed": [
-     "Learn More CTA",
-     "Media asset",
-     "Remaining body copy",
-     "Offer",
-     "Dallas–Fort Worth Instagram Feed iOS audience",
-     "Delivery window",
-     "Equal arm spend",
-     "Seven-day household outcome definition"
-    ],
-    "decision_rule": "Switch to the eligibility-first opening if it meets the number transfer failure rate limit of 10.0% or less and either delivers a lower cost per confirmed household than the device-check-first opening or is the only arm that meets the limit. Credit the device-check-first opening only if it has a lower cost per confirmed household and meets the same limit. Fund neither arm if neither establishes compliance.",
-    "sample_size_per_arm": 930,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.057 vs 0.091), alpha 0.05, power 0.8"
+    "finding": "Treatment arm_02 (ad_152) recorded 162 confirmed households at $3.84 per outcome versus 78 at $7.97 for control arm_01 (ad_28). Transfer failure was 8.66% for treatment and 8.57% for control; both met the 10.0% limit. The test identifies the device-check opening as the isolated edit, but the ad records list different CTAs. Verify that the delivered CTA was identical before crediting the opening alone. The treatment lowered cost per outcome in this test; it did not lower transfer failures."
    }
   ],
   "evidence_refs_json": [
@@ -436,18 +388,18 @@
    },
    {
     "source_id": "ab-test_294",
-    "detail": "The completed test supports an observed cost advantage for the treatment in Dallas–Fort Worth, not a claim that it reduced transfer failures."
-   },
-   {
-    "source_id": "ad_28",
-    "detail": "The control record lists Shop Now, so verify the delivered CTA before attributing the result to the caption alone."
+    "detail": "Completed Dallas–Fort Worth Instagram Feed comparison; the test identifies the caption opening as the isolated edit."
    },
    {
     "source_id": "ad_152",
-    "detail": "The treatment record lists Learn More and the device-check-first opening."
+    "detail": "Treatment opens with “Check all four devices before you start switching your household.” The listed CTA is Learn More."
+   },
+   {
+    "source_id": "ad_28",
+    "detail": "Control lists Shop Now as its CTA, so the delivered CTA should be verified before attributing the result solely to the caption."
    }
   ],
-  "rationale": "Allocate the $145 budget to ad_152 in Dallas–Fort Worth at $3.84 per confirmed household, counting each eligible household once when four distinct lines are active and required transfers are complete within seven days of the click. Its observed transfer failure rate of 8.66% meets the 10.0% limit, but the 95% interval of 6.23–11.91% (n=381) crosses it. Reconsider funding if the failure rate exceeds 10.0%; if ad_152's cost rises above $7.97 per confirmed household, shift to ad_28 provided it still meets the limit."
+  "rationale": "Use the $145 budget in Dallas–Fort Worth to minimize cost per eligible household with four distinct active lines and completed transfers within seven days of the ad click. The treatment costs $3.84 per confirmed household and its 8.66% transfer-failure rate meets the 10.0% limit, though the 95% interval of 6.23–11.91% crosses that limit. Shift funding to ad_28 if ad_152’s cost per outcome rises above $7.97 while ad_28 still meets the limit, and stop funding ad_152 if its failure rate exceeds 10.0%."
  },
- "seconds": 15.9
+ "seconds": 14.2
 }

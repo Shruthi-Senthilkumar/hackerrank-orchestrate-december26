@@ -1,7 +1,7 @@
 {
  "case_id": "case_539",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -75,7 +75,16 @@
     "allocation_usd": 120.0
    }
   ],
-  "creative_recommendations": [],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_143",
+    "element": "Caption opener",
+    "proposed_change": "Keep the model-check sentence at the start of the caption when repeating the treatment in the eligible New York City scope. Leave the image, offer, original body copy, and CTA unchanged.",
+    "reference": "“Check your dresser model before requesting the free anchoring kit.”",
+    "reason": "The completed test isolated this sentence as the only creative change. The treatment had a lower cost per confirmed eligible request, but it did not lower the rejection rate.",
+    "source_id": "ab-test_539"
+   }
+  ],
   "comparisons": [
    {
     "status": "analyzed",
@@ -85,7 +94,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opener: eligibility-first control versus model-check-first treatment"
+     "Added a model-check sentence before the original caption copy in the treatment."
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -97,45 +106,24 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "In the completed New York City test, arm_01 recorded 84 confirmed eligible kit requests at $7.95 each and a 10.71% eligibility rejection rate; arm_02 recorded 182 at $3.67 each and an 11.02% rejection rate. Both met the 12.0% limit. The test isolated the caption opener, so it supports crediting the model-check-first opener for the lower observed cost in this setting—not for lowering rejections or for results in other markets."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_01 eligibility-first opener",
-     "ad_143 model-check-first opener"
-    ],
-    "varied": [
-     "Caption opener only"
-    ],
-    "held_fixed": [
-     "New York City iOS Instagram Feed audience and eligibility",
-     "Delivery window",
-     "Media asset",
-     "Offer",
-     "Body copy",
-     "CTA label",
-     "Equal arm spend",
-     "One count per eligible request after fulfillment confirms it"
-    ],
-    "decision_rule": "Repeat in the same eligible New York City scope. Switch to ad_01 if it has a confirmed eligibility rejection rate at or below 12.0% and either ad_143 exceeds 12.0% or ad_01 has a lower confirmed cost per eligible kit request. Fund neither arm if neither establishes that it meets the rejection limit."
+    "finding": "At $668.01 per arm, arm_01 (control) recorded 84 confirmed eligible requests at $7.95 per request, with a 10.71% rejection rate; arm_02 (model-check opener) recorded 182 at $3.67 per request, with an 11.02% rejection rate. Both met the 12.0% limit on the observed rates. The test supports crediting the opener for the observed improvement in confirmed requests and cost per request in this New York City placement, not for a reduction in rejections or for performance in another market."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ab-test_539",
-    "detail": "The completed test isolated the caption opener and held total arm spend fixed."
+    "detail": "The completed New York City test isolated the caption opener and held spend and the rest of the ad fixed."
    },
    {
     "source_id": "scope_127",
-    "detail": "New York City iOS Instagram Feed is the tested, eligible scope for replication."
+    "detail": "Repeat the treatment in the eligible New York City Instagram Feed placement on iOS for dresser owners looking up anchoring instructions."
    },
    {
     "source_id": "scope_128",
-    "detail": "Chicago Android Instagram Feed is currently ineligible and does not establish that the opener effect transfers."
+    "detail": "Chicago Instagram Feed on Android is ineligible for this spend and was not part of the completed test; its results do not establish that the opener transfers."
    }
   ],
-  "rationale": "Use the $120 budget on ad_143 in New York City to minimize cost per unique, fulfillment-confirmed eligible kit request ($3.67), subject to the 12.0% eligibility rejection limit. Its observed rejection rate passes at 11.02%, but the 95% interval of 8.92–13.54% (n=708) crosses the limit. No comparable peer benchmark was supplied. Revisit funding if rejection exceeds 12.0%, or switch to ad_01 if ad_143’s cost rises above $7.95 while ad_01 still meets the limit.",
+  "rationale": "Use the $120 budget to minimize cost per eligible kit request, counting each request once after fulfillment confirms it. Repeat ad_143 in the eligible New York City placement at $3.67 per request: its observed 11.02% rejection rate passes the 12.0% limit, but the 95% interval (8.92–13.54%, n=708) crosses it. Stop funding ad_143 if its rejection rate exceeds 12.0%, or switch to ad_01 if ad_143’s cost per confirmed request rises above $7.95 and ad_01 still meets the limit.",
   "override_evidence": [],
   "asks_for": [
    "completed_test_analysis"
@@ -161,7 +149,7 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Count each eligible wall-anchoring kit request once, only after fulfillment confirms it."
+   "Count each eligible wall-anchoring kit request once, after fulfillment confirms it."
   ]
  },
  "violations_initial": [],
@@ -178,29 +166,29 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
-   "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "input_tokens": 1106,
+   "cached_tokens": 1103,
+   "output_tokens": 237,
+   "cost_usd": 0.002486,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2954,
-   "cached_tokens": 1709,
-   "output_tokens": 798,
-   "cost_usd": 0.010641,
+   "input_tokens": 2977,
+   "cached_tokens": 1733,
+   "output_tokens": 742,
+   "cost_usd": 0.010081,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 2954,
-  "output": 798,
-  "cost_usd": 0.010641
+  "input": 4083,
+  "output": 979,
+  "cost_usd": 0.012567
  },
  "final_row": {
   "case_id": "case_539",
@@ -327,7 +315,16 @@
     }
    }
   ],
-  "creative_recommendations_json": [],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_143",
+    "element": "Caption opener",
+    "proposed_change": "Keep the model-check sentence at the start of the caption when repeating the treatment in the eligible New York City scope. Leave the image, offer, original body copy, and CTA unchanged.",
+    "reference": "“Check your dresser model before requesting the free anchoring kit.”",
+    "reason": "The completed test isolated this sentence as the only creative change. The treatment had a lower cost per confirmed eligible request, but it did not lower the rejection rate.",
+    "source_id": "ab-test_539"
+   }
+  ],
   "comparisons_json": [
    {
     "status": "analyzed",
@@ -337,7 +334,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opener: eligibility-first control versus model-check-first treatment"
+     "Added a model-check sentence before the original caption copy in the treatment."
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -349,30 +346,7 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "In the completed New York City test, arm_01 recorded 84 confirmed eligible kit requests at $7.95 each and a 10.71% eligibility rejection rate; arm_02 recorded 182 at $3.67 each and an 11.02% rejection rate. Both met the 12.0% limit. The test isolated the caption opener, so it supports crediting the model-check-first opener for the lower observed cost in this setting—not for lowering rejections or for results in other markets."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_01 eligibility-first opener",
-     "ad_143 model-check-first opener"
-    ],
-    "varied": [
-     "Caption opener only"
-    ],
-    "held_fixed": [
-     "New York City iOS Instagram Feed audience and eligibility",
-     "Delivery window",
-     "Media asset",
-     "Offer",
-     "Body copy",
-     "CTA label",
-     "Equal arm spend",
-     "One count per eligible request after fulfillment confirms it"
-    ],
-    "decision_rule": "Repeat in the same eligible New York City scope. Switch to ad_01 if it has a confirmed eligibility rejection rate at or below 12.0% and either ad_143 exceeds 12.0% or ad_01 has a lower confirmed cost per eligible kit request. Fund neither arm if neither establishes that it meets the rejection limit.",
-    "sample_size_per_arm": 513,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.054 vs 0.100), alpha 0.05, power 0.8"
+    "finding": "At $668.01 per arm, arm_01 (control) recorded 84 confirmed eligible requests at $7.95 per request, with a 10.71% rejection rate; arm_02 (model-check opener) recorded 182 at $3.67 per request, with an 11.02% rejection rate. Both met the 12.0% limit on the observed rates. The test supports crediting the opener for the observed improvement in confirmed requests and cost per request in this New York City placement, not for a reduction in rejections or for performance in another market."
    }
   ],
   "evidence_refs_json": [
@@ -426,10 +400,10 @@
    },
    {
     "source_id": "ab-test_539",
-    "detail": "The completed test isolated the caption opener and held total arm spend fixed."
+    "detail": "The completed New York City test isolated the caption opener and held spend and the rest of the ad fixed."
    }
   ],
-  "rationale": "Use the $120 budget on ad_143 in New York City to minimize cost per unique, fulfillment-confirmed eligible kit request ($3.67), subject to the 12.0% eligibility rejection limit. Its observed rejection rate passes at 11.02%, but the 95% interval of 8.92–13.54% (n=708) crosses the limit. No comparable peer benchmark was supplied. Revisit funding if rejection exceeds 12.0%, or switch to ad_01 if ad_143’s cost rises above $7.95 while ad_01 still meets the limit."
+  "rationale": "Use the $120 budget to minimize cost per eligible kit request, counting each request once after fulfillment confirms it. Repeat ad_143 in the eligible New York City placement at $3.67 per request: its observed 11.02% rejection rate passes the 12.0% limit, but the 95% interval (8.92–13.54%, n=708) crosses it. Stop funding ad_143 if its rejection rate exceeds 12.0%, or switch to ad_01 if ad_143’s cost per confirmed request rises above $7.95 and ad_01 still meets the limit."
  },
- "seconds": 10.1
+ "seconds": 14.2
 }

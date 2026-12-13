@@ -1,7 +1,7 @@
 {
  "case_id": "case_469",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -86,48 +86,22 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_37",
-     "ad_38"
-    ],
-    "varied": [
-     "Full ad, including image, copy, and CTA"
-    ],
-    "held_fixed": [
-     "scope_1309 audience and placement",
-     "Delivery and reporting window",
-     "Count only the first completed estimate for a supported device and condition",
-     "Invalid estimate rate definition"
-    ],
-    "decision_rule": "Switch funding to ad_38 if its confirmed cost per first completed eligible trade-in estimate is lower than ad_37's, or if ad_37 no longer establishes compliance, provided ad_38 has a confirmed cost per outcome and an invalid estimate rate of 8.0% or less. Fund neither arm if neither establishes compliance."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_37",
-    "detail": "In scope_1309, 150 confirmed first completed eligible estimates at $5.31 each and a 5.41% invalid estimate rate."
+    "detail": "In scope_1309, 150 confirmed outcomes at $5.31 per first completed eligible estimate, with a 5.41% invalid estimate rate."
    },
    {
     "source_id": "ad_38",
-    "detail": "In scope_1309, 110 confirmed first completed eligible estimates at $7.24 each and a 5.88% invalid estimate rate."
+    "detail": "In scope_1309, the fallback delivered 110 confirmed outcomes at $7.24 each, with a 5.88% invalid estimate rate."
    },
    {
     "source_id": "scope_1309",
-    "detail": "Eligible California Facebook Feed scope with a $155 spend cap."
-   },
-   {
-    "source_id": "scope_1308",
-    "detail": "Currently ineligible; the ad_37 report is pending and does not support funding."
-   },
-   {
-    "source_id": "scope_1310",
-    "detail": "The $3.75 cost per outcome is from an ineligible New York scope and does not support funding."
+    "detail": "Eligible California scope with a $155 spending cap."
    }
   ],
-  "rationale": "Using delivery_2278 as the reference, put the full $155 into ad_37 in scope_1309 to minimize cost per first completed eligible trade-in estimate ($5.31). Its 5.41% invalid estimate rate passes the 8.0% limit, but the 95% interval (3.53%–8.2%, n=370) crosses it. The past report is not a usable benchmark: no peer evidence was returned to verify matching outcome and secondary metrics or a comparable audience and window. Shift to ad_38 if ad_37 exceeds $7.24 per eligible estimate or loses compliance while ad_38 still passes, and reassess scope_1308 if its pending report posts and the scope becomes eligible.",
+  "rationale": "The past report is not a usable benchmark for the delivery_2278 review: there is no peer evidence to verify that the success event, secondary metric, audience, and reporting window are comparable. To minimize cost per first completed trade-in estimate for a supported device and condition, put all $155 into ad_37 in scope_1309 at $5.31 per eligible estimate. Its 5.41% invalid estimate rate passes the 8.0% limit, but the 95% interval of 3.53–8.2% crosses that limit. Switch to ad_38 if ad_37 rises above $7.24 per eligible estimate or no longer meets the 8.0% limit, provided ad_38 still passes; revisit scope_1308 when its pending report posts, but fund it only if it becomes eligible and passes the limit.",
   "override_evidence": [],
   "asks_for": [
    "benchmark_check",
@@ -136,7 +110,7 @@
  },
  "asks_declared_by_planner": false,
  "parsed": {
-  "question_type": "allocation",
+  "question_type": "benchmark_check",
   "asks_for": [
    "benchmark_check",
    "allocation"
@@ -155,8 +129,8 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Use delivery_2278 as the reference extract for the review.",
-   "Count only the first completed trade-in estimate for a supported device and condition."
+   "Use delivery_2278 as the reference extract for this review.",
+   "Count the first completed trade-in estimate for a supported device and condition."
   ]
  },
  "violations_initial": [],
@@ -175,8 +149,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1119,
    "cached_tokens": 0,
-   "output_tokens": 309,
-   "cost_usd": 0.005328,
+   "output_tokens": 302,
+   "cost_usd": 0.005258,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -184,10 +158,10 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2761,
-   "cached_tokens": 1709,
-   "output_tokens": 111,
-   "cost_usd": 0.003385,
+   "input_tokens": 2788,
+   "cached_tokens": 1733,
+   "output_tokens": 65,
+   "cost_usd": 0.002933,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -195,18 +169,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2829,
-   "cached_tokens": 2758,
-   "output_tokens": 708,
-   "cost_usd": 0.007498,
+   "input_tokens": 2856,
+   "cached_tokens": 2785,
+   "output_tokens": 462,
+   "cost_usd": 0.00504,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 6709,
-  "output": 1128,
-  "cost_usd": 0.016211
+  "input": 6763,
+  "output": 829,
+  "cost_usd": 0.013231
  },
  "final_row": {
   "case_id": "case_469",
@@ -363,25 +337,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_37",
-     "ad_38"
-    ],
-    "varied": [
-     "Full ad, including image, copy, and CTA"
-    ],
-    "held_fixed": [
-     "scope_1309 audience and placement",
-     "Delivery and reporting window",
-     "Count only the first completed estimate for a supported device and condition",
-     "Invalid estimate rate definition"
-    ],
-    "decision_rule": "Switch funding to ad_38 if its confirmed cost per first completed eligible trade-in estimate is lower than ad_37's, or if ad_37 no longer establishes compliance, provided ad_38 has a confirmed cost per outcome and an invalid estimate rate of 8.0% or less. Fund neither arm if neither establishes compliance."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_469",
@@ -441,14 +397,14 @@
    },
    {
     "source_id": "ad_37",
-    "detail": "In scope_1309, 150 confirmed first completed eligible estimates at $5.31 each and a 5.41% invalid estimate rate."
+    "detail": "In scope_1309, 150 confirmed outcomes at $5.31 per first completed eligible estimate, with a 5.41% invalid estimate rate."
    },
    {
     "source_id": "ad_38",
-    "detail": "In scope_1309, 110 confirmed first completed eligible estimates at $7.24 each and a 5.88% invalid estimate rate."
+    "detail": "In scope_1309, the fallback delivered 110 confirmed outcomes at $7.24 each, with a 5.88% invalid estimate rate."
    }
   ],
-  "rationale": "Using delivery_2278 as the reference, put the full $155 into ad_37 in scope_1309 to minimize cost per first completed eligible trade-in estimate ($5.31). Its 5.41% invalid estimate rate passes the 8.0% limit, but the 95% interval (3.53%–8.2%, n=370) crosses it. The past report is not a usable benchmark: no peer evidence was returned to verify matching outcome and secondary metrics or a comparable audience and window. Shift to ad_38 if ad_37 exceeds $7.24 per eligible estimate or loses compliance while ad_38 still passes, and reassess scope_1308 if its pending report posts and the scope becomes eligible."
+  "rationale": "The past report is not a usable benchmark for the delivery_2278 review: there is no peer evidence to verify that the success event, secondary metric, audience, and reporting window are comparable. To minimize cost per first completed trade-in estimate for a supported device and condition, put all $155 into ad_37 in scope_1309 at $5.31 per eligible estimate. Its 5.41% invalid estimate rate passes the 8.0% limit, but the 95% interval of 3.53–8.2% crosses that limit. Switch to ad_38 if ad_37 rises above $7.24 per eligible estimate or no longer meets the 8.0% limit, provided ad_38 still passes; revisit scope_1308 when its pending report posts, but fund it only if it becomes eligible and passes the limit."
  },
- "seconds": 17.6
+ "seconds": 13.1
 }

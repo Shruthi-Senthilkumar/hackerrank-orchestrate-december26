@@ -103,14 +103,16 @@ def main(argv=None):
     ap.add_argument("ours")
     ap.add_argument("--label", default="run")
     ap.add_argument("--json")
+    ap.add_argument("--exclude", default="", help="comma-separated case ids left out of the totals")
     ap.add_argument("--traces", default=str(ROOT / "code" / "traces"))
     a = ap.parse_args(argv)
     ours, ref = load(a.ours), load(ROOT / "dataset" / "sample_output.csv")
     with open(ROOT / "dataset" / "sample_marketing_requests.csv", encoding="utf-8", newline="") as f:
         reqs = {r["case_id"]: r for r in csv.DictReader(f)}
     cases = {}
+    skip = {c for c in a.exclude.split(",") if c}
     for cid in ref:
-        if cid not in ours:
+        if cid not in ours or cid in skip:
             continue
         qt = json.loads((Path(a.traces) / f"{cid}.json").read_text(encoding="utf-8")).get("parsed", {}).get(
             "question_type", "unknown")

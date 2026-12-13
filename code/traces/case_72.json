@@ -1,7 +1,7 @@
 {
  "case_id": "case_72",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -91,54 +91,37 @@
   ],
   "creative_recommendations": [
    {
-    "element": "Offer-first headline",
-    "proposed_change": "Keep the existing Flipkart apparel image. Lead with the copy: “First Flipkart order? Check your welcome offer and see what delivers to your PIN code.” Keep the CTA “Shop Now.”",
-    "reference": "Meesho copy: “Get up to 35% off on your first order!”",
-    "reason": "Borrow the placement of the first-order benefit, not the discount claim or the peer's performance. Keeping the image and CTA unchanged lets the test isolate the copy.",
+    "element": "First-order offer in the opening line",
+    "proposed_change": "Scene: Show a shopper browsing styles in the Flipkart app and checking delivery to their PIN code. Copy: “New to Flipkart? Check your first-order offer and see what ships to your PIN code.” CTA: “Shop Now.”",
+    "reference": "Meesho ad_91 copy: “Get up to 35% off on your first order!”",
+    "reason": "Borrow the tactic of leading with the first-order benefit, not the discount claim. The Flipkart version ties the offer to eligibility and delivery without promising an unverified discount.",
     "source_id": "ad_91"
    }
   ],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "Control: ad_85 current copy",
-     "Challenger: offer-first Flipkart copy"
-    ],
-    "varied": [
-     "Opening copy: lead with the first-order offer"
-    ],
-    "held_fixed": [
-     "Apparel image and Shop Now CTA",
-     "Hyderabad Facebook Feed iOS audience",
-     "Offer, landing page, and attribution window"
-    ],
-    "decision_rule": "Shift spend to the challenger only if its confirmed cost per first paid, delivered, eligible app order after an attributed ad click is lower than the concurrent control's and its confirmed first-order delivery failure rate is at or below 10.0%. Pending or unavailable results do not qualify."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
-    "source_id": "ad_91",
-    "detail": "The requested delivery_1984 extract is not in the pack. The available first-order Meesho extracts report cancellations rather than delivery failures and provide no engagement result for setting a target. Use the copy as inspiration only."
-   },
-   {
-    "source_id": "ad_88",
-    "detail": "The returning-shopper extracts use a different audience, order event, and secondary metric, so they are not comparable benchmarks."
-   },
-   {
     "source_id": "ad_85",
-    "detail": "The lowest eligible cost per confirmed order is $5.23 in Hyderabad, with a 6.25% first-order delivery failure rate."
+    "detail": "Hyderabad’s lowest eligible cost per confirmed order was $5.23, with a 6.25% first-order delivery failure rate."
    },
    {
     "source_id": "ad_86",
-    "detail": "The Hyderabad fallback costs $6.46 per confirmed order and has a 6.9% delivery failure rate."
+    "detail": "The Hyderabad alternative passed at $6.46 per confirmed order and 6.9% delivery failures; its Pune placement is ineligible."
    },
    {
-    "source_id": "scope_1098",
-    "detail": "Pune is ineligible for this allocation despite its $4.17 cost per confirmed order."
+    "source_id": "scope_1097",
+    "detail": "Eligible Hyderabad scope with a $120 spend cap."
+   },
+   {
+    "source_id": "ad_91",
+    "detail": "Useful for copy inspiration, not as an engagement benchmark: the available extracts report orders and cancellations, not engagement or delivery failures, and do not establish a comparable audience and measurement window."
+   },
+   {
+    "source_id": "ad_88",
+    "detail": "The returning-shopper ads use a different audience and order event and report cancellations rather than delivery failures."
    }
   ],
-  "rationale": "To minimize cost per first paid, delivered, eligible app order after an attributed click, put the full $120 into Hyderabad ad_85 at $5.23 per confirmed order. Its 6.25% delivery failure rate passes the 10.0% limit, but the 95% interval of 3.76–10.22% crosses it. Meesho can inspire the copy, but it cannot set the engagement target from this evidence. Revisit funding if ad_85 can no longer establish that it meets the delivery failure limit, or shift to ad_86 if ad_85's cost rises above $6.46 and ad_86 still passes the limit.",
+  "rationale": "Put the full $120 into Hyderabad’s ad_85 to minimize cost per first paid, delivered, eligible app order after an attributed ad click; it leads at $5.23 per order. Its 6.25% delivery failure rate passes the 10.0% limit, but the 95% interval of 3.76–10.22% (n=224) crosses it. The requested delivery_1984 extract is missing, and the available Meesho extracts do not support a comparable engagement target. Reassess funding if ad_85 exceeds the 10.0% failure limit, or switch to ad_86 if ad_85’s cost per order rises above $6.46 and ad_86 still passes the limit.",
   "override_evidence": [],
   "asks_for": [
    "benchmark_check",
@@ -168,13 +151,19 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Use delivery_1984 as the reference extract for this review.",
+   "Use delivery_1984 as the reference extract for the review.",
    "Suggest one idea from the peer creative and cite the detail that inspired it.",
-   "A first app order counts after an attributed ad click only if it is paid, delivered, and eligible."
+   "Count a first app order only after an attributed ad click and only if the order is paid, delivered, and eligible."
   ]
  },
- "violations_initial": [],
- "repair_used": false,
+ "violations_initial": [
+  {
+   "rule": "required.proposed_test",
+   "item": "comparisons",
+   "message": "a creative edit needs a proposed test (or an analyzed one covering it)"
+  }
+ ],
+ "repair_used": true,
  "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
@@ -189,8 +178,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1142,
    "cached_tokens": 0,
-   "output_tokens": 282,
-   "cost_usd": 0.005104,
+   "output_tokens": 359,
+   "cost_usd": 0.005874,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -198,18 +187,29 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3423,
-   "cached_tokens": 1709,
-   "output_tokens": 1169,
-   "cost_usd": 0.015289,
+   "input_tokens": 3450,
+   "cached_tokens": 1733,
+   "output_tokens": 697,
+   "cost_usd": 0.010577,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1303,
+   "cached_tokens": 0,
+   "output_tokens": 839,
+   "cost_usd": 0.010996,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4565,
-  "output": 1451,
-  "cost_usd": 0.020393
+  "input": 5895,
+  "output": 1895,
+  "cost_usd": 0.027447
  },
  "final_row": {
   "case_id": "case_72",
@@ -338,10 +338,10 @@
   ],
   "creative_recommendations_json": [
    {
-    "element": "Offer-first headline",
-    "proposed_change": "Keep the existing Flipkart apparel image. Lead with the copy: “First Flipkart order? Check your welcome offer and see what delivers to your PIN code.” Keep the CTA “Shop Now.”",
-    "reference": "Meesho copy: “Get up to 35% off on your first order!”",
-    "reason": "Borrow the placement of the first-order benefit, not the discount claim or the peer's performance. Keeping the image and CTA unchanged lets the test isolate the copy.",
+    "element": "First-order offer in the opening line",
+    "proposed_change": "Scene: Show a shopper browsing styles in the Flipkart app and checking delivery to their PIN code. Copy: “New to Flipkart? Check your first-order offer and see what ships to your PIN code.” CTA: “Shop Now.”",
+    "reference": "Meesho ad_91 copy: “Get up to 35% off on your first order!”",
+    "reason": "Borrow the tactic of leading with the first-order benefit, not the discount claim. The Flipkart version ties the offer to eligibility and delivery without promising an unverified discount.",
     "source_id": "ad_91"
    }
   ],
@@ -349,18 +349,17 @@
    {
     "status": "proposed",
     "arms": [
-     "Control: ad_85 current copy",
-     "Challenger: offer-first Flipkart copy"
+     "Control: the proposed Flipkart creative without the first-order offer in the opening line",
+     "Treatment: the proposed Flipkart creative with the first-order offer in the opening line"
     ],
     "varied": [
-     "Opening copy: lead with the first-order offer"
+     "First-order offer in the opening line"
     ],
     "held_fixed": [
-     "Apparel image and Shop Now CTA",
-     "Hyderabad Facebook Feed iOS audience",
-     "Offer, landing page, and attribution window"
+     "Shopper scene, PIN-code delivery message, and CTA",
+     "Hyderabad scope, audience eligibility, placements, bidding, and measurement window"
     ],
-    "decision_rule": "Shift spend to the challenger only if its confirmed cost per first paid, delivered, eligible app order after an attributed ad click is lower than the concurrent control's and its confirmed first-order delivery failure rate is at or below 10.0%. Pending or unavailable results do not qualify."
+    "decision_rule": "Randomly split the eligible audience between the arms. Adopt the treatment only if it lowers cost per first paid, delivered, eligible app order after an attributed ad click and its first-order delivery failure rate is at or below 10.0%; otherwise retain the control."
    }
   ],
   "evidence_refs_json": [
@@ -413,23 +412,23 @@
     "detail": "first_order_delivery_failure_rate for ad_86 in scope_1098: 63 of 819 (7.69%), status confirmed."
    },
    {
-    "source_id": "ad_91",
-    "detail": "The requested delivery_1984 extract is not in the pack. The available first-order Meesho extracts report cancellations rather than delivery failures and provide no engagement result for setting a target. Use the copy as inspiration only."
-   },
-   {
-    "source_id": "ad_88",
-    "detail": "The returning-shopper extracts use a different audience, order event, and secondary metric, so they are not comparable benchmarks."
-   },
-   {
     "source_id": "ad_85",
-    "detail": "The lowest eligible cost per confirmed order is $5.23 in Hyderabad, with a 6.25% first-order delivery failure rate."
+    "detail": "Hyderabad’s lowest eligible cost per confirmed order was $5.23, with a 6.25% first-order delivery failure rate."
    },
    {
     "source_id": "ad_86",
-    "detail": "The Hyderabad fallback costs $6.46 per confirmed order and has a 6.9% delivery failure rate."
+    "detail": "The Hyderabad alternative passed at $6.46 per confirmed order and 6.9% delivery failures; its Pune placement is ineligible."
+   },
+   {
+    "source_id": "ad_91",
+    "detail": "Useful for copy inspiration, not as an engagement benchmark: the available extracts report orders and cancellations, not engagement or delivery failures, and do not establish a comparable audience and measurement window."
+   },
+   {
+    "source_id": "ad_88",
+    "detail": "The returning-shopper ads use a different audience and order event and report cancellations rather than delivery failures."
    }
   ],
-  "rationale": "To minimize cost per first paid, delivered, eligible app order after an attributed click, put the full $120 into Hyderabad ad_85 at $5.23 per confirmed order. Its 6.25% delivery failure rate passes the 10.0% limit, but the 95% interval of 3.76–10.22% crosses it. Meesho can inspire the copy, but it cannot set the engagement target from this evidence. Revisit funding if ad_85 can no longer establish that it meets the delivery failure limit, or shift to ad_86 if ad_85's cost rises above $6.46 and ad_86 still passes the limit."
+  "rationale": "Put the full $120 into Hyderabad’s ad_85 to minimize cost per first paid, delivered, eligible app order after an attributed ad click; it leads at $5.23 per order. Its 6.25% delivery failure rate passes the 10.0% limit, but the 95% interval of 3.76–10.22% (n=224) crosses it. The requested delivery_1984 extract is missing, and the available Meesho extracts do not support a comparable engagement target. Reassess funding if ad_85 exceeds the 10.0% failure limit, or switch to ad_86 if ad_85’s cost per order rises above $6.46 and ad_86 still passes the limit."
  },
- "seconds": 18.8
+ "seconds": 25.2
 }

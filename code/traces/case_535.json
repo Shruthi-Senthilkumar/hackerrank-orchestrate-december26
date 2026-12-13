@@ -1,7 +1,7 @@
 {
  "case_id": "case_535",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -67,39 +67,22 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_63",
-     "ad_64"
-    ],
-    "varied": [
-     "Full ad creative"
-    ],
-    "held_fixed": [
-     "scope_605 audience and placement",
-     "Delivery window",
-     "Attribution and eligibility rules"
-    ],
-    "decision_rule": "Shift funding to ad_64 within its cap if follow-up confirms at least 10 eligible attributed first app opens and an install eligibility rejection rate of 5.0% or less for ad_64, and ad_63 either costs more per confirmed eligible attributed first app open than ad_64 or no longer establishes that it meets the rejection-rate limit."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_63",
-    "detail": "21 confirmed eligible attributed first app opens at $4.72 each; 2.31% install eligibility rejection rate, with a 95% interval of 0.79–6.57% (n=130)."
+    "detail": "21 confirmed eligible attributed first app opens at $4.72 each; the 2.31% install eligibility rejection rate passes the 5.0% limit."
    },
    {
     "source_id": "ad_64",
-    "detail": "12 confirmed eligible attributed first app opens at $8.26 each; 2.0% install eligibility rejection rate and a $70 cap."
+    "detail": "12 confirmed eligible attributed first app opens at $8.26 each; the 2.0% rejection rate passes the limit, but spend is capped at $70."
    },
    {
     "source_id": "scope_605",
-    "detail": "Eligible scope with a $140 spend ceiling."
+    "detail": "Eligible scope with a $140 spend cap."
    }
   ],
-  "rationale": "Commit the remaining $140 today to ad_63 in scope_605: it has 21 confirmed eligible attributed first app opens at the lowest cost of $4.72 each. Its 2.31% install eligibility rejection rate passes the 5.0% limit, though the 95% interval of 0.79–6.57% crosses it. Shift funding to ad_64 within its cap if ad_63 exceeds the 5.0% rejection limit or its cost per eligible first open rises above ad_64’s $8.26, provided ad_64 still qualifies.",
+  "rationale": "Commit the remaining $140 to ad_63 today to minimize cost per eligible attributed first app open: $4.72 across 21 confirmed opens, clearing the 10-outcome minimum. Its 2.31% install eligibility rejection rate passes the 5.0% limit, but the 95% interval of 0.79%–6.57% crosses that limit (n=130). Stop funding ad_63 if its rejection rate exceeds 5.0%; if its cost per open rises above $8.26, prioritize ad_64 up to its $70 cap while it still meets the limit.",
   "override_evidence": [],
   "asks_for": [
    "allocation"
@@ -156,18 +139,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2628,
-   "cached_tokens": 1709,
-   "output_tokens": 528,
-   "cost_usd": 0.007289,
+   "input_tokens": 2652,
+   "cached_tokens": 1733,
+   "output_tokens": 373,
+   "cost_usd": 0.005741,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3746,
-  "output": 719,
-  "cost_usd": 0.011435
+  "input": 3770,
+  "output": 564,
+  "cost_usd": 0.009887
  },
  "final_row": {
   "case_id": "case_535",
@@ -258,24 +241,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_63",
-     "ad_64"
-    ],
-    "varied": [
-     "Full ad creative"
-    ],
-    "held_fixed": [
-     "scope_605 audience and placement",
-     "Delivery window",
-     "Attribution and eligibility rules"
-    ],
-    "decision_rule": "Shift funding to ad_64 within its cap if follow-up confirms at least 10 eligible attributed first app opens and an install eligibility rejection rate of 5.0% or less for ad_64, and ad_63 either costs more per confirmed eligible attributed first app open than ad_64 or no longer establishes that it meets the rejection-rate limit."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_535",
@@ -315,14 +281,14 @@
    },
    {
     "source_id": "ad_63",
-    "detail": "21 confirmed eligible attributed first app opens at $4.72 each; 2.31% install eligibility rejection rate, with a 95% interval of 0.79–6.57% (n=130)."
+    "detail": "21 confirmed eligible attributed first app opens at $4.72 each; the 2.31% install eligibility rejection rate passes the 5.0% limit."
    },
    {
     "source_id": "ad_64",
-    "detail": "12 confirmed eligible attributed first app opens at $8.26 each; 2.0% install eligibility rejection rate and a $70 cap."
+    "detail": "12 confirmed eligible attributed first app opens at $8.26 each; the 2.0% rejection rate passes the limit, but spend is capped at $70."
    }
   ],
-  "rationale": "Commit the remaining $140 today to ad_63 in scope_605: it has 21 confirmed eligible attributed first app opens at the lowest cost of $4.72 each. Its 2.31% install eligibility rejection rate passes the 5.0% limit, though the 95% interval of 0.79–6.57% crosses it. Shift funding to ad_64 within its cap if ad_63 exceeds the 5.0% rejection limit or its cost per eligible first open rises above ad_64’s $8.26, provided ad_64 still qualifies."
+  "rationale": "Commit the remaining $140 to ad_63 today to minimize cost per eligible attributed first app open: $4.72 across 21 confirmed opens, clearing the 10-outcome minimum. Its 2.31% install eligibility rejection rate passes the 5.0% limit, but the 95% interval of 0.79%–6.57% crosses that limit (n=130). Stop funding ad_63 if its rejection rate exceeds 5.0%; if its cost per open rises above $8.26, prioritize ad_64 up to its $70 cap while it still meets the limit."
  },
- "seconds": 10.6
+ "seconds": 9.6
 }

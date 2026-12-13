@@ -1,7 +1,7 @@
 {
  "case_id": "case_41",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -13,11 +13,11 @@
   ]
  },
  "parser_drops": [],
- "pack_tokens": 2174,
+ "pack_tokens": 1982,
  "pack_sections": [
   "video"
  ],
- "model_view_tokens": 1141,
+ "model_view_tokens": 949,
  "evidence_ids": [
   "ab-test_41",
   "ad_147",
@@ -36,14 +36,7 @@
   "scope_141",
   "secondary-report_633",
   "secondary-report_634",
-  "secondary-report_635",
-  "video-segment_463",
-  "video-segment_464",
-  "video-segment_465",
-  "video-segment_466",
-  "video-segment_467",
-  "video-segment_500",
-  "video-segment_501"
+  "secondary-report_635"
  ],
  "suggested_allocations": [
   {
@@ -84,12 +77,12 @@
   ],
   "creative_recommendations": [
    {
-    "ad_variant_id": "ad_21",
+    "ad_variant_id": "ad_147",
     "element": "Caption opening",
-    "proposed_change": "For a repeat test in Greater London, add “Find a participating Secret Santa poster to start your gift claim.” before the original caption opening, as in ad_147. Leave the video, rest of the caption, and Learn More CTA unchanged.",
-    "reference": "Original caption opening: “What if you could send a free gift, in secret, to someone special?”",
-    "reason": "The completed test isolated the caption opener. Repeating that same comparison would check whether the lower cost per confirmed eligible gift claim holds.",
-    "source_id": "ab-test_41"
+    "proposed_change": "Retain the poster-first opening when repeating the treatment in Greater London.",
+    "reference": "Find a participating Secret Santa poster to start your gift claim.",
+    "reason": "The completed test isolated this opening and found a lower cost per confirmed eligible gift claim in the tested audience.",
+    "source_id": "ad_147"
    }
   ],
   "comparisons": [
@@ -101,58 +94,36 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opening: gift question versus a poster-first instruction"
+     "Caption opening: gift-first control versus poster-first treatment"
     ],
     "held_fixed": [
      "Audience eligibility",
      "Platform and placement",
      "Delivery dates",
-     "Video asset",
+     "Media asset",
      "Offer",
      "Original body copy",
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "At $665.35 per arm, arm_01 (ad_21) recorded 77 confirmed eligible gift claims at $8.64 each and a 7.27% rejected eligible-area claim rate; arm_02 (ad_147) recorded 175 at $3.80 each and a 6.86% rejection rate. Both met the 8.0% limit. The test isolated the caption opener, so the result supports crediting the poster-first instruction for the improvement in this Greater London test, not assuming the same improvement in another market."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Original gift-question opener (ad_21)",
-     "Poster-first instruction (ad_147)"
-    ],
-    "varied": [
-     "Caption opening only"
-    ],
-    "held_fixed": [
-     "Greater London adults near participating posters",
-     "Facebook Feed on iOS",
-     "Delivery dates",
-     "Video asset",
-     "Offer",
-     "Remaining caption copy",
-     "Learn More CTA",
-     "Equal arm spend",
-     "Claim counts only after an eligible participant receives confirmation that their bar will be sent"
-    ],
-    "decision_rule": "Keep the poster-first opener if it has the lower cost per confirmed eligible gift claim and its confirmed rejected eligible-area claim rate is at or below 8.0%. Switch to the original opener if it meets that limit and the poster-first opener either costs more per confirmed claim or cannot establish that it meets the limit. Fund neither if neither establishes that it meets the limit."
+    "finding": "The control (arm_01, ad_21) recorded 77 confirmed eligible gift claims at $8.64 per claim, with a 7.27% rejected eligible-area claim rate. The treatment (arm_02, ad_147) recorded 175 at $3.80 per claim, with a 6.86% rejection rate. Both met the observed limit of 8.0%. The test supports crediting the caption opening for the improvement in this Greater London setup, not assuming the same effect in another market or on another device."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ab-test_41",
-    "detail": "The completed test isolated the caption opener and held the video, offer, CTA, and spend fixed."
+    "detail": "The completed test isolated the caption opening; a claim counted once an eligible participant received confirmation that their bar would be sent."
    },
    {
     "source_id": "scope_140",
-    "detail": "Eligible repeat setting: Greater London adults near participating posters, on Facebook Feed on iOS."
+    "detail": "Repeat in the tested eligible scope: Greater London adults near participating posters, on Facebook Feed for iOS."
    },
    {
     "source_id": "scope_141",
-    "detail": "West Midlands is ineligible for this allocation; its Android delivery and different creative make it non-comparable as a repeat of the caption test. No peer benchmark was supplied."
+    "detail": "West Midlands Facebook Feed on Android is ineligible for this spend and does not establish that the caption edit would repeat there. No comparable peer benchmark was supplied."
    }
   ],
-  "rationale": "To minimize cost per confirmed eligible gift claim, allocate the full $135 to ad_147 in Greater London at $3.80 per claim. Its observed rejection rate of 6.86% meets the 8.0% limit, but the 95% interval of 5.23–8.96% (n=714) crosses it. Switch to ad_21 if ad_147 no longer meets the 8.0% limit or its cost per confirmed claim rises above $8.64, provided ad_21 still meets the limit.",
+  "rationale": "Put the $135 budget behind ad_147 to minimize cost per confirmed eligible gift claim; it led at $3.80 per claim. Its 6.86% rejected eligible-area claim rate passes the 8.0% limit, but the 95% interval of 5.23%–8.96% crosses it. Revisit funding if the rejection rate no longer meets the limit, or shift to ad_21 if ad_147 rises above $8.64 per claim and ad_21 still meets the limit.",
   "override_evidence": [],
   "asks_for": [
    "completed_test_analysis"
@@ -197,8 +168,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1107,
    "cached_tokens": 0,
-   "output_tokens": 280,
-   "cost_usd": 0.005014,
+   "output_tokens": 270,
+   "cost_usd": 0.004914,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -206,18 +177,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3224,
-   "cached_tokens": 1709,
-   "output_tokens": 1032,
-   "cost_usd": 0.013521,
+   "input_tokens": 3009,
+   "cached_tokens": 1733,
+   "output_tokens": 717,
+   "cost_usd": 0.009895,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4331,
-  "output": 1312,
-  "cost_usd": 0.018535
+  "input": 4116,
+  "output": 987,
+  "cost_usd": 0.014809
  },
  "final_row": {
   "case_id": "case_41",
@@ -346,12 +317,12 @@
   ],
   "creative_recommendations_json": [
    {
-    "ad_variant_id": "ad_21",
+    "ad_variant_id": "ad_147",
     "element": "Caption opening",
-    "proposed_change": "For a repeat test in Greater London, add “Find a participating Secret Santa poster to start your gift claim.” before the original caption opening, as in ad_147. Leave the video, rest of the caption, and Learn More CTA unchanged.",
-    "reference": "Original caption opening: “What if you could send a free gift, in secret, to someone special?”",
-    "reason": "The completed test isolated the caption opener. Repeating that same comparison would check whether the lower cost per confirmed eligible gift claim holds.",
-    "source_id": "ab-test_41"
+    "proposed_change": "Retain the poster-first opening when repeating the treatment in Greater London.",
+    "reference": "Find a participating Secret Santa poster to start your gift claim.",
+    "reason": "The completed test isolated this opening and found a lower cost per confirmed eligible gift claim in the tested audience.",
+    "source_id": "ad_147"
    }
   ],
   "comparisons_json": [
@@ -363,43 +334,19 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opening: gift question versus a poster-first instruction"
+     "Caption opening: gift-first control versus poster-first treatment"
     ],
     "held_fixed": [
      "Audience eligibility",
      "Platform and placement",
      "Delivery dates",
-     "Video asset",
+     "Media asset",
      "Offer",
      "Original body copy",
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "At $665.35 per arm, arm_01 (ad_21) recorded 77 confirmed eligible gift claims at $8.64 each and a 7.27% rejected eligible-area claim rate; arm_02 (ad_147) recorded 175 at $3.80 each and a 6.86% rejection rate. Both met the 8.0% limit. The test isolated the caption opener, so the result supports crediting the poster-first instruction for the improvement in this Greater London test, not assuming the same improvement in another market."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Original gift-question opener (ad_21)",
-     "Poster-first instruction (ad_147)"
-    ],
-    "varied": [
-     "Caption opening only"
-    ],
-    "held_fixed": [
-     "Greater London adults near participating posters",
-     "Facebook Feed on iOS",
-     "Delivery dates",
-     "Video asset",
-     "Offer",
-     "Remaining caption copy",
-     "Learn More CTA",
-     "Equal arm spend",
-     "Claim counts only after an eligible participant receives confirmation that their bar will be sent"
-    ],
-    "decision_rule": "Keep the poster-first opener if it has the lower cost per confirmed eligible gift claim and its confirmed rejected eligible-area claim rate is at or below 8.0%. Switch to the original opener if it meets that limit and the poster-first opener either costs more per confirmed claim or cannot establish that it meets the limit. Fund neither if neither establishes that it meets the limit.",
-    "sample_size_per_arm": 932,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.025 vs 0.050), alpha 0.05, power 0.8"
+    "finding": "The control (arm_01, ad_21) recorded 77 confirmed eligible gift claims at $8.64 per claim, with a 7.27% rejected eligible-area claim rate. The treatment (arm_02, ad_147) recorded 175 at $3.80 per claim, with a 6.86% rejection rate. Both met the observed limit of 8.0%. The test supports crediting the caption opening for the improvement in this Greater London setup, not assuming the same effect in another market or on another device."
    }
   ],
   "evidence_refs_json": [
@@ -453,10 +400,10 @@
    },
    {
     "source_id": "ab-test_41",
-    "detail": "The completed test isolated the caption opener and held the video, offer, CTA, and spend fixed."
+    "detail": "The completed test isolated the caption opening; a claim counted once an eligible participant received confirmation that their bar would be sent."
    }
   ],
-  "rationale": "To minimize cost per confirmed eligible gift claim, allocate the full $135 to ad_147 in Greater London at $3.80 per claim. Its observed rejection rate of 6.86% meets the 8.0% limit, but the 95% interval of 5.23–8.96% (n=714) crosses it. Switch to ad_21 if ad_147 no longer meets the 8.0% limit or its cost per confirmed claim rises above $8.64, provided ad_21 still meets the limit."
+  "rationale": "Put the $135 budget behind ad_147 to minimize cost per confirmed eligible gift claim; it led at $3.80 per claim. Its 6.86% rejected eligible-area claim rate passes the 8.0% limit, but the 95% interval of 5.23%–8.96% crosses it. Revisit funding if the rejection rate no longer meets the limit, or shift to ad_21 if ad_147 rises above $8.64 per claim and ad_21 still meets the limit."
  },
- "seconds": 18.6
+ "seconds": 15.5
 }

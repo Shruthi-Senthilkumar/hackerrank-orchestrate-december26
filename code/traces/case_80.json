@@ -1,7 +1,7 @@
 {
  "case_id": "case_80",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -13,11 +13,11 @@
   ]
  },
  "parser_drops": [],
- "pack_tokens": 2082,
+ "pack_tokens": 1963,
  "pack_sections": [
   "video"
  ],
- "model_view_tokens": 1096,
+ "model_view_tokens": 977,
  "evidence_ids": [
   "ab-test_80",
   "ad_107",
@@ -36,11 +36,7 @@
   "scope_222",
   "secondary-report_761",
   "secondary-report_762",
-  "secondary-report_763",
-  "video-segment_243",
-  "video-segment_244",
-  "video-segment_261",
-  "video-segment_262"
+  "secondary-report_763"
  ],
  "suggested_allocations": [
   {
@@ -89,8 +85,8 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opener: general test-mode workflow prompt versus an instruction to open the assigned Payment Link in test mode before checkout",
-     "Ad records also list different CTA labels: Sign Up versus Learn More; whether those labels differed in delivery is unverified"
+     "Caption opening: the control introduces the test-mode workflow; the treatment tells merchants to open their assigned Payment Link in test mode before checkout.",
+     "The ad records also list different CTAs: Sign Up for the control and Learn More for the treatment."
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -101,55 +97,32 @@
      "Original body copy",
      "Total arm spend"
     ],
-    "finding": "In US Eastern LinkedIn feed, arm_01 recorded 42 confirmed first completed assigned test-mode checkouts at $8.81 each, with 0.99% live-mode misrouting; arm_02 recorded 84 at $4.40 each, with 0.95% misrouting. Both met the 2.0% limit. The treatment ad performed better. The test is marked as isolating the caption opener, but the ad records list different CTAs, so credit the opener alone only if delivery records confirm that the CTA was held fixed."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Control: original workflow opener",
-     "Treatment: assigned Payment Link and test-mode opener"
-    ],
-    "varied": [
-     "Caption opener only"
-    ],
-    "held_fixed": [
-     "CTA label",
-     "Video asset",
-     "Remaining body copy",
-     "Offer",
-     "Audience eligibility",
-     "LinkedIn feed placement",
-     "Delivery window",
-     "Arm spend",
-     "Outcome attribution: only each merchant’s first completed checkout on the assigned Payment Link in test mode"
-    ],
-    "finding": "Repeat first in US Eastern LinkedIn feed with the same eligible small-merchant audience. US Pacific is a candidate for a separate replication only if it becomes eligible.",
-    "decision_rule": "Use the assigned-link opener if it delivers a lower confirmed cost per first completed assigned test-mode checkout than the original opener and live-mode misrouting is at or below 2.0%. Switch to the original opener if it has the lower confirmed cost and meets the limit, or if the assigned-link opener fails the limit and the original passes. Fund neither arm if neither establishes compliance."
+    "finding": "In US Eastern LinkedIn feed, arm_01 (ad_107) recorded 42 confirmed first completed checkouts on assigned test-mode Payment Links at $8.81 each, with 0.99% live-mode misrouting (3/303). Arm_02 (ad_178) recorded 84 at $4.4 each, with 0.95% misrouting (3/315). Both met the 2.0% limit. The treatment performed better on cost per checkout. The test is marked as isolating the caption opening, but the ad records list different CTAs; credit the opening alone only if delivery records confirm the CTA was held fixed. US Eastern LinkedIn feed is the supported repeat setting. The US Pacific row is a different ad in an ineligible scope, not a replication or a comparable benchmark for the edit."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ab-test_80",
-    "detail": "Completed US Eastern comparison with equal arm spend; the test record marks the caption opener as isolated."
+    "detail": "Completed US Eastern comparison with confirmed checkout costs and misrouting rates for both arms."
    },
    {
     "source_id": "ad_107",
-    "detail": "Control ad record lists the original workflow opener and a Sign Up CTA."
+    "detail": "Control ad record lists Sign Up as the CTA."
    },
    {
     "source_id": "ad_178",
-    "detail": "Treatment ad record lists the assigned-link opener and a Learn More CTA; the Eastern row has the lowest confirmed cost among eligible rows."
+    "detail": "Treatment ad record lists the assigned-link instruction as the caption opening and Learn More as the CTA."
    },
    {
     "source_id": "scope_221",
-    "detail": "Eligible US Eastern LinkedIn feed scope for spend and replication."
+    "detail": "Eligible US Eastern LinkedIn feed scope for merchants working through their assigned Payment Link exercise."
    },
    {
     "source_id": "scope_222",
-    "detail": "US Pacific is ineligible, and its separate ad result does not replicate the Eastern opener test. No comparable peer benchmark was supplied."
+    "detail": "US Pacific is ineligible and does not establish that the treatment result transfers."
    }
   ],
-  "rationale": "Put the $140 budget into ad_178 in US Eastern at $4.40 per first completed checkout on the merchant’s assigned Payment Link in test mode. Live-mode misrouting is 0.95% against the 2.0% limit, but its 95% interval of 0.32–2.76% crosses that limit. Stop funding ad_178 if it no longer meets the misrouting limit, or shift to ad_107 if ad_178’s cost rises above $8.81 and ad_107 still meets the limit.",
+  "rationale": "Put the $140 budget into ad_178 in US Eastern to minimize cost per merchant’s first completed checkout on their assigned Payment Link in test mode. It cost $4.4 per checkout versus $8.81 for ad_107, and its 0.95% live-mode misrouting rate met the 2.0% limit, though the 95% interval of 0.32–2.76% crosses that limit. Keep ad_178 funded while misrouting stays at or below 2.0%, and shift funding to ad_107 if ad_178’s cost per checkout rises above $8.81 and ad_107 still meets the limit.",
   "override_evidence": [],
   "asks_for": [
    "completed_test_analysis"
@@ -175,7 +148,7 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Credit only the merchant’s first completed checkout on the assigned Payment Link in test mode."
+   "Credit the merchant’s first completed checkout on the assigned Payment Link in test mode."
   ]
  },
  "violations_initial": [],
@@ -194,8 +167,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1109,
    "cached_tokens": 0,
-   "output_tokens": 197,
-   "cost_usd": 0.004188,
+   "output_tokens": 201,
+   "cost_usd": 0.004228,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -203,18 +176,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3144,
-   "cached_tokens": 1709,
-   "output_tokens": 1098,
-   "cost_usd": 0.014021,
+   "input_tokens": 3023,
+   "cached_tokens": 1733,
+   "output_tokens": 893,
+   "cost_usd": 0.011683,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4253,
-  "output": 1295,
-  "cost_usd": 0.018209
+  "input": 4132,
+  "output": 1094,
+  "cost_usd": 0.015911
  },
  "final_row": {
   "case_id": "case_80",
@@ -351,8 +324,8 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opener: general test-mode workflow prompt versus an instruction to open the assigned Payment Link in test mode before checkout",
-     "Ad records also list different CTA labels: Sign Up versus Learn More; whether those labels differed in delivery is unverified"
+     "Caption opening: the control introduces the test-mode workflow; the treatment tells merchants to open their assigned Payment Link in test mode before checkout.",
+     "The ad records also list different CTAs: Sign Up for the control and Learn More for the treatment."
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -363,32 +336,7 @@
      "Original body copy",
      "Total arm spend"
     ],
-    "finding": "In US Eastern LinkedIn feed, arm_01 recorded 42 confirmed first completed assigned test-mode checkouts at $8.81 each, with 0.99% live-mode misrouting; arm_02 recorded 84 at $4.40 each, with 0.95% misrouting. Both met the 2.0% limit. The treatment ad performed better. The test is marked as isolating the caption opener, but the ad records list different CTAs, so credit the opener alone only if delivery records confirm that the CTA was held fixed."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Control: original workflow opener",
-     "Treatment: assigned Payment Link and test-mode opener"
-    ],
-    "varied": [
-     "Caption opener only"
-    ],
-    "held_fixed": [
-     "CTA label",
-     "Video asset",
-     "Remaining body copy",
-     "Offer",
-     "Audience eligibility",
-     "LinkedIn feed placement",
-     "Delivery window",
-     "Arm spend",
-     "Outcome attribution: only each merchant’s first completed checkout on the assigned Payment Link in test mode"
-    ],
-    "finding": "Repeat first in US Eastern LinkedIn feed with the same eligible small-merchant audience. US Pacific is a candidate for a separate replication only if it becomes eligible.",
-    "decision_rule": "Use the assigned-link opener if it delivers a lower confirmed cost per first completed assigned test-mode checkout than the original opener and live-mode misrouting is at or below 2.0%. Switch to the original opener if it has the lower confirmed cost and meets the limit, or if the assigned-link opener fails the limit and the original passes. Fund neither arm if neither establishes compliance.",
-    "sample_size_per_arm": 678,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.057 vs 0.097), alpha 0.05, power 0.8"
+    "finding": "In US Eastern LinkedIn feed, arm_01 (ad_107) recorded 42 confirmed first completed checkouts on assigned test-mode Payment Links at $8.81 each, with 0.99% live-mode misrouting (3/303). Arm_02 (ad_178) recorded 84 at $4.4 each, with 0.95% misrouting (3/315). Both met the 2.0% limit. The treatment performed better on cost per checkout. The test is marked as isolating the caption opening, but the ad records list different CTAs; credit the opening alone only if delivery records confirm the CTA was held fixed. US Eastern LinkedIn feed is the supported repeat setting. The US Pacific row is a different ad in an ineligible scope, not a replication or a comparable benchmark for the edit."
    }
   ],
   "evidence_refs_json": [
@@ -442,18 +390,18 @@
    },
    {
     "source_id": "ab-test_80",
-    "detail": "Completed US Eastern comparison with equal arm spend; the test record marks the caption opener as isolated."
+    "detail": "Completed US Eastern comparison with confirmed checkout costs and misrouting rates for both arms."
    },
    {
     "source_id": "ad_107",
-    "detail": "Control ad record lists the original workflow opener and a Sign Up CTA."
+    "detail": "Control ad record lists Sign Up as the CTA."
    },
    {
     "source_id": "ad_178",
-    "detail": "Treatment ad record lists the assigned-link opener and a Learn More CTA; the Eastern row has the lowest confirmed cost among eligible rows."
+    "detail": "Treatment ad record lists the assigned-link instruction as the caption opening and Learn More as the CTA."
    }
   ],
-  "rationale": "Put the $140 budget into ad_178 in US Eastern at $4.40 per first completed checkout on the merchant’s assigned Payment Link in test mode. Live-mode misrouting is 0.95% against the 2.0% limit, but its 95% interval of 0.32–2.76% crosses that limit. Stop funding ad_178 if it no longer meets the misrouting limit, or shift to ad_107 if ad_178’s cost rises above $8.81 and ad_107 still meets the limit."
+  "rationale": "Put the $140 budget into ad_178 in US Eastern to minimize cost per merchant’s first completed checkout on their assigned Payment Link in test mode. It cost $4.4 per checkout versus $8.81 for ad_107, and its 0.95% live-mode misrouting rate met the 2.0% limit, though the 95% interval of 0.32–2.76% crosses that limit. Keep ad_178 funded while misrouting stays at or below 2.0%, and shift funding to ad_107 if ad_178’s cost per checkout rises above $8.81 and ad_107 still meets the limit."
  },
- "seconds": 16.7
+ "seconds": 14.6
 }

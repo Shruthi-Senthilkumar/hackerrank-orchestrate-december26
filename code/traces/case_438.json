@@ -1,7 +1,7 @@
 {
  "case_id": "case_438",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -86,7 +86,7 @@
     ],
     "varied": [
      "Opening caption",
-     "CTA listed in the ad records"
+     "CTA shown in the ad records"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -97,55 +97,32 @@
      "Original body copy",
      "Total arm spend"
     ],
-    "finding": "In US Eastern, arm_01 (ad_58) recorded 72 confirmed first two-channel cross-posts at $8.30 each and an 11.24% two-channel publication failure rate. Arm_02 (ad_163) recorded 156 at $3.83 each and a 10.81% failure rate. Both met the 12.0% limit on their point estimates. The treatment ad performed better, but the single-edit claim is not established: the test is labeled as isolating one element, yet the ad records show different opening captions and different CTAs."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "US Eastern control: current ad_163 opening caption",
-     "US Eastern challenger: opening caption starts with “Schedule a test post”"
-    ],
-    "varied": [
-     "Opening caption only"
-    ],
-    "held_fixed": [
-     "Learn More CTA",
-     "Remaining copy",
-     "Media asset",
-     "Offer",
-     "US Eastern audience eligibility",
-     "Fanout workspace home prompt placement",
-     "Delivery dates",
-     "Arm spend",
-     "Confirmation rule"
-    ],
-    "finding": "Repeat in the eligible US Eastern workspace home prompt to isolate the caption effect. US Pacific could be a separate replication only if it becomes eligible; its existing result does not establish that the same edit works there.",
-    "decision_rule": "Switch to the challenger only if it has a lower cost per confirmed first two-channel cross-post than the concurrent control and a confirmed two-channel publication failure rate at or below 12.0%."
+    "finding": "In the US Eastern workspace-home placement, arm_01 (ad_58) recorded 72 confirmed first two-channel cross-posts at $8.30 each, with an 11.24% publication failure rate. Arm_02 (ad_163) recorded 156 at $3.83 each, with a 10.81% failure rate. Both met the 12.0% limit on their observed rates. The treatment performed better, but the ad records show that both the opening caption and CTA differ, so the test's isolation flag does not establish which edit drove the improvement."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ab-test_438",
-    "detail": "Completed US Eastern comparison supports the treatment ad's lower cost per confirmed outcome, but the isolation label conflicts with the recorded creative differences."
-   },
-   {
-    "source_id": "ad_58",
-    "detail": "The control opens with “Schedule a test post” and uses “Schedule a test post” as its CTA."
+    "detail": "Completed US Eastern comparison at equal arm spend, using first announcements confirmed live on both assigned channels."
    },
    {
     "source_id": "ad_163",
-    "detail": "The treatment opens with “Open the preview and check both publishing destinations.” and lists “Learn More” as its CTA."
+    "detail": "The treatment opens with “Open the preview and check both publishing destinations.” and uses “Learn More” as its CTA."
+   },
+   {
+    "source_id": "ad_58",
+    "detail": "The control opens with “Schedule a test post” and uses the same phrase as its CTA."
    },
    {
     "source_id": "scope_179",
-    "detail": "Eligible US Eastern Fanout workspace home prompt; the supported scope for funding and replication."
+    "detail": "The eligible repeat setting is Fanout’s web workspace-home prompt for small US Eastern marketing teams writing their first cross-post."
    },
    {
     "source_id": "scope_180",
-    "detail": "US Pacific is ineligible for this allocation and was not a scope in the completed test."
+    "detail": "US Pacific was not part of the completed comparison and is ineligible for this allocation."
    }
   ],
-  "rationale": "Put the $135 budget into ad_163 in US Eastern to minimize cost per workspace whose first announcement is confirmed live on both assigned channels, currently $3.83. Its 10.81% two-channel publication failure rate passes the 12.0% limit, but the 95% interval of 8.67–13.4% crosses that limit (n=666). Shift funding to ad_58 if ad_163 rises above $8.30 per outcome or no longer meets the 12.0% failure limit, provided ad_58 still qualifies.",
+  "rationale": "Use the $135 budget to repeat ad_163 in the same US Eastern placement, where it had the lowest eligible cost per confirmed first two-channel cross-post at $3.83. Its 10.81% publication failure rate meets the 12.0% limit, but the 95% interval of 8.67%–13.4% crosses that limit. Stop funding ad_163 if its failure rate no longer meets the limit, or shift to ad_58 if ad_163’s cost rises above $8.30 and ad_58 still meets the limit.",
   "override_evidence": [],
   "asks_for": [
    "completed_test_analysis"
@@ -188,29 +165,29 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
-   "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "input_tokens": 1108,
+   "cached_tokens": 1105,
+   "output_tokens": 283,
+   "cost_usd": 0.002946,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2803,
-   "cached_tokens": 1709,
-   "output_tokens": 932,
-   "cost_usd": 0.011679,
+   "input_tokens": 2827,
+   "cached_tokens": 1733,
+   "output_tokens": 714,
+   "cost_usd": 0.009501,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 2803,
-  "output": 932,
-  "cost_usd": 0.011679
+  "input": 3935,
+  "output": 997,
+  "cost_usd": 0.012447
  },
  "final_row": {
   "case_id": "case_438",
@@ -348,7 +325,7 @@
     ],
     "varied": [
      "Opening caption",
-     "CTA listed in the ad records"
+     "CTA shown in the ad records"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -359,32 +336,7 @@
      "Original body copy",
      "Total arm spend"
     ],
-    "finding": "In US Eastern, arm_01 (ad_58) recorded 72 confirmed first two-channel cross-posts at $8.30 each and an 11.24% two-channel publication failure rate. Arm_02 (ad_163) recorded 156 at $3.83 each and a 10.81% failure rate. Both met the 12.0% limit on their point estimates. The treatment ad performed better, but the single-edit claim is not established: the test is labeled as isolating one element, yet the ad records show different opening captions and different CTAs."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "US Eastern control: current ad_163 opening caption",
-     "US Eastern challenger: opening caption starts with “Schedule a test post”"
-    ],
-    "varied": [
-     "Opening caption only"
-    ],
-    "held_fixed": [
-     "Learn More CTA",
-     "Remaining copy",
-     "Media asset",
-     "Offer",
-     "US Eastern audience eligibility",
-     "Fanout workspace home prompt placement",
-     "Delivery dates",
-     "Arm spend",
-     "Confirmation rule"
-    ],
-    "finding": "Repeat in the eligible US Eastern workspace home prompt to isolate the caption effect. US Pacific could be a separate replication only if it becomes eligible; its existing result does not establish that the same edit works there.",
-    "decision_rule": "Switch to the challenger only if it has a lower cost per confirmed first two-channel cross-post than the concurrent control and a confirmed two-channel publication failure rate at or below 12.0%.",
-    "sample_size_per_arm": 555,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.056 vs 0.101), alpha 0.05, power 0.8"
+    "finding": "In the US Eastern workspace-home placement, arm_01 (ad_58) recorded 72 confirmed first two-channel cross-posts at $8.30 each, with an 11.24% publication failure rate. Arm_02 (ad_163) recorded 156 at $3.83 each, with a 10.81% failure rate. Both met the 12.0% limit on their observed rates. The treatment performed better, but the ad records show that both the opening caption and CTA differ, so the test's isolation flag does not establish which edit drove the improvement."
    }
   ],
   "evidence_refs_json": [
@@ -438,18 +390,18 @@
    },
    {
     "source_id": "ab-test_438",
-    "detail": "Completed US Eastern comparison supports the treatment ad's lower cost per confirmed outcome, but the isolation label conflicts with the recorded creative differences."
-   },
-   {
-    "source_id": "ad_58",
-    "detail": "The control opens with “Schedule a test post” and uses “Schedule a test post” as its CTA."
+    "detail": "Completed US Eastern comparison at equal arm spend, using first announcements confirmed live on both assigned channels."
    },
    {
     "source_id": "ad_163",
-    "detail": "The treatment opens with “Open the preview and check both publishing destinations.” and lists “Learn More” as its CTA."
+    "detail": "The treatment opens with “Open the preview and check both publishing destinations.” and uses “Learn More” as its CTA."
+   },
+   {
+    "source_id": "ad_58",
+    "detail": "The control opens with “Schedule a test post” and uses the same phrase as its CTA."
    }
   ],
-  "rationale": "Put the $135 budget into ad_163 in US Eastern to minimize cost per workspace whose first announcement is confirmed live on both assigned channels, currently $3.83. Its 10.81% two-channel publication failure rate passes the 12.0% limit, but the 95% interval of 8.67–13.4% crosses that limit (n=666). Shift funding to ad_58 if ad_163 rises above $8.30 per outcome or no longer meets the 12.0% failure limit, provided ad_58 still qualifies."
+  "rationale": "Use the $135 budget to repeat ad_163 in the same US Eastern placement, where it had the lowest eligible cost per confirmed first two-channel cross-post at $3.83. Its 10.81% publication failure rate meets the 12.0% limit, but the 95% interval of 8.67%–13.4% crosses that limit. Stop funding ad_163 if its failure rate no longer meets the limit, or shift to ad_58 if ad_163’s cost rises above $8.30 and ad_58 still meets the limit."
  },
- "seconds": 11.8
+ "seconds": 13.7
 }

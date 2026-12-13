@@ -1,7 +1,7 @@
 {
  "case_id": "case_152",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -86,59 +86,34 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_33 (incumbent)",
-     "ad_34 (challenger)"
-    ],
-    "varied": [
-     "Full ad creative"
-    ],
-    "held_fixed": [
-     "Mumbai audience and Facebook Feed placement in scope_1139",
-     "Delivery and measurement window",
-     "Stack Leatherette eligibility and retained-order definition"
-    ],
-    "decision_rule": "After the return window closes, switch to ad_34 if its confirmed eligible case return rate is at or below 10.0% and its confirmed cost per retained eligible order is lower than ad_33's, or if ad_33 no longer establishes that it meets the return-rate limit. Do not fund either arm if neither establishes that it meets the limit."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_33",
-    "detail": "In scope_1139, 100 confirmed retained eligible orders at $3.29 per order, with a 6.06% eligible case return rate."
+    "detail": "In scope_1139, 100 confirmed eligible Stack Leatherette orders were paid, fulfilled, and kept through the return window, at $3.29 per order and a 6.06% eligible case return rate."
    },
    {
     "source_id": "ad_34",
-    "detail": "In scope_1139, 80 confirmed retained eligible orders at $4.11 per order, with a 6.82% eligible case return rate."
+    "detail": "In scope_1139, 80 confirmed retained eligible orders cost $4.11 per order, with a 6.82% eligible case return rate; scope_1140 is ineligible despite its lower reported cost."
    },
    {
     "source_id": "scope_1139",
     "detail": "Eligible Mumbai scope with a $150 spending cap."
-   },
-   {
-    "source_id": "scope_1138",
-    "detail": "Currently ineligible, with reporting still pending."
-   },
-   {
-    "source_id": "scope_1140",
-    "detail": "Delhi NCR is ineligible despite a reported cost of $2.58 per retained eligible order."
    }
   ],
-  "rationale": "Using delivery_2043, put the full $150 into ad_33 in the eligible Mumbai scope: $3.29 is the lowest supported cost per eligible Stack Leatherette order paid for, fulfilled, and kept past the return window. Its 6.06% eligible case return rate passes the 10.0% limit, but the 95% interval of 3.32%–10.8% crosses it (n=165). No peer report was returned, so the apparent past performance is not a usable benchmark: the outcome, return metric, audience, and reporting window could not be verified as comparable. Shift to ad_34 if ad_33's cost rises above $4.11 or it no longer meets the return-rate limit, provided ad_34 still qualifies, and revisit the pending Mumbai row if its report posts and the scope becomes eligible.",
+  "rationale": "Using delivery_2043 as the reference, put the full $150 into ad_33 in scope_1139 to minimize cost per paid, fulfilled, and retained eligible Stack Leatherette order ($3.29). Its 6.06% eligible case return rate meets the 10.0% limit, but the 95% interval (3.32%–10.8%) crosses it. The past campaign is not a usable benchmark: no peer data verified a match on the outcome, return-rate metric, audience, and reporting window. Reassess if ad_33’s return rate exceeds 10.0% or the pending scope_1138 report posts; switch to ad_34 in scope_1139 if ad_33’s cost rises above $4.11 and ad_34 still meets the return-rate limit.",
   "override_evidence": [],
   "asks_for": [
-   "allocation",
-   "benchmark_check"
+   "benchmark_check",
+   "allocation"
   ]
  },
  "asks_declared_by_planner": false,
  "parsed": {
   "question_type": "allocation",
   "asks_for": [
-   "allocation",
-   "benchmark_check"
+   "benchmark_check",
+   "allocation"
   ],
   "per_ad_unit_values": [],
   "min_confirmed_outcomes": null,
@@ -154,7 +129,7 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Use delivery_2043 as the reference extract for the review.",
+   "Use delivery_2043 as the reference extract.",
    "Count only eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window."
   ]
  },
@@ -174,8 +149,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1122,
    "cached_tokens": 0,
-   "output_tokens": 292,
-   "cost_usd": 0.005164,
+   "output_tokens": 249,
+   "cost_usd": 0.004734,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -183,10 +158,10 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2771,
-   "cached_tokens": 1709,
-   "output_tokens": 77,
-   "cost_usd": 0.003065,
+   "input_tokens": 2792,
+   "cached_tokens": 1733,
+   "output_tokens": 65,
+   "cost_usd": 0.002941,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -194,18 +169,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2839,
-   "cached_tokens": 2768,
-   "output_tokens": 734,
-   "cost_usd": 0.007759,
+   "input_tokens": 2860,
+   "cached_tokens": 2789,
+   "output_tokens": 446,
+   "cost_usd": 0.004881,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 6732,
-  "output": 1103,
-  "cost_usd": 0.015988
+  "input": 6774,
+  "output": 760,
+  "cost_usd": 0.012556
  },
  "final_row": {
   "case_id": "case_152",
@@ -362,24 +337,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_33 (incumbent)",
-     "ad_34 (challenger)"
-    ],
-    "varied": [
-     "Full ad creative"
-    ],
-    "held_fixed": [
-     "Mumbai audience and Facebook Feed placement in scope_1139",
-     "Delivery and measurement window",
-     "Stack Leatherette eligibility and retained-order definition"
-    ],
-    "decision_rule": "After the return window closes, switch to ad_34 if its confirmed eligible case return rate is at or below 10.0% and its confirmed cost per retained eligible order is lower than ad_33's, or if ad_33 no longer establishes that it meets the return-rate limit. Do not fund either arm if neither establishes that it meets the limit."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_152",
@@ -439,14 +397,14 @@
    },
    {
     "source_id": "ad_33",
-    "detail": "In scope_1139, 100 confirmed retained eligible orders at $3.29 per order, with a 6.06% eligible case return rate."
+    "detail": "In scope_1139, 100 confirmed eligible Stack Leatherette orders were paid, fulfilled, and kept through the return window, at $3.29 per order and a 6.06% eligible case return rate."
    },
    {
     "source_id": "ad_34",
-    "detail": "In scope_1139, 80 confirmed retained eligible orders at $4.11 per order, with a 6.82% eligible case return rate."
+    "detail": "In scope_1139, 80 confirmed retained eligible orders cost $4.11 per order, with a 6.82% eligible case return rate; scope_1140 is ineligible despite its lower reported cost."
    }
   ],
-  "rationale": "Using delivery_2043, put the full $150 into ad_33 in the eligible Mumbai scope: $3.29 is the lowest supported cost per eligible Stack Leatherette order paid for, fulfilled, and kept past the return window. Its 6.06% eligible case return rate passes the 10.0% limit, but the 95% interval of 3.32%–10.8% crosses it (n=165). No peer report was returned, so the apparent past performance is not a usable benchmark: the outcome, return metric, audience, and reporting window could not be verified as comparable. Shift to ad_34 if ad_33's cost rises above $4.11 or it no longer meets the return-rate limit, provided ad_34 still qualifies, and revisit the pending Mumbai row if its report posts and the scope becomes eligible."
+  "rationale": "Using delivery_2043 as the reference, put the full $150 into ad_33 in scope_1139 to minimize cost per paid, fulfilled, and retained eligible Stack Leatherette order ($3.29). Its 6.06% eligible case return rate meets the 10.0% limit, but the 95% interval (3.32%–10.8%) crosses it. The past campaign is not a usable benchmark: no peer data verified a match on the outcome, return-rate metric, audience, and reporting window. Reassess if ad_33’s return rate exceeds 10.0% or the pending scope_1138 report posts; switch to ad_34 in scope_1139 if ad_33’s cost rises above $4.11 and ad_34 still meets the return-rate limit."
  },
- "seconds": 16.5
+ "seconds": 12.1
 }

@@ -49,7 +49,7 @@ python code/evaluation/viewer.py                                # static HTML tr
 OFFLINE=1 python -m pytest code/tests -q        # PowerShell: $env:OFFLINE="1"; python -m pytest code/tests -q
 ```
 
-164 tests, offline (no model calls; the response cache and mocks stand in). A few tests exercise repository tooling in
+165 tests, offline (no model calls; the response cache and mocks stand in). A few tests exercise repository tooling in
 `scripts/` (devlog, packaging); they are skipped when the solution is run from `code.zip` alone.
 
 ## Architecture
@@ -103,10 +103,10 @@ free-tier models are $0. `SPEND_CAP_USD` (30) and `CASE_CAP_USD` (0.25) stop pai
 the submitted run are in `evaluation/usage_report.md`. The creative descriptions are cached in `creative_cache/creatives.json`, so
 no vision call is needed to reproduce the run.
 
-Submitted run (`--run-id 5b-full`, 500 requests). It also includes 19 case reruns under the same run id after the phase 8 audit, 5 reruns as `5b-full-8b` and 11 as `5b-full-9b`, both with `--fresh`, which skips cached responses for those cases. `code/evaluation/compose_manifest.py` lists the reruns and their reasons in `run_manifest.json`:
+Submitted run (`--run-id 5b-full`, 500 requests). It also includes 19 case reruns under the same run id after the phase 8 audit, 5 reruns as `5b-full-8b`, 11 as `5b-full-9b` and 188 as `tune-500`, all with `--fresh`, which skips cached responses for those cases. `code/evaluation/compose_manifest.py` lists the reruns and their reasons in `run_manifest.json`:
 planner `openai:gpt-6.2-sol`, lite `openai:gpt-6-luna`, Groq `gpt-oss-120b` / `gpt-oss-20b` as fallbacks
-The run made 1,050 model calls, with 213 more served from the cache, and used 2.51M tokens (about 5,018 per
-request). It cost about $6.62 (about $0.0132 per request). The evaluator judge (`gpt-6-luna`) adds
+The run made 1,515 model calls, with 213 more served from the cache, and used 3.65M tokens (about 7,308 per
+request, reruns included). It cost about $9.54 (about $0.019 per request). The evaluator judge (`gpt-6-luna`) adds
 roughly $0.2 for 500 cases. Full figures are in `evaluation/usage_report.md`.
 
 ## Nondeterminism and reproducibility

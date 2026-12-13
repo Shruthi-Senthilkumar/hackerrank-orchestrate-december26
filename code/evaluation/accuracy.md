@@ -75,3 +75,40 @@ comparison next to its proposed test. Allocations are unchanged.
   moved both ways. case_579 went from 2/5 to 5/5 (WARN to PASS) and case_355 went from 3/5 to 2/5 (PASS to WARN).
   All 11 pass every deterministic check.
 - `check_output` OK. `scripts/audit_output.py`: 0 issues over 7,424 citations, budgets, caps and ad limits.
+
+## Phase 10: propose a test only when the question asks for one (kept)
+
+**Cause.** The planner prompt asked for a proposed test "when the request asks for a test, follow-up or edit, or
+when more evidence would change the decision". In the 37 worked plans, a proposed test appears exactly when the
+request asks for one: 7 of 7 such cases have one and 0 of the other 30 do. The fix changes three prompt sentences.
+Allocation logic and the verifier are unchanged. Test: `test_planner_prompt_proposes_tests_only_when_asked`.
+
+**Acceptance.** Two fresh baseline runs on the previous code were compared with two fresh runs on the changed code.
+case_09 was excluded as an ambiguous case: its question says both "reuse one message" and "price independently".
+The change would be accepted only if comparisons improved in both tune runs and no other field fell below the worse
+of the two baselines.
+
+| Field (36 cases, case_09 excluded) | base-37a | base-37b | tune-37a | tune-37b |
+| --- | --- | --- | --- | --- |
+| Allocation exact / within 1% | 36 | 36 | 36 | 36 |
+| Unallocated, metric values, secondary status | 36 | 36 | 36 | 36 |
+| Comparisons | 17 | 18 | **36** | **36** |
+| Creative present when the reference has one | 35 | 35 | 35 | 36 |
+| Citations valid | 36 | 36 | 36 | 36 |
+| **Overall** | 93.1% | 93.4% | **99.7%** | **100%** |
+
+case_09, reported separately: the reference uses ad_40 in New York. base-37a matched it; base-37b, tune-37a and
+tune-37b reused ad_38. During this check the scorer was corrected to accept shared peer scopes, which have no
+`case_id` and appear in benchmark questions such as case_33. Before that, one tune run was wrongly marked down for
+citing them. The correction was applied to all four runs.
+
+**Submitted rows.** 188 of the 500 rows carried a proposed test the request had not asked for. They were rerun with
+`--fresh` as run id `tune-500` ($2.90) and merged with `--finalize`. No other row changed.
+- Evaluator (judge on): 463 PASS / 37 WARN / 0 FAIL before, 468 PASS / 32 WARN / 0 FAIL after. A second judge pass
+  gave 469; the judge varies by about one case.
+- Rows with an unrequested test went from 188 to 55. The rest come from a separate verifier rule that a creative
+  edit must come with a proposed test, which the repair turn then satisfies. That rule was left unchanged.
+- 7 rerun rows changed allocation, all of them model choices that pass every evaluator check. Four now follow the
+  code's best-first suggestion instead of leaving the budget unallocated (case_128, 200, 399, 561). Three moved
+  away from it through accepted overrides (case_75 changed ad; case_89 and 437 now hold the budget).
+- `check_output` OK. `scripts/audit_output.py`: 0 issues. Verifier-fallback rows: 1 (case_193).

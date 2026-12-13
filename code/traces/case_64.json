@@ -1,7 +1,7 @@
 {
  "case_id": "case_64",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -75,10 +75,10 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_132",
-    "element": "Approved image and copy; placement of the draft-to-publish message",
-    "proposed_change": "Ship the existing office-breakroom image and views-without-conversions copy unchanged. Keep the “Try the campaign exercise” CTA. On the destination page, test putting “Take your first sandbox campaign from draft to published” before the high-level benefit without changing the approved ad.",
-    "reference": "Office-breakroom image with “Cut the bull$pend.” and the copy line “3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads”",
-    "reason": "The approved image and copy qualify for the placement. Testing the order on the destination page isolates whether leading with the practical step helps without changing the shipped creative.",
+    "element": "Approved image, opening copy, and CTA",
+    "proposed_change": "Keep the breakroom image and the approved views-without-conversions copy unchanged, with “Try the campaign exercise” as the CTA. Do not put draft-to-publish wording ahead of the approved hook in the shipped ad; test that ordering on the exercise landing page instead.",
+    "reference": "Breakroom image with a woman behind the counter and the text “Cut the bull$pend.”; copy: “3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads”",
+    "reason": "The placement requires this creative and copy, and the evidence does not isolate the effect of putting the draft-to-publish step first.",
     "source_id": "ad_132"
    }
   ],
@@ -86,41 +86,41 @@
    {
     "status": "proposed",
     "arms": [
-     "Benefit first: high-level benefit before the draft-to-publish step on the destination page",
-     "Draft-to-publish first: draft-to-publish step before the high-level benefit on the destination page"
+     "Benefit first: show the high-level benefit before the draft-to-publish step on the exercise landing page.",
+     "Draft-to-publish first: show the draft-to-publish step before the same high-level benefit on the exercise landing page."
     ],
     "varied": [
-     "Order of the two destination-page messages"
+     "Order of the benefit and draft-to-publish blocks on the exercise landing page"
     ],
     "held_fixed": [
-     "ad_132 image, copy and CTA",
-     "Destination-page wording and layout apart from message order",
-     "Eligible Texas audience and LinkedIn feed placement",
-     "Measurement window and one verified first sandbox campaign publish per eligible organization"
+     "Approved ad_132 image, copy, and CTA",
+     "Texas audience and LinkedIn feed placement",
+     "Landing-page wording and design apart from block order",
+     "Outcome verification and reporting window; count each eligible organization once at its first verified sandbox campaign publish"
     ],
-    "decision_rule": "Switch to draft-to-publish first if it lowers the confirmed cost per verified first sandbox campaign publish versus benefit first and its confirmed first sandbox publish failure rate is at or below 10.0%."
+    "decision_rule": "Switch to draft-to-publish first only if it lowers cost per verified first sandbox campaign publish versus benefit first and has a confirmed first sandbox publish failure rate of 10.0% or less."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ad_132",
-    "detail": "Uses the required views-without-conversions image and copy; in Texas it delivered 36 confirmed first publishes at $8.17 each with a 6.35% first sandbox publish failure rate."
+    "detail": "Matches the required views-without-conversions creative and copy; Texas cost per verified first publish was $8.17 and the failure rate was 6.35%."
    },
    {
     "source_id": "ad_131",
-    "detail": "The suggested ad uses draft-to-publish copy instead of the placement-required copy. Its 7.84% failure rate passes on the point estimate, but the 95% interval of 4.89–12.36% (n=204) crosses the limit."
+    "detail": "Ties at $8.17 per verified first publish but does not use the required creative and copy. Its 7.84% failure estimate has a 95% interval of 4.89–12.36% (n=204), crossing the limit."
    },
    {
     "source_id": "scope_1089",
-    "detail": "Texas is eligible and has a $120 spend cap."
+    "detail": "Texas is eligible and capped at $120."
    },
    {
     "source_id": "scope_1090",
-    "detail": "New York is ineligible, so ad_134 cannot be funded there."
+    "detail": "New York is ineligible."
    }
   ],
-  "rationale": "Put the $120 budget into ad_132 in Texas to minimize cost per verified first sandbox campaign publish, counting each eligible organization once. It meets placement review and costs $8.17 per outcome with a 6.35% failure rate, below the 10.0% limit. The suggested ad_131 fails placement review, and its 95% failure-rate interval of 4.89–12.36% crosses the limit despite a 7.84% point estimate. Keep ad_132 funded only while its confirmed failure rate stays at or below 10.0%, and move the draft-to-publish step first only if the test lowers confirmed cost per publish while meeting that limit.",
-  "override_reason": "The placement requires views-without-conversions creative and copy. Suggested ad_131 does not meet that requirement; ad_132 does, matches its $8.17 cost per confirmed outcome, and passes the failure-rate limit in Texas.",
+  "rationale": "To minimize cost per verified first sandbox campaign publish, spend the $120 budget on ad_132 in Texas: $8.17 per outcome and a 6.35% failure rate against the 10.0% limit. Placement approval rules out ad_131 despite its tied cost; its 7.84% failure estimate has an interval that crosses the limit. Revisit funding if ad_132 no longer confirms a failure rate of 10.0% or less, and change the page order only if the test lowers cost while meeting that limit.",
+  "override_reason": "The placement approval constraint rules out the suggested ad_131 because it does not use the required views-without-conversions creative and copy. Ad_132 is the eligible alternative at the same cost per outcome and meets the secondary limit.",
   "override_evidence": [
    "ad_131",
    "ad_132",
@@ -128,7 +128,8 @@
   ],
   "asks_for": [
    "allocation",
-   "creative_edit"
+   "creative_edit",
+   "ab_test_proposal"
   ]
  },
  "asks_declared_by_planner": false,
@@ -165,7 +166,7 @@
  "violations_after_repair": [],
  "violations_final": [],
  "notes": [
-  "override_accepted: The placement requires views-without-conversions creative and copy. Suggested ad_131 does not meet that requirement; ad_132 does, matches its $8.17 cost per con (cites ['ad_131', 'ad_132', 'scope_1089'])"
+  "override_accepted: The placement approval constraint rules out the suggested ad_131 because it does not use the required views-without-conversions creative and copy. Ad_132 is the (cites ['ad_131', 'ad_132', 'scope_1089'])"
  ],
  "calls": [
   {
@@ -174,8 +175,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1129,
    "cached_tokens": 0,
-   "output_tokens": 291,
-   "cost_usd": 0.005168,
+   "output_tokens": 180,
+   "cost_usd": 0.004058,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -183,18 +184,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2807,
-   "cached_tokens": 1709,
-   "output_tokens": 917,
-   "cost_usd": 0.011537,
+   "input_tokens": 2831,
+   "cached_tokens": 1733,
+   "output_tokens": 893,
+   "cost_usd": 0.011299,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3936,
-  "output": 1208,
-  "cost_usd": 0.016705
+  "input": 3960,
+  "output": 1073,
+  "cost_usd": 0.015357
  },
  "final_row": {
   "case_id": "case_64",
@@ -324,10 +325,10 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_132",
-    "element": "Approved image and copy; placement of the draft-to-publish message",
-    "proposed_change": "Ship the existing office-breakroom image and views-without-conversions copy unchanged. Keep the “Try the campaign exercise” CTA. On the destination page, test putting “Take your first sandbox campaign from draft to published” before the high-level benefit without changing the approved ad.",
-    "reference": "Office-breakroom image with “Cut the bull$pend.” and the copy line “3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads”",
-    "reason": "The approved image and copy qualify for the placement. Testing the order on the destination page isolates whether leading with the practical step helps without changing the shipped creative.",
+    "element": "Approved image, opening copy, and CTA",
+    "proposed_change": "Keep the breakroom image and the approved views-without-conversions copy unchanged, with “Try the campaign exercise” as the CTA. Do not put draft-to-publish wording ahead of the approved hook in the shipped ad; test that ordering on the exercise landing page instead.",
+    "reference": "Breakroom image with a woman behind the counter and the text “Cut the bull$pend.”; copy: “3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads”",
+    "reason": "The placement requires this creative and copy, and the evidence does not isolate the effect of putting the draft-to-publish step first.",
     "source_id": "ad_132"
    }
   ],
@@ -335,19 +336,19 @@
    {
     "status": "proposed",
     "arms": [
-     "Benefit first: high-level benefit before the draft-to-publish step on the destination page",
-     "Draft-to-publish first: draft-to-publish step before the high-level benefit on the destination page"
+     "Benefit first: show the high-level benefit before the draft-to-publish step on the exercise landing page.",
+     "Draft-to-publish first: show the draft-to-publish step before the same high-level benefit on the exercise landing page."
     ],
     "varied": [
-     "Order of the two destination-page messages"
+     "Order of the benefit and draft-to-publish blocks on the exercise landing page"
     ],
     "held_fixed": [
-     "ad_132 image, copy and CTA",
-     "Destination-page wording and layout apart from message order",
-     "Eligible Texas audience and LinkedIn feed placement",
-     "Measurement window and one verified first sandbox campaign publish per eligible organization"
+     "Approved ad_132 image, copy, and CTA",
+     "Texas audience and LinkedIn feed placement",
+     "Landing-page wording and design apart from block order",
+     "Outcome verification and reporting window; count each eligible organization once at its first verified sandbox campaign publish"
     ],
-    "decision_rule": "Switch to draft-to-publish first if it lowers the confirmed cost per verified first sandbox campaign publish versus benefit first and its confirmed first sandbox publish failure rate is at or below 10.0%."
+    "decision_rule": "Switch to draft-to-publish first only if it lowers cost per verified first sandbox campaign publish versus benefit first and has a confirmed first sandbox publish failure rate of 10.0% or less."
    }
   ],
   "evidence_refs_json": [
@@ -401,14 +402,14 @@
    },
    {
     "source_id": "ad_132",
-    "detail": "Uses the required views-without-conversions image and copy; in Texas it delivered 36 confirmed first publishes at $8.17 each with a 6.35% first sandbox publish failure rate."
+    "detail": "Matches the required views-without-conversions creative and copy; Texas cost per verified first publish was $8.17 and the failure rate was 6.35%."
    },
    {
     "source_id": "ad_131",
-    "detail": "The suggested ad uses draft-to-publish copy instead of the placement-required copy. Its 7.84% failure rate passes on the point estimate, but the 95% interval of 4.89–12.36% (n=204) crosses the limit."
+    "detail": "Ties at $8.17 per verified first publish but does not use the required creative and copy. Its 7.84% failure estimate has a 95% interval of 4.89–12.36% (n=204), crossing the limit."
    }
   ],
-  "rationale": "Put the $120 budget into ad_132 in Texas to minimize cost per verified first sandbox campaign publish, counting each eligible organization once. It meets placement review and costs $8.17 per outcome with a 6.35% failure rate, below the 10.0% limit. The suggested ad_131 fails placement review, and its 95% failure-rate interval of 4.89–12.36% crosses the limit despite a 7.84% point estimate. Keep ad_132 funded only while its confirmed failure rate stays at or below 10.0%, and move the draft-to-publish step first only if the test lowers confirmed cost per publish while meeting that limit."
+  "rationale": "To minimize cost per verified first sandbox campaign publish, spend the $120 budget on ad_132 in Texas: $8.17 per outcome and a 6.35% failure rate against the 10.0% limit. Placement approval rules out ad_131 despite its tied cost; its 7.84% failure estimate has an interval that crosses the limit. Revisit funding if ad_132 no longer confirms a failure rate of 10.0% or less, and change the page order only if the test lowers cost while meeting that limit."
  },
- "seconds": 16.1
+ "seconds": 15.6
 }

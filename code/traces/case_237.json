@@ -1,7 +1,7 @@
 {
  "case_id": "case_237",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -12,14 +12,12 @@
    "groq:openai/gpt-oss-20b"
   ]
  },
- "parser_drops": [
-  "ad 'Cadbury Secret Santa' not valid"
- ],
- "pack_tokens": 1657,
+ "parser_drops": [],
+ "pack_tokens": 1600,
  "pack_sections": [
   "video"
  ],
- "model_view_tokens": 1008,
+ "model_view_tokens": 950,
  "evidence_ids": [
   "ad-limit_674",
   "ad-limit_677",
@@ -38,15 +36,13 @@
   "secondary-report_2149",
   "secondary-report_2150",
   "secondary-report_2151",
-  "video-segment_463",
-  "video-segment_464",
-  "video-segment_465",
-  "video-segment_466",
-  "video-segment_467",
-  "video-segment_500",
-  "video-segment_501",
-  "video-segment_61",
-  "video-segment_62"
+  "video-segment_452",
+  "video-segment_453",
+  "video-segment_454",
+  "video-segment_455",
+  "video-segment_456",
+  "video-segment_476",
+  "video-segment_477"
  ],
  "suggested_allocations": [
   {
@@ -101,10 +97,10 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_21",
-    "element": "Opening on-screen instructions and eligibility footer",
-    "proposed_change": "Retain “Scan QR code” and the exact wording “Max 1 bar / mobile number.” Keep “Send a free gift secretly” visible on the sign. Before booking, replace “Ends 20/12/2020” with “Ends 20/12/2026” and check that the instructions and footer are readable on a phone with sound off.",
-    "reference": "00:00-00:01: “Scan QR code,” “Max 1 bar / mobile number,” and “Ends 20/12/2020”; 00:01-00:02: “Send a free gift secretly.”",
-    "reason": "The visible wording gives viewers the next step and the redemption limit without audio. The displayed closing year conflicts with the campaign brief, so the allocation is for the corrected version, not the file as delivered.",
+    "element": "Opening on-screen eligibility wording",
+    "proposed_change": "Retain the exact wording “Max 1 bar / mobile number.” and make it easier to read with sound off. Before trafficking, replace the visible 2020 end date with the approved campaign end date.",
+    "reference": "00:00–00:02: “Max 1 bar / mobile number.” and “UK 18+ Ends 20/12/2020.”",
+    "reason": "The opening states the per-mobile-number rule without relying on audio. The visible end date conflicts with the campaign brief, and the signed production note is not available to verify.",
     "source_id": "ad_21"
    }
   ],
@@ -112,38 +108,43 @@
    {
     "status": "proposed",
     "arms": [
-     "Date-corrected ad_21 with existing footer layout",
-     "Date-corrected ad_21 with a larger, higher-contrast footer"
+     "ad_21 with date corrected and existing eligibility-text size",
+     "ad_21 with date corrected and larger eligibility text"
     ],
     "varied": [
-     "Footer size and contrast"
+     "Font size of “Max 1 bar / mobile number.”"
     ],
     "held_fixed": [
-     "Corrected closing date and all on-screen wording, including “Scan QR code” and “Max 1 bar / mobile number”",
-     "Opening footage, sign, and CTA",
-     "Greater London iOS Instagram Reels audience, muted playback, and measurement window"
+     "Exact eligibility wording",
+     "Approved end date",
+     "Text placement and timing",
+     "Footage and CTA",
+     "Greater London Instagram Reels audience",
+     "Sound-off viewing"
     ],
-    "decision_rule": "Switch to the larger, higher-contrast footer if it produces a lower confirmed cost per confirmed eligible gift claim than the date-corrected control and its confirmed rejected eligible-area claim rate is at or below 8.0%. Count a claim only after an eligible participant receives confirmation that their bar will be sent."
+    "decision_rule": "Switch to the larger text only if it lowers cost per confirmed eligible gift claim versus the control and keeps the rejected eligible-area claim rate at or below 8.0%. Count a claim only after an eligible participant receives confirmation that their bar will be sent."
    }
   ],
   "evidence_refs": [
    {
+    "source_id": "scope_1181",
+    "detail": "Eligible Greater London Instagram Reels scope with a $135 spend cap."
+   },
+   {
     "source_id": "ad_21",
-    "detail": "The opening footer visibly says “Max 1 bar / mobile number” and shows the 2020 closing date; the next shot shows “Send a free gift secretly.”"
+    "detail": "$5.14 per confirmed eligible gift claim and a 5.0% rejected eligible-area claim rate. The opening visibly says “Max 1 bar / mobile number.”"
    },
    {
     "source_id": "ad_23",
-    "detail": "The opening footer is transcribed as “Max 1 bar a flexible number” and also shows the 2020 closing date, so it is not a ready-to-book fallback."
-   },
-   {
-    "source_id": "scope_1181",
-    "detail": "Eligible Greater London Instagram Reels placement on iOS."
+    "detail": "$5.14 per confirmed eligible gift claim and a 4.55% rejected eligible-area claim rate, but the opening says “Max 1 bar a flexible number,” which does not communicate the per-mobile-number rule."
    }
   ],
-  "rationale": "Allocate the $135 London budget to ad_21 to minimize cost per confirmed eligible gift claim: $5.14, with a 5.0% rejected eligible-area claim rate against the 8.0% limit. Neither file is bookable as shown because both display a 2020 closing date; book ad_21 after correcting the date and checking the muted export. The signed production note was not supplied, so its wording could not be verified against the opening frames. Keep ad_21 funded while its rejection rate is at or below 8.0%; if its cost rises above $5.14, shift to ad_23 only after its date and redemption wording are corrected and its rejection rate still meets the limit.",
+  "rationale": "Allocate the $135 London budget to ad_21 to minimize cost per confirmed eligible gift claim: it costs $5.14 per claim and its 5.0% rejection rate is below the 8.0% limit. Book ad_21 only after correcting the visible end date and checking the signed production note, which was not supplied; retain “Max 1 bar / mobile number.” for sound-off viewing. Revisit funding if ad_21 exceeds the 8.0% rejection limit or its cost rises above $5.14, and consider ad_23 only after its opening wording and end date are corrected.",
   "override_evidence": [],
   "asks_for": [
-   "creative_edit"
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
   ]
  },
  "asks_declared_by_planner": false,
@@ -173,19 +174,8 @@
    "A claim counts only after an eligible participant receives confirmation that their bar will be sent."
   ]
  },
- "violations_initial": [
-  {
-   "rule": "creative.quote_not_found",
-   "item": "creative_recommendations[0]",
-   "message": "quoted text not found in ad copy or on-screen text: Scan QR code,"
-  },
-  {
-   "rule": "creative.quote_not_found",
-   "item": "creative_recommendations[0]",
-   "message": "quoted text not found in ad copy or on-screen text: Max 1 bar / mobile number,"
-  }
- ],
- "repair_used": true,
+ "violations_initial": [],
+ "repair_used": false,
  "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
@@ -200,8 +190,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1121,
    "cached_tokens": 0,
-   "output_tokens": 386,
-   "cost_usd": 0.006102,
+   "output_tokens": 322,
+   "cost_usd": 0.005462,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -209,10 +199,10 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3055,
-   "cached_tokens": 1709,
-   "output_tokens": 175,
-   "cost_usd": 0.004613,
+   "input_tokens": 3011,
+   "cached_tokens": 1733,
+   "output_tokens": 176,
+   "cost_usd": 0.004489,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -220,29 +210,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 4005,
-   "cached_tokens": 3052,
-   "output_tokens": 1009,
-   "cost_usd": 0.012301,
-   "fallback_used": false,
-   "cache_hit": false
-  },
-  {
-   "purpose": "repair",
-   "provider": "openai",
-   "model": "gpt-6.2-sol",
-   "input_tokens": 1511,
-   "cached_tokens": 0,
-   "output_tokens": 864,
-   "cost_usd": 0.011662,
+   "input_tokens": 3961,
+   "cached_tokens": 3008,
+   "output_tokens": 880,
+   "cost_usd": 0.011007,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 9692,
-  "output": 2434,
-  "cost_usd": 0.034678
+  "input": 8093,
+  "output": 1378,
+  "cost_usd": 0.020958
  },
  "final_row": {
   "case_id": "case_237",
@@ -372,10 +351,10 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_21",
-    "element": "Opening on-screen instructions and eligibility footer",
-    "proposed_change": "Retain the QR-code instruction and the existing redemption-limit wording. Keep “Send a free gift secretly” visible on the sign. Before booking, replace “Ends 20/12/2020” with “Ends 20/12/2026” and check that the instructions and footer are readable on a phone with sound off.",
-    "reference": "00:00-00:01: QR-code instruction, redemption-limit footer, and “Ends 20/12/2020”; 00:01-00:02: “Send a free gift secretly.”",
-    "reason": "The visible wording gives viewers the next step and the redemption limit without audio. The displayed closing year conflicts with the campaign brief, so the allocation is for the corrected version, not the file as delivered.",
+    "element": "Opening on-screen eligibility wording",
+    "proposed_change": "Retain the exact wording “Max 1 bar / mobile number.” and make it easier to read with sound off. Before trafficking, replace the visible 2020 end date with the approved campaign end date.",
+    "reference": "00:00–00:02: “Max 1 bar / mobile number.” and “UK 18+ Ends 20/12/2020.”",
+    "reason": "The opening states the per-mobile-number rule without relying on audio. The visible end date conflicts with the campaign brief, and the signed production note is not available to verify.",
     "source_id": "ad_21"
    }
   ],
@@ -383,18 +362,21 @@
    {
     "status": "proposed",
     "arms": [
-     "Date-corrected ad_21 with existing footer layout",
-     "Date-corrected ad_21 with a larger, higher-contrast footer"
+     "ad_21 with date corrected and existing eligibility-text size",
+     "ad_21 with date corrected and larger eligibility text"
     ],
     "varied": [
-     "Footer size and contrast"
+     "Font size of “Max 1 bar / mobile number.”"
     ],
     "held_fixed": [
-     "Corrected closing date and all on-screen wording, including “Scan QR code” and “Max 1 bar / mobile number”",
-     "Opening footage, sign, and CTA",
-     "Greater London iOS Instagram Reels audience, muted playback, and measurement window"
+     "Exact eligibility wording",
+     "Approved end date",
+     "Text placement and timing",
+     "Footage and CTA",
+     "Greater London Instagram Reels audience",
+     "Sound-off viewing"
     ],
-    "decision_rule": "Switch to the larger, higher-contrast footer if it produces a lower confirmed cost per confirmed eligible gift claim than the date-corrected control and its confirmed rejected eligible-area claim rate is at or below 8.0%. Count a claim only after an eligible participant receives confirmation that their bar will be sent."
+    "decision_rule": "Switch to the larger text only if it lowers cost per confirmed eligible gift claim versus the control and keeps the rejected eligible-area claim rate at or below 8.0%. Count a claim only after an eligible participant receives confirmation that their bar will be sent."
    }
   ],
   "evidence_refs_json": [
@@ -456,14 +438,14 @@
    },
    {
     "source_id": "ad_21",
-    "detail": "The opening footer visibly says “Max 1 bar / mobile number” and shows the 2020 closing date; the next shot shows “Send a free gift secretly.”"
+    "detail": "$5.14 per confirmed eligible gift claim and a 5.0% rejected eligible-area claim rate. The opening visibly says “Max 1 bar / mobile number.”"
    },
    {
     "source_id": "ad_23",
-    "detail": "The opening footer is transcribed as “Max 1 bar a flexible number” and also shows the 2020 closing date, so it is not a ready-to-book fallback."
+    "detail": "$5.14 per confirmed eligible gift claim and a 4.55% rejected eligible-area claim rate, but the opening says “Max 1 bar a flexible number,” which does not communicate the per-mobile-number rule."
    }
   ],
-  "rationale": "Allocate the $135 London budget to ad_21 to minimize cost per confirmed eligible gift claim: $5.14, with a 5.0% rejected eligible-area claim rate against the 8.0% limit. Neither file is bookable as shown because both display a 2020 closing date; book ad_21 after correcting the date and checking the muted export. The signed production note was not supplied, so its wording could not be verified against the opening frames. Keep ad_21 funded while its rejection rate is at or below 8.0%; if its cost rises above $5.14, shift to ad_23 only after its date and redemption wording are corrected and its rejection rate still meets the limit."
+  "rationale": "Allocate the $135 London budget to ad_21 to minimize cost per confirmed eligible gift claim: it costs $5.14 per claim and its 5.0% rejection rate is below the 8.0% limit. Book ad_21 only after correcting the visible end date and checking the signed production note, which was not supplied; retain “Max 1 bar / mobile number.” for sound-off viewing. Revisit funding if ad_21 exceeds the 8.0% rejection limit or its cost rises above $5.14, and consider ad_23 only after its opening wording and end date are corrected."
  },
- "seconds": 33.5
+ "seconds": 21.6
 }

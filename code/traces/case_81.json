@@ -1,7 +1,7 @@
 {
  "case_id": "case_81",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -67,39 +67,22 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_123",
-     "ad_124"
-    ],
-    "varied": [
-     "Full ad, including the featured product, format, copy, and CTA"
-    ],
-    "held_fixed": [
-     "New York Instagram feed audience on iOS",
-     "Concurrent delivery window and equal spend",
-     "Paid, fulfilled featured-product order definition and returns measurement window"
-    ],
-    "decision_rule": "Switch to ad_124 if it clears the 8.0% Coastal Collection return-rate limit, has at least 10 confirmed retained orders, and delivers higher confirmed net contribution per dollar than ad_123 or ad_123 no longer clears the return-rate limit."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_123",
-    "detail": "21 confirmed retained orders, $785.86 in net contribution, and a 5.56% Coastal Collection return rate."
+    "detail": "The funded ad had 21 confirmed retained orders and $785.86 in net contribution."
    },
    {
     "source_id": "ad_124",
-    "detail": "12 confirmed retained orders, $407.86 in net contribution, and a 5.83% Coastal Collection return rate."
+    "detail": "The fallback had 12 confirmed retained orders, $407.86 in net contribution, a 5.83% return rate, and a $77 spend cap."
    },
    {
     "source_id": "scope_355",
-    "detail": "Eligible New York Instagram feed scope with a $155 spend cap."
+    "detail": "The eligible New York Instagram scope has a $155 spend cap."
    }
   ],
-  "rationale": "Commit the remaining $155 today to ad_123 in New York to maximize net contribution from retained Coastal Collection orders. It leads with $785.86 in net contribution and 21 confirmed retained orders, clearing the 10-order minimum. Its 5.56% return rate passes the 8.0% limit, but the 95% interval of 2.18%–13.43% (n=72) crosses that limit. Shift eligible spend to ad_124 within its cap if ad_123 no longer meets the return-rate limit or its net contribution per dollar falls below 4.242 from 8.174, provided ad_124 still meets the limit.",
+  "rationale": "Commit the remaining $155 today to ad_123 in New York to maximize net contribution from paid, fulfilled Coastal Collection orders after returns. Its 21 confirmed retained orders clear the 10-outcome minimum, and its 5.56% return rate passes the 8.0% ceiling, though the 95% interval (2.18–13.43%) crosses it. Stop funding ad_123 if its return rate exceeds 8.0%, or shift to ad_124 within its cap if ad_123’s net value per dollar falls below 4.242 from 8.174, provided ad_124 still meets the return limit.",
   "override_evidence": [],
   "asks_for": [
    "allocation"
@@ -128,7 +111,7 @@
    "Commit no more than the remaining $155 today.",
    "Provide a plan before the booking deadline.",
    "Require at least 10 confirmed outcomes before funding an unproven option.",
-   "Measure net contribution using paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
+   "Use net contribution from paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
   ]
  },
  "violations_initial": [],
@@ -156,18 +139,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2607,
-   "cached_tokens": 1709,
-   "output_tokens": 529,
-   "cost_usd": 0.007257,
+   "input_tokens": 2631,
+   "cached_tokens": 1733,
+   "output_tokens": 367,
+   "cost_usd": 0.005639,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3726,
-  "output": 727,
-  "cost_usd": 0.011475
+  "input": 3750,
+  "output": 565,
+  "cost_usd": 0.009857
  },
  "final_row": {
   "case_id": "case_81",
@@ -250,24 +233,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_123",
-     "ad_124"
-    ],
-    "varied": [
-     "Full ad, including the featured product, format, copy, and CTA"
-    ],
-    "held_fixed": [
-     "New York Instagram feed audience on iOS",
-     "Concurrent delivery window and equal spend",
-     "Paid, fulfilled featured-product order definition and returns measurement window"
-    ],
-    "decision_rule": "Switch to ad_124 if it clears the 8.0% Coastal Collection return-rate limit, has at least 10 confirmed retained orders, and delivers higher confirmed net contribution per dollar than ad_123 or ad_123 no longer clears the return-rate limit."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_81",
@@ -307,14 +273,14 @@
    },
    {
     "source_id": "ad_123",
-    "detail": "21 confirmed retained orders, $785.86 in net contribution, and a 5.56% Coastal Collection return rate."
+    "detail": "The funded ad had 21 confirmed retained orders and $785.86 in net contribution."
    },
    {
     "source_id": "ad_124",
-    "detail": "12 confirmed retained orders, $407.86 in net contribution, and a 5.83% Coastal Collection return rate."
+    "detail": "The fallback had 12 confirmed retained orders, $407.86 in net contribution, a 5.83% return rate, and a $77 spend cap."
    }
   ],
-  "rationale": "Commit the remaining $155 today to ad_123 in New York to maximize net contribution from retained Coastal Collection orders. It leads with $785.86 in net contribution and 21 confirmed retained orders, clearing the 10-order minimum. Its 5.56% return rate passes the 8.0% limit, but the 95% interval of 2.18%–13.43% (n=72) crosses that limit. Shift eligible spend to ad_124 within its cap if ad_123 no longer meets the return-rate limit or its net contribution per dollar falls below 4.242 from 8.174, provided ad_124 still meets the limit."
+  "rationale": "Commit the remaining $155 today to ad_123 in New York to maximize net contribution from paid, fulfilled Coastal Collection orders after returns. Its 21 confirmed retained orders clear the 10-outcome minimum, and its 5.56% return rate passes the 8.0% ceiling, though the 95% interval (2.18–13.43%) crosses it. Stop funding ad_123 if its return rate exceeds 8.0%, or shift to ad_124 within its cap if ad_123’s net value per dollar falls below 4.242 from 8.174, provided ad_124 still meets the return limit."
  },
- "seconds": 10.5
+ "seconds": 9.0
 }

@@ -1,7 +1,7 @@
 {
  "case_id": "case_198",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -68,13 +68,7 @@
    "text": "ad_81@scope_1166 has a report still pending; the plan could change once it posts"
   }
  ],
- "tool_calls": [
-  {
-   "tool": "get_peer_benchmarks",
-   "args": {},
-   "error": null
-  }
- ],
+ "tool_calls": [],
  "raw_plan": {
   "allocations": [
    {
@@ -84,43 +78,26 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_81",
-     "ad_82"
-    ],
-    "varied": [
-     "Full ad variant"
-    ],
-    "held_fixed": [
-     "scope_1167 audience and placement",
-     "Delivery window",
-     "Outcome and substitution-rate definitions"
-    ],
-    "decision_rule": "Switch funding to ad_82 if its confirmed cost per paid and fulfilled first grocery order is lower than ad_81’s and its substitution rate is confirmed at or below 10.0%. Count one qualifying order per eligible customer; do not fund either arm without a confirmed passing substitution rate."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_81",
-    "detail": "In the delivery_2082 reference review, the eligible Atlanta row recorded 315 confirmed orders at $3.99 per order and a 6.25% substitution rate."
+    "detail": "In eligible Atlanta scope_1167, ad_81 recorded 315 confirmed outcomes at $3.99 each and a 6.25% substitution rate."
    },
    {
     "source_id": "ad_82",
-    "detail": "The eligible Atlanta row recorded 255 confirmed orders at $4.92 per order and a 7.94% substitution rate; its lower-cost Chicago row is ineligible."
-   },
-   {
-    "source_id": "scope_1167",
-    "detail": "Eligible Atlanta scope with a $160 spend cap."
+    "detail": "In scope_1167, ad_82 recorded 255 confirmed outcomes at $4.92 each and a 7.94% substitution rate, making it the eligible fallback."
    },
    {
     "source_id": "scope_1166",
-    "detail": "The report is pending and the scope is currently ineligible."
+    "detail": "This Atlanta scope is currently ineligible, and the ad_81 report is pending."
+   },
+   {
+    "source_id": "scope_1168",
+    "detail": "This Chicago scope is ineligible despite ad_82's $3.18 cost per outcome and 7.56% substitution rate."
    }
   ],
-  "rationale": "To minimize cost per paid and fulfilled first grocery order, counting one per eligible customer, commit the full $160 to ad_81 in the eligible Atlanta scope. Its $3.99 cost per order beats ad_82’s $4.92, and its 6.25% substitution rate is below the 10.0% limit. The past report is not a usable benchmark: no peer data were returned to verify matching outcomes, substitution metrics, audiences, or reporting windows. Revisit funding if ad_81 stops meeting the substitution limit or its cost rises above $4.92 while ad_82 still qualifies, or if the pending Atlanta report posts and that scope becomes eligible.",
+  "rationale": "Using delivery_2082 as the reference, commit the full $160 to ad_81 in eligible Atlanta scope_1167 to minimize the cost per paid and fulfilled first grocery order, counting one per eligible customer. It has the lowest eligible cost at $3.99 per order and a 6.25% substitution rate, below the 10.0% limit. The past report is not a usable benchmark because the evidence does not establish that its outcome, secondary metric, audience, and reporting window are comparable. Switch to ad_82 in scope_1167 if ad_81's cost rises above $4.92 or its substitution rate exceeds 10.0%, provided ad_82 still qualifies; revisit scope_1166 once its pending report posts if the scope becomes eligible.",
   "override_evidence": [],
   "asks_for": [
    "benchmark_check",
@@ -148,7 +125,7 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Use delivery_2082 as the reference extract for the review.",
+   "Use delivery_2082 as the reference extract for this review.",
    "Count one paid and fulfilled first grocery order per eligible customer."
   ]
  },
@@ -168,8 +145,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1112,
    "cached_tokens": 0,
-   "output_tokens": 270,
-   "cost_usd": 0.004924,
+   "output_tokens": 170,
+   "cost_usd": 0.003924,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -177,29 +154,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2702,
-   "cached_tokens": 1709,
-   "output_tokens": 115,
-   "cost_usd": 0.003307,
-   "fallback_used": false,
-   "cache_hit": false
-  },
-  {
-   "purpose": "plan",
-   "provider": "openai",
-   "model": "gpt-6.2-sol",
-   "input_tokens": 2770,
-   "cached_tokens": 2699,
-   "output_tokens": 626,
-   "cost_usd": 0.006672,
+   "input_tokens": 2726,
+   "cached_tokens": 1733,
+   "output_tokens": 497,
+   "cost_usd": 0.007129,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 6584,
-  "output": 1011,
-  "cost_usd": 0.014903
+  "input": 3838,
+  "output": 667,
+  "cost_usd": 0.011053
  },
  "final_row": {
   "case_id": "case_198",
@@ -356,24 +322,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_81",
-     "ad_82"
-    ],
-    "varied": [
-     "Full ad variant"
-    ],
-    "held_fixed": [
-     "scope_1167 audience and placement",
-     "Delivery window",
-     "Outcome and substitution-rate definitions"
-    ],
-    "decision_rule": "Switch funding to ad_82 if its confirmed cost per paid and fulfilled first grocery order is lower than ad_81’s and its substitution rate is confirmed at or below 10.0%. Count one qualifying order per eligible customer; do not fund either arm without a confirmed passing substitution rate."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_198",
@@ -433,14 +382,14 @@
    },
    {
     "source_id": "ad_81",
-    "detail": "In the delivery_2082 reference review, the eligible Atlanta row recorded 315 confirmed orders at $3.99 per order and a 6.25% substitution rate."
+    "detail": "In eligible Atlanta scope_1167, ad_81 recorded 315 confirmed outcomes at $3.99 each and a 6.25% substitution rate."
    },
    {
     "source_id": "ad_82",
-    "detail": "The eligible Atlanta row recorded 255 confirmed orders at $4.92 per order and a 7.94% substitution rate; its lower-cost Chicago row is ineligible."
+    "detail": "In scope_1167, ad_82 recorded 255 confirmed outcomes at $4.92 each and a 7.94% substitution rate, making it the eligible fallback."
    }
   ],
-  "rationale": "To minimize cost per paid and fulfilled first grocery order, counting one per eligible customer, commit the full $160 to ad_81 in the eligible Atlanta scope. Its $3.99 cost per order beats ad_82’s $4.92, and its 6.25% substitution rate is below the 10.0% limit. The past report is not a usable benchmark: no peer data were returned to verify matching outcomes, substitution metrics, audiences, or reporting windows. Revisit funding if ad_81 stops meeting the substitution limit or its cost rises above $4.92 while ad_82 still qualifies, or if the pending Atlanta report posts and that scope becomes eligible."
+  "rationale": "Using delivery_2082 as the reference, commit the full $160 to ad_81 in eligible Atlanta scope_1167 to minimize the cost per paid and fulfilled first grocery order, counting one per eligible customer. It has the lowest eligible cost at $3.99 per order and a 6.25% substitution rate, below the 10.0% limit. The past report is not a usable benchmark because the evidence does not establish that its outcome, secondary metric, audience, and reporting window are comparable. Switch to ad_82 in scope_1167 if ad_81's cost rises above $4.92 or its substitution rate exceeds 10.0%, provided ad_82 still qualifies; revisit scope_1166 once its pending report posts if the scope becomes eligible."
  },
- "seconds": 15.3
+ "seconds": 10.1
 }

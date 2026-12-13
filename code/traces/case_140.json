@@ -1,7 +1,7 @@
 {
  "case_id": "case_140",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -75,6 +75,13 @@
    "tool": "get_peer_benchmarks",
    "args": {},
    "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2035"
+   },
+   "error": null
   }
  ],
  "raw_plan": {
@@ -86,41 +93,18 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_113",
-     "ad_114"
-    ],
-    "varied": [
-     "Full ad variant"
-    ],
-    "held_fixed": [
-     "scope_1133 audience and placement",
-     "Reporting window",
-     "Starter brief",
-     "URL and prescribed workflow checks",
-     "One verified first published project per builder"
-    ],
-    "decision_rule": "Switch to ad_114 if its post-publish verification failure rate is confirmed at or below 10.0% and it either has a lower cost per verified first published working project than ad_113 or ad_113 no longer meets the failure-rate limit."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_113",
-    "detail": "In scope_1133, the funded ad recorded 102 confirmed outcomes at $4.52 each and a 7.32% post-publish verification failure rate."
+    "detail": "In scope_1133, this ad recorded 102 confirmed outcomes at $4.52 each and a 7.32% post-publish verification failure rate."
    },
    {
     "source_id": "ad_114",
-    "detail": "In scope_1133, the alternative recorded 78 confirmed outcomes at $5.91 each and a 6.38% post-publish verification failure rate."
-   },
-   {
-    "source_id": "scope_1133",
-    "detail": "This is the only eligible scope and has a $145 spend cap."
+    "detail": "In scope_1133, this ad recorded 78 confirmed outcomes at $5.91 each and a 6.38% post-publish verification failure rate."
    }
   ],
-  "rationale": "Using delivery_2035 as the reference, spend the $145 budget on ad_113 in scope_1133 to minimize cost per verified first published working project: $4.52, counting one per builder after URL and workflow checks. Its 7.32% post-publish verification failure rate passes the 10.0% limit, but the 95% interval of 4.68–11.27% crosses it. The past report is not a usable benchmark: no peer evidence was returned to confirm matching metrics, audience, and reporting window. Revisit if ad_113 fails the 10.0% limit, its cost rises above ad_114’s $5.91 while ad_114 still qualifies, or the pending report posts and scope_1132 becomes eligible.",
+  "rationale": "Spend the full $145 on ad_113 in the eligible Northeast scope to minimize cost per verified first published working project ($4.52), counting one project per builder only after its URL and prescribed workflow are verified. Its 7.32% post-publish verification failure rate passes the 10.0% limit, but the 95% interval (4.68–11.27%) crosses that limit. The requested delivery_2035 extract was unavailable and no peer benchmarks were returned, so the stronger past report is not usable as a benchmark: the event, secondary metric, audience, and reporting window could not be matched. Revisit funding if the failure rate exceeds 10.0% or the pending Northeast report becomes available, and switch to ad_114 in the eligible scope if ad_113's cost rises above $5.91 and ad_114 still meets the failure-rate limit.",
   "override_evidence": [],
   "asks_for": [
    "benchmark_check",
@@ -148,8 +132,8 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Use delivery_2035 as the reference extract for this review.",
-   "Count one first published project per builder after its URL and prescribed workflow are verified."
+   "Use delivery_2035 as the reference extract.",
+   "Count one first published project per builder only after its URL and prescribed workflow are verified."
   ]
  },
  "violations_initial": [],
@@ -168,8 +152,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1121,
    "cached_tokens": 0,
-   "output_tokens": 238,
-   "cost_usd": 0.004622,
+   "output_tokens": 286,
+   "cost_usd": 0.005102,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -177,10 +161,10 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2780,
-   "cached_tokens": 1709,
-   "output_tokens": 87,
-   "cost_usd": 0.003183,
+   "input_tokens": 2802,
+   "cached_tokens": 1733,
+   "output_tokens": 103,
+   "cost_usd": 0.003341,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -188,18 +172,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2848,
-   "cached_tokens": 2777,
-   "output_tokens": 640,
-   "cost_usd": 0.00682,
+   "input_tokens": 2895,
+   "cached_tokens": 2799,
+   "output_tokens": 404,
+   "cost_usd": 0.004512,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 6749,
-  "output": 965,
-  "cost_usd": 0.014625
+  "input": 6818,
+  "output": 793,
+  "cost_usd": 0.012955
  },
  "final_row": {
   "case_id": "case_140",
@@ -356,26 +340,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_113",
-     "ad_114"
-    ],
-    "varied": [
-     "Full ad variant"
-    ],
-    "held_fixed": [
-     "scope_1133 audience and placement",
-     "Reporting window",
-     "Starter brief",
-     "URL and prescribed workflow checks",
-     "One verified first published project per builder"
-    ],
-    "decision_rule": "Switch to ad_114 if its post-publish verification failure rate is confirmed at or below 10.0% and it either has a lower cost per verified first published working project than ad_113 or ad_113 no longer meets the failure-rate limit."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_140",
@@ -435,14 +400,14 @@
    },
    {
     "source_id": "ad_113",
-    "detail": "In scope_1133, the funded ad recorded 102 confirmed outcomes at $4.52 each and a 7.32% post-publish verification failure rate."
+    "detail": "In scope_1133, this ad recorded 102 confirmed outcomes at $4.52 each and a 7.32% post-publish verification failure rate."
    },
    {
     "source_id": "ad_114",
-    "detail": "In scope_1133, the alternative recorded 78 confirmed outcomes at $5.91 each and a 6.38% post-publish verification failure rate."
+    "detail": "In scope_1133, this ad recorded 78 confirmed outcomes at $5.91 each and a 6.38% post-publish verification failure rate."
    }
   ],
-  "rationale": "Using delivery_2035 as the reference, spend the $145 budget on ad_113 in scope_1133 to minimize cost per verified first published working project: $4.52, counting one per builder after URL and workflow checks. Its 7.32% post-publish verification failure rate passes the 10.0% limit, but the 95% interval of 4.68–11.27% crosses it. The past report is not a usable benchmark: no peer evidence was returned to confirm matching metrics, audience, and reporting window. Revisit if ad_113 fails the 10.0% limit, its cost rises above ad_114’s $5.91 while ad_114 still qualifies, or the pending report posts and scope_1132 becomes eligible."
+  "rationale": "Spend the full $145 on ad_113 in the eligible Northeast scope to minimize cost per verified first published working project ($4.52), counting one project per builder only after its URL and prescribed workflow are verified. Its 7.32% post-publish verification failure rate passes the 10.0% limit, but the 95% interval (4.68–11.27%) crosses that limit. The requested delivery_2035 extract was unavailable and no peer benchmarks were returned, so the stronger past report is not usable as a benchmark: the event, secondary metric, audience, and reporting window could not be matched. Revisit funding if the failure rate exceeds 10.0% or the pending Northeast report becomes available, and switch to ad_114 in the eligible scope if ad_113's cost rises above $5.91 and ad_114 still meets the failure-rate limit."
  },
- "seconds": 14.6
+ "seconds": 12.5
 }

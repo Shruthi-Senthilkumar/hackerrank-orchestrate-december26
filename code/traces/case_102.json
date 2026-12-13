@@ -1,7 +1,7 @@
 {
  "case_id": "case_102",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -67,41 +67,22 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_13",
-     "ad_12"
-    ],
-    "varied": [
-     "Full ad variant"
-    ],
-    "held_fixed": [
-     "Seattle iPhone audience",
-     "Facebook Feed placement",
-     "Delivery window",
-     "Attribution and fulfillment criteria",
-     "Seven-day uninstall measurement"
-    ],
-    "decision_rule": "Shift future funding to ad_12 if its confirmed seven-day uninstall rate is at or below 10.0% and either ad_13 exceeds that limit or ad_12 has a lower confirmed cost per first fulfilled attributed app order."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_13",
-    "detail": "22 confirmed first fulfilled attributed app orders at $3.36 each; seven-day uninstall rate was 7.38% (9 of 122)."
+    "detail": "22 confirmed first fulfilled orders at $3.36 each; 7.38% seven-day uninstall rate."
    },
    {
     "source_id": "ad_12",
-    "detail": "13 confirmed first fulfilled attributed app orders at $5.69 each; seven-day uninstall rate was 7.84% (4 of 51), with a $65 spend cap."
+    "detail": "13 confirmed first fulfilled orders at $5.69 each; 7.84% seven-day uninstall rate and a $65 cap."
    },
    {
     "source_id": "scope_361",
     "detail": "Eligible Seattle Facebook Feed audience with a $130 spend cap."
    }
   ],
-  "rationale": "Commit the full $130 today to ad_13 in Seattle to get first fulfilled app orders at the lowest supported cost: $3.36 each across 22 confirmed orders. Its 7.38% seven-day uninstall rate passes the 10.0% limit, but the 95% interval of 3.93%–13.43% crosses it. Shift future funding to ad_12 up to its cap if ad_13 exceeds the uninstall limit or its cost per order rises above $5.69, provided ad_12 still meets the uninstall limit.",
+  "rationale": "Commit the remaining $130 today to ad_13 in Seattle to minimize cost per first fulfilled order: its 22 confirmed orders at $3.36 each clear the 11-order minimum. Its seven-day uninstall rate of 7.38% passes the 10.0% limit, but the 95% interval (3.93%–13.43%) crosses that limit. Revisit funding if ad_13 exceeds the uninstall limit, or prioritize ad_12 up to its $65 cap if ad_13’s cost per order rises above $5.69 and ad_12 still meets the limit.",
   "override_evidence": [],
   "asks_for": [
    "allocation"
@@ -127,10 +108,10 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "The remaining budget is $130, and the request is to commit it today.",
+   "Decide whether to commit the remaining $130 today.",
    "Provide a plan before the booking deadline.",
    "Require at least 11 confirmed outcomes before funding an unproven option.",
-   "Count one first paid app order per new customer after an ad-attributed install, and only once a participating store fulfills it."
+   "Count one first paid app order per new customer after an ad-attributed install, only once a participating store fulfills it."
   ]
  },
  "violations_initial": [],
@@ -147,29 +128,29 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
-   "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "input_tokens": 1124,
+   "cached_tokens": 1121,
+   "output_tokens": 204,
+   "cost_usd": 0.002158,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2578,
-   "cached_tokens": 1709,
-   "output_tokens": 556,
-   "cost_usd": 0.007469,
+   "input_tokens": 2596,
+   "cached_tokens": 1733,
+   "output_tokens": 356,
+   "cost_usd": 0.005459,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 2578,
-  "output": 556,
-  "cost_usd": 0.007469
+  "input": 3720,
+  "output": 560,
+  "cost_usd": 0.007617
  },
  "final_row": {
   "case_id": "case_102",
@@ -260,26 +241,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_13",
-     "ad_12"
-    ],
-    "varied": [
-     "Full ad variant"
-    ],
-    "held_fixed": [
-     "Seattle iPhone audience",
-     "Facebook Feed placement",
-     "Delivery window",
-     "Attribution and fulfillment criteria",
-     "Seven-day uninstall measurement"
-    ],
-    "decision_rule": "Shift future funding to ad_12 if its confirmed seven-day uninstall rate is at or below 10.0% and either ad_13 exceeds that limit or ad_12 has a lower confirmed cost per first fulfilled attributed app order."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_102",
@@ -319,14 +281,14 @@
    },
    {
     "source_id": "ad_13",
-    "detail": "22 confirmed first fulfilled attributed app orders at $3.36 each; seven-day uninstall rate was 7.38% (9 of 122)."
+    "detail": "22 confirmed first fulfilled orders at $3.36 each; 7.38% seven-day uninstall rate."
    },
    {
     "source_id": "ad_12",
-    "detail": "13 confirmed first fulfilled attributed app orders at $5.69 each; seven-day uninstall rate was 7.84% (4 of 51), with a $65 spend cap."
+    "detail": "13 confirmed first fulfilled orders at $5.69 each; 7.84% seven-day uninstall rate and a $65 cap."
    }
   ],
-  "rationale": "Commit the full $130 today to ad_13 in Seattle to get first fulfilled app orders at the lowest supported cost: $3.36 each across 22 confirmed orders. Its 7.38% seven-day uninstall rate passes the 10.0% limit, but the 95% interval of 3.93%–13.43% crosses it. Shift future funding to ad_12 up to its cap if ad_13 exceeds the uninstall limit or its cost per order rises above $5.69, provided ad_12 still meets the uninstall limit."
+  "rationale": "Commit the remaining $130 today to ad_13 in Seattle to minimize cost per first fulfilled order: its 22 confirmed orders at $3.36 each clear the 11-order minimum. Its seven-day uninstall rate of 7.38% passes the 10.0% limit, but the 95% interval (3.93%–13.43%) crosses that limit. Revisit funding if ad_13 exceeds the uninstall limit, or prioritize ad_12 up to its $65 cap if ad_13’s cost per order rises above $5.69 and ad_12 still meets the limit."
  },
- "seconds": 7.2
+ "seconds": 8.8
 }

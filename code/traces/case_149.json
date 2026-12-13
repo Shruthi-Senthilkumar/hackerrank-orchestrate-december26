@@ -1,7 +1,7 @@
 {
  "case_id": "case_149",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -67,40 +67,22 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_131",
-     "ad_132"
-    ],
-    "varied": [
-     "Full ad"
-    ],
-    "held_fixed": [
-     "Texas agency-buyer audience",
-     "LinkedIn feed placement",
-     "Measurement window",
-     "One verified first sandbox campaign publish per eligible organization"
-    ],
-    "decision_rule": "Re-rank the ads by confirmed cost per verified first sandbox campaign publish, considering only arms with at least 8 confirmed outcomes and a confirmed first sandbox publish failure rate of 10.0% or less. Shift funding to ad_132 up to its cap if it qualifies and either has a lower cost per outcome than ad_131 or ad_131 no longer meets the failure-rate limit."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_131",
-    "detail": "19 confirmed outcomes at $5.82 each; 7.28% first sandbox publish failure rate."
+    "detail": "Lowest cost at $5.82 per verified first sandbox publish, with 19 confirmed outcomes and a 7.28% failure rate."
    },
    {
     "source_id": "ad_132",
-    "detail": "10 confirmed outcomes at $11.05 each; 8.14% first sandbox publish failure rate; $60 cap."
+    "detail": "Eligible fallback with 10 confirmed outcomes at $11.05 each, an 8.14% failure rate, and a $60 cap."
    },
    {
     "source_id": "scope_393",
     "detail": "Eligible Texas scope with a $120 spend cap."
    }
   ],
-  "rationale": "Commit the remaining $120 today to ad_131 in Texas, ahead of the August 28 booking deadline, to minimize cost per verified first sandbox campaign publish, counting each eligible organization once. It has 19 confirmed outcomes at $5.82 each, above the 8-outcome minimum, and its 7.28% failure rate passes the 10.0% limit, though the 95% interval of 4.12–12.57% crosses that limit. Shift funding to ad_132 up to its $60 cap if ad_131's failure rate exceeds 10.0% or its cost per outcome rises above $11.05, provided ad_132 still qualifies.",
+  "rationale": "Commit the full $120 today to ad_131 in Texas to minimize cost per verified first sandbox publish, counting each eligible organization once. Its 19 confirmed outcomes clear the minimum of 8, at $5.82 each. Its 7.28% failure rate passes the 10.0% limit, but the 95% interval of 4.12%–12.57% (n=151) crosses it. Reallocate to ad_132 up to its $60 cap if ad_131’s failure rate exceeds 10.0% or its cost rises above $11.05 per outcome, provided ad_132 still qualifies.",
   "override_evidence": [],
   "asks_for": [
    "allocation"
@@ -126,10 +108,10 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Commit no more than the remaining $120 today (2026-08-25).",
+   "Only $120 remains for a commitment today.",
    "Provide a plan before the booking deadline.",
    "Require at least 8 confirmed outcomes before funding an unproven option.",
-   "Count each eligible organization once, only when its first sandbox campaign is verified as published."
+   "Count each eligible organization once, when its first campaign is verified as published in the sandbox."
   ]
  },
  "violations_initial": [],
@@ -148,8 +130,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1120,
    "cached_tokens": 0,
-   "output_tokens": 204,
-   "cost_usd": 0.00428,
+   "output_tokens": 196,
+   "cost_usd": 0.0042,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -157,18 +139,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2620,
-   "cached_tokens": 1709,
-   "output_tokens": 536,
-   "cost_usd": 0.007353,
+   "input_tokens": 2636,
+   "cached_tokens": 1733,
+   "output_tokens": 370,
+   "cost_usd": 0.005679,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3740,
-  "output": 740,
-  "cost_usd": 0.011633
+  "input": 3756,
+  "output": 566,
+  "cost_usd": 0.009879
  },
  "final_row": {
   "case_id": "case_149",
@@ -259,25 +241,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_131",
-     "ad_132"
-    ],
-    "varied": [
-     "Full ad"
-    ],
-    "held_fixed": [
-     "Texas agency-buyer audience",
-     "LinkedIn feed placement",
-     "Measurement window",
-     "One verified first sandbox campaign publish per eligible organization"
-    ],
-    "decision_rule": "Re-rank the ads by confirmed cost per verified first sandbox campaign publish, considering only arms with at least 8 confirmed outcomes and a confirmed first sandbox publish failure rate of 10.0% or less. Shift funding to ad_132 up to its cap if it qualifies and either has a lower cost per outcome than ad_131 or ad_131 no longer meets the failure-rate limit."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_149",
@@ -317,14 +281,14 @@
    },
    {
     "source_id": "ad_131",
-    "detail": "19 confirmed outcomes at $5.82 each; 7.28% first sandbox publish failure rate."
+    "detail": "Lowest cost at $5.82 per verified first sandbox publish, with 19 confirmed outcomes and a 7.28% failure rate."
    },
    {
     "source_id": "ad_132",
-    "detail": "10 confirmed outcomes at $11.05 each; 8.14% first sandbox publish failure rate; $60 cap."
+    "detail": "Eligible fallback with 10 confirmed outcomes at $11.05 each, an 8.14% failure rate, and a $60 cap."
    }
   ],
-  "rationale": "Commit the remaining $120 today to ad_131 in Texas, ahead of the August 28 booking deadline, to minimize cost per verified first sandbox campaign publish, counting each eligible organization once. It has 19 confirmed outcomes at $5.82 each, above the 8-outcome minimum, and its 7.28% failure rate passes the 10.0% limit, though the 95% interval of 4.12–12.57% crosses that limit. Shift funding to ad_132 up to its $60 cap if ad_131's failure rate exceeds 10.0% or its cost per outcome rises above $11.05, provided ad_132 still qualifies."
+  "rationale": "Commit the full $120 today to ad_131 in Texas to minimize cost per verified first sandbox publish, counting each eligible organization once. Its 19 confirmed outcomes clear the minimum of 8, at $5.82 each. Its 7.28% failure rate passes the 10.0% limit, but the 95% interval of 4.12%–12.57% (n=151) crosses it. Reallocate to ad_132 up to its $60 cap if ad_131’s failure rate exceeds 10.0% or its cost rises above $11.05 per outcome, provided ad_132 still qualifies."
  },
- "seconds": 10.8
+ "seconds": 8.7
 }

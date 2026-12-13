@@ -1,7 +1,7 @@
 {
  "case_id": "case_545",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -65,40 +65,22 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_98",
-     "ad_97"
-    ],
-    "varied": [
-     "Full ad creative"
-    ],
-    "held_fixed": [
-     "Colorado iOS audience",
-     "Google Display placement",
-     "Attribution and reporting windows",
-     "Fulfilled first paid app order after an ad-attributed new install"
-    ],
-    "decision_rule": "For a future booking, rank ad_97 ahead of ad_98 if ad_97 has at least 9 confirmed fulfilled first app orders, a confirmed cost per fulfilled first app order below $10.79, and a confirmed seven-day uninstall rate at or below 10.0%."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_98",
-    "detail": "11 confirmed fulfilled first app orders at $10.79 each; seven-day uninstall rate of 7.95%; $65 spend cap."
+    "detail": "11 confirmed fulfilled first app orders at $10.79 each, a 7.95% seven-day uninstall rate, and a $65 spend cap."
    },
    {
     "source_id": "ad_97",
-    "detail": "Seven-day uninstall rate is 7.25%, but the order report is pending until 2026-10-19, after the booking deadline."
+    "detail": "The 7.25% seven-day uninstall rate passes the limit, but the pending order report does not establish the minimum of 9 confirmed outcomes."
    },
    {
     "source_id": "scope_608",
-    "detail": "Eligible Colorado Google Display scope for early-access subscribers on iOS with no prior PUMA app purchase."
+    "detail": "Eligible Colorado scope with a $130 spend ceiling."
    }
   ],
-  "rationale": "To minimize cost per fulfilled first app order, commit $65 of the $130 budget to ad_98 at its cap and leave the rest unallocated. It has 11 confirmed orders at $10.79 each and passes the 10.0% seven-day uninstall limit at 7.95%, although its 95% interval of 3.91–15.52% crosses the limit. Keep ad_98 funded while it meets the limit, and revisit the split once ad_97’s pending report posts on 2026-10-19, after the booking deadline.",
+  "rationale": "To minimize cost per fulfilled first paid app order after an ad-attributed new install, commit $65 of the $130 budget to ad_98 in Colorado and leave the rest unallocated. It has 11 confirmed orders at $10.79 each and passes the 10.0% seven-day uninstall limit at 7.95%, although its 95% interval (3.91–15.52%, n=88) crosses the limit. Ad_97 has not established the required 9 confirmed orders. Stop funding ad_98 if its uninstall rate rises above 10.0%, and reconsider ad_97 once its pending report settles on 2026-10-19, after the 2026-10-18 booking deadline.",
   "override_evidence": [],
   "asks_for": [
    "allocation"
@@ -144,29 +126,29 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
-   "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "input_tokens": 1121,
+   "cached_tokens": 1118,
+   "output_tokens": 199,
+   "cost_usd": 0.002108,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2581,
-   "cached_tokens": 1709,
-   "output_tokens": 564,
-   "cost_usd": 0.007555,
+   "input_tokens": 2605,
+   "cached_tokens": 1733,
+   "output_tokens": 393,
+   "cost_usd": 0.005847,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 2581,
-  "output": 564,
-  "cost_usd": 0.007555
+  "input": 3726,
+  "output": 592,
+  "cost_usd": 0.007955
  },
  "final_row": {
   "case_id": "case_545",
@@ -253,25 +235,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_98",
-     "ad_97"
-    ],
-    "varied": [
-     "Full ad creative"
-    ],
-    "held_fixed": [
-     "Colorado iOS audience",
-     "Google Display placement",
-     "Attribution and reporting windows",
-     "Fulfilled first paid app order after an ad-attributed new install"
-    ],
-    "decision_rule": "For a future booking, rank ad_97 ahead of ad_98 if ad_97 has at least 9 confirmed fulfilled first app orders, a confirmed cost per fulfilled first app order below $10.79, and a confirmed seven-day uninstall rate at or below 10.0%."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_545",
@@ -311,14 +275,14 @@
    },
    {
     "source_id": "ad_98",
-    "detail": "11 confirmed fulfilled first app orders at $10.79 each; seven-day uninstall rate of 7.95%; $65 spend cap."
+    "detail": "11 confirmed fulfilled first app orders at $10.79 each, a 7.95% seven-day uninstall rate, and a $65 spend cap."
    },
    {
     "source_id": "ad_97",
-    "detail": "Seven-day uninstall rate is 7.25%, but the order report is pending until 2026-10-19, after the booking deadline."
+    "detail": "The 7.25% seven-day uninstall rate passes the limit, but the pending order report does not establish the minimum of 9 confirmed outcomes."
    }
   ],
-  "rationale": "To minimize cost per fulfilled first app order, commit $65 of the $130 budget to ad_98 at its cap and leave the rest unallocated. It has 11 confirmed orders at $10.79 each and passes the 10.0% seven-day uninstall limit at 7.95%, although its 95% interval of 3.91–15.52% crosses the limit. Keep ad_98 funded while it meets the limit, and revisit the split once ad_97’s pending report posts on 2026-10-19, after the booking deadline."
+  "rationale": "To minimize cost per fulfilled first paid app order after an ad-attributed new install, commit $65 of the $130 budget to ad_98 in Colorado and leave the rest unallocated. It has 11 confirmed orders at $10.79 each and passes the 10.0% seven-day uninstall limit at 7.95%, although its 95% interval (3.91–15.52%, n=88) crosses the limit. Ad_97 has not established the required 9 confirmed orders. Stop funding ad_98 if its uninstall rate rises above 10.0%, and reconsider ad_97 once its pending report settles on 2026-10-19, after the 2026-10-18 booking deadline."
  },
- "seconds": 7.7
+ "seconds": 8.9
 }

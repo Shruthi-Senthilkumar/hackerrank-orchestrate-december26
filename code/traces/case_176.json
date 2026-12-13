@@ -1,7 +1,7 @@
 {
  "case_id": "case_176",
  "input": "marketing_requests.csv",
- "run_id": "5b-full-8b",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -84,51 +84,29 @@
   ],
   "creative_recommendations": [
    {
-    "element": "Group-chat continuity hook",
-    "proposed_change": "Scene: Open on an active friend group chat on the Galaxy Z Fold8, with a new message arriving as the phone unfolds. Copy: “Switch phones, not group chats. See how your conversations carry over to Galaxy Z Fold8.” CTA: “Learn More.”",
+    "element": "Opening copy and scene",
+    "proposed_change": "Scene: A shopper opens a familiar group chat after switching to the Galaxy Z Fold8 and replies to a friend's message. On-screen copy: “New phone. Same group chat.” CTA: “Learn More.”",
     "reference": "Google Pixel copy: “Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp 🔦”",
-    "reason": "Borrow the peer's focus on a familiar social circle and make the benefit concrete in the opening scene. Use the copy as creative inspiration, not as a performance target.",
+    "reason": "Borrow the peer's focus on staying connected to friends, not its performance metrics. Show shoppers what happens to a conversation they care about when they switch.",
     "source_id": "ad_44"
    }
   ],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "Control: ad_41 therapist-session opening",
-     "Challenger: group-chat continuity opening"
-    ],
-    "varied": [
-     "Opening scene and hook copy"
-    ],
-    "held_fixed": [
-     "Eligible California Facebook Feed audience and placement",
-     "Remaining video, offer, Learn More CTA, and landing page",
-     "Attribution and return windows",
-     "Outcome counting: one paid and fulfilled Fold8 switcher order per eligible household, only if kept through the return window"
-    ],
-    "decision_rule": "Switch future eligible spend to the challenger if its confirmed cost per retained eligible Fold8 switcher order is lower than the control's and its confirmed eligible Fold8 return rate is at or below 10.0%; do not switch on pending or unavailable results."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
-    "source_id": "ad_44",
-    "detail": "Not comparable as an engagement benchmark: delivery_2064 is not in the supplied extract. The available Pixel deliveries measure verified messaging-demo completions and demo errors, not retained eligible Fold8 switcher orders and returns; their Android feature-explorer audience and demo-error window do not establish comparability with the client's audience and return window."
-   },
-   {
     "source_id": "ad_41",
-    "detail": "Lowest confirmed cost per retained order among eligible rows: $6.18, with a 7.69% eligible Fold8 return rate."
+    "detail": "California: 195 confirmed retained eligible Fold8 switcher orders at $6.18 per order; the 7.69% return rate passes the 10.0% limit."
    },
    {
     "source_id": "ad_42",
-    "detail": "The eligible California row costs $8.43 per retained order and passes the return-rate limit at 7.94%; the $4.37 Texas row is ineligible."
+    "detail": "California also passes at a 7.94% return rate but costs $8.43 per retained order; the Texas row is ineligible."
    },
    {
-    "source_id": "scope_1154",
-    "detail": "Eligible California Facebook Feed scope with a $160 spend cap."
+    "source_id": "ad_44",
+    "detail": "Google Pixel is not comparable for setting an engagement target: it measures verified demo completions and demo errors among Android feature explorers over a 3-day secondary reporting window, not retained switcher orders and returns. The requested delivery_2064 reference extract is not in the pack; the creative idea uses only the supplied peer copy."
    }
   ],
-  "rationale": "To minimize cost per retained eligible Fold8 switcher order, put the full $160 into ad_41 in California at $6.18 per order and a 7.69% return rate, below the 10.0% limit. Its 95% return-rate interval of 5.68–10.34% (n=507) crosses the limit. Google Pixel is not a comparable engagement benchmark, and the requested delivery_2064 extract is missing. Revisit funding if ad_41’s return rate exceeds 10.0%, or shift to ad_42 if ad_41’s cost rises above $8.43 while ad_42 still meets the return-rate limit.",
+  "rationale": "Put the full $160 into ad_41 in California to minimize cost per retained Fold8 switcher order: $6.18 per paid, fulfilled order kept through the return window, counted once per eligible household. Its 7.69% return rate passes the 10.0% limit, but the 95% interval of 5.68%–10.34% crosses that limit. Stop funding ad_41 if its return rate exceeds 10.0%, or shift to ad_42 if ad_41's cost per retained order rises above $8.43 and ad_42 still meets the return-rate limit.",
   "override_evidence": [],
   "asks_for": [
    "benchmark_check",
@@ -138,7 +116,7 @@
  },
  "asks_declared_by_planner": false,
  "parsed": {
-  "question_type": "benchmark_check",
+  "question_type": "allocation",
   "asks_for": [
    "benchmark_check",
    "allocation",
@@ -158,13 +136,19 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Use delivery_2064 as the reference extract for the review.",
+   "Use delivery_2064 as the reference extract.",
    "Suggest one idea from the peer creative and cite the detail that inspired it.",
-   "Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window."
+   "Count one paid and fulfilled Fold8 switcher order per eligible household only if the order is kept through the return window."
   ]
  },
- "violations_initial": [],
- "repair_used": false,
+ "violations_initial": [
+  {
+   "rule": "required.proposed_test",
+   "item": "comparisons",
+   "message": "a creative edit needs a proposed test (or an analyzed one covering it)"
+  }
+ ],
+ "repair_used": true,
  "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
@@ -179,8 +163,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1144,
    "cached_tokens": 0,
-   "output_tokens": 416,
-   "cost_usd": 0.006448,
+   "output_tokens": 363,
+   "cost_usd": 0.005918,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -188,18 +172,29 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3070,
-   "cached_tokens": 1709,
-   "output_tokens": 906,
-   "cost_usd": 0.011953,
+   "input_tokens": 3088,
+   "cached_tokens": 1733,
+   "output_tokens": 672,
+   "cost_usd": 0.009603,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1259,
+   "cached_tokens": 0,
+   "output_tokens": 796,
+   "cost_usd": 0.010478,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4214,
-  "output": 1322,
-  "cost_usd": 0.018401
+  "input": 5491,
+  "output": 1831,
+  "cost_usd": 0.025999
  },
  "final_row": {
   "case_id": "case_176",
@@ -328,10 +323,10 @@
   ],
   "creative_recommendations_json": [
    {
-    "element": "Group-chat continuity hook",
-    "proposed_change": "Scene: Open on an active friend group chat on the Galaxy Z Fold8, with a new message arriving as the phone unfolds. Copy: “Switch phones, not group chats. See how your conversations carry over to Galaxy Z Fold8.” CTA: “Learn More.”",
+    "element": "Opening copy and scene",
+    "proposed_change": "Scene: A shopper opens a familiar group chat after switching to the Galaxy Z Fold8 and replies to a friend's message. On-screen copy: “New phone. Same group chat.” CTA: “Learn More.”",
     "reference": "Google Pixel copy: “Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp 🔦”",
-    "reason": "Borrow the peer's focus on a familiar social circle and make the benefit concrete in the opening scene. Use the copy as creative inspiration, not as a performance target.",
+    "reason": "Borrow the peer's focus on staying connected to friends, not its performance metrics. Show shoppers what happens to a conversation they care about when they switch.",
     "source_id": "ad_44"
    }
   ],
@@ -339,19 +334,20 @@
    {
     "status": "proposed",
     "arms": [
-     "Control: ad_41 therapist-session opening",
-     "Challenger: group-chat continuity opening"
+     "Unchanged ad_41",
+     "ad_41 with the proposed group-chat opening scene and copy and Learn More CTA"
     ],
     "varied": [
-     "Opening scene and hook copy"
+     "Opening scene and on-screen copy",
+     "CTA if it differs from the control"
     ],
     "held_fixed": [
-     "Eligible California Facebook Feed audience and placement",
-     "Remaining video, offer, Learn More CTA, and landing page",
-     "Attribution and return windows",
-     "Outcome counting: one paid and fulfilled Fold8 switcher order per eligible household, only if kept through the return window"
+     "California targeting and eligible-household criteria",
+     "Offer, landing page, placements, and bidding",
+     "Equal budget per arm and concurrent delivery",
+     "Order counting and return-window measurement"
     ],
-    "decision_rule": "Switch future eligible spend to the challenger if its confirmed cost per retained eligible Fold8 switcher order is lower than the control's and its confirmed eligible Fold8 return rate is at or below 10.0%; do not switch on pending or unavailable results."
+    "decision_rule": "Randomly assign eligible households to the two arms. Once the return window has closed for both arms, adopt the edit only if it lowers cost per retained eligible Fold8 switcher order, counted once per eligible household, and its return rate is at or below 10.0%; otherwise, do not adopt the edit."
    }
   ],
   "evidence_refs_json": [
@@ -404,19 +400,19 @@
     "detail": "eligible_fold8_return_rate for ad_42 in scope_1155: 48 of 624 (7.69%), status confirmed."
    },
    {
-    "source_id": "ad_44",
-    "detail": "Not comparable as an engagement benchmark: delivery_2064 is not in the supplied extract. The available Pixel deliveries measure verified messaging-demo completions and demo errors, not retained eligible Fold8 switcher orders and returns; their Android feature-explorer audience and demo-error window do not establish comparability with the client's audience and return window."
-   },
-   {
     "source_id": "ad_41",
-    "detail": "Lowest confirmed cost per retained order among eligible rows: $6.18, with a 7.69% eligible Fold8 return rate."
+    "detail": "California: 195 confirmed retained eligible Fold8 switcher orders at $6.18 per order; the 7.69% return rate passes the 10.0% limit."
    },
    {
     "source_id": "ad_42",
-    "detail": "The eligible California row costs $8.43 per retained order and passes the return-rate limit at 7.94%; the $4.37 Texas row is ineligible."
+    "detail": "California also passes at a 7.94% return rate but costs $8.43 per retained order; the Texas row is ineligible."
+   },
+   {
+    "source_id": "ad_44",
+    "detail": "Google Pixel is not comparable for setting an engagement target: it measures verified demo completions and demo errors among Android feature explorers over a 3-day secondary reporting window, not retained switcher orders and returns. The requested delivery_2064 reference extract is not in the pack; the creative idea uses only the supplied peer copy."
    }
   ],
-  "rationale": "To minimize cost per retained eligible Fold8 switcher order, put the full $160 into ad_41 in California at $6.18 per order and a 7.69% return rate, below the 10.0% limit. Its 95% return-rate interval of 5.68–10.34% (n=507) crosses the limit. Google Pixel is not a comparable engagement benchmark, and the requested delivery_2064 extract is missing. Revisit funding if ad_41’s return rate exceeds 10.0%, or shift to ad_42 if ad_41’s cost rises above $8.43 while ad_42 still meets the return-rate limit."
+  "rationale": "Put the full $160 into ad_41 in California to minimize cost per retained Fold8 switcher order: $6.18 per paid, fulfilled order kept through the return window, counted once per eligible household. Its 7.69% return rate passes the 10.0% limit, but the 95% interval of 5.68%–10.34% crosses that limit. Stop funding ad_41 if its return rate exceeds 10.0%, or shift to ad_42 if ad_41's cost per retained order rises above $8.43 and ad_42 still meets the return-rate limit."
  },
- "seconds": 19.9
+ "seconds": 23.9
 }

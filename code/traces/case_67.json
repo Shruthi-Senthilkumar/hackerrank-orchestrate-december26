@@ -1,7 +1,7 @@
 {
  "case_id": "case_67",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -70,40 +70,26 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_124",
-     "ad_123"
-    ],
-    "varied": [
-     "Full ad, including format, product, copy, and CTA"
-    ],
-    "held_fixed": [
-     "New York Instagram Feed audience",
-     "Spend per arm",
-     "Reporting window",
-     "Order eligibility and return accounting"
-    ],
-    "decision_rule": "Switch to ad_123 if its confirmed Coastal Collection return rate is at or below 8.0% and either ad_124 exceeds 8.0% or ad_123 delivers higher confirmed net value per dollar on retained eligible orders."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_124",
-    "detail": "In New York, 112 retained eligible orders generated $3,745.92 in confirmed net value; the Coastal Collection return rate was 6.32%."
+    "detail": "In New York, 112 confirmed retained orders generated $3,745.92 in net value, with 12 returns out of 190 orders in the return-rate calculation."
    },
    {
     "source_id": "ad_123",
-    "detail": "In New York, 80 retained eligible orders generated $2,401.92 in confirmed net value; the Coastal Collection return rate was 5.74%."
+    "detail": "In New York, 80 confirmed retained orders generated $2,401.92 in net value at a 5.74% return rate."
    },
    {
     "source_id": "scope_349",
-    "detail": "Eligible New York Instagram Feed scope with a $155 spend cap."
+    "detail": "Eligible New York scope with a $155 spending cap."
+   },
+   {
+    "source_id": "scope_350",
+    "detail": "Osaka is ineligible for funding."
    }
   ],
-  "rationale": "Orders placed are not the final result: only paid, fulfilled orders for featured Coastal Collection products count, and returns are excluded. To maximize net value, put all $155 into ad_124 in New York: it led eligible rows at $3,745.92 and its 6.32% return rate meets the 8.0% limit. Its 95% return-rate interval of 3.65–10.71% (n=190) crosses the limit. Shift to ad_123 if it still meets the limit and ad_124's return rate exceeds 8.0% or its net value per dollar falls below 2.507 (now 3.91).",
+  "rationale": "Orders placed are not the final result: net value counts only paid, fulfilled orders for featured Coastal Collection products, excluding returns. Put the full $155 into ad_124 in New York: it leads eligible options at $3,745.92 in net value, and its 6.32% return rate meets the 8.0% limit, though the 95% interval of 3.65%–10.71% crosses that limit. Reallocate to ad_123 in New York if ad_124 exceeds the 8.0% return-rate limit or its net value per dollar falls from 3.91 below 2.507, provided ad_123 still meets the limit.",
   "override_evidence": [],
   "asks_for": [
    "allocation",
@@ -131,8 +117,9 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Next spend: $155.",
-   "Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
+   "Budget: $155",
+   "Count paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+   "Coastal Collection return rate must be at or below 8.0%."
   ]
  },
  "violations_initial": [],
@@ -151,8 +138,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1099,
    "cached_tokens": 0,
-   "output_tokens": 167,
-   "cost_usd": 0.003868,
+   "output_tokens": 184,
+   "cost_usd": 0.004038,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -160,18 +147,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2635,
-   "cached_tokens": 1709,
-   "output_tokens": 592,
-   "cost_usd": 0.007943,
+   "input_tokens": 2673,
+   "cached_tokens": 1733,
+   "output_tokens": 419,
+   "cost_usd": 0.006243,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3734,
-  "output": 759,
-  "cost_usd": 0.011811
+  "input": 3772,
+  "output": 603,
+  "cost_usd": 0.010281
  },
  "final_row": {
   "case_id": "case_67",
@@ -287,25 +274,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_124",
-     "ad_123"
-    ],
-    "varied": [
-     "Full ad, including format, product, copy, and CTA"
-    ],
-    "held_fixed": [
-     "New York Instagram Feed audience",
-     "Spend per arm",
-     "Reporting window",
-     "Order eligibility and return accounting"
-    ],
-    "decision_rule": "Switch to ad_123 if its confirmed Coastal Collection return rate is at or below 8.0% and either ad_124 exceeds 8.0% or ad_123 delivers higher confirmed net value per dollar on retained eligible orders."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_67",
@@ -357,14 +326,14 @@
    },
    {
     "source_id": "ad_124",
-    "detail": "In New York, 112 retained eligible orders generated $3,745.92 in confirmed net value; the Coastal Collection return rate was 6.32%."
+    "detail": "In New York, 112 confirmed retained orders generated $3,745.92 in net value, with 12 returns out of 190 orders in the return-rate calculation."
    },
    {
     "source_id": "ad_123",
-    "detail": "In New York, 80 retained eligible orders generated $2,401.92 in confirmed net value; the Coastal Collection return rate was 5.74%."
+    "detail": "In New York, 80 confirmed retained orders generated $2,401.92 in net value at a 5.74% return rate."
    }
   ],
-  "rationale": "Orders placed are not the final result: only paid, fulfilled orders for featured Coastal Collection products count, and returns are excluded. To maximize net value, put all $155 into ad_124 in New York: it led eligible rows at $3,745.92 and its 6.32% return rate meets the 8.0% limit. Its 95% return-rate interval of 3.65–10.71% (n=190) crosses the limit. Shift to ad_123 if it still meets the limit and ad_124's return rate exceeds 8.0% or its net value per dollar falls below 2.507 (now 3.91)."
+  "rationale": "Orders placed are not the final result: net value counts only paid, fulfilled orders for featured Coastal Collection products, excluding returns. Put the full $155 into ad_124 in New York: it leads eligible options at $3,745.92 in net value, and its 6.32% return rate meets the 8.0% limit, though the 95% interval of 3.65%–10.71% crosses that limit. Reallocate to ad_123 in New York if ad_124 exceeds the 8.0% return-rate limit or its net value per dollar falls from 3.91 below 2.507, provided ad_123 still meets the limit."
  },
- "seconds": 11.0
+ "seconds": 9.4
 }

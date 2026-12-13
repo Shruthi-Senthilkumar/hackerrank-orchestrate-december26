@@ -1,7 +1,7 @@
 {
  "case_id": "case_196",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -13,11 +13,11 @@
   ]
  },
  "parser_drops": [],
- "pack_tokens": 2035,
+ "pack_tokens": 1915,
  "pack_sections": [
   "video"
  ],
- "model_view_tokens": 1069,
+ "model_view_tokens": 948,
  "evidence_ids": [
   "ab-test_196",
   "ad_170",
@@ -36,11 +36,7 @@
   "scope_199",
   "secondary-report_724",
   "secondary-report_725",
-  "secondary-report_726",
-  "video-segment_205",
-  "video-segment_206",
-  "video-segment_219",
-  "video-segment_220"
+  "secondary-report_726"
  ],
  "suggested_allocations": [
   {
@@ -82,10 +78,10 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_170",
-    "element": "Caption opening line",
-    "proposed_change": "Apply the tested ZIP-code-first edit before the Atlanta flight by using ad_170. Keep the rest of the caption, the video, the offer, and the Shop Now CTA unchanged.",
-    "reference": "“Check grocery delivery for your ZIP code before building a basket.”",
-    "reason": "The test isolated the opening line. The ZIP-code-first opener lowered cost per confirmed first order to $5.10 from $8.63, and both arms met the substitution-rate limit.",
+    "element": "Caption opener",
+    "proposed_change": "Apply the tested opener before the next Atlanta flight: “Check grocery delivery for your ZIP code before building a basket.” Keep the original body copy, video, and “Shop Now” CTA unchanged.",
+    "reference": "ad_170 opens with “Check grocery delivery for your ZIP code before building a basket.”",
+    "reason": "The opener was the only tested change. It lowered cost per confirmed fulfilled first order while the observed substitution rate stayed within the limit.",
     "source_id": "ad_170"
    }
   ],
@@ -98,7 +94,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opening line: dinner planning versus ZIP-code delivery check"
+     "Caption opener: dinner planning in arm_01 versus ZIP-code delivery eligibility in arm_02"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -106,33 +102,11 @@
      "Delivery dates",
      "Media asset",
      "Offer",
-     "Body copy",
+     "Original body copy",
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "The dinner-planning control (arm_01, ad_81) had 78 confirmed first orders at $8.63 each and an 8.85% substitution rate (60 of 678), meeting the 10.0% limit. The ZIP-code-first treatment (arm_02, ad_170) had 132 confirmed first orders at $5.10 each and a 9.09% substitution rate (48 of 528), also meeting the limit. The isolated opener edit lowered cost per confirmed first order."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "ZIP-code-first opener (ad_170)",
-     "Dinner-planning opener (ad_81)"
-    ],
-    "varied": [
-     "Caption opening line only"
-    ],
-    "held_fixed": [
-     "Atlanta audience eligibility",
-     "Instagram feed placement",
-     "Delivery dates",
-     "Media asset",
-     "Offer",
-     "Body copy",
-     "Shop Now CTA",
-     "Equal arm spend",
-     "One paid and fulfilled first grocery order per eligible customer"
-    ],
-    "decision_rule": "After orders settle, switch to the dinner-planning opener if its confirmed substitution rate is at or below 10.0% and either it has a lower confirmed cost per paid and fulfilled first grocery order or the ZIP-code-first opener no longer establishes a substitution rate at or below 10.0%. Fund neither arm if neither establishes that it meets the limit."
+    "finding": "The control (arm_01, ad_81) recorded 78 confirmed orders at $8.63 per order and an 8.85% substitution rate. The ZIP-code opener (arm_02, ad_170) recorded 132 confirmed orders at $5.10 per order and a 9.09% substitution rate. Both met the 10.0% substitution limit; the isolated caption opener lowered cost per order."
    }
   ],
   "evidence_refs": [
@@ -142,18 +116,14 @@
    },
    {
     "source_id": "ab-test_196",
-    "detail": "The completed test isolated the caption opening line, and both arms met the substitution-rate limit."
+    "detail": "The completed Atlanta test isolated the caption opener; both arms met the substitution limit."
    },
    {
     "source_id": "ad_170",
-    "detail": "The tested treatment puts the ZIP-code delivery check before basket building."
-   },
-   {
-    "source_id": "ad_81",
-    "detail": "The dinner-planning control is the eligible Atlanta fallback at $8.63 per confirmed first order and 8.85% substitutions."
+    "detail": "Source for the exact ZIP-code delivery opener to use in the next flight."
    }
   ],
-  "rationale": "Use the $160 Atlanta budget for ad_170 to minimize cost per confirmed first grocery order, counting one paid and fulfilled order per eligible customer. Its $5.10 cost leads, and its 9.09% substitution rate meets the 10.0% limit, though the 95% interval (6.93%–11.85%, n=528) crosses it. Switch to ad_81 if ad_170's substitution rate exceeds 10.0% or its cost per confirmed first order rises above $8.63, provided ad_81 still meets the limit.",
+  "rationale": "Use the full $160 Atlanta budget on ad_170 to minimize cost per paid and fulfilled first grocery order, counting one per eligible customer. It cost $5.10 per order, and its 9.09% substitution rate passed the 10.0% limit, though the 95% interval of 6.93%–11.85% crosses that limit. Switch to ad_81 if ad_170 exceeds 10.0% substitutions or rises above $8.63 per order, provided ad_81 still meets the substitution limit.",
   "override_evidence": [],
   "asks_for": [
    "completed_test_analysis",
@@ -212,18 +182,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3112,
-   "cached_tokens": 1709,
-   "output_tokens": 932,
-   "cost_usd": 0.012297,
+   "input_tokens": 2991,
+   "cached_tokens": 1733,
+   "output_tokens": 817,
+   "cost_usd": 0.010859,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4208,
-  "output": 1104,
-  "cost_usd": 0.016209
+  "input": 4087,
+  "output": 989,
+  "cost_usd": 0.014771
  },
  "final_row": {
   "case_id": "case_196",
@@ -353,10 +323,10 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_170",
-    "element": "Caption opening line",
-    "proposed_change": "Apply the tested ZIP-code-first edit before the Atlanta flight by using ad_170. Keep the rest of the caption, the video, the offer, and the Shop Now CTA unchanged.",
-    "reference": "“Check grocery delivery for your ZIP code before building a basket.”",
-    "reason": "The test isolated the opening line. The ZIP-code-first opener lowered cost per confirmed first order to $5.10 from $8.63, and both arms met the substitution-rate limit.",
+    "element": "Caption opener",
+    "proposed_change": "Apply the tested opener before the next Atlanta flight: “Check grocery delivery for your ZIP code before building a basket.” Keep the original body copy, video, and “Shop Now” CTA unchanged.",
+    "reference": "ad_170 opens with “Check grocery delivery for your ZIP code before building a basket.”",
+    "reason": "The opener was the only tested change. It lowered cost per confirmed fulfilled first order while the observed substitution rate stayed within the limit.",
     "source_id": "ad_170"
    }
   ],
@@ -369,7 +339,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opening line: dinner planning versus ZIP-code delivery check"
+     "Caption opener: dinner planning in arm_01 versus ZIP-code delivery eligibility in arm_02"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -377,35 +347,11 @@
      "Delivery dates",
      "Media asset",
      "Offer",
-     "Body copy",
+     "Original body copy",
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "The dinner-planning control (arm_01, ad_81) had 78 confirmed first orders at $8.63 each and an 8.85% substitution rate (60 of 678), meeting the 10.0% limit. The ZIP-code-first treatment (arm_02, ad_170) had 132 confirmed first orders at $5.10 each and a 9.09% substitution rate (48 of 528), also meeting the limit. The isolated opener edit lowered cost per confirmed first order."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "ZIP-code-first opener (ad_170)",
-     "Dinner-planning opener (ad_81)"
-    ],
-    "varied": [
-     "Caption opening line only"
-    ],
-    "held_fixed": [
-     "Atlanta audience eligibility",
-     "Instagram feed placement",
-     "Delivery dates",
-     "Media asset",
-     "Offer",
-     "Body copy",
-     "Shop Now CTA",
-     "Equal arm spend",
-     "One paid and fulfilled first grocery order per eligible customer"
-    ],
-    "decision_rule": "After orders settle, switch to the dinner-planning opener if its confirmed substitution rate is at or below 10.0% and either it has a lower confirmed cost per paid and fulfilled first grocery order or the ZIP-code-first opener no longer establishes a substitution rate at or below 10.0%. Fund neither arm if neither establishes that it meets the limit.",
-    "sample_size_per_arm": 1044,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.046 vs 0.075), alpha 0.05, power 0.8"
+    "finding": "The control (arm_01, ad_81) recorded 78 confirmed orders at $8.63 per order and an 8.85% substitution rate. The ZIP-code opener (arm_02, ad_170) recorded 132 confirmed orders at $5.10 per order and a 9.09% substitution rate. Both met the 10.0% substitution limit; the isolated caption opener lowered cost per order."
    }
   ],
   "evidence_refs_json": [
@@ -459,18 +405,14 @@
    },
    {
     "source_id": "ab-test_196",
-    "detail": "The completed test isolated the caption opening line, and both arms met the substitution-rate limit."
+    "detail": "The completed Atlanta test isolated the caption opener; both arms met the substitution limit."
    },
    {
     "source_id": "ad_170",
-    "detail": "The tested treatment puts the ZIP-code delivery check before basket building."
-   },
-   {
-    "source_id": "ad_81",
-    "detail": "The dinner-planning control is the eligible Atlanta fallback at $8.63 per confirmed first order and 8.85% substitutions."
+    "detail": "Source for the exact ZIP-code delivery opener to use in the next flight."
    }
   ],
-  "rationale": "Use the $160 Atlanta budget for ad_170 to minimize cost per confirmed first grocery order, counting one paid and fulfilled order per eligible customer. Its $5.10 cost leads, and its 9.09% substitution rate meets the 10.0% limit, though the 95% interval (6.93%–11.85%, n=528) crosses it. Switch to ad_81 if ad_170's substitution rate exceeds 10.0% or its cost per confirmed first order rises above $8.63, provided ad_81 still meets the limit."
+  "rationale": "Use the full $160 Atlanta budget on ad_170 to minimize cost per paid and fulfilled first grocery order, counting one per eligible customer. It cost $5.10 per order, and its 9.09% substitution rate passed the 10.0% limit, though the 95% interval of 6.93%–11.85% crosses that limit. Switch to ad_81 if ad_170 exceeds 10.0% substitutions or rises above $8.63 per order, provided ad_81 still meets the substitution limit."
  },
- "seconds": 15.0
+ "seconds": 14.0
 }

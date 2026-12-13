@@ -1,7 +1,7 @@
 {
  "case_id": "case_303",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -77,10 +77,10 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_33",
-    "element": "Gallery opening and fit message",
-    "proposed_change": "Keep the existing multi-case product composition and use it as the lead card. Keep the iPhone-model fit detail on a later card, and revise the caption to match: “Pick your Stack Leatherette colour, then check the fit for your iPhone model.”",
-    "reference": "Multi-case diagonal product composition; current copy: “Find the Stack Leatherette case for your phone model and pick the colour that suits you.”",
-    "reason": "The existing gallery can show colour choices before fit without replacing it with the in-hand shot or dropping the compatibility message.",
+    "element": "Gallery card order and opening copy",
+    "proposed_change": "Keep the multi-case product card and lead with it so shoppers see the color choices first. Keep the phone-model fit detail later in the gallery, and change the opening copy to “Pick your Stack Leatherette colour, then check the fit for your iPhone model.”",
+    "reference": "Product image with multiple cases arranged diagonally; current copy: “Find the Stack Leatherette case for your phone model and pick the colour that suits you.”",
+    "reason": "The multi-case image shows color choice more directly than the single burgundy in-hand shot. The current copy names fit before color, so reverse that order without removing the fit check.",
     "source_id": "ad_33"
    }
   ],
@@ -88,39 +88,41 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_33 current gallery and caption",
-     "ad_33 colour-first gallery and caption"
+     "Control: existing ad_33 gallery and copy",
+     "Challenger: ad_33 gallery with the color card first, fit detail later, and color-first opening copy"
     ],
     "varied": [
-     "Order of the colour and fit messages in the gallery and caption"
+     "Gallery card order and opening copy, tested together"
     ],
     "held_fixed": [
-     "Existing gallery assets and product offer",
+     "Gallery assets",
      "Mumbai Instagram Feed placement and audience",
-     "Delivery window, success-event definition and return-rate measurement"
+     "Product offer and landing page",
+     "Measurement window and outcome definitions"
     ],
-    "decision_rule": "Switch to the colour-first gallery if its confirmed cost per kept, eligible, paid and fulfilled Stack Leatherette order is lower than the current gallery’s and its confirmed eligible case return rate is at or below 10.0%; otherwise, do not switch on this test."
+    "decision_rule": "Switch to the color-first gallery if it has a lower confirmed cost per kept, eligible, paid and fulfilled Stack Leatherette order than the control and its confirmed eligible case return rate is at or below 10.0%. Pending or unavailable return data do not qualify."
    }
   ],
   "evidence_refs": [
    {
+    "source_id": "scope_1225",
+    "detail": "Eligible Mumbai Instagram Feed placement with a $150 spend cap."
+   },
+   {
     "source_id": "ad_33",
-    "detail": "Existing gallery with a multi-case composition and fit-first copy; $4.42 per confirmed order and an 8.0% eligible case return rate in Mumbai."
+    "detail": "The existing gallery has a multi-case product image and fit-first copy; it recorded $4.42 per confirmed order and an 8.0% eligible case return rate in Mumbai."
    },
    {
     "source_id": "ad_34",
-    "detail": "In-hand alternative in Mumbai; $4.42 per confirmed order and a 7.55% eligible case return rate."
-   },
-   {
-    "source_id": "scope_1225",
-    "detail": "Eligible Mumbai Instagram Feed slot with a $150 spend cap."
+    "detail": "The burgundy in-hand shot tied the gallery at $4.42 per confirmed order and also passed the return limit at 7.55% in Mumbai."
    }
   ],
-  "rationale": "Use the existing Mumbai gallery and fund it with the full $150 to minimize cost per kept, eligible, paid and fulfilled order; it ties the in-hand shot at $4.42. The gallery’s 8.0% eligible case return rate passes the 10.0% limit, but its 95% interval of 5.59–11.32% (n=350) crosses it. Keep the gallery funded while it meets the return limit; shift to the in-hand shot if the gallery no longer meets the limit or its cost per order rises above $4.42, provided the in-hand shot still qualifies.",
+  "rationale": "Use the existing gallery for the $150 Mumbai slot; the placement is not limited to the in-hand shot. To minimize cost per kept, eligible, paid and fulfilled Stack Leatherette order, fund ad_33 at $4.42 per order and an 8.0% eligible case return rate, below the 10.0% limit. Its 95% return-rate interval of 5.59–11.32% crosses the limit (n=350). Shift funding to ad_34 if the gallery’s cost per order rises above $4.42 or its confirmed return rate exceeds 10.0%, provided ad_34 still meets the limit.",
   "override_evidence": [],
   "asks_for": [
    "allocation",
-   "creative_edit"
+   "creative_edit",
+   "ab_test_proposal"
   ]
  },
  "asks_declared_by_planner": false,
@@ -147,8 +149,7 @@
   "ads_named": [],
   "constraints": [
    "Show DailyObjects shoppers the color choices before the fit detail.",
-   "Use the Mumbai slot in the current placement note.",
-   "One kept, eligible, paid, and fulfilled Stack Leatherette order counts as one success."
+   "A kept, eligible, paid and fulfilled Stack Leatherette order counts as one success."
   ]
  },
  "violations_initial": [],
@@ -167,8 +168,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1123,
    "cached_tokens": 0,
-   "output_tokens": 338,
-   "cost_usd": 0.005626,
+   "output_tokens": 368,
+   "cost_usd": 0.005926,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -176,18 +177,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2793,
-   "cached_tokens": 1709,
-   "output_tokens": 816,
-   "cost_usd": 0.010499,
+   "input_tokens": 2806,
+   "cached_tokens": 1733,
+   "output_tokens": 829,
+   "cost_usd": 0.010609,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3916,
-  "output": 1154,
-  "cost_usd": 0.016125
+  "input": 3929,
+  "output": 1197,
+  "cost_usd": 0.016535
  },
  "final_row": {
   "case_id": "case_303",
@@ -317,10 +318,10 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_33",
-    "element": "Gallery opening and fit message",
-    "proposed_change": "Keep the existing multi-case product composition and use it as the lead card. Keep the iPhone-model fit detail on a later card, and revise the caption to match: “Pick your Stack Leatherette colour, then check the fit for your iPhone model.”",
-    "reference": "Multi-case diagonal product composition; current copy: “Find the Stack Leatherette case for your phone model and pick the colour that suits you.”",
-    "reason": "The existing gallery can show colour choices before fit without replacing it with the in-hand shot or dropping the compatibility message.",
+    "element": "Gallery card order and opening copy",
+    "proposed_change": "Keep the multi-case product card and lead with it so shoppers see the color choices first. Keep the phone-model fit detail later in the gallery, and change the opening copy to “Pick your Stack Leatherette colour, then check the fit for your iPhone model.”",
+    "reference": "Product image with multiple cases arranged diagonally; current copy: “Find the Stack Leatherette case for your phone model and pick the colour that suits you.”",
+    "reason": "The multi-case image shows color choice more directly than the single burgundy in-hand shot. The current copy names fit before color, so reverse that order without removing the fit check.",
     "source_id": "ad_33"
    }
   ],
@@ -328,18 +329,19 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_33 current gallery and caption",
-     "ad_33 colour-first gallery and caption"
+     "Control: existing ad_33 gallery and copy",
+     "Challenger: ad_33 gallery with the color card first, fit detail later, and color-first opening copy"
     ],
     "varied": [
-     "Order of the colour and fit messages in the gallery and caption"
+     "Gallery card order and opening copy, tested together"
     ],
     "held_fixed": [
-     "Existing gallery assets and product offer",
+     "Gallery assets",
      "Mumbai Instagram Feed placement and audience",
-     "Delivery window, success-event definition and return-rate measurement"
+     "Product offer and landing page",
+     "Measurement window and outcome definitions"
     ],
-    "decision_rule": "Switch to the colour-first gallery if its confirmed cost per kept, eligible, paid and fulfilled Stack Leatherette order is lower than the current gallery’s and its confirmed eligible case return rate is at or below 10.0%; otherwise, do not switch on this test."
+    "decision_rule": "Switch to the color-first gallery if it has a lower confirmed cost per kept, eligible, paid and fulfilled Stack Leatherette order than the control and its confirmed eligible case return rate is at or below 10.0%. Pending or unavailable return data do not qualify."
    }
   ],
   "evidence_refs_json": [
@@ -401,14 +403,14 @@
    },
    {
     "source_id": "ad_33",
-    "detail": "Existing gallery with a multi-case composition and fit-first copy; $4.42 per confirmed order and an 8.0% eligible case return rate in Mumbai."
+    "detail": "The existing gallery has a multi-case product image and fit-first copy; it recorded $4.42 per confirmed order and an 8.0% eligible case return rate in Mumbai."
    },
    {
     "source_id": "ad_34",
-    "detail": "In-hand alternative in Mumbai; $4.42 per confirmed order and a 7.55% eligible case return rate."
+    "detail": "The burgundy in-hand shot tied the gallery at $4.42 per confirmed order and also passed the return limit at 7.55% in Mumbai."
    }
   ],
-  "rationale": "Use the existing Mumbai gallery and fund it with the full $150 to minimize cost per kept, eligible, paid and fulfilled order; it ties the in-hand shot at $4.42. The gallery’s 8.0% eligible case return rate passes the 10.0% limit, but its 95% interval of 5.59–11.32% (n=350) crosses it. Keep the gallery funded while it meets the return limit; shift to the in-hand shot if the gallery no longer meets the limit or its cost per order rises above $4.42, provided the in-hand shot still qualifies."
+  "rationale": "Use the existing gallery for the $150 Mumbai slot; the placement is not limited to the in-hand shot. To minimize cost per kept, eligible, paid and fulfilled Stack Leatherette order, fund ad_33 at $4.42 per order and an 8.0% eligible case return rate, below the 10.0% limit. Its 95% return-rate interval of 5.59–11.32% crosses the limit (n=350). Shift funding to ad_34 if the gallery’s cost per order rises above $4.42 or its confirmed return rate exceeds 10.0%, provided ad_34 still meets the limit."
  },
- "seconds": 15.5
+ "seconds": 15.9
 }

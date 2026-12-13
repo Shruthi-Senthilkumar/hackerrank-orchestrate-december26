@@ -1,7 +1,7 @@
 {
  "case_id": "case_572",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -73,52 +73,33 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_131",
-    "element": "Primary copy order",
-    "proposed_change": "Keep the first sandbox publish walkthrough in the shipped copy. Test leading with “Use the sandbox exercise to take your first campaign from draft to published.” and placing “Cut the bull$pend.” after it as a supporting line. Keep the Learn More CTA unchanged.",
-    "reference": "“Use the sandbox exercise to take your first campaign from draft to published.” in the primary copy and “Cut the bull$pend.” on the image.",
-    "reason": "The walkthrough is required for placement approval. Leading with it makes the action explicit, but the current results do not establish that this order performs better.",
+    "element": "On-image headline and copy order",
+    "proposed_change": "Yes—put the draft-to-publish step first. Replace the on-image “Cut the bull$pend” headline with “Take your first campaign from draft to published in the LinkedIn Campaign Manager sandbox.” Keep that walkthrough line visible in the primary copy as well, and put any high-level benefit after it. Retain the “Learn More” CTA.",
+    "reference": "Primary copy: “New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.” On-image text: “Cut the | bull$pend. | LinkedIn”.",
+    "reason": "Placement approval requires first sandbox publish walkthrough copy. Leading with the action makes it clear what viewers should do; the evidence does not establish that this order improves performance.",
     "source_id": "ad_131"
    }
   ],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "Walkthrough first: draft-to-publish line, then benefit line",
-     "Benefit first: benefit line, then draft-to-publish line"
-    ],
-    "varied": [
-     "Order of the same two lines in the primary copy"
-    ],
-    "held_fixed": [
-     "Exact wording of both lines",
-     "Image and on-image text",
-     "Learn More CTA",
-     "Eligible Texas LinkedIn feed audience and reporting window",
-     "Count each eligible organization once at its first verified sandbox campaign publish"
-    ],
-    "decision_rule": "Switch from the current ad_131 copy to the lower-cost test arm only if it beats $8.48 per verified first sandbox campaign publish and its confirmed first sandbox publish failure rate is at or below 10.0%. If neither arm qualifies, keep the current copy only while it continues to meet the failure-rate limit."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_131",
-    "detail": "Uses the required draft-to-publish walkthrough copy and delivers a verified first sandbox campaign publish at $8.48 with a 7.84% failure rate in Texas."
+    "detail": "Existing copy includes the required walkthrough; Texas performance was $8.48 per verified first sandbox publish with a 7.84% failure rate."
    },
    {
     "source_id": "ad_132",
-    "detail": "Ties at $8.48 with a 6.35% failure rate in Texas, but its existing copy does not include the required walkthrough."
+    "detail": "Texas performance tied at $8.48 per outcome and passed the failure-rate limit at 6.35%, but the current copy lacks the required walkthrough."
    },
    {
     "source_id": "scope_1337",
-    "detail": "Eligible Texas placement with a $120 spend cap."
+    "detail": "Texas is eligible for the full $120 allocation."
    },
    {
     "source_id": "scope_1338",
-    "detail": "New York is ineligible for funding."
+    "detail": "New York is not eligible for this placement."
    }
   ],
-  "rationale": "Put the full $120 into ad_131 in Texas to minimize cost per verified first sandbox campaign publish, counting each eligible organization once. Its required walkthrough copy qualifies for placement, and its $8.48 cost per outcome comes with a 7.84% failure rate against the 10.0% limit, though the 95% interval of 5.33–11.4% crosses that limit. Stop funding ad_131 if its confirmed failure rate exceeds 10.0%, and reconsider ad_132 if ad_131’s cost rises above $8.48, but only once ad_132 has approved walkthrough copy and confirmed results for that version.",
+  "rationale": "Fund ad_131 in Texas with the full $120 budget to minimize cost per verified first sandbox campaign publish, counting each eligible organization once; the confirmed cost is $8.48. Its 7.84% failure rate passes the 10.0% limit, but the 95% interval of 5.33–11.4% crosses it. Keep ad_131 funded while its failure rate stays at or below 10.0%; if that rate exceeds the limit or its cost rises above $8.48, switch to ad_132 only if its shipped copy meets the walkthrough requirement and its results still support the switch.",
   "override_evidence": [],
   "asks_for": [
    "allocation",
@@ -150,8 +131,19 @@
    "Count each eligible organization once when its first campaign is verified as published in the sandbox."
   ]
  },
- "violations_initial": [],
- "repair_used": false,
+ "violations_initial": [
+  {
+   "rule": "creative.quote_not_found",
+   "item": "creative_recommendations[0]",
+   "message": "quoted text not found in ad copy or on-screen text: Cut the | bull$pend. | LinkedIn"
+  },
+  {
+   "rule": "required.proposed_test",
+   "item": "comparisons",
+   "message": "a creative edit needs a proposed test (or an analyzed one covering it)"
+  }
+ ],
+ "repair_used": true,
  "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
@@ -175,18 +167,29 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2787,
-   "cached_tokens": 1709,
-   "output_tokens": 888,
-   "cost_usd": 0.011207,
+   "input_tokens": 2811,
+   "cached_tokens": 1733,
+   "output_tokens": 641,
+   "cost_usd": 0.008739,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1315,
+   "cached_tokens": 0,
+   "output_tokens": 868,
+   "cost_usd": 0.01131,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3913,
-  "output": 1064,
-  "cost_usd": 0.015219
+  "input": 5252,
+  "output": 1685,
+  "cost_usd": 0.024061
  },
  "final_row": {
   "case_id": "case_572",
@@ -316,10 +319,10 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_131",
-    "element": "Primary copy order",
-    "proposed_change": "Keep the first sandbox publish walkthrough in the shipped copy. Test leading with “Use the sandbox exercise to take your first campaign from draft to published.” and placing “Cut the bull$pend.” after it as a supporting line. Keep the Learn More CTA unchanged.",
-    "reference": "“Use the sandbox exercise to take your first campaign from draft to published.” in the primary copy and “Cut the bull$pend.” on the image.",
-    "reason": "The walkthrough is required for placement approval. Leading with it makes the action explicit, but the current results do not establish that this order performs better.",
+    "element": "On-image headline and copy order",
+    "proposed_change": "Yes—put the draft-to-publish step first. Replace the current on-image headline with “Take your first campaign from draft to published in the LinkedIn Campaign Manager sandbox.” Keep that walkthrough line visible in the primary copy as well, and put any high-level benefit after it. Retain the “Learn More” CTA.",
+    "reference": "Primary copy: “New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.”",
+    "reason": "Placement approval requires first sandbox publish walkthrough copy. Leading with the action makes it clear what viewers should do; the evidence does not establish that this order improves performance.",
     "source_id": "ad_131"
    }
   ],
@@ -327,20 +330,20 @@
    {
     "status": "proposed",
     "arms": [
-     "Walkthrough first: draft-to-publish line, then benefit line",
-     "Benefit first: benefit line, then draft-to-publish line"
+     "ad_131 as shipped",
+     "ad_131 with the proposed headline and primary copy order"
     ],
     "varied": [
-     "Order of the same two lines in the primary copy"
+     "On-image headline",
+     "Order of the walkthrough and benefit in the primary copy"
     ],
     "held_fixed": [
-     "Exact wording of both lines",
-     "Image and on-image text",
-     "Learn More CTA",
-     "Eligible Texas LinkedIn feed audience and reporting window",
-     "Count each eligible organization once at its first verified sandbox campaign publish"
+     "Texas placement and audience eligibility",
+     "CTA and other creative elements",
+     "Equal budget per arm and the same bidding settings",
+     "Outcome measurement, counting each eligible organization once"
     ],
-    "decision_rule": "Switch from the current ad_131 copy to the lower-cost test arm only if it beats $8.48 per verified first sandbox campaign publish and its confirmed first sandbox publish failure rate is at or below 10.0%. If neither arm qualifies, keep the current copy only while it continues to meet the failure-rate limit."
+    "decision_rule": "Adopt the edit only if it lowers cost per verified first sandbox campaign publish versus the current version and keeps the failure rate at or below 10.0%."
    }
   ],
   "evidence_refs_json": [
@@ -394,14 +397,14 @@
    },
    {
     "source_id": "ad_131",
-    "detail": "Uses the required draft-to-publish walkthrough copy and delivers a verified first sandbox campaign publish at $8.48 with a 7.84% failure rate in Texas."
+    "detail": "Existing copy includes the required walkthrough; Texas performance was $8.48 per verified first sandbox publish with a 7.84% failure rate."
    },
    {
     "source_id": "ad_132",
-    "detail": "Ties at $8.48 with a 6.35% failure rate in Texas, but its existing copy does not include the required walkthrough."
+    "detail": "Texas performance tied at $8.48 per outcome and passed the failure-rate limit at 6.35%, but the current copy lacks the required walkthrough."
    }
   ],
-  "rationale": "Put the full $120 into ad_131 in Texas to minimize cost per verified first sandbox campaign publish, counting each eligible organization once. Its required walkthrough copy qualifies for placement, and its $8.48 cost per outcome comes with a 7.84% failure rate against the 10.0% limit, though the 95% interval of 5.33–11.4% crosses that limit. Stop funding ad_131 if its confirmed failure rate exceeds 10.0%, and reconsider ad_132 if ad_131’s cost rises above $8.48, but only once ad_132 has approved walkthrough copy and confirmed results for that version."
+  "rationale": "Fund ad_131 in Texas with the full $120 budget to minimize cost per verified first sandbox campaign publish, counting each eligible organization once; the confirmed cost is $8.48. Its 7.84% failure rate passes the 10.0% limit, but the 95% interval of 5.33–11.4% crosses it. Keep ad_131 funded while its failure rate stays at or below 10.0%; if that rate exceeds the limit or its cost rises above $8.48, switch to ad_132 only if its shipped copy meets the walkthrough requirement and its results still support the switch."
  },
- "seconds": 14.7
+ "seconds": 22.9
 }

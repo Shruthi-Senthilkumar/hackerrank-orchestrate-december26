@@ -1,7 +1,7 @@
 {
  "case_id": "case_314",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -86,55 +86,38 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_139",
-     "ad_140"
-    ],
-    "varied": [
-     "Full ad creative"
-    ],
-    "held_fixed": [
-     "scope_1235 audience and placement",
-     "Attribution and reporting window",
-     "Verification rule: count the first assigned workflow after an attributed new install only if its output matches the expected result"
-    ],
-    "decision_rule": "Switch to ad_140 if its confirmed cost per first verified assigned workflow is lower than ad_139's and its workflow verification failure rate is at or below 12.0%, or if ad_139 fails that limit and ad_140 passes it with a confirmed cost per outcome. Do not fund either arm if neither establishes that it passes the limit."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_139",
-    "detail": "In the delivery_2176 reference extract, the eligible row had 64 confirmed first verified assigned workflows at $4.53 each and a 10.53% workflow verification failure rate."
+    "detail": "In eligible scope_1235, 64 confirmed first verified workflows at $4.53 each; 16 of 152 workflow verifications failed (10.53%)."
    },
    {
     "source_id": "ad_140",
-    "detail": "In scope_1235, the fallback had 48 confirmed outcomes at $6.04 each and a 9.38% failure rate; its $3.28 West Coast row is ineligible."
+    "detail": "In eligible scope_1235, 48 confirmed first verified workflows at $6.04 each, with a 9.38% verification failure rate. The $3.28 result in scope_1236 is ineligible for funding."
    },
    {
     "source_id": "scope_1235",
-    "detail": "The eligible Northeast scope has a $130 spend cap."
+    "detail": "Eligible Northeast scope with a $130 spend cap."
    },
    {
     "source_id": "scope_1234",
-    "detail": "Currently ineligible; the pending report warrants reassessment once it posts."
+    "detail": "Currently ineligible, with verification reporting still pending."
    }
   ],
-  "rationale": "Put the full $130 budget on ad_139 in scope_1235 to minimize cost per first verified assigned workflow ($4.53); its 10.53% failure rate passes the 12.0% limit. The 95% interval (6.58–16.42%, n=152) crosses the limit. The past report is not a usable benchmark: no peer data establish a match on the success event, failure metric, audience, and reporting window. Reconsider if ad_139 exceeds the failure limit or its cost rises above ad_140's $6.04 while ad_140 still passes, or when the pending scope_1234 report posts.",
+  "rationale": "Using delivery_2176 as the reference, commit the full $130 to ad_139 in scope_1235 to minimize cost per first assigned workflow whose output matches the expected result after an attributed new install. Its $4.53 cost beats ad_140’s $6.04 in the same scope, and its 10.53% verification failure rate passes the 12.0% limit, though the 95% interval of 6.58–16.42% crosses it (n=152). No usable benchmark was returned: the past report is not established as comparable on the success event, failure metric, audience, and reporting window. Switch to ad_140 if ad_139’s cost rises above $6.04 or its failure rate exceeds 12.0%, provided ad_140 still qualifies, and reassess scope_1234 when its pending report posts if it becomes eligible.",
   "override_evidence": [],
   "asks_for": [
-   "allocation",
-   "benchmark_check"
+   "benchmark_check",
+   "allocation"
   ]
  },
  "asks_declared_by_planner": false,
  "parsed": {
   "question_type": "allocation",
   "asks_for": [
-   "allocation",
-   "benchmark_check"
+   "benchmark_check",
+   "allocation"
   ],
   "per_ad_unit_values": [],
   "min_confirmed_outcomes": null,
@@ -170,8 +153,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1124,
    "cached_tokens": 0,
-   "output_tokens": 228,
-   "cost_usd": 0.004528,
+   "output_tokens": 241,
+   "cost_usd": 0.004658,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -179,10 +162,10 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2797,
-   "cached_tokens": 1709,
-   "output_tokens": 122,
-   "cost_usd": 0.003567,
+   "input_tokens": 2821,
+   "cached_tokens": 1733,
+   "output_tokens": 42,
+   "cost_usd": 0.002769,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -190,18 +173,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2865,
-   "cached_tokens": 2794,
-   "output_tokens": 660,
-   "cost_usd": 0.007021,
+   "input_tokens": 2889,
+   "cached_tokens": 2818,
+   "output_tokens": 483,
+   "cost_usd": 0.005254,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 6786,
-  "output": 1010,
-  "cost_usd": 0.015116
+  "input": 6834,
+  "output": 766,
+  "cost_usd": 0.012681
  },
  "final_row": {
   "case_id": "case_314",
@@ -358,24 +341,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_139",
-     "ad_140"
-    ],
-    "varied": [
-     "Full ad creative"
-    ],
-    "held_fixed": [
-     "scope_1235 audience and placement",
-     "Attribution and reporting window",
-     "Verification rule: count the first assigned workflow after an attributed new install only if its output matches the expected result"
-    ],
-    "decision_rule": "Switch to ad_140 if its confirmed cost per first verified assigned workflow is lower than ad_139's and its workflow verification failure rate is at or below 12.0%, or if ad_139 fails that limit and ad_140 passes it with a confirmed cost per outcome. Do not fund either arm if neither establishes that it passes the limit."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_314",
@@ -435,14 +401,14 @@
    },
    {
     "source_id": "ad_139",
-    "detail": "In the delivery_2176 reference extract, the eligible row had 64 confirmed first verified assigned workflows at $4.53 each and a 10.53% workflow verification failure rate."
+    "detail": "In eligible scope_1235, 64 confirmed first verified workflows at $4.53 each; 16 of 152 workflow verifications failed (10.53%)."
    },
    {
     "source_id": "ad_140",
-    "detail": "In scope_1235, the fallback had 48 confirmed outcomes at $6.04 each and a 9.38% failure rate; its $3.28 West Coast row is ineligible."
+    "detail": "In eligible scope_1235, 48 confirmed first verified workflows at $6.04 each, with a 9.38% verification failure rate. The $3.28 result in scope_1236 is ineligible for funding."
    }
   ],
-  "rationale": "Put the full $130 budget on ad_139 in scope_1235 to minimize cost per first verified assigned workflow ($4.53); its 10.53% failure rate passes the 12.0% limit. The 95% interval (6.58–16.42%, n=152) crosses the limit. The past report is not a usable benchmark: no peer data establish a match on the success event, failure metric, audience, and reporting window. Reconsider if ad_139 exceeds the failure limit or its cost rises above ad_140's $6.04 while ad_140 still passes, or when the pending scope_1234 report posts."
+  "rationale": "Using delivery_2176 as the reference, commit the full $130 to ad_139 in scope_1235 to minimize cost per first assigned workflow whose output matches the expected result after an attributed new install. Its $4.53 cost beats ad_140’s $6.04 in the same scope, and its 10.53% verification failure rate passes the 12.0% limit, though the 95% interval of 6.58–16.42% crosses it (n=152). No usable benchmark was returned: the past report is not established as comparable on the success event, failure metric, audience, and reporting window. Switch to ad_140 if ad_139’s cost rises above $6.04 or its failure rate exceeds 12.0%, provided ad_140 still qualifies, and reassess scope_1234 when its pending report posts if it becomes eligible."
  },
- "seconds": 15.4
+ "seconds": 12.3
 }

@@ -1,7 +1,7 @@
 {
  "case_id": "case_101",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -75,10 +75,10 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_101",
-    "element": "Numbered matcha product label",
-    "proposed_change": "Carry the exact “① te'aramisu Matcha Latte” label into the refresh, keeping it beside the layered matcha drink photo.",
-    "reference": "Menu-style image: “① te'aramisu Matcha Latte | (earthy, creamy, smooth)”",
-    "reason": "The label identifies the featured drink shoppers can pick up. The current results support funding the full image, not attributing its performance to the label; test the label separately.",
+    "element": "On-image matcha drink label",
+    "proposed_change": "Keep the “① te'aramisu Matcha Latte” label in the refresh. Test adding a separate pickup line limited to availability confirmed by LA store ops.",
+    "reference": "On-image text: “CHAGEE | ① te'aramisu Matcha Latte | (earthy, creamy, smooth)”",
+    "reason": "The label names the featured drink. The cancellation review supports choosing the full image, not attributing its performance to the label alone.",
     "source_id": "ad_101"
    }
   ],
@@ -86,40 +86,42 @@
    {
     "status": "proposed",
     "arms": [
-     "LA refresh without the numbered matcha label",
-     "Same LA refresh with “① te'aramisu Matcha Latte” beside the drink photo"
+     "Control: current ad_101 image",
+     "Refresh: ad_101 image with a store-ops-confirmed pickup line"
     ],
     "varied": [
-     "Presence of the numbered matcha product label"
+     "Presence of the on-image pickup availability line"
     ],
     "held_fixed": [
-     "Product photography and layout",
-     "All other copy and CTA treatment",
-     "LA audience and Facebook Feed placement",
-     "Participating-shop pickup availability",
-     "Test window and fulfillment-based order counting"
+     "Product image and matcha drink label",
+     "Ad copy",
+     "Los Angeles Facebook Feed audience and placement",
+     "Participating shops and measurement window",
+     "Order counting: each paid order counts once, after the shop fulfills the featured drink"
     ],
-    "decision_rule": "Switch future LA spend from the current ad to the labeled refresh if it beats the unlabeled refresh on cost per fulfilled paid featured tiramisu drink order, costs less than the current $4.40 per fulfilled order, and has a confirmed paid pickup cancellation rate at or below 8.0%."
+    "decision_rule": "Switch to the refresh only if its confirmed cost per fulfilled paid featured tiramisu drink order is lower than the control’s and its confirmed paid pickup cancellation rate is at or below 8.0%."
    }
   ],
   "evidence_refs": [
    {
-    "source_id": "scope_1113",
-    "detail": "Eligible Los Angeles Facebook Feed placement with a $135 spend cap."
-   },
-   {
     "source_id": "ad_101",
-    "detail": "Menu-style matcha image at $4.40 per confirmed fulfilled order and 5.17% paid pickup cancellations in LA."
+    "detail": "The image explicitly labels the Matcha Latte; the LA row reports $4.40 per fulfilled order and a 5.17% paid pickup cancellation rate."
    },
    {
     "source_id": "ad_102",
-    "detail": "LA alternative at the same $4.40 per confirmed fulfilled order and 5.88% paid pickup cancellations."
+    "detail": "The LA alternative ties at $4.40 per fulfilled order and has a 5.88% paid pickup cancellation rate."
+   },
+   {
+    "source_id": "scope_1113",
+    "detail": "Eligible Los Angeles Facebook Feed scope with a $135.0 spend cap."
    }
   ],
-  "rationale": "Put the full $135 into ad_101 in the eligible LA pickup placement to minimize cost per fulfilled paid featured tiramisu drink order, counted once after fulfillment. Both LA images cost $4.40 per fulfilled order, but ad_101 has the lower paid pickup cancellation rate: 5.17% versus 5.88%, both within the 8.0% limit. Shift to ad_102 if ad_101 rises above $4.40 per fulfilled order or exceeds the 8.0% cancellation limit, provided ad_102 still meets the limit.",
+  "rationale": "Put the $135.0 LA budget into ad_101 to minimize cost per fulfilled paid featured tiramisu drink order. Both LA images cost $4.40 per fulfilled order, but ad_101 has fewer cancellations by rate: 5.17% versus 5.88%, both below the 8.0% limit. The final LA store-ops note isn't in the evidence, so confirm that the pictured matcha drink is available for pickup before publishing. Stop funding ad_101 if its cancellation rate exceeds 8.0%, or switch to ad_102 if ad_101's cost rises above $4.40 and ad_102 holds at that cost within the limit.",
   "override_evidence": [],
   "asks_for": [
-   "creative_edit"
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
   ]
  },
  "asks_declared_by_planner": false,
@@ -144,15 +146,15 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Use the final pickup availability note and the current cancellation review.",
-   "A paid order counts once after a shop fulfills the featured tiramisu drink."
+   "Select an image for today's placement using the final pickup availability note from LA store ops and the current cancellation review.",
+   "Count each paid order once, only after a shop fulfills the featured tiramisu drink."
   ]
  },
  "violations_initial": [
   {
    "rule": "creative.quote_not_found",
    "item": "creative_recommendations[0]",
-   "message": "quoted text not found in ad copy or on-screen text: ① te'aramisu Matcha Latte | (earthy, creamy, smooth)"
+   "message": "quoted text not found in ad copy or on-screen text: CHAGEE | ① te'aramisu Matcha Latte | (earthy, creamy, smooth"
   }
  ],
  "repair_used": true,
@@ -170,8 +172,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1125,
    "cached_tokens": 0,
-   "output_tokens": 173,
-   "cost_usd": 0.00398,
+   "output_tokens": 263,
+   "cost_usd": 0.00488,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -179,10 +181,10 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2792,
-   "cached_tokens": 1709,
-   "output_tokens": 684,
-   "cost_usd": 0.009177,
+   "input_tokens": 2828,
+   "cached_tokens": 1733,
+   "output_tokens": 815,
+   "cost_usd": 0.010513,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -190,18 +192,18 @@
    "purpose": "repair",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 1338,
+   "input_tokens": 1369,
    "cached_tokens": 0,
-   "output_tokens": 689,
-   "cost_usd": 0.009566,
+   "output_tokens": 784,
+   "cost_usd": 0.010578,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 5255,
-  "output": 1546,
-  "cost_usd": 0.022723
+  "input": 5322,
+  "output": 1862,
+  "cost_usd": 0.025971
  },
  "final_row": {
   "case_id": "case_101",
@@ -331,10 +333,9 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_101",
-    "element": "Numbered matcha product label",
-    "proposed_change": "Carry the exact “① te'aramisu Matcha Latte” label into the refresh, keeping it beside the layered matcha drink photo.",
-    "reference": "Menu-style image: “① te'aramisu Matcha Latte”",
-    "reason": "The label identifies the featured drink shoppers can pick up. The current results support funding the full image, not attributing its performance to the label; test the label separately.",
+    "element": "On-image matcha drink label",
+    "proposed_change": "Keep the “① te'aramisu Matcha Latte” label in the refresh. Test adding a separate pickup line limited to availability confirmed by LA store ops.",
+    "reason": "The label names the featured drink. The cancellation review supports choosing the full image, not attributing its performance to the label alone.",
     "source_id": "ad_101"
    }
   ],
@@ -342,20 +343,20 @@
    {
     "status": "proposed",
     "arms": [
-     "LA refresh without the numbered matcha label",
-     "Same LA refresh with “① te'aramisu Matcha Latte” beside the drink photo"
+     "Control: current ad_101 image",
+     "Refresh: ad_101 image with a store-ops-confirmed pickup line"
     ],
     "varied": [
-     "Presence of the numbered matcha product label"
+     "Presence of the on-image pickup availability line"
     ],
     "held_fixed": [
-     "Product photography and layout",
-     "All other copy and CTA treatment",
-     "LA audience and Facebook Feed placement",
-     "Participating-shop pickup availability",
-     "Test window and fulfillment-based order counting"
+     "Product image and matcha drink label",
+     "Ad copy",
+     "Los Angeles Facebook Feed audience and placement",
+     "Participating shops and measurement window",
+     "Order counting: each paid order counts once, after the shop fulfills the featured drink"
     ],
-    "decision_rule": "Switch future LA spend from the current ad to the labeled refresh if it beats the unlabeled refresh on cost per fulfilled paid featured tiramisu drink order, costs less than the current $4.40 per fulfilled order, and has a confirmed paid pickup cancellation rate at or below 8.0%."
+    "decision_rule": "Switch to the refresh only if its confirmed cost per fulfilled paid featured tiramisu drink order is lower than the control’s and its confirmed paid pickup cancellation rate is at or below 8.0%."
    }
   ],
   "evidence_refs_json": [
@@ -417,14 +418,14 @@
    },
    {
     "source_id": "ad_101",
-    "detail": "Menu-style matcha image at $4.40 per confirmed fulfilled order and 5.17% paid pickup cancellations in LA."
+    "detail": "The image explicitly labels the Matcha Latte; the LA row reports $4.40 per fulfilled order and a 5.17% paid pickup cancellation rate."
    },
    {
     "source_id": "ad_102",
-    "detail": "LA alternative at the same $4.40 per confirmed fulfilled order and 5.88% paid pickup cancellations."
+    "detail": "The LA alternative ties at $4.40 per fulfilled order and has a 5.88% paid pickup cancellation rate."
    }
   ],
-  "rationale": "Put the full $135 into ad_101 in the eligible LA pickup placement to minimize cost per fulfilled paid featured tiramisu drink order, counted once after fulfillment. Both LA images cost $4.40 per fulfilled order, but ad_101 has the lower paid pickup cancellation rate: 5.17% versus 5.88%, both within the 8.0% limit. Shift to ad_102 if ad_101 rises above $4.40 per fulfilled order or exceeds the 8.0% cancellation limit, provided ad_102 still meets the limit."
+  "rationale": "Put the $135.0 LA budget into ad_101 to minimize cost per fulfilled paid featured tiramisu drink order. Both LA images cost $4.40 per fulfilled order, but ad_101 has fewer cancellations by rate: 5.17% versus 5.88%, both below the 8.0% limit. The final LA store-ops note isn't in the evidence, so confirm that the pictured matcha drink is available for pickup before publishing. Stop funding ad_101 if its cancellation rate exceeds 8.0%, or switch to ad_102 if ad_101's cost rises above $4.40 and ad_102 holds at that cost within the limit."
  },
- "seconds": 20.9
+ "seconds": 24.6
 }

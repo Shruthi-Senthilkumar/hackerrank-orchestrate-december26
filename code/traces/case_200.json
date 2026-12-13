@@ -1,7 +1,7 @@
 {
  "case_id": "case_200",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -13,11 +13,11 @@
   ]
  },
  "parser_drops": [],
- "pack_tokens": 2021,
+ "pack_tokens": 1901,
  "pack_sections": [
   "video"
  ],
- "model_view_tokens": 1071,
+ "model_view_tokens": 951,
  "evidence_ids": [
   "ab-test_200",
   "ad_170",
@@ -36,11 +36,7 @@
   "scope_201",
   "secondary-report_727",
   "secondary-report_728",
-  "secondary-report_730",
-  "video-segment_205",
-  "video-segment_206",
-  "video-segment_219",
-  "video-segment_220"
+  "secondary-report_730"
  ],
  "suggested_allocations": [
   {
@@ -70,14 +66,20 @@
  ],
  "tool_calls": [],
  "raw_plan": {
-  "allocations": [],
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope_id": "scope_200",
+    "allocation_usd": 160.0
+   }
+  ],
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_81",
-    "element": "Caption opening",
-    "proposed_change": "Prepare a test version that adds “Check grocery delivery for your ZIP code before building a basket.” before the existing caption. Keep the body copy, video, offer, and Shop Now CTA unchanged. Do not launch the edited version while its substitution rate is pending.",
-    "reference": "Control caption opens with “Planning dinners for the week?”; the treatment adds the ZIP-code delivery line before it.",
-    "reason": "The opening line was the only tested change. The treatment had a lower cost per fulfilled first order, but its substitution rate has not been confirmed.",
+    "element": "Caption opener",
+    "proposed_change": "Keep “Planning dinners for the week?” as the opener for the next Atlanta flight. Hold the proposed addition, “Check grocery delivery for your ZIP code before building a basket.”, until the treatment is confirmed to meet the substitution-rate limit.",
+    "reference": "ad_81 opens with “Planning dinners for the week?”; ad_170 adds “Check grocery delivery for your ZIP code before building a basket.” before that line.",
+    "reason": "The test isolated the added opener and it lowered cost per confirmed order, but the treatment’s substitution report is pending and is scheduled to settle after the 2026-07-08 decision deadline.",
     "source_id": "ab-test_200"
    }
   ],
@@ -90,77 +92,51 @@
      "arm_02"
     ],
     "varied": [
-     "Added ZIP-code delivery line at the start of the caption"
+     "Addition of the ZIP-code delivery line at the start of the caption"
     ],
     "held_fixed": [
      "Atlanta audience eligibility",
-     "Instagram feed placement",
-     "Delivery dates",
-     "Video asset",
-     "Offer",
-     "Original body copy",
+     "Instagram Feed placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
      "Shop Now CTA"
     ],
-    "finding": "Control arm_01 (ad_81) cost $10.13 per confirmed paid and fulfilled first grocery order, with 78 confirmed orders and an 8.85% substitution rate (60 of 678), meeting the 10.0% limit. Treatment arm_02 (ad_170) cost $5.99 per confirmed order, with 132 confirmed orders; its substitution rate is pending, so it has not established that it meets the limit."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Control: ad_81 with the original caption",
-     "Treatment: ad_81 with the ZIP-code delivery line added first"
-    ],
-    "varied": [
-     "Presence of the ZIP-code delivery line at the start of the caption"
-    ],
-    "held_fixed": [
-     "Atlanta audience eligibility",
-     "Instagram feed placement",
-     "Delivery window",
-     "Video asset",
-     "Offer",
-     "Original body copy",
-     "Shop Now CTA",
-     "One paid and fulfilled first grocery order per eligible customer"
-    ],
-    "decision_rule": "Fund the edited ad in a subsequent Atlanta flight only if its confirmed cost per paid and fulfilled first grocery order is lower than the control’s and its confirmed substitution rate is at or below 10.0%."
+    "finding": "The control, arm_01 (ad_81), had 78 confirmed eligible first orders at $10.13 each and an 8.85% substitution rate, meeting the 10.0% limit. The edited arm, arm_02 (ad_170), had 132 confirmed eligible first orders at $5.99 each, but its substitution rate is pending, so it has not established that it meets the limit. The test isolated the added caption opener."
    }
   ],
   "evidence_refs": [
    {
-    "source_id": "ab-test_200",
-    "detail": "The completed comparison isolates the added caption opening."
+    "source_id": "scope_200",
+    "detail": "Eligible Atlanta scope with a $160 spend cap."
    },
    {
     "source_id": "ad_81",
-    "detail": "The unchanged control meets the substitution limit on its point estimate, but its 95% interval crosses the limit."
+    "detail": "Unedited control with a confirmed 8.85% substitution rate."
    },
    {
     "source_id": "ad_170",
-    "detail": "The edited ad has a lower confirmed cost per order, but its substitution report is due to settle on July 9, after the July 8 decision deadline."
+    "detail": "ZIP-code-first caption treatment; substitution report pending until 2026-07-09."
    },
    {
-    "source_id": "scope_200",
-    "detail": "Atlanta is the eligible market for this request."
+    "source_id": "ab-test_200",
+    "detail": "Atlanta comparison isolated the added caption opener."
    }
   ],
-  "rationale": "Leave Atlanta’s $160 unallocated: the goal is to minimize cost per paid and fulfilled first grocery order, but the required edit has not shown that it meets the 10.0% substitution limit. The unchanged control passes at 8.85%, though its 95% interval of 6.94%–11.23% crosses the limit. The July 9 report could clear the lower-cost edit for a later flight if it confirms a substitution rate at or below 10.0%.",
-  "override_reason": "The suggested $160 funds the unchanged control, which conflicts with the requirement to apply the edit before the next flight. The edited ad’s substitution rate is pending past the decision deadline, so neither ad can be funded under both constraints.",
-  "override_evidence": [
-   "ad_81",
-   "ad_170",
-   "ab-test_200"
-  ],
+  "rationale": "To minimize cost per paid and fulfilled first grocery order, counting one per eligible customer, put Atlanta’s $160 budget behind ad_81 at $10.13 per order. Keep the current opener for the next flight: its 8.85% substitution rate passes the 10.0% limit, though the 95% interval of 6.94–11.23% crosses it. Revisit the plan if ad_81 exceeds 10.0% or if ad_170’s report, due 2026-07-09, confirms a substitution rate at or below 10.0% alongside its lower $5.99 cost per order.",
+  "override_evidence": [],
   "asks_for": [
-   "completed_test_analysis",
-   "creative_edit"
+   "creative_edit",
+   "completed_test_analysis"
   ]
  },
  "asks_declared_by_planner": false,
  "parsed": {
   "question_type": "creative_edit",
   "asks_for": [
-   "completed_test_analysis",
-   "creative_edit"
+   "creative_edit",
+   "completed_test_analysis"
   ],
   "per_ad_unit_values": [],
   "min_confirmed_outcomes": null,
@@ -182,50 +158,73 @@
    "Count one paid and fulfilled first grocery order per eligible customer."
   ]
  },
- "violations_initial": [],
- "repair_used": false,
+ "violations_initial": [
+  {
+   "rule": "creative.quote_not_found",
+   "item": "creative_recommendations[0]",
+   "message": "quoted text not found in ad copy or on-screen text: Check grocery delivery for your ZIP code before building a b"
+  }
+ ],
+ "repair_used": true,
  "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
  "citations_dropped": [],
  "violations_after_repair": [],
  "violations_final": [],
- "notes": [
-  "override_accepted: The suggested $160 funds the unchanged control, which conflicts with the requirement to apply the edit before the next flight. The edited ad’s substitution rate (cites ['ad_81', 'ad_170', 'ab-test_200'])"
- ],
+ "notes": [],
  "calls": [
   {
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
-   "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "input_tokens": 1096,
+   "cached_tokens": 1093,
+   "output_tokens": 172,
+   "cost_usd": 0.001835,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3103,
-   "cached_tokens": 1709,
-   "output_tokens": 990,
-   "cost_usd": 0.012859,
+   "input_tokens": 2982,
+   "cached_tokens": 1733,
+   "output_tokens": 1117,
+   "cost_usd": 0.013841,
    "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "input_tokens": 1536,
+   "cached_tokens": 0,
+   "output_tokens": 837,
+   "cost_usd": 0.0,
+   "fallback_used": true,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3103,
-  "output": 990,
-  "cost_usd": 0.012859
+  "input": 5614,
+  "output": 2126,
+  "cost_usd": 0.015676
  },
  "final_row": {
   "case_id": "case_200",
-  "allocations_json": [],
-  "unallocated_budget_usd": 160,
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_200"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
   "decision_metrics_json": [
    {
     "ad_variant_id": "ad_170",
@@ -338,10 +337,10 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_81",
-    "element": "Caption opening",
-    "proposed_change": "Prepare a test version that adds “Check grocery delivery for your ZIP code before building a basket.” before the existing caption. Keep the body copy, video, offer, and Shop Now CTA unchanged. Do not launch the edited version while its substitution rate is pending.",
-    "reference": "Control caption opens with “Planning dinners for the week?”; the treatment adds the ZIP-code delivery line before it.",
-    "reason": "The opening line was the only tested change. The treatment had a lower cost per fulfilled first order, but its substitution rate has not been confirmed.",
+    "element": "Caption opener",
+    "proposed_change": "Keep “Planning dinners for the week?” as the opener for the next Atlanta flight. Hold any proposed addition until the treatment is confirmed to meet the substitution-rate limit.",
+    "reference": "ad_81 opens with “Planning dinners for the week?”; ad_170 adds a new line before that opener.",
+    "reason": "The test isolated the added opener and it lowered cost per confirmed order, but the treatment’s substitution report is pending and is scheduled to settle after the 2026-07-08 decision deadline.",
     "source_id": "ab-test_200"
    }
   ],
@@ -354,41 +353,18 @@
      "arm_02"
     ],
     "varied": [
-     "Added ZIP-code delivery line at the start of the caption"
+     "Addition of the ZIP-code delivery line at the start of the caption"
     ],
     "held_fixed": [
      "Atlanta audience eligibility",
-     "Instagram feed placement",
-     "Delivery dates",
-     "Video asset",
-     "Offer",
-     "Original body copy",
+     "Instagram Feed placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
      "Shop Now CTA"
     ],
-    "finding": "Control arm_01 (ad_81) cost $10.13 per confirmed paid and fulfilled first grocery order, with 78 confirmed orders and an 8.85% substitution rate (60 of 678), meeting the 10.0% limit. Treatment arm_02 (ad_170) cost $5.99 per confirmed order, with 132 confirmed orders; its substitution rate is pending, so it has not established that it meets the limit."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Control: ad_81 with the original caption",
-     "Treatment: ad_81 with the ZIP-code delivery line added first"
-    ],
-    "varied": [
-     "Presence of the ZIP-code delivery line at the start of the caption"
-    ],
-    "held_fixed": [
-     "Atlanta audience eligibility",
-     "Instagram feed placement",
-     "Delivery window",
-     "Video asset",
-     "Offer",
-     "Original body copy",
-     "Shop Now CTA",
-     "One paid and fulfilled first grocery order per eligible customer"
-    ],
-    "decision_rule": "Fund the edited ad in a subsequent Atlanta flight only if its confirmed cost per paid and fulfilled first grocery order is lower than the control’s and its confirmed substitution rate is at or below 10.0%.",
-    "sample_size_per_arm": 4339,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.038 vs 0.050), alpha 0.05, power 0.8"
+    "finding": "The control, arm_01 (ad_81), had 78 confirmed eligible first orders at $10.13 each and an 8.85% substitution rate, meeting the 10.0% limit. The edited arm, arm_02 (ad_170), had 132 confirmed eligible first orders at $5.99 each, but its substitution rate is pending, so it has not established that it meets the limit. The test isolated the added caption opener."
    }
   ],
   "evidence_refs_json": [
@@ -441,19 +417,19 @@
     "detail": "substitution_rate for ad_82 in scope_201: 66 of 720 (9.17%), status confirmed."
    },
    {
-    "source_id": "ab-test_200",
-    "detail": "The completed comparison isolates the added caption opening."
-   },
-   {
     "source_id": "ad_81",
-    "detail": "The unchanged control meets the substitution limit on its point estimate, but its 95% interval crosses the limit."
+    "detail": "Unedited control with a confirmed 8.85% substitution rate."
    },
    {
     "source_id": "ad_170",
-    "detail": "The edited ad has a lower confirmed cost per order, but its substitution report is due to settle on July 9, after the July 8 decision deadline."
+    "detail": "ZIP-code-first caption treatment; substitution report pending until 2026-07-09."
+   },
+   {
+    "source_id": "ab-test_200",
+    "detail": "Atlanta comparison isolated the added caption opener."
    }
   ],
-  "rationale": "Leave Atlanta’s $160 unallocated: the goal is to minimize cost per paid and fulfilled first grocery order, but the required edit has not shown that it meets the 10.0% substitution limit. The unchanged control passes at 8.85%, though its 95% interval of 6.94%–11.23% crosses the limit. The July 9 report could clear the lower-cost edit for a later flight if it confirms a substitution rate at or below 10.0%."
+  "rationale": "To minimize cost per paid and fulfilled first grocery order, counting one per eligible customer, put Atlanta’s $160 budget behind ad_81 at $10.13 per order. Keep the current opener for the next flight: its 8.85% substitution rate passes the 10.0% limit, though the 95% interval of 6.94–11.23% crosses it. Revisit the plan if ad_81 exceeds 10.0% or if ad_170’s report, due 2026-07-09, confirms a substitution rate at or below 10.0% alongside its lower $5.99 cost per order."
  },
- "seconds": 12.3
+ "seconds": 40.3
 }

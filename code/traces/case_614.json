@@ -1,7 +1,7 @@
 {
  "case_id": "case_614",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -13,11 +13,11 @@
   ]
  },
  "parser_drops": [],
- "pack_tokens": 1639,
+ "pack_tokens": 1582,
  "pack_sections": [
   "video"
  ],
- "model_view_tokens": 989,
+ "model_view_tokens": 932,
  "evidence_ids": [
   "ad-limit_680",
   "ad-limit_683",
@@ -42,9 +42,7 @@
   "video-segment_466",
   "video-segment_467",
   "video-segment_500",
-  "video-segment_501",
-  "video-segment_61",
-  "video-segment_62"
+  "video-segment_501"
  ],
  "suggested_allocations": [
   {
@@ -105,9 +103,9 @@
    {
     "ad_variant_id": "ad_21",
     "element": "Kiosk reveal and gift sign",
-    "proposed_change": "For the shorter cut, keep the purple kiosk window opening and the immediate reveal of the ‘Send a free gift secretly’ sign. Cut the later mist sequence, retain the Learn More CTA, and replace the expired footer with the exact live production-approved terms before testing.",
-    "reference": "00:00-00:02: the kiosk window opens and the presenter raises the gift sign; the footer reads ‘Ends 20/12/2020.’",
-    "reason": "The opening establishes the Secret Santa setting and explains the offer before the later effect obscures the presenter. The expired footer blocks the current cut from running.",
+    "proposed_change": "Keep the kiosk window opening and the “Send a free gift secretly” sign. Cut before the purple mist, retain the Learn More CTA, and replace the expired footer with current promotion terms approved for release. Hold the terms on screen long enough to read.",
+    "reference": "00:00–00:01: the kiosk window opens; 00:01–00:02: the presenter holds up “Send a free gift secretly”; 00:02–00:05: the mist begins near the end of the segment.",
+    "reason": "The opening delivers the Secret Santa setup and gift message before the mist obscures the presenter. The current cut cannot run with the expired footer.",
     "source_id": "ad_21"
    }
   ],
@@ -115,43 +113,45 @@
    {
     "status": "proposed",
     "arms": [
-     "Full-length ad_21 with live production-approved terms",
-     "Shortened ad_21 with kiosk reveal and gift sign, without the later mist sequence, and with the same approved terms"
+     "A: ad_21 full-length cut with updated terms and live sign-off",
+     "B: ad_21 shorter cut ending before the mist, with updated terms and live sign-off"
     ],
     "varied": [
-     "Edit length and retention of the later mist sequence"
+     "Cut length and inclusion of the mist ending"
     ],
     "held_fixed": [
-     "Greater London Instagram Reels audience and placement",
-     "Ad copy and Learn More CTA",
-     "Approved offer terms and eligibility rules",
-     "Claim flow, measurement window and dispatch-confirmation criteria"
+     "Opening kiosk reveal and gift sign",
+     "Approved promotion terms and Learn More CTA",
+     "Greater London Instagram Reels audience, placement, and delivery window",
+     "Counting only eligible gift claims confirmed for dispatch"
     ],
-    "decision_rule": "Run only after both variants receive live production sign-off. Switch to the shorter cut if its cost per eligible gift claim confirmed for dispatch is lower than the full-length cut’s and its confirmed rejected eligible-area claim rate is at or below 8.0%; do not fund either arm if it fails or cannot establish that limit."
+    "decision_rule": "Run only after both arms receive live sign-off. Switch to the shorter cut if it has a lower cost per eligible gift claim confirmed for dispatch than the full-length cut and its rejected eligible-area claim rate is confirmed at or below 8.0%."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ad_21",
-    "detail": "The inspected footage shows ‘Ends 20/12/2020’ and includes the kiosk reveal and gift sign. The Greater London row reports $5.35 per confirmed eligible gift claim and a 5.0% rejection rate."
+    "detail": "The inspected footage shows the kiosk reveal, the gift sign, and the expired on-screen date “Ends 20/12/2020.” In Greater London, the cut recorded $5.35 per confirmed eligible gift claim and a 5.0% rejected eligible-area claim rate."
    },
    {
     "source_id": "ad_23",
-    "detail": "The inspected purple graphic also shows ‘Ends 20/12/2020.’ The Greater London row reports $5.35 per confirmed eligible gift claim and a 4.55% rejection rate."
+    "detail": "The inspected opening also shows “Ends 20/12/2020.” In Greater London, the cut recorded $5.35 per confirmed eligible gift claim and a 4.55% rejected eligible-area claim rate."
    },
    {
     "source_id": "scope_1373",
-    "detail": "Greater London is the eligible scope for the requested placement."
+    "detail": "Greater London Instagram Reels is the eligible placement for this request."
    }
   ],
-  "rationale": "The $135 Greater London budget is for minimizing cost per eligible gift claim confirmed for dispatch, with a rejection-rate limit of 8.0%. Both cuts report $5.35 per confirmed claim and pass the limit (ad_21 at 5.0%, ad_23 at 4.55%), but neither can run as shown: both display a 2020 expiry, and live production sign-off is not in the pack. Reconsider funding once corrected footage is signed off and the rejection rate remains at or below 8.0%; if both cuts clear those gates, priority shifts to ad_23 if ad_21’s cost per confirmed claim rises above $5.35.",
-  "override_reason": "Hold the full budget: both suggested cuts display an expired offer date, and the evidence does not establish live production sign-off for either current cut.",
+  "rationale": "Hold the full $135 Greater London budget: the goal is to minimize cost per eligible gift claim confirmed for dispatch, but neither current cut can run with its expired on-screen date and no live sign-off in the evidence. Both cuts recorded $5.35 per confirmed claim and passed the 8.0% rejected eligible-area claim limit: ad_21 at 5.0% and ad_23 at 4.55%. Release spend only after corrected footage receives live sign-off and the rejection rate is confirmed at or below 8.0%; shift funding from ad_21 to a cleared ad_23 if ad_21’s cost per confirmed claim rises above $5.35.",
+  "override_reason": "Both suggested cuts display an expired promotion date, and the evidence does not establish live production sign-off for either current cut.",
   "override_evidence": [
    "ad_21",
    "ad_23"
   ],
   "asks_for": [
-   "creative_edit"
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
   ]
  },
  "asks_declared_by_planner": false,
@@ -176,7 +176,7 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Use the live production sign-off and actual footage to decide which current cut can run.",
+   "Use the live production sign-off and the actual footage to decide which current cut can run.",
    "Count only eligible gift claims confirmed for dispatch."
   ]
  },
@@ -189,7 +189,7 @@
  "violations_after_repair": [],
  "violations_final": [],
  "notes": [
-  "override_accepted: Hold the full budget: both suggested cuts display an expired offer date, and the evidence does not establish live production sign-off for either current cut. (cites ['ad_21', 'ad_23'])"
+  "override_accepted: Both suggested cuts display an expired promotion date, and the evidence does not establish live production sign-off for either current cut. (cites ['ad_21', 'ad_23'])"
  ],
  "calls": [
   {
@@ -198,8 +198,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1108,
    "cached_tokens": 0,
-   "output_tokens": 172,
-   "cost_usd": 0.003936,
+   "output_tokens": 173,
+   "cost_usd": 0.003946,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -207,10 +207,10 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3088,
-   "cached_tokens": 1709,
-   "output_tokens": 127,
-   "cost_usd": 0.004199,
+   "input_tokens": 3045,
+   "cached_tokens": 1733,
+   "output_tokens": 96,
+   "cost_usd": 0.003757,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -218,18 +218,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 4038,
-   "cached_tokens": 3085,
-   "output_tokens": 842,
-   "cost_usd": 0.010634,
+   "input_tokens": 3995,
+   "cached_tokens": 3042,
+   "output_tokens": 896,
+   "cost_usd": 0.01117,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 8234,
-  "output": 1141,
-  "cost_usd": 0.018769
+  "input": 8148,
+  "output": 1165,
+  "cost_usd": 0.018873
  },
  "final_row": {
   "case_id": "case_614",
@@ -352,9 +352,9 @@
    {
     "ad_variant_id": "ad_21",
     "element": "Kiosk reveal and gift sign",
-    "proposed_change": "For the shorter cut, keep the purple kiosk window opening and the immediate reveal of the ‘Send a free gift secretly’ sign. Cut the later mist sequence, retain the Learn More CTA, and replace the expired footer with the exact live production-approved terms before testing.",
-    "reference": "00:00-00:02: the kiosk window opens and the presenter raises the gift sign; the footer reads ‘Ends 20/12/2020.’",
-    "reason": "The opening establishes the Secret Santa setting and explains the offer before the later effect obscures the presenter. The expired footer blocks the current cut from running.",
+    "proposed_change": "Keep the kiosk window opening and the “Send a free gift secretly” sign. Cut before the purple mist, retain the Learn More CTA, and replace the expired footer with current promotion terms approved for release. Hold the terms on screen long enough to read.",
+    "reference": "00:00–00:01: the kiosk window opens; 00:01–00:02: the presenter holds up “Send a free gift secretly”; 00:02–00:05: the mist begins near the end of the segment.",
+    "reason": "The opening delivers the Secret Santa setup and gift message before the mist obscures the presenter. The current cut cannot run with the expired footer.",
     "source_id": "ad_21"
    }
   ],
@@ -362,19 +362,19 @@
    {
     "status": "proposed",
     "arms": [
-     "Full-length ad_21 with live production-approved terms",
-     "Shortened ad_21 with kiosk reveal and gift sign, without the later mist sequence, and with the same approved terms"
+     "A: ad_21 full-length cut with updated terms and live sign-off",
+     "B: ad_21 shorter cut ending before the mist, with updated terms and live sign-off"
     ],
     "varied": [
-     "Edit length and retention of the later mist sequence"
+     "Cut length and inclusion of the mist ending"
     ],
     "held_fixed": [
-     "Greater London Instagram Reels audience and placement",
-     "Ad copy and Learn More CTA",
-     "Approved offer terms and eligibility rules",
-     "Claim flow, measurement window and dispatch-confirmation criteria"
+     "Opening kiosk reveal and gift sign",
+     "Approved promotion terms and Learn More CTA",
+     "Greater London Instagram Reels audience, placement, and delivery window",
+     "Counting only eligible gift claims confirmed for dispatch"
     ],
-    "decision_rule": "Run only after both variants receive live production sign-off. Switch to the shorter cut if its cost per eligible gift claim confirmed for dispatch is lower than the full-length cut’s and its confirmed rejected eligible-area claim rate is at or below 8.0%; do not fund either arm if it fails or cannot establish that limit."
+    "decision_rule": "Run only after both arms receive live sign-off. Switch to the shorter cut if it has a lower cost per eligible gift claim confirmed for dispatch than the full-length cut and its rejected eligible-area claim rate is confirmed at or below 8.0%."
    }
   ],
   "evidence_refs_json": [
@@ -436,14 +436,14 @@
    },
    {
     "source_id": "ad_21",
-    "detail": "The inspected footage shows ‘Ends 20/12/2020’ and includes the kiosk reveal and gift sign. The Greater London row reports $5.35 per confirmed eligible gift claim and a 5.0% rejection rate."
+    "detail": "The inspected footage shows the kiosk reveal, the gift sign, and the expired on-screen date “Ends 20/12/2020.” In Greater London, the cut recorded $5.35 per confirmed eligible gift claim and a 5.0% rejected eligible-area claim rate."
    },
    {
     "source_id": "ad_23",
-    "detail": "The inspected purple graphic also shows ‘Ends 20/12/2020.’ The Greater London row reports $5.35 per confirmed eligible gift claim and a 4.55% rejection rate."
+    "detail": "The inspected opening also shows “Ends 20/12/2020.” In Greater London, the cut recorded $5.35 per confirmed eligible gift claim and a 4.55% rejected eligible-area claim rate."
    }
   ],
-  "rationale": "The $135 Greater London budget is for minimizing cost per eligible gift claim confirmed for dispatch, with a rejection-rate limit of 8.0%. Both cuts report $5.35 per confirmed claim and pass the limit (ad_21 at 5.0%, ad_23 at 4.55%), but neither can run as shown: both display a 2020 expiry, and live production sign-off is not in the pack. Reconsider funding once corrected footage is signed off and the rejection rate remains at or below 8.0%; if both cuts clear those gates, priority shifts to ad_23 if ad_21’s cost per confirmed claim rises above $5.35."
+  "rationale": "Hold the full $135 Greater London budget: the goal is to minimize cost per eligible gift claim confirmed for dispatch, but neither current cut can run with its expired on-screen date and no live sign-off in the evidence. Both cuts recorded $5.35 per confirmed claim and passed the 8.0% rejected eligible-area claim limit: ad_21 at 5.0% and ad_23 at 4.55%. Release spend only after corrected footage receives live sign-off and the rejection rate is confirmed at or below 8.0%; shift funding from ad_21 to a cleared ad_23 if ad_21’s cost per confirmed claim rises above $5.35."
  },
- "seconds": 17.3
+ "seconds": 16.5
 }

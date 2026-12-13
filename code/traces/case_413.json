@@ -1,7 +1,7 @@
 {
  "case_id": "case_413",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -75,13 +75,6 @@
    "tool": "get_peer_benchmarks",
    "args": {},
    "error": null
-  },
-  {
-   "tool": "get_video_segments",
-   "args": {
-    "delivery_id": "delivery_2244"
-   },
-   "error": null
   }
  ],
  "raw_plan": {
@@ -93,40 +86,22 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_127",
-     "ad_128"
-    ],
-    "varied": [
-     "Full ad creative"
-    ],
-    "held_fixed": [
-     "scope_1284 audience and placement",
-     "Delivery window",
-     "Order counting rule after returns and substitutions",
-     "Substitution-rate measurement"
-    ],
-    "decision_rule": "Switch to ad_128 if its confirmed cost per paid, fulfilled order that retains a featured Creme Bar is lower than ad_127's and its featured-bar substitution rate is at or below 10.0%; also switch if ad_127 exceeds 10.0% and ad_128 still passes. Do not fund either arm if neither establishes that it meets the limit."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_127",
-    "detail": "In scope_1284, $4.66 per confirmed retained order and an 8.11% featured-bar substitution rate; the 95% interval of 5.63–11.54% crosses the 10.0% limit."
+    "detail": "In the delivery_2244 reference extract, this ad had 198 confirmed retained orders at $4.66 each in scope_1284."
    },
    {
     "source_id": "ad_128",
-    "detail": "In scope_1284, $5.70 per confirmed retained order and a 7.81% featured-bar substitution rate."
+    "detail": "In scope_1284, this alternative had 162 confirmed retained orders at $5.70 each and a 7.81% featured-bar substitution rate."
    },
    {
     "source_id": "scope_1284",
-    "detail": "Only eligible scope, with a $160 spend cap."
+    "detail": "This eligible Northeast scope can take the full $160 budget."
    }
   ],
-  "rationale": "The past report is not a usable benchmark: no peer result was returned to verify the same retained-order event, substitution metric, comparable audience, and reporting window, and the delivery_2244 lookup returned no segments. Put the $160 budget on ad_127 in scope_1284 to minimize cost per paid, fulfilled order that retains a featured Creme Bar after returns and substitutions: $4.66 versus $5.70 for ad_128. Its 8.11% featured-bar substitution rate passes the 10.0% limit, but the 95% interval of 5.63–11.54% crosses it. Switch to ad_128 if ad_127's cost rises above $5.70 or its substitution rate exceeds 10.0%, provided ad_128 still meets the limit; revisit the pending scope_1283 report if that scope becomes eligible.",
+  "rationale": "Spend the full $160 on ad_127 in scope_1284 at $4.66 per paid, fulfilled order that retains a featured Creme Bar after returns and substitutions. Its 8.11% featured-bar substitution rate meets the 10.0% limit, but the 95% interval of 5.63–11.54% crosses that limit. The past report is not a usable benchmark: no peer data were returned to verify matching outcome and substitution definitions, audience, or reporting window. Switch to ad_128 in scope_1284 if ad_127 exceeds the 10.0% substitution limit or its cost per retained order rises above $5.70.",
   "override_evidence": [],
   "asks_for": [
    "benchmark_check",
@@ -135,7 +110,7 @@
  },
  "asks_declared_by_planner": false,
  "parsed": {
-  "question_type": "benchmark_check",
+  "question_type": "allocation",
   "asks_for": [
    "benchmark_check",
    "allocation"
@@ -155,7 +130,7 @@
   "ads_named": [],
   "constraints": [
    "Use delivery_2244 as the reference extract for this review.",
-   "Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions."
+   "Count only paid and fulfilled orders that retain a featured Creme Bar after returns and substitutions."
   ]
  },
  "violations_initial": [],
@@ -174,8 +149,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1127,
    "cached_tokens": 0,
-   "output_tokens": 380,
-   "cost_usd": 0.006054,
+   "output_tokens": 286,
+   "cost_usd": 0.005114,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -183,10 +158,10 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2812,
-   "cached_tokens": 1709,
-   "output_tokens": 235,
-   "cost_usd": 0.004727,
+   "input_tokens": 2830,
+   "cached_tokens": 1733,
+   "output_tokens": 69,
+   "cost_usd": 0.003057,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -194,18 +169,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2905,
-   "cached_tokens": 2809,
-   "output_tokens": 665,
-   "cost_usd": 0.007123,
+   "input_tokens": 2898,
+   "cached_tokens": 2827,
+   "output_tokens": 393,
+   "cost_usd": 0.004355,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 6844,
-  "output": 1280,
-  "cost_usd": 0.017904
+  "input": 6855,
+  "output": 748,
+  "cost_usd": 0.012526
  },
  "final_row": {
   "case_id": "case_413",
@@ -362,25 +337,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_127",
-     "ad_128"
-    ],
-    "varied": [
-     "Full ad creative"
-    ],
-    "held_fixed": [
-     "scope_1284 audience and placement",
-     "Delivery window",
-     "Order counting rule after returns and substitutions",
-     "Substitution-rate measurement"
-    ],
-    "decision_rule": "Switch to ad_128 if its confirmed cost per paid, fulfilled order that retains a featured Creme Bar is lower than ad_127's and its featured-bar substitution rate is at or below 10.0%; also switch if ad_127 exceeds 10.0% and ad_128 still passes. Do not fund either arm if neither establishes that it meets the limit."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_413",
@@ -440,14 +397,14 @@
    },
    {
     "source_id": "ad_127",
-    "detail": "In scope_1284, $4.66 per confirmed retained order and an 8.11% featured-bar substitution rate; the 95% interval of 5.63–11.54% crosses the 10.0% limit."
+    "detail": "In the delivery_2244 reference extract, this ad had 198 confirmed retained orders at $4.66 each in scope_1284."
    },
    {
     "source_id": "ad_128",
-    "detail": "In scope_1284, $5.70 per confirmed retained order and a 7.81% featured-bar substitution rate."
+    "detail": "In scope_1284, this alternative had 162 confirmed retained orders at $5.70 each and a 7.81% featured-bar substitution rate."
    }
   ],
-  "rationale": "The past report is not a usable benchmark: no peer result was returned to verify the same retained-order event, substitution metric, comparable audience, and reporting window, and the delivery_2244 lookup returned no segments. Put the $160 budget on ad_127 in scope_1284 to minimize cost per paid, fulfilled order that retains a featured Creme Bar after returns and substitutions: $4.66 versus $5.70 for ad_128. Its 8.11% featured-bar substitution rate passes the 10.0% limit, but the 95% interval of 5.63–11.54% crosses it. Switch to ad_128 if ad_127's cost rises above $5.70 or its substitution rate exceeds 10.0%, provided ad_128 still meets the limit; revisit the pending scope_1283 report if that scope becomes eligible."
+  "rationale": "Spend the full $160 on ad_127 in scope_1284 at $4.66 per paid, fulfilled order that retains a featured Creme Bar after returns and substitutions. Its 8.11% featured-bar substitution rate meets the 10.0% limit, but the 95% interval of 5.63–11.54% crosses that limit. The past report is not a usable benchmark: no peer data were returned to verify matching outcome and substitution definitions, audience, or reporting window. Switch to ad_128 in scope_1284 if ad_127 exceeds the 10.0% substitution limit or its cost per retained order rises above $5.70."
  },
- "seconds": 18.1
+ "seconds": 13.2
 }

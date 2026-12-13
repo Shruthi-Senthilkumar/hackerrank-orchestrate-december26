@@ -20,18 +20,24 @@ def one(name, sql, args):
     return rows[0] if rows else None
 
 
+def _shared(scope_id):
+    """A scope with no case_id is a shared peer market (benchmark data), visible to any case that has peers there."""
+    r = one("case_scopes", "select case_id from case_scopes where scope_id=?", (scope_id,))
+    return r is not None and r["case_id"] is None
+
+
 def check_source(sid, req, scopes):
     """Return a problem string or None for one cited source id."""
     as_of = req["as_of"]
     if sid == req["case_id"] or sid == req["campaign_id"]:
         return None
     if sid.startswith("scope_"):
-        return None if sid in scopes else "scope not in case"
+        return None if sid in scopes or _shared(sid) else "scope not in case"
     if sid.startswith("delivery_"):
         d = one("delivery_report", "select scope_id, delivery_date from delivery_report where delivery_id=?", (sid,))
         if not d:
             return "missing"
-        if d["scope_id"] not in scopes:
+        if d["scope_id"] not in scopes and not _shared(d["scope_id"]):
             return "delivery outside case scopes"
         return "delivered after as_of" if d["delivery_date"] > as_of else None
     table = {"outcome-report_": ("outcome_reports", "report_id"), "secondary-report_": ("secondary_reports", "report_id"),
@@ -48,7 +54,7 @@ def check_source(sid, req, scopes):
             if dids:
                 ds = db.query("delivery_report", f"select scope_id from delivery_report where delivery_id in "
                               f"({','.join('?' * len(dids))})", tuple(dids))
-                if not any(x["scope_id"] in scopes for x in ds):
+                if not any(x["scope_id"] in scopes or _shared(x["scope_id"]) for x in ds):
                     return "deliveries outside case scopes"
             if name == "ad_limits" and rows[0]["scope_id"] not in scopes:
                 return "limit outside case scopes"

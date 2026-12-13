@@ -1,7 +1,7 @@
 {
  "case_id": "case_132",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -76,9 +76,9 @@
    {
     "ad_variant_id": "ad_09",
     "element": "Apple Watch close-up and opening copy",
-    "proposed_change": "Keep the Apple Watch close-up prominent, with the front display and rear sensors visible. Ship the existing product-first copy and test, rather than ship, the pickup-first lead: “Check holiday pickup availability for this Apple Watch before you order.”",
-    "reference": "ad_09 studio image showing the watch face at 10:09 and the rear sensors; current opening line: “Apple Watch Series 12.”",
-    "reason": "The close-up is required for placement approval. The pickup-first example ran in an ineligible scope, so it does not establish that pickup should lead in the Twin Cities.",
+    "proposed_change": "Keep the close-up with both the watch face and rear sensors visible. Keep “Apple Watch Series 12” as the lead for now; test “Check holiday pickup availability for this Apple Watch before you order” as the opening line without changing the image.",
+    "reference": "The product image shows the watch face at “10:09” alongside the rear sensors; the copy opens with “Apple Watch Series 12.”",
+    "reason": "The close-up is required for placement approval. The pickup-first example ran in ineligible Chicago, so it does not establish that pickup should lead in the Twin Cities.",
     "source_id": "ad_09"
    }
   ],
@@ -86,41 +86,41 @@
    {
     "status": "proposed",
     "arms": [
-     "Product-first control: existing ad_09",
-     "Pickup-first challenger: ad_09 with the holiday pickup availability line added before the product line"
+     "Product-first control: current ad_09 opening",
+     "Pickup-first variant: prepend “Check holiday pickup availability for this Apple Watch before you order.”"
     ],
     "varied": [
-     "Opening copy: product-first versus pickup-availability-first"
+     "Opening copy only"
     ],
     "held_fixed": [
      "Apple Watch close-up",
      "Remaining ad copy and offer",
      "Shop Now CTA",
      "Twin Cities audience and placement",
-     "Spend per arm and measurement window"
+     "Run window and spend per arm"
     ],
-    "decision_rule": "Switch to the pickup-first lead only if it produces more confirmed individual featured Apple units paid for and fulfilled, net of cancellations and returns, than the product-first control at equal spend, and its confirmed late_gift_fulfillment_rate is <= 6.0%."
+    "decision_rule": "Switch to the pickup-first opening only if it produces more confirmed net fulfilled featured Apple units than the control at equal spend and its confirmed late gift fulfillment rate is at or below 6.0%. Count only paid, fulfilled units, net of cancellations and returns."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ad_09",
-    "detail": "Placement-required Apple Watch close-up; 170 confirmed net fulfilled featured Apple units and 4.17% late gift fulfillment in the eligible scope."
+    "detail": "Shows the required Apple Watch close-up and delivered 170 confirmed net fulfilled units with a 4.17% late gift fulfillment rate."
    },
    {
     "source_id": "ad_11",
-    "detail": "Ties at 170 confirmed units and passes the fulfillment limit at 2.94%, but its AirPods imagery does not satisfy the Apple Watch close-up requirement."
+    "detail": "Also delivered 170 confirmed units at a 2.94% late gift fulfillment rate, but shows AirPods Max rather than the required Apple Watch close-up."
    },
    {
     "source_id": "ad_145",
-    "detail": "Source of the pickup-first line; its results come from an ineligible Chicago scope."
+    "detail": "Provides the pickup-first copy for the proposed test, not evidence that it outperforms in the Twin Cities."
    },
    {
-    "source_id": "scope_1127",
-    "detail": "Eligible Twin Cities scope with a $125 spend cap."
+    "source_id": "scope_1128",
+    "detail": "The Chicago placement is ineligible for this allocation."
    }
   ],
-  "rationale": "Spend the $125 budget on ad_09 in the Twin Cities to maximize confirmed net fulfilled featured Apple units: it recorded 170 and meets the required Apple Watch close-up placement rule. Late gift fulfillment is 4.17% against a 6.0% limit, but its 95% interval of 2.71–6.35% crosses that limit. Stop funding ad_09 if late fulfillment exceeds 6.0%; if its confirmed count falls below 170, ad_11 would outrank it on outcomes but still cannot ship under the current placement rule.",
+  "rationale": "Fund ad_09 with the $125 budget in the Twin Cities to maximize confirmed paid and fulfilled featured Apple units, net of cancellations and returns; it delivered 170 and meets the Apple Watch close-up requirement. Its 4.17% late gift fulfillment rate passes the 6.0% limit, though the 95% interval of 2.71–6.35% crosses it. Reassess funding if the rate exceeds 6.0% or confirmed units fall below 170, but do not switch to ad_11 as shipped because it lacks the required close-up.",
   "override_evidence": [],
   "asks_for": [
    "allocation",
@@ -149,8 +149,8 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Placement approval requires the shipped creative to use Apple Watch close-up.",
-   "Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted."
+   "Placement approval requires the shipped creative to use an Apple Watch close-up.",
+   "Count individual featured Apple units that were paid for and fulfilled, deducting canceled or returned units."
   ]
  },
  "violations_initial": [
@@ -175,8 +175,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1124,
    "cached_tokens": 0,
-   "output_tokens": 256,
-   "cost_usd": 0.004808,
+   "output_tokens": 179,
+   "cost_usd": 0.004038,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -184,10 +184,10 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2852,
-   "cached_tokens": 1709,
-   "output_tokens": 779,
-   "cost_usd": 0.010247,
+   "input_tokens": 2877,
+   "cached_tokens": 1733,
+   "output_tokens": 764,
+   "cost_usd": 0.010101,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -195,18 +195,18 @@
    "purpose": "repair",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 1380,
+   "input_tokens": 1375,
    "cached_tokens": 0,
-   "output_tokens": 763,
-   "cost_usd": 0.01039,
+   "output_tokens": 757,
+   "cost_usd": 0.01032,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 5356,
-  "output": 1798,
-  "cost_usd": 0.025445
+  "input": 5376,
+  "output": 1700,
+  "cost_usd": 0.024459
  },
  "final_row": {
   "case_id": "case_132",
@@ -337,9 +337,9 @@
    {
     "ad_variant_id": "ad_09",
     "element": "Apple Watch close-up and opening copy",
-    "proposed_change": "Keep the Apple Watch close-up prominent, with the front display and rear sensors visible. Ship the existing product-first copy and test, rather than ship, the pickup-first lead: “Check holiday pickup availability for this Apple Watch before you order.”",
-    "reference": "ad_09 studio image showing the watch face and the rear sensors; current opening line: “Apple Watch Series 12.”",
-    "reason": "The close-up is required for placement approval. The pickup-first example ran in an ineligible scope, so it does not establish that pickup should lead in the Twin Cities.",
+    "proposed_change": "Keep the close-up with both the watch face and rear sensors visible. Keep “Apple Watch Series 12” as the lead for now; test “Check holiday pickup availability for this Apple Watch before you order” as the opening line without changing the image.",
+    "reference": "The product image shows the watch face alongside the rear sensors; the copy opens with “Apple Watch Series 12.”",
+    "reason": "The close-up is required for placement approval. The pickup-first example ran in ineligible Chicago, so it does not establish that pickup should lead in the Twin Cities.",
     "source_id": "ad_09"
    }
   ],
@@ -347,20 +347,20 @@
    {
     "status": "proposed",
     "arms": [
-     "Product-first control: existing ad_09",
-     "Pickup-first challenger: ad_09 with the holiday pickup availability line added before the product line"
+     "Product-first control: current ad_09 opening",
+     "Pickup-first variant: prepend “Check holiday pickup availability for this Apple Watch before you order.”"
     ],
     "varied": [
-     "Opening copy: product-first versus pickup-availability-first"
+     "Opening copy only"
     ],
     "held_fixed": [
      "Apple Watch close-up",
      "Remaining ad copy and offer",
      "Shop Now CTA",
      "Twin Cities audience and placement",
-     "Spend per arm and measurement window"
+     "Run window and spend per arm"
     ],
-    "decision_rule": "Switch to the pickup-first lead only if it produces more confirmed individual featured Apple units paid for and fulfilled, net of cancellations and returns, than the product-first control at equal spend, and its confirmed late_gift_fulfillment_rate is <= 6.0%."
+    "decision_rule": "Switch to the pickup-first opening only if it produces more confirmed net fulfilled featured Apple units than the control at equal spend and its confirmed late gift fulfillment rate is at or below 6.0%. Count only paid, fulfilled units, net of cancellations and returns."
    }
   ],
   "evidence_refs_json": [
@@ -414,18 +414,18 @@
    },
    {
     "source_id": "ad_09",
-    "detail": "Placement-required Apple Watch close-up; 170 confirmed net fulfilled featured Apple units and 4.17% late gift fulfillment in the eligible scope."
+    "detail": "Shows the required Apple Watch close-up and delivered 170 confirmed net fulfilled units with a 4.17% late gift fulfillment rate."
    },
    {
     "source_id": "ad_11",
-    "detail": "Ties at 170 confirmed units and passes the fulfillment limit at 2.94%, but its AirPods imagery does not satisfy the Apple Watch close-up requirement."
+    "detail": "Also delivered 170 confirmed units at a 2.94% late gift fulfillment rate, but shows AirPods Max rather than the required Apple Watch close-up."
    },
    {
     "source_id": "ad_145",
-    "detail": "Source of the pickup-first line; its results come from an ineligible Chicago scope."
+    "detail": "Provides the pickup-first copy for the proposed test, not evidence that it outperforms in the Twin Cities."
    }
   ],
-  "rationale": "Spend the $125 budget on ad_09 in the Twin Cities to maximize confirmed net fulfilled featured Apple units: it recorded 170 and meets the required Apple Watch close-up placement rule. Late gift fulfillment is 4.17% against a 6.0% limit, but its 95% interval of 2.71–6.35% crosses that limit. Stop funding ad_09 if late fulfillment exceeds 6.0%; if its confirmed count falls below 170, ad_11 would outrank it on outcomes but still cannot ship under the current placement rule."
+  "rationale": "Fund ad_09 with the $125 budget in the Twin Cities to maximize confirmed paid and fulfilled featured Apple units, net of cancellations and returns; it delivered 170 and meets the Apple Watch close-up requirement. Its 4.17% late gift fulfillment rate passes the 6.0% limit, though the 95% interval of 2.71–6.35% crosses it. Reassess funding if the rate exceeds 6.0% or confirmed units fall below 170, but do not switch to ad_11 as shipped because it lacks the required close-up."
  },
- "seconds": 25.8
+ "seconds": 23.6
 }

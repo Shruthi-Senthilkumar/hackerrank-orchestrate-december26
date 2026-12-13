@@ -1,7 +1,7 @@
 {
  "case_id": "case_359",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -12,7 +12,9 @@
    "groq:openai/gpt-oss-20b"
   ]
  },
- "parser_drops": [],
+ "parser_drops": [
+  "ad 'Anker soundcore' not valid"
+ ],
  "pack_tokens": 1910,
  "pack_sections": [
   "peers"
@@ -80,7 +82,15 @@
    "text": "funding shifts from ad_117@scope_1255 to ad_118@scope_1255 if the top row's cost per outcome rises above 6.44 (now 4.72)"
   }
  ],
- "tool_calls": [],
+ "tool_calls": [
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2203"
+   },
+   "error": "delivery_id is not part of this case"
+  }
+ ],
  "raw_plan": {
   "allocations": [
    {
@@ -91,54 +101,45 @@
   ],
   "creative_recommendations": [
    {
-    "element": "Outfit-focused opening copy",
-    "proposed_change": "Scene: Reuse the California control’s airport footage and existing Soundgear Clips fit reveal. Copy: “See how JBL Soundgear Clips fit your ear and your travel look.” CTA: “Shop now.”",
-    "reference": "Anker soundcore ad_119 copy: “a look for every outfit.”",
-    "reason": "Use the peer’s styling angle as a creative hypothesis, not as a performance target. Keeping the footage unchanged lets the test isolate the effect of the opening copy.",
+    "element": "Outfit-led fit demonstration",
+    "proposed_change": "Scene: Open with a close-up of JBL Soundgear Clips on the ear, then cut between a casual outfit and a travel outfit while keeping the fit visible. On-screen copy: “See how Soundgear Clips fit your look.” CTA: “Shop now.”",
+    "reference": "Anker soundcore copy: “a look for every outfit.”",
+    "reason": "Use the peer’s outfit angle to show shoppers how the clips look on the ear, without treating the peer’s results as a performance benchmark.",
     "source_id": "ad_119"
    }
   ],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "Control: ad_117 with the current fit-focused copy",
-     "Challenger: ad_117 footage with outfit-focused opening copy"
-    ],
-    "varied": [
-     "Opening ad copy: fit alone versus fit and styling"
-    ],
-    "held_fixed": [
-     "Video footage, product reveal, CTA, and landing page",
-     "California Facebook Feed iOS audience and concurrent delivery settings",
-     "Order eligibility and return-window measurement"
-    ],
-    "decision_rule": "Switch to the challenger only if, after the return window closes, its confirmed cost per paid, fulfilled Soundgear Clips order kept through that window is lower than the control’s and its confirmed eligible Soundgear Clips return rate is at or below 10.0%. Treat engagement as diagnostic, not as a winner criterion."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_117",
-    "detail": "California recorded 165 confirmed retained orders at $4.72 each and an 8.33% eligible return rate. The requested reference extract, delivery_2203, is not included in the pack, so no creative observation is attributed to it."
+    "detail": "California: $4.72 per retained eligible order and an 8.33% eligible return rate; the 95% interval is 6.0%–11.47% (n=396)."
    },
    {
     "source_id": "ad_118",
-    "detail": "The California alternative recorded 121 confirmed retained orders at $6.44 each and a 7.14% eligible return rate. The Florida row is ineligible for funding."
+    "detail": "California fallback: $6.44 per retained eligible order and a 7.14% eligible return rate."
    },
    {
     "source_id": "scope_1255",
     "detail": "Eligible California scope with a $150 spend cap."
    },
    {
+    "source_id": "scope_1256",
+    "detail": "Florida is ineligible for spend."
+   },
+   {
     "source_id": "ad_119",
-    "detail": "Not comparable as an engagement benchmark: the peer data do not report engagement, cover retained AeroClip orders and a different return-rate metric, and do not establish comparable audiences and measurement windows. Use the outfit-focused copy only as creative inspiration."
+    "detail": "Creative inspiration only: the peer reports no engagement metric, and its retained-order event and return-rate measure do not match the client’s."
+   },
+   {
+    "source_id": "ad_122",
+    "detail": "The other Anker creative also lacks an engagement metric and uses noncomparable outcome and return-rate measures."
    }
   ],
-  "rationale": "Put the full $150 into California ad_117: it has the lowest eligible cost per paid, fulfilled Soundgear Clips order kept through the return window, at $4.72. Its 8.33% eligible return rate passes the 10.0% limit, but the 95% interval of 6.0%–11.47% crosses it (n=396). Reassess if ad_117’s return rate exceeds 10.0%, or shift funding to California ad_118 if ad_117’s cost per retained order rises above $6.44 and ad_118 still meets the limit.",
+  "rationale": "Put the full $150 into ad_117 in California: it has the lowest eligible cost ($4.72) per paid, fulfilled Soundgear Clips order kept through the return window. Its 8.33% eligible return rate passes the 10.0% limit, but the 95% interval (6.0%–11.47%) crosses it. The requested delivery_2203 extract was unavailable, and Anker soundcore is not comparable for setting an engagement target: no engagement metric is reported, and the outcome and return-rate definitions differ. Shift funding to ad_118 if ad_117’s cost per retained order rises above $6.44 or its eligible return rate exceeds 10.0%, provided ad_118 still meets the return-rate limit.",
   "override_evidence": [],
   "asks_for": [
-   "benchmark_check",
    "allocation",
+   "benchmark_check",
    "new_creative_brief"
   ]
  },
@@ -146,8 +147,8 @@
  "parsed": {
   "question_type": "allocation",
   "asks_for": [
-   "benchmark_check",
    "allocation",
+   "benchmark_check",
    "new_creative_brief"
   ],
   "per_ad_unit_values": [],
@@ -164,13 +165,19 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Use delivery_2203 as the reference extract.",
-   "Suggest one idea from the Anker soundcore peer creative and cite the detail that inspired it.",
+   "Use delivery_2203 as the reference extract for the review.",
+   "Suggest one idea from the peer creative and cite the detail that inspired it.",
    "Count only paid, fulfilled Soundgear Clips orders that customers keep through the return window."
   ]
  },
- "violations_initial": [],
- "repair_used": false,
+ "violations_initial": [
+  {
+   "rule": "required.proposed_test",
+   "item": "comparisons",
+   "message": "a creative edit needs a proposed test (or an analyzed one covering it)"
+  }
+ ],
+ "repair_used": true,
  "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
@@ -185,8 +192,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1140,
    "cached_tokens": 0,
-   "output_tokens": 413,
-   "cost_usd": 0.00641,
+   "output_tokens": 322,
+   "cost_usd": 0.0055,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -194,18 +201,40 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3429,
-   "cached_tokens": 1709,
-   "output_tokens": 905,
-   "cost_usd": 0.012661,
+   "input_tokens": 3452,
+   "cached_tokens": 1733,
+   "output_tokens": 196,
+   "cost_usd": 0.005571,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3533,
+   "cached_tokens": 3449,
+   "output_tokens": 714,
+   "cost_usd": 0.007653,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1312,
+   "cached_tokens": 0,
+   "output_tokens": 834,
+   "cost_usd": 0.010964,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4569,
-  "output": 1318,
-  "cost_usd": 0.019071
+  "input": 9437,
+  "output": 2066,
+  "cost_usd": 0.029688
  },
  "final_row": {
   "case_id": "case_359",
@@ -334,10 +363,10 @@
   ],
   "creative_recommendations_json": [
    {
-    "element": "Outfit-focused opening copy",
-    "proposed_change": "Scene: Reuse the California control’s airport footage and existing Soundgear Clips fit reveal. Copy: “See how JBL Soundgear Clips fit your ear and your travel look.” CTA: “Shop now.”",
-    "reference": "Anker soundcore ad_119 copy: “a look for every outfit.”",
-    "reason": "Use the peer’s styling angle as a creative hypothesis, not as a performance target. Keeping the footage unchanged lets the test isolate the effect of the opening copy.",
+    "element": "Outfit-led fit demonstration",
+    "proposed_change": "Scene: Open with a close-up of JBL Soundgear Clips on the ear, then cut between a casual outfit and a travel outfit while keeping the fit visible. On-screen copy: “See how Soundgear Clips fit your look.” CTA: “Shop now.”",
+    "reference": "Anker soundcore copy: “a look for every outfit.”",
+    "reason": "Use the peer’s outfit angle to show shoppers how the clips look on the ear, without treating the peer’s results as a performance benchmark.",
     "source_id": "ad_119"
    }
   ],
@@ -345,18 +374,20 @@
    {
     "status": "proposed",
     "arms": [
-     "Control: ad_117 with the current fit-focused copy",
-     "Challenger: ad_117 footage with outfit-focused opening copy"
+     "ad_117 unchanged",
+     "ad_117 with the outfit-led fit demonstration"
     ],
     "varied": [
-     "Opening ad copy: fit alone versus fit and styling"
+     "Creative: outfit-led scenes, on-screen copy, and CTA as a package"
     ],
     "held_fixed": [
-     "Video footage, product reveal, CTA, and landing page",
-     "California Facebook Feed iOS audience and concurrent delivery settings",
-     "Order eligibility and return-window measurement"
+     "California audience eligibility in scope_1255",
+     "Offer and landing page",
+     "Placements and optimization settings",
+     "Test period and equal randomized traffic split",
+     "Retained-order and eligible-return definitions"
     ],
-    "decision_rule": "Switch to the challenger only if, after the return window closes, its confirmed cost per paid, fulfilled Soundgear Clips order kept through that window is lower than the control’s and its confirmed eligible Soundgear Clips return rate is at or below 10.0%. Treat engagement as diagnostic, not as a winner criterion."
+    "decision_rule": "After the return window closes, adopt the edit only if it lowers cost per retained eligible order versus the unchanged ad and its eligible return rate is at or below 10.0%. If the results are inconclusive, keep the unchanged ad."
    }
   ],
   "evidence_refs_json": [
@@ -410,18 +441,22 @@
    },
    {
     "source_id": "ad_117",
-    "detail": "California recorded 165 confirmed retained orders at $4.72 each and an 8.33% eligible return rate. The requested reference extract, delivery_2203, is not included in the pack, so no creative observation is attributed to it."
+    "detail": "California: $4.72 per retained eligible order and an 8.33% eligible return rate; the 95% interval is 6.0%–11.47% (n=396)."
    },
    {
     "source_id": "ad_118",
-    "detail": "The California alternative recorded 121 confirmed retained orders at $6.44 each and a 7.14% eligible return rate. The Florida row is ineligible for funding."
+    "detail": "California fallback: $6.44 per retained eligible order and a 7.14% eligible return rate."
    },
    {
     "source_id": "ad_119",
-    "detail": "Not comparable as an engagement benchmark: the peer data do not report engagement, cover retained AeroClip orders and a different return-rate metric, and do not establish comparable audiences and measurement windows. Use the outfit-focused copy only as creative inspiration."
+    "detail": "Creative inspiration only: the peer reports no engagement metric, and its retained-order event and return-rate measure do not match the client’s."
+   },
+   {
+    "source_id": "ad_122",
+    "detail": "The other Anker creative also lacks an engagement metric and uses noncomparable outcome and return-rate measures."
    }
   ],
-  "rationale": "Put the full $150 into California ad_117: it has the lowest eligible cost per paid, fulfilled Soundgear Clips order kept through the return window, at $4.72. Its 8.33% eligible return rate passes the 10.0% limit, but the 95% interval of 6.0%–11.47% crosses it (n=396). Reassess if ad_117’s return rate exceeds 10.0%, or shift funding to California ad_118 if ad_117’s cost per retained order rises above $6.44 and ad_118 still meets the limit."
+  "rationale": "Put the full $150 into ad_117 in California: it has the lowest eligible cost ($4.72) per paid, fulfilled Soundgear Clips order kept through the return window. Its 8.33% eligible return rate passes the 10.0% limit, but the 95% interval (6.0%–11.47%) crosses it. The requested delivery_2203 extract was unavailable, and Anker soundcore is not comparable for setting an engagement target: no engagement metric is reported, and the outcome and return-rate definitions differ. Shift funding to ad_118 if ad_117’s cost per retained order rises above $6.44 or its eligible return rate exceeds 10.0%, provided ad_118 still meets the return-rate limit."
  },
- "seconds": 18.0
+ "seconds": 28.2
 }

@@ -1,7 +1,7 @@
 {
  "case_id": "case_162",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -92,48 +92,37 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_75",
-    "element": "Caption and button",
-    "proposed_change": "Keep the Kangoo E-Tech electric name and the look-before-you-book message. Test the caption “Could the Kangoo E-Tech electric work for your next route? Explore the featured trim before you book a test drive.” Keep the “Learn More” button and verify it leads to details for the featured trim before any booking step.",
-    "reference": "“Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.” / “Learn More”",
-    "reason": "The caption makes the featured trim explicit while preserving the consideration journey. The button promises more information, not immediate booking.",
+    "element": "Caption",
+    "proposed_change": "Keep the Kangoo E-Tech electric name and the look-before-you-book wording.",
+    "reference": "Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.",
+    "reason": "The caption names the featured model and invites businesses to consider the van before booking.",
+    "source_id": "ad_75"
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "element": "Button and destination",
+    "proposed_change": "Keep the “Learn More” button and verify before launch that it opens the signed Kangoo E-Tech information destination rather than sending users straight to booking.",
+    "reference": "Learn More",
+    "reason": "The button should deliver the closer look promised by the caption; the supplied evidence does not show the destination.",
     "source_id": "ad_75"
    }
   ],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "Control: ad_75 with the current caption",
-     "Challenger: ad_75 with the featured-trim caption"
-    ],
-    "varied": [
-     "Caption wording only"
-    ],
-    "held_fixed": [
-     "Image",
-     "Learn More button",
-     "Verified featured-trim details destination",
-     "Greater London audience, placement and measurement window",
-     "Count each eligible business once, only after it attends a Kangoo E-Tech test drive in the featured trim"
-    ],
-    "decision_rule": "Switch to the challenger only if its confirmed cost per attended eligible Kangoo E-Tech test drive is lower than the control’s and its confirmed dealer no-show rate is at or below 18.0%. Pending or unavailable results do not qualify."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "scope_1146",
-    "detail": "Greater London is eligible and has a $155 spend cap."
+    "detail": "Greater London is eligible and capped at $155."
    },
    {
     "source_id": "ad_75",
-    "detail": "The caption invites a closer look before booking and the button says “Learn More”; the supplied evidence does not show the live destination."
+    "detail": "The consideration caption and Learn More button accompany 72 confirmed outcomes at $6.33 each and a 14.0% dealer no-show rate."
    },
    {
     "source_id": "ad_76",
-    "detail": "Matches ad_75 at $6.33 per confirmed outcome and passes the no-show limit at 14.29%, but its caption and “Book Now” button prompt immediate booking."
+    "detail": "The Book Now unit also costs $6.33 per confirmed outcome and has a 14.29% dealer no-show rate, but its creative asks for an immediate booking."
    }
   ],
-  "rationale": "Reserve the full $155 for ad_75 in Greater London to minimise cost per confirmed attended test drive in the featured trim, counting each eligible business once. It costs $6.33 per outcome and its 14.0% dealer no-show rate passes the 18.0% limit, though the 95% interval of 10.53–18.38% crosses it. Keep it funded once the destination is verified and while no-shows stay at or below 18.0%; if its cost rises above $6.33 or it no longer passes the limit, reconsider ad_76 only if it meets the signed creative and destination conditions.",
+  "rationale": "Reserve ad_75 for the $155 Greater London slot to minimize cost per attended test drive; it delivered 72 confirmed outcomes at $6.33 each. Count each eligible business once, only after it attends a Kangoo E-Tech test drive in the featured trim. The 14.0% dealer no-show rate passes the 18.0% limit, but its 95% interval of 10.53–18.38% crosses the limit. Withdraw funding if the no-show rate exceeds 18.0%, and switch to ad_76 if ad_75’s cost rises above $6.33 only if ad_76 still passes the limit and meets the signed creative and destination conditions.",
   "override_evidence": [],
   "asks_for": [
    "allocation",
@@ -164,11 +153,17 @@
   "ads_named": [],
   "constraints": [
    "Reserve an existing unit that meets the signed creative and destination conditions.",
-   "Credit each eligible business once it attends a Kangoo E-Tech test drive in the featured trim."
+   "Credit each eligible business only once, after it attends a Kangoo E-Tech test drive in the featured trim."
   ]
  },
- "violations_initial": [],
- "repair_used": false,
+ "violations_initial": [
+  {
+   "rule": "required.proposed_test",
+   "item": "comparisons",
+   "message": "a creative edit needs a proposed test (or an analyzed one covering it)"
+  }
+ ],
+ "repair_used": true,
  "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
@@ -183,8 +178,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1119,
    "cached_tokens": 0,
-   "output_tokens": 180,
-   "cost_usd": 0.004038,
+   "output_tokens": 183,
+   "cost_usd": 0.004068,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -192,10 +187,10 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2801,
-   "cached_tokens": 1709,
-   "output_tokens": 191,
-   "cost_usd": 0.004265,
+   "input_tokens": 2828,
+   "cached_tokens": 1733,
+   "output_tokens": 162,
+   "cost_usd": 0.003983,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -203,18 +198,29 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3098,
-   "cached_tokens": 2798,
-   "output_tokens": 792,
-   "cost_usd": 0.0088,
+   "input_tokens": 3125,
+   "cached_tokens": 2825,
+   "output_tokens": 659,
+   "cost_usd": 0.007472,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1258,
+   "cached_tokens": 0,
+   "output_tokens": 874,
+   "cost_usd": 0.011256,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 7018,
-  "output": 1163,
-  "cost_usd": 0.017103
+  "input": 8330,
+  "output": 1878,
+  "cost_usd": 0.026779
  },
  "final_row": {
   "case_id": "case_162",
@@ -344,10 +350,18 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_75",
-    "element": "Caption and button",
-    "proposed_change": "Keep the Kangoo E-Tech electric name and the look-before-you-book message. Test the caption “Could the Kangoo E-Tech electric work for your next route? Explore the featured trim before you book a test drive.” Keep the “Learn More” button and verify it leads to details for the featured trim before any booking step.",
-    "reference": "“Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.” / “Learn More”",
-    "reason": "The caption makes the featured trim explicit while preserving the consideration journey. The button promises more information, not immediate booking.",
+    "element": "Caption",
+    "proposed_change": "Keep the Kangoo E-Tech electric name and the look-before-you-book wording.",
+    "reference": "Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.",
+    "reason": "The caption names the featured model and invites businesses to consider the van before booking.",
+    "source_id": "ad_75"
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "element": "Button and destination",
+    "proposed_change": "Keep the “Learn More” button and verify before launch that it opens the signed Kangoo E-Tech information destination rather than sending users straight to booking.",
+    "reference": "Learn More",
+    "reason": "The button should deliver the closer look promised by the caption; the supplied evidence does not show the destination.",
     "source_id": "ad_75"
    }
   ],
@@ -355,20 +369,19 @@
    {
     "status": "proposed",
     "arms": [
-     "Control: ad_75 with the current caption",
-     "Challenger: ad_75 with the featured-trim caption"
+     "ad_75",
+     "ad_76"
     ],
     "varied": [
-     "Caption wording only"
+     "Creative and destination as a package: ad_75’s look-before-you-book caption and Learn More button leading to the signed Kangoo E-Tech information destination versus ad_76’s immediate-booking creative and Book Now button"
     ],
     "held_fixed": [
-     "Image",
-     "Learn More button",
-     "Verified featured-trim details destination",
-     "Greater London audience, placement and measurement window",
-     "Count each eligible business once, only after it attends a Kangoo E-Tech test drive in the featured trim"
+     "Eligible Greater London business audience",
+     "Featured Kangoo E-Tech trim",
+     "Placement and delivery settings",
+     "Outcome counting: one confirmed outcome per eligible business after it attends a test drive in the featured trim"
     ],
-    "decision_rule": "Switch to the challenger only if its confirmed cost per attended eligible Kangoo E-Tech test drive is lower than the control’s and its confirmed dealer no-show rate is at or below 18.0%. Pending or unavailable results do not qualify."
+    "decision_rule": "Verify each arm meets its signed creative and destination conditions before launch. Compare cost per attended test drive and dealer no-show rate. Withdraw funding from any arm whose dealer no-show rate exceeds 18.0%. Switch from ad_75 to ad_76 on cost only if ad_75 rises above $6.33 per attended test drive and ad_76 has a lower cost, passes the no-show limit, and meets the signed creative and destination conditions."
    }
   ],
   "evidence_refs_json": [
@@ -430,14 +443,14 @@
    },
    {
     "source_id": "ad_75",
-    "detail": "The caption invites a closer look before booking and the button says “Learn More”; the supplied evidence does not show the live destination."
+    "detail": "The consideration caption and Learn More button accompany 72 confirmed outcomes at $6.33 each and a 14.0% dealer no-show rate."
    },
    {
     "source_id": "ad_76",
-    "detail": "Matches ad_75 at $6.33 per confirmed outcome and passes the no-show limit at 14.29%, but its caption and “Book Now” button prompt immediate booking."
+    "detail": "The Book Now unit also costs $6.33 per confirmed outcome and has a 14.29% dealer no-show rate, but its creative asks for an immediate booking."
    }
   ],
-  "rationale": "Reserve the full $155 for ad_75 in Greater London to minimise cost per confirmed attended test drive in the featured trim, counting each eligible business once. It costs $6.33 per outcome and its 14.0% dealer no-show rate passes the 18.0% limit, though the 95% interval of 10.53–18.38% crosses it. Keep it funded once the destination is verified and while no-shows stay at or below 18.0%; if its cost rises above $6.33 or it no longer passes the limit, reconsider ad_76 only if it meets the signed creative and destination conditions."
+  "rationale": "Reserve ad_75 for the $155 Greater London slot to minimize cost per attended test drive; it delivered 72 confirmed outcomes at $6.33 each. Count each eligible business once, only after it attends a Kangoo E-Tech test drive in the featured trim. The 14.0% dealer no-show rate passes the 18.0% limit, but its 95% interval of 10.53–18.38% crosses the limit. Withdraw funding if the no-show rate exceeds 18.0%, and switch to ad_76 if ad_75’s cost rises above $6.33 only if ad_76 still passes the limit and meets the signed creative and destination conditions."
  },
- "seconds": 17.4
+ "seconds": 25.7
 }

@@ -1,7 +1,7 @@
 {
  "case_id": "case_641",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -85,8 +85,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption language",
-     "CTA listed in the ad records: Shop Now versus Learn More"
+     "Caption language: English versus Telugu"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -97,55 +96,32 @@
      "Destination",
      "Total arm spend"
     ],
-    "finding": "At $723.84 per arm, the English control (arm_01) recorded 112 confirmed first orders at $6.46 each and a 9.09% first-order delivery failure rate (72/792). The Telugu treatment (arm_02) recorded 224 at $3.23 each and an 8.85% failure rate (80/904). Both met the 10.0% limit. The Telugu version performed better, but the ad records list different CTAs despite the test's isolation flag. Credit the win to the Telugu version as run, not to translation alone, unless delivery records confirm the CTA was identical."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "English caption with Learn More",
-     "Telugu caption with Learn More"
-    ],
-    "varied": [
-     "Caption language"
-    ],
-    "held_fixed": [
-     "CTA",
-     "Hyderabad audience eligibility",
-     "Platform and placement",
-     "Delivery dates",
-     "Media asset",
-     "Offer",
-     "Destination",
-     "Total arm spend",
-     "Attributed-click and confirmed first-order criteria"
-    ],
-    "decision_rule": "Switch to English if its confirmed first-order delivery failure rate is at or below 10.0% and it has a lower cost per confirmed first order than Telugu, or if Telugu cannot establish that it meets the 10.0% limit. Fund neither arm if neither establishes that it meets the limit."
+    "finding": "The Telugu arm (arm_02, ad_190) recorded 224 confirmed first orders at $3.23 per order, versus 112 at $6.46 for the English arm (arm_01, ad_85). Both passed the 10.0% delivery-failure limit: 8.85% for Telugu and 9.09% for English. The test marks caption language as isolated, but the ad records list different CTAs (Learn More versus Shop Now), so credit the Telugu version with the measured win and attribute it to translation alone only if the live CTAs were identical."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "scope_1460",
-    "detail": "Eligible Hyderabad scope with a $120 spend cap."
+    "detail": "Hyderabad is eligible for the full $120.0 budget."
    },
    {
     "source_id": "ab-test_641",
-    "detail": "Equal-spend comparison: the Telugu arm had a lower cost per confirmed first order, and both arms passed the delivery-failure limit."
+    "detail": "The Telugu arm had the lower confirmed cost per first order, and both arms passed the delivery-failure limit."
    },
    {
     "source_id": "ad_190",
-    "detail": "Telugu caption; the ad record lists Learn More."
+    "detail": "The Telugu ad record lists Learn More as its CTA."
    },
    {
     "source_id": "ad_85",
-    "detail": "English caption; the ad record lists Shop Now."
+    "detail": "The English ad record lists Shop Now as its CTA."
    }
   ],
-  "rationale": "Put the full $120 into the Telugu ad in Hyderabad: it has the lowest eligible cost per first app order that followed an attributed click and was paid, delivered, and eligible ($3.23). Its 8.85% first-order delivery failure rate passes the 10.0% limit, but the 95% interval of 7.17–10.88% crosses it. Shift funding to the English ad if the Telugu ad's cost per confirmed first order rises above $6.46 or it no longer meets the delivery-failure limit, provided the English ad still qualifies.",
+  "rationale": "Put the full $120.0 Hyderabad budget into the Telugu ad to minimize cost per confirmed first app order: $3.23 versus $6.46 for English. Its 8.85% delivery-failure rate passes the 10.0% limit, but the 95% interval of 7.17–10.88% crosses that limit. Shift funding to the English ad if the Telugu ad's failure rate exceeds 10.0% or its cost per order rises above $6.46, provided the English ad still meets the limit.",
   "override_evidence": [],
   "asks_for": [
    "allocation",
-   "completed_test_analysis",
-   "diagnosis"
+   "completed_test_analysis"
   ]
  },
  "asks_declared_by_planner": false,
@@ -153,8 +129,7 @@
   "question_type": "allocation",
   "asks_for": [
    "allocation",
-   "completed_test_analysis",
-   "diagnosis"
+   "completed_test_analysis"
   ],
   "per_ad_unit_values": [],
   "min_confirmed_outcomes": null,
@@ -172,6 +147,8 @@
   ],
   "ads_named": [],
   "constraints": [
+   "Budget: USD 120.0.",
+   "First-order delivery failure rate must be at most 10.0%.",
    "A first app order counts only after an attributed ad click and only if it is paid, delivered, and eligible."
   ]
  },
@@ -191,8 +168,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1117,
    "cached_tokens": 1114,
-   "output_tokens": 364,
-   "cost_usd": 0.003757,
+   "output_tokens": 201,
+   "cost_usd": 0.002127,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -200,18 +177,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3009,
-   "cached_tokens": 1709,
-   "output_tokens": 850,
-   "cost_usd": 0.011271,
+   "input_tokens": 3053,
+   "cached_tokens": 1733,
+   "output_tokens": 683,
+   "cost_usd": 0.009643,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4126,
-  "output": 1214,
-  "cost_usd": 0.015028
+  "input": 4170,
+  "output": 884,
+  "cost_usd": 0.01177
  },
  "final_row": {
   "case_id": "case_641",
@@ -348,8 +325,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption language",
-     "CTA listed in the ad records: Shop Now versus Learn More"
+     "Caption language: English versus Telugu"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -360,31 +336,7 @@
      "Destination",
      "Total arm spend"
     ],
-    "finding": "At $723.84 per arm, the English control (arm_01) recorded 112 confirmed first orders at $6.46 each and a 9.09% first-order delivery failure rate (72/792). The Telugu treatment (arm_02) recorded 224 at $3.23 each and an 8.85% failure rate (80/904). Both met the 10.0% limit. The Telugu version performed better, but the ad records list different CTAs despite the test's isolation flag. Credit the win to the Telugu version as run, not to translation alone, unless delivery records confirm the CTA was identical."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "English caption with Learn More",
-     "Telugu caption with Learn More"
-    ],
-    "varied": [
-     "Caption language"
-    ],
-    "held_fixed": [
-     "CTA",
-     "Hyderabad audience eligibility",
-     "Platform and placement",
-     "Delivery dates",
-     "Media asset",
-     "Offer",
-     "Destination",
-     "Total arm spend",
-     "Attributed-click and confirmed first-order criteria"
-    ],
-    "decision_rule": "Switch to English if its confirmed first-order delivery failure rate is at or below 10.0% and it has a lower cost per confirmed first order than Telugu, or if Telugu cannot establish that it meets the 10.0% limit. Fund neither arm if neither establishes that it meets the limit.",
-    "sample_size_per_arm": 1006,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.035 vs 0.062), alpha 0.05, power 0.8"
+    "finding": "The Telugu arm (arm_02, ad_190) recorded 224 confirmed first orders at $3.23 per order, versus 112 at $6.46 for the English arm (arm_01, ad_85). Both passed the 10.0% delivery-failure limit: 8.85% for Telugu and 9.09% for English. The test marks caption language as isolated, but the ad records list different CTAs (Learn More versus Shop Now), so credit the Telugu version with the measured win and attribute it to translation alone only if the live CTAs were identical."
    }
   ],
   "evidence_refs_json": [
@@ -438,18 +390,18 @@
    },
    {
     "source_id": "ab-test_641",
-    "detail": "Equal-spend comparison: the Telugu arm had a lower cost per confirmed first order, and both arms passed the delivery-failure limit."
+    "detail": "The Telugu arm had the lower confirmed cost per first order, and both arms passed the delivery-failure limit."
    },
    {
     "source_id": "ad_190",
-    "detail": "Telugu caption; the ad record lists Learn More."
+    "detail": "The Telugu ad record lists Learn More as its CTA."
    },
    {
     "source_id": "ad_85",
-    "detail": "English caption; the ad record lists Shop Now."
+    "detail": "The English ad record lists Shop Now as its CTA."
    }
   ],
-  "rationale": "Put the full $120 into the Telugu ad in Hyderabad: it has the lowest eligible cost per first app order that followed an attributed click and was paid, delivered, and eligible ($3.23). Its 8.85% first-order delivery failure rate passes the 10.0% limit, but the 95% interval of 7.17–10.88% crosses it. Shift funding to the English ad if the Telugu ad's cost per confirmed first order rises above $6.46 or it no longer meets the delivery-failure limit, provided the English ad still qualifies."
+  "rationale": "Put the full $120.0 Hyderabad budget into the Telugu ad to minimize cost per confirmed first app order: $3.23 versus $6.46 for English. Its 8.85% delivery-failure rate passes the 10.0% limit, but the 95% interval of 7.17–10.88% crosses that limit. Shift funding to the English ad if the Telugu ad's failure rate exceeds 10.0% or its cost per order rises above $6.46, provided the English ad still meets the limit."
  },
- "seconds": 16.2
+ "seconds": 12.5
 }

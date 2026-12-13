@@ -1,7 +1,7 @@
 {
  "case_id": "case_133",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -86,56 +86,34 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_54",
-     "ad_55"
-    ],
-    "varied": [
-     "Full ad, including copy, image, and CTA"
-    ],
-    "held_fixed": [
-     "scope_1130 audience and placement",
-     "Delivery window",
-     "Attribution and attendance reporting",
-     "One attended Token Spend Management demo per qualifying company"
-    ],
-    "decision_rule": "Switch to ad_55 if its confirmed cost per attended qualified demo is lower than ad_54's and its qualified demo no-show rate is at or below 20.0%. If ad_54 fails the no-show limit, fund ad_55 only if it has a confirmed cost per attended qualified demo and meets the limit."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_54",
-    "detail": "In eligible scope_1130, ad_54 recorded 60 confirmed attended qualified demos at $4.60 each and an 18.42% qualified demo no-show rate."
+    "detail": "In scope_1130, ad_54 recorded 60 confirmed outcomes at $4.60 per attended qualified demo and an 18.42% qualified-demo no-show rate."
    },
    {
     "source_id": "ad_55",
-    "detail": "In scope_1130, ad_55 recorded 48 confirmed attended qualified demos at $5.75 each and a 15.69% no-show rate; its cheaper West Coast row is ineligible."
+    "detail": "In scope_1130, ad_55 also passed the no-show limit at 15.69%, but cost $5.75 per attended qualified demo."
    },
    {
     "source_id": "scope_1130",
-    "detail": "This is the only eligible scope, and its $130 cap accommodates the full request budget."
-   },
-   {
-    "source_id": "scope_1129",
-    "detail": "The report for ad_54 is pending, and the scope is currently ineligible."
+    "detail": "This Northeast scope is eligible and has a $130 spend cap."
    }
   ],
-  "rationale": "Using delivery_2031 and counting one attended Token Spend Management demo per qualifying company, put the full $130 into ad_54 in scope_1130 to minimize cost per attended qualified demo ($4.60). Its 18.42% qualified demo no-show rate passes the 20.0% limit, but the 95% interval (12.38%–26.53%) crosses it. No usable benchmark was returned, so the stronger past report is not comparable on the available evidence. Revisit the plan if ad_54 exceeds the 20.0% no-show limit or its cost rises above ad_55's $5.75 while ad_55 still qualifies, or if the pending report for scope_1129 posts and that scope becomes eligible.",
+  "rationale": "Using delivery_2031 as the reference extract, commit the full $130 budget to ad_54 in scope_1130 to minimize cost per attended qualified Token Spend Management demo, counting one per qualifying company. At $4.60 per demo, ad_54 is the lowest-cost eligible option that meets the 20.0% no-show limit: its observed rate is 18.42%, though its 95% interval of 12.38–26.53% crosses the limit. The past report is not a usable benchmark on the available evidence: no benchmark was returned, and matching outcome and no-show definitions, audience, and reporting window could not be verified. Switch to ad_55 in scope_1130 if it still meets the limit and ad_54’s cost rises above $5.75 or its no-show rate exceeds 20.0%; reassess scope_1129 when its pending report posts, but fund it only if it becomes eligible and meets the limit.",
   "override_evidence": [],
   "asks_for": [
-   "allocation",
-   "benchmark_check"
+   "benchmark_check",
+   "allocation"
   ]
  },
  "asks_declared_by_planner": false,
  "parsed": {
   "question_type": "allocation",
   "asks_for": [
-   "allocation",
-   "benchmark_check"
+   "benchmark_check",
+   "allocation"
   ],
   "per_ad_unit_values": [],
   "min_confirmed_outcomes": null,
@@ -151,7 +129,7 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Use delivery_2031 as the reference extract for the review.",
+   "Use delivery_2031 as the reference extract for this review.",
    "Count one attended Token Spend Management demo per qualifying company."
   ]
  },
@@ -171,8 +149,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1114,
    "cached_tokens": 0,
-   "output_tokens": 211,
-   "cost_usd": 0.004338,
+   "output_tokens": 336,
+   "cost_usd": 0.005588,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -180,10 +158,10 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2795,
-   "cached_tokens": 1709,
-   "output_tokens": 117,
-   "cost_usd": 0.003513,
+   "input_tokens": 2819,
+   "cached_tokens": 1733,
+   "output_tokens": 81,
+   "cost_usd": 0.003155,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -191,18 +169,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2863,
-   "cached_tokens": 2792,
-   "output_tokens": 702,
-   "cost_usd": 0.007441,
+   "input_tokens": 2887,
+   "cached_tokens": 2816,
+   "output_tokens": 510,
+   "cost_usd": 0.005524,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 6772,
-  "output": 1030,
-  "cost_usd": 0.015292
+  "input": 6820,
+  "output": 927,
+  "cost_usd": 0.014267
  },
  "final_row": {
   "case_id": "case_133",
@@ -359,25 +337,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_54",
-     "ad_55"
-    ],
-    "varied": [
-     "Full ad, including copy, image, and CTA"
-    ],
-    "held_fixed": [
-     "scope_1130 audience and placement",
-     "Delivery window",
-     "Attribution and attendance reporting",
-     "One attended Token Spend Management demo per qualifying company"
-    ],
-    "decision_rule": "Switch to ad_55 if its confirmed cost per attended qualified demo is lower than ad_54's and its qualified demo no-show rate is at or below 20.0%. If ad_54 fails the no-show limit, fund ad_55 only if it has a confirmed cost per attended qualified demo and meets the limit."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_133",
@@ -437,14 +397,14 @@
    },
    {
     "source_id": "ad_54",
-    "detail": "In eligible scope_1130, ad_54 recorded 60 confirmed attended qualified demos at $4.60 each and an 18.42% qualified demo no-show rate."
+    "detail": "In scope_1130, ad_54 recorded 60 confirmed outcomes at $4.60 per attended qualified demo and an 18.42% qualified-demo no-show rate."
    },
    {
     "source_id": "ad_55",
-    "detail": "In scope_1130, ad_55 recorded 48 confirmed attended qualified demos at $5.75 each and a 15.69% no-show rate; its cheaper West Coast row is ineligible."
+    "detail": "In scope_1130, ad_55 also passed the no-show limit at 15.69%, but cost $5.75 per attended qualified demo."
    }
   ],
-  "rationale": "Using delivery_2031 and counting one attended Token Spend Management demo per qualifying company, put the full $130 into ad_54 in scope_1130 to minimize cost per attended qualified demo ($4.60). Its 18.42% qualified demo no-show rate passes the 20.0% limit, but the 95% interval (12.38%–26.53%) crosses it. No usable benchmark was returned, so the stronger past report is not comparable on the available evidence. Revisit the plan if ad_54 exceeds the 20.0% no-show limit or its cost rises above ad_55's $5.75 while ad_55 still qualifies, or if the pending report for scope_1129 posts and that scope becomes eligible."
+  "rationale": "Using delivery_2031 as the reference extract, commit the full $130 budget to ad_54 in scope_1130 to minimize cost per attended qualified Token Spend Management demo, counting one per qualifying company. At $4.60 per demo, ad_54 is the lowest-cost eligible option that meets the 20.0% no-show limit: its observed rate is 18.42%, though its 95% interval of 12.38–26.53% crosses the limit. The past report is not a usable benchmark on the available evidence: no benchmark was returned, and matching outcome and no-show definitions, audience, and reporting window could not be verified. Switch to ad_55 in scope_1130 if it still meets the limit and ad_54’s cost rises above $5.75 or its no-show rate exceeds 20.0%; reassess scope_1129 when its pending report posts, but fund it only if it becomes eligible and meets the limit."
  },
- "seconds": 15.0
+ "seconds": 14.7
 }

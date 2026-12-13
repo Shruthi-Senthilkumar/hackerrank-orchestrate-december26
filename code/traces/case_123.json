@@ -1,7 +1,7 @@
 {
  "case_id": "case_123",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -75,7 +75,16 @@
     "allocation_usd": 135.0
    }
   ],
-  "creative_recommendations": [],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_176",
+    "element": "Caption opener",
+    "proposed_change": "Keep the tested shop-availability opener when running the ad again in Los Angeles.",
+    "reference": "“Picking up one tiramisu tea? Check which drinks your shop has available.”",
+    "reason": "The completed test isolated this opener. It lowered cost per fulfilled paid featured-drink order, but it did not lower cancellations.",
+    "source_id": "ab-test_123"
+   }
+  ],
   "comparisons": [
    {
     "status": "analyzed",
@@ -85,7 +94,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opening: the control opens with a drink-choice question; the treatment opens with a prompt to check shop availability."
+     "Caption opener: drink choice in arm_01 versus shop availability in arm_02"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -96,45 +105,24 @@
      "Original body copy",
      "Total arm spend"
     ],
-    "finding": "The Los Angeles test supports crediting the caption-opening edit in this tested placement. At $606.06 spend per arm, control arm_01 recorded 78 fulfilled paid featured tiramisu drink orders at $7.77 per order, and treatment arm_02 recorded 162 at $3.74 per order, counting each order ID once. Both met the 8.0% paid pickup cancellation limit: 6.6% for control and 7.5% for treatment."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Los Angeles control: ad_102 drink-choice opener",
-     "Los Angeles treatment: ad_176 shop-availability opener"
-    ],
-    "varied": [
-     "Caption opening only"
-    ],
-    "held_fixed": [
-     "Los Angeles pickup audience",
-     "Instagram Feed on iOS",
-     "Delivery window",
-     "Media asset",
-     "Offer",
-     "Original body copy",
-     "Spend per arm",
-     "Order counting: one fulfilled paid featured tiramisu drink order per order ID"
-    ],
-    "decision_rule": "Switch to the control if its confirmed paid pickup cancellation rate is at or below 8.0% and it either has a lower confirmed cost per fulfilled paid featured tiramisu drink order than the treatment or is the only arm that establishes it meets the limit. Fund neither if neither arm establishes it meets the limit."
+    "finding": "At $606.06 per arm, arm_01 (ad_102) recorded 78 fulfilled paid featured tiramisu drink orders at $7.77 per order, with 6.6% paid pickup cancellations (28 of 424); arm_02 (ad_176) recorded 162 at $3.74 per order, with 7.5% cancellations (36 of 480). Each fulfilled paid order ID was counted once, and both arms met the 8.0% cancellation limit. The test supports crediting the caption opener for the observed order and cost improvement in Los Angeles, not for reducing cancellations or for results in another market."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ab-test_123",
-    "detail": "The completed test isolated the caption opening, supporting a claim about this edit in the tested Los Angeles placement, not a general claim across markets."
+    "detail": "The completed comparison isolates the caption opener in the Los Angeles placement."
    },
    {
     "source_id": "scope_217",
-    "detail": "Los Angeles Instagram Feed on iOS is eligible for funding and is the supported setting for repeating the test."
+    "detail": "Repeat the treatment in the tested setting: Los Angeles Instagram Feed on iOS for customers near participating shops."
    },
    {
     "source_id": "scope_218",
-    "detail": "Orange County Instagram Feed on Android is ineligible for funding and is not a comparable replication of the Los Angeles test; it differs in market and OS and lacks a matched opener comparison."
+    "detail": "Orange County is ineligible for this spend, and its Android delivery used a different ad. Its results are not a comparable benchmark for the opener."
    }
   ],
-  "rationale": "Use the $135 budget on ad_176 in Los Angeles to minimize cost per fulfilled paid featured tiramisu drink order, counting each order ID once: $3.74 versus $7.77 for ad_102. Its 7.5% paid pickup cancellation rate passes the 8.0% limit, but the 95% interval of 5.47–10.21% (n=480) crosses it. Shift funding to ad_102 if ad_176 exceeds the 8.0% cancellation limit or its cost per order rises above $7.77, provided ad_102 still meets the cancellation limit.",
+  "rationale": "Put the $135 budget into ad_176 in Los Angeles to minimize cost per fulfilled paid featured tiramisu drink order, counting each order ID once. It delivered orders at $3.74 each and met the paid pickup cancellation limit of 8.0% at 7.5%, though its 95% interval of 5.47–10.21% crosses the limit. Switch to ad_102 if ad_176's cancellation rate exceeds 8.0% or its cost per order rises above $7.77, provided ad_102 still meets the cancellation limit.",
   "override_evidence": [],
   "asks_for": [
    "completed_test_analysis"
@@ -160,8 +148,8 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Count only fulfilled paid orders for a featured tiramisu drink.",
-   "Count each order ID only once."
+   "Count only fulfilled, paid orders for a featured tiramisu drink.",
+   "Count each order ID once."
   ]
  },
  "violations_initial": [],
@@ -180,8 +168,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1117,
    "cached_tokens": 0,
-   "output_tokens": 281,
-   "cost_usd": 0.005044,
+   "output_tokens": 239,
+   "cost_usd": 0.004624,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -189,18 +177,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3056,
-   "cached_tokens": 1709,
-   "output_tokens": 893,
-   "cost_usd": 0.011795,
+   "input_tokens": 3080,
+   "cached_tokens": 1733,
+   "output_tokens": 785,
+   "cost_usd": 0.010717,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4173,
-  "output": 1174,
-  "cost_usd": 0.016839
+  "input": 4197,
+  "output": 1024,
+  "cost_usd": 0.015341
  },
  "final_row": {
   "case_id": "case_123",
@@ -327,7 +315,16 @@
     }
    }
   ],
-  "creative_recommendations_json": [],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_176",
+    "element": "Caption opener",
+    "proposed_change": "Keep the tested shop-availability opener when running the ad again in Los Angeles.",
+    "reference": "“Picking up one tiramisu tea? Check which drinks your shop has available.”",
+    "reason": "The completed test isolated this opener. It lowered cost per fulfilled paid featured-drink order, but it did not lower cancellations.",
+    "source_id": "ab-test_123"
+   }
+  ],
   "comparisons_json": [
    {
     "status": "analyzed",
@@ -337,7 +334,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opening: the control opens with a drink-choice question; the treatment opens with a prompt to check shop availability."
+     "Caption opener: drink choice in arm_01 versus shop availability in arm_02"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -348,30 +345,7 @@
      "Original body copy",
      "Total arm spend"
     ],
-    "finding": "The Los Angeles test supports crediting the caption-opening edit in this tested placement. At $606.06 spend per arm, control arm_01 recorded 78 fulfilled paid featured tiramisu drink orders at $7.77 per order, and treatment arm_02 recorded 162 at $3.74 per order, counting each order ID once. Both met the 8.0% paid pickup cancellation limit: 6.6% for control and 7.5% for treatment."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Los Angeles control: ad_102 drink-choice opener",
-     "Los Angeles treatment: ad_176 shop-availability opener"
-    ],
-    "varied": [
-     "Caption opening only"
-    ],
-    "held_fixed": [
-     "Los Angeles pickup audience",
-     "Instagram Feed on iOS",
-     "Delivery window",
-     "Media asset",
-     "Offer",
-     "Original body copy",
-     "Spend per arm",
-     "Order counting: one fulfilled paid featured tiramisu drink order per order ID"
-    ],
-    "decision_rule": "Switch to the control if its confirmed paid pickup cancellation rate is at or below 8.0% and it either has a lower confirmed cost per fulfilled paid featured tiramisu drink order than the treatment or is the only arm that establishes it meets the limit. Fund neither if neither arm establishes it meets the limit.",
-    "sample_size_per_arm": 443,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.053 vs 0.103), alpha 0.05, power 0.8"
+    "finding": "At $606.06 per arm, arm_01 (ad_102) recorded 78 fulfilled paid featured tiramisu drink orders at $7.77 per order, with 6.6% paid pickup cancellations (28 of 424); arm_02 (ad_176) recorded 162 at $3.74 per order, with 7.5% cancellations (36 of 480). Each fulfilled paid order ID was counted once, and both arms met the 8.0% cancellation limit. The test supports crediting the caption opener for the observed order and cost improvement in Los Angeles, not for reducing cancellations or for results in another market."
    }
   ],
   "evidence_refs_json": [
@@ -425,10 +399,10 @@
    },
    {
     "source_id": "ab-test_123",
-    "detail": "The completed test isolated the caption opening, supporting a claim about this edit in the tested Los Angeles placement, not a general claim across markets."
+    "detail": "The completed comparison isolates the caption opener in the Los Angeles placement."
    }
   ],
-  "rationale": "Use the $135 budget on ad_176 in Los Angeles to minimize cost per fulfilled paid featured tiramisu drink order, counting each order ID once: $3.74 versus $7.77 for ad_102. Its 7.5% paid pickup cancellation rate passes the 8.0% limit, but the 95% interval of 5.47–10.21% (n=480) crosses it. Shift funding to ad_102 if ad_176 exceeds the 8.0% cancellation limit or its cost per order rises above $7.77, provided ad_102 still meets the cancellation limit."
+  "rationale": "Put the $135 budget into ad_176 in Los Angeles to minimize cost per fulfilled paid featured tiramisu drink order, counting each order ID once. It delivered orders at $3.74 each and met the paid pickup cancellation limit of 8.0% at 7.5%, though its 95% interval of 5.47–10.21% crosses the limit. Switch to ad_102 if ad_176's cancellation rate exceeds 8.0% or its cost per order rises above $7.77, provided ad_102 still meets the cancellation limit."
  },
- "seconds": 16.6
+ "seconds": 14.0
 }

@@ -1,7 +1,7 @@
 {
  "case_id": "case_288",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -86,40 +86,26 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_28",
-     "ad_29"
-    ],
-    "varied": [
-     "Full ad creative"
-    ],
-    "held_fixed": [
-     "Dallas–Fort Worth audience in scope_1220",
-     "Facebook Feed placement on iOS",
-     "Offer and landing page",
-     "One confirmed outcome per eligible household with four distinct active lines and all required transfers completed within seven days of the ad click"
-    ],
-    "decision_rule": "Switch spend to ad_29 if its confirmed cost per outcome is lower than ad_28’s and its confirmed number transfer failure rate is at or below 10.0%. If ad_28 exceeds 10.0%, stop funding it regardless of cost and switch only if ad_29 has a confirmed cost per outcome and meets the failure-rate limit."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_28",
-    "detail": "In scope_1220, 105 confirmed outcomes at $5.40 each and a 6.67% number transfer failure rate."
-   },
-   {
-    "source_id": "ad_29",
-    "detail": "In scope_1220, 85 confirmed outcomes at $6.66 each and a 6.67% number transfer failure rate; its $4.30 result in Houston is ineligible for funding."
+    "detail": "Selected ad in the delivery_2155 review: 105 confirmed outcomes at $5.40 each in scope_1220."
    },
    {
     "source_id": "scope_1220",
     "detail": "Eligible Dallas–Fort Worth scope with a $145 spend cap."
+   },
+   {
+    "source_id": "ad_29",
+    "detail": "Eligible fallback in scope_1220 at $6.66 per confirmed outcome and a 6.67% number-transfer failure rate."
+   },
+   {
+    "source_id": "scope_1219",
+    "detail": "Currently ineligible, with the ad_28 report still pending."
    }
   ],
-  "rationale": "No peer result was returned, so the past report is not a usable benchmark: its outcome definition, failure metric, audience, and reporting window could not be verified. Using delivery_2155 as the reference extract, put the full $145 into ad_28 in scope_1220 to minimize cost per confirmed household with four distinct active lines and completed transfers within seven days of the click. It costs $5.40 per outcome and passes the 10.0% transfer failure limit at 6.67%, though its 95% interval of 4.08%–10.71% crosses the limit. Revisit if ad_28 exceeds the failure limit or its cost rises above ad_29’s $6.66 while ad_29 still qualifies, or if the pending scope_1219 report posts and that scope becomes eligible.",
+  "rationale": "Put the full $145 into ad_28 in Dallas–Fort Worth to minimize cost per eligible household with four distinct active lines and completed required transfers within seven days of the click ($5.40 per confirmed household). Its 6.67% number-transfer failure rate passes the 10.0% limit, but the 95% interval (4.08%–10.71%, n=225) crosses it. The past campaign report is not a usable benchmark: no peer data was returned to verify the same outcome and failure metrics, a comparable audience, and a comparable measurement window. Revisit the plan if ad_28’s failure rate exceeds 10.0%, switch to ad_29 if ad_28’s cost rises above $6.66 and ad_29 still passes the limit, or reassess scope_1219 if its pending report posts and it becomes eligible.",
   "override_evidence": [],
   "asks_for": [
    "benchmark_check",
@@ -128,7 +114,7 @@
  },
  "asks_declared_by_planner": false,
  "parsed": {
-  "question_type": "benchmark_check",
+  "question_type": "allocation",
   "asks_for": [
    "benchmark_check",
    "allocation"
@@ -147,7 +133,7 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Use delivery_2155 as the reference extract.",
+   "Use delivery_2155 as the reference extract for this review.",
    "Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click."
   ]
  },
@@ -167,8 +153,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1131,
    "cached_tokens": 0,
-   "output_tokens": 296,
-   "cost_usd": 0.005222,
+   "output_tokens": 278,
+   "cost_usd": 0.005042,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -176,10 +162,10 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2809,
-   "cached_tokens": 1709,
-   "output_tokens": 147,
-   "cost_usd": 0.003841,
+   "input_tokens": 2832,
+   "cached_tokens": 1733,
+   "output_tokens": 73,
+   "cost_usd": 0.003101,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -187,18 +173,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2877,
-   "cached_tokens": 2806,
-   "output_tokens": 668,
-   "cost_usd": 0.007103,
+   "input_tokens": 2900,
+   "cached_tokens": 2829,
+   "output_tokens": 460,
+   "cost_usd": 0.005025,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 6817,
-  "output": 1111,
-  "cost_usd": 0.016166
+  "input": 6863,
+  "output": 811,
+  "cost_usd": 0.013168
  },
  "final_row": {
   "case_id": "case_288",
@@ -355,25 +341,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_28",
-     "ad_29"
-    ],
-    "varied": [
-     "Full ad creative"
-    ],
-    "held_fixed": [
-     "Dallas–Fort Worth audience in scope_1220",
-     "Facebook Feed placement on iOS",
-     "Offer and landing page",
-     "One confirmed outcome per eligible household with four distinct active lines and all required transfers completed within seven days of the ad click"
-    ],
-    "decision_rule": "Switch spend to ad_29 if its confirmed cost per outcome is lower than ad_28’s and its confirmed number transfer failure rate is at or below 10.0%. If ad_28 exceeds 10.0%, stop funding it regardless of cost and switch only if ad_29 has a confirmed cost per outcome and meets the failure-rate limit."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_288",
@@ -433,14 +401,14 @@
    },
    {
     "source_id": "ad_28",
-    "detail": "In scope_1220, 105 confirmed outcomes at $5.40 each and a 6.67% number transfer failure rate."
+    "detail": "Selected ad in the delivery_2155 review: 105 confirmed outcomes at $5.40 each in scope_1220."
    },
    {
     "source_id": "ad_29",
-    "detail": "In scope_1220, 85 confirmed outcomes at $6.66 each and a 6.67% number transfer failure rate; its $4.30 result in Houston is ineligible for funding."
+    "detail": "Eligible fallback in scope_1220 at $6.66 per confirmed outcome and a 6.67% number-transfer failure rate."
    }
   ],
-  "rationale": "No peer result was returned, so the past report is not a usable benchmark: its outcome definition, failure metric, audience, and reporting window could not be verified. Using delivery_2155 as the reference extract, put the full $145 into ad_28 in scope_1220 to minimize cost per confirmed household with four distinct active lines and completed transfers within seven days of the click. It costs $5.40 per outcome and passes the 10.0% transfer failure limit at 6.67%, though its 95% interval of 4.08%–10.71% crosses the limit. Revisit if ad_28 exceeds the failure limit or its cost rises above ad_29’s $6.66 while ad_29 still qualifies, or if the pending scope_1219 report posts and that scope becomes eligible."
+  "rationale": "Put the full $145 into ad_28 in Dallas–Fort Worth to minimize cost per eligible household with four distinct active lines and completed required transfers within seven days of the click ($5.40 per confirmed household). Its 6.67% number-transfer failure rate passes the 10.0% limit, but the 95% interval (4.08%–10.71%, n=225) crosses it. The past campaign report is not a usable benchmark: no peer data was returned to verify the same outcome and failure metrics, a comparable audience, and a comparable measurement window. Revisit the plan if ad_28’s failure rate exceeds 10.0%, switch to ad_29 if ad_28’s cost rises above $6.66 and ad_29 still passes the limit, or reassess scope_1219 if its pending report posts and it becomes eligible."
  },
- "seconds": 16.6
+ "seconds": 13.1
 }

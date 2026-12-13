@@ -1,7 +1,7 @@
 {
  "case_id": "case_337",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -75,7 +75,16 @@
     "allocation_usd": 140.0
    }
   ],
-  "creative_recommendations": [],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_149",
+    "element": "Caption opener",
+    "proposed_change": "Reuse the tested API-ownership opener as-is in the eligible U.S. LinkedIn feed placement on iOS, keeping the image, guide offer, original body copy, and Download CTA unchanged.",
+    "reference": "Find out who owns each API before your next platform review.",
+    "reason": "The completed test isolated this opener. It lowered the cost per confirmed intended-guide download in the tested audience, but the result does not establish that the opener will work in Canada or for the financial-services edition.",
+    "source_id": "ab-test_337"
+   }
+  ],
   "comparisons": [
    {
     "status": "analyzed",
@@ -85,7 +94,7 @@
      "arm_02"
     ],
     "varied": [
-     "Opening caption: duplicate-API question versus API-ownership hook"
+     "Caption opener: duplicate-API question in the control versus API-ownership prompt in the treatment"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -95,48 +104,26 @@
      "Guide offer",
      "Original body copy",
      "CTA label",
-     "Arm spend"
+     "Total arm spend"
     ],
-    "finding": "The control (arm_01) recorded 72 unique confirmed intended-guide downloads at $7.30 each, with a 7.45% failed guide delivery rate. The treatment (arm_02) recorded 156 at $3.37 each, with a 7.26% failed guide delivery rate. Both met the 8.0% limit. The test isolated the opening caption, so it supports crediting the API-ownership hook for the improvement in this US LinkedIn feed audience, not for a lift in other markets or for the financial-services edition."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Duplicate-API opener (ad_24)",
-     "API-ownership opener (ad_149)"
-    ],
-    "varied": [
-     "Opening caption only"
-    ],
-    "held_fixed": [
-     "US platform engineering leads reviewing API ownership",
-     "LinkedIn feed on iOS",
-     "Media asset",
-     "Guide offer",
-     "Body copy",
-     "Download CTA",
-     "Delivery window",
-     "Equal arm spend",
-     "One confirmed delivery of the advertised guide per eligible person"
-    ],
-    "decision_rule": "Repeat in the eligible US scope. Keep the API-ownership opener if its failed guide delivery rate is at or below 8.0% and it has the lower cost per unique confirmed intended-guide download among passing arms. Switch to the control if it passes the 8.0% limit and the treatment either cannot establish that it passes or costs more per confirmed download; fund neither if neither can establish that it passes."
+    "finding": "At $525.42 per arm, control arm_01 recorded 72 unique confirmed intended-guide downloads at $7.30 each, with a 7.45% failed guide delivery rate (35 of 470); treatment arm_02 recorded 156 at $3.37 each, with a 7.26% failed delivery rate (45 of 620). Both met the 8.0% limit on observed rates. The test supports crediting the caption opener for the improvement in the tested U.S. placement, counting one download per eligible person only when delivery of the advertised guide was confirmed."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ab-test_337",
-    "detail": "The completed test isolated the opening caption at equal spend and used confirmed intended-guide downloads."
+    "detail": "Completed test isolated the caption opener at equal spend."
    },
    {
     "source_id": "scope_144",
-    "detail": "Eligible repeat audience: US platform engineering leads reviewing API ownership, reached in the LinkedIn feed on iOS."
+    "detail": "Eligible repeat setting: U.S. platform engineering leads reviewing API ownership, on LinkedIn feed for iOS."
    },
    {
     "source_id": "scope_145",
-    "detail": "The Canadian LinkedIn Android scope is ineligible, and the separate financial-services ad does not replicate the US opener test."
+    "detail": "Canada on Android is ineligible for this spend, and the financial-services ad there does not validate the opener."
    }
   ],
-  "rationale": "Put the $140 budget into ad_149 in the eligible US scope to minimize cost per unique confirmed intended-guide download: $3.37 versus $7.30 for the control. Its 7.26% failed guide delivery rate passes the 8.0% limit, but the 95% interval of 5.47%–9.57% crosses that limit (n=620). Switch to ad_24 if it still passes the limit and ad_149 either no longer establishes a failed guide delivery rate at or below 8.0% or rises above the control's $7.30 per confirmed download.",
+  "rationale": "Put the $140 budget behind ad_149 in the tested U.S. placement: it had the lowest eligible cost per unique confirmed intended-guide download ($3.37), and its 7.26% failed delivery rate met the 8.0% limit. Its 95% interval (5.47%–9.57%, n=620) crosses the limit, so continued compliance is uncertain. Stop funding ad_149 if failed delivery exceeds 8.0%, or shift to ad_24 if ad_149’s cost per download rises above $7.30 and ad_24 still meets the limit.",
   "override_evidence": [],
   "asks_for": [
    "completed_test_analysis"
@@ -162,7 +149,7 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Credit one download per eligible person only when delivery of the guide advertised to that person is confirmed."
+   "Credit one download per eligible person when delivery of the guide advertised to them is confirmed."
   ]
  },
  "violations_initial": [],
@@ -179,29 +166,29 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
-   "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "input_tokens": 1107,
+   "cached_tokens": 1104,
+   "output_tokens": 211,
+   "cost_usd": 0.002226,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3012,
-   "cached_tokens": 1709,
-   "output_tokens": 877,
-   "cost_usd": 0.011547,
+   "input_tokens": 3034,
+   "cached_tokens": 1733,
+   "output_tokens": 736,
+   "cost_usd": 0.010135,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3012,
-  "output": 877,
-  "cost_usd": 0.011547
+  "input": 4141,
+  "output": 947,
+  "cost_usd": 0.012361
  },
  "final_row": {
   "case_id": "case_337",
@@ -328,7 +315,16 @@
     }
    }
   ],
-  "creative_recommendations_json": [],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_149",
+    "element": "Caption opener",
+    "proposed_change": "Reuse the tested API-ownership opener as-is in the eligible U.S. LinkedIn feed placement on iOS, keeping the image, guide offer, original body copy, and Download CTA unchanged.",
+    "reference": "Find out who owns each API before your next platform review.",
+    "reason": "The completed test isolated this opener. It lowered the cost per confirmed intended-guide download in the tested audience, but the result does not establish that the opener will work in Canada or for the financial-services edition.",
+    "source_id": "ab-test_337"
+   }
+  ],
   "comparisons_json": [
    {
     "status": "analyzed",
@@ -338,7 +334,7 @@
      "arm_02"
     ],
     "varied": [
-     "Opening caption: duplicate-API question versus API-ownership hook"
+     "Caption opener: duplicate-API question in the control versus API-ownership prompt in the treatment"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -348,33 +344,9 @@
      "Guide offer",
      "Original body copy",
      "CTA label",
-     "Arm spend"
+     "Total arm spend"
     ],
-    "finding": "The control (arm_01) recorded 72 unique confirmed intended-guide downloads at $7.30 each, with a 7.45% failed guide delivery rate. The treatment (arm_02) recorded 156 at $3.37 each, with a 7.26% failed guide delivery rate. Both met the 8.0% limit. The test isolated the opening caption, so it supports crediting the API-ownership hook for the improvement in this US LinkedIn feed audience, not for a lift in other markets or for the financial-services edition."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Duplicate-API opener (ad_24)",
-     "API-ownership opener (ad_149)"
-    ],
-    "varied": [
-     "Opening caption only"
-    ],
-    "held_fixed": [
-     "US platform engineering leads reviewing API ownership",
-     "LinkedIn feed on iOS",
-     "Media asset",
-     "Guide offer",
-     "Body copy",
-     "Download CTA",
-     "Delivery window",
-     "Equal arm spend",
-     "One confirmed delivery of the advertised guide per eligible person"
-    ],
-    "decision_rule": "Repeat in the eligible US scope. Keep the API-ownership opener if its failed guide delivery rate is at or below 8.0% and it has the lower cost per unique confirmed intended-guide download among passing arms. Switch to the control if it passes the 8.0% limit and the treatment either cannot establish that it passes or costs more per confirmed download; fund neither if neither can establish that it passes.",
-    "sample_size_per_arm": 445,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.061 vs 0.113), alpha 0.05, power 0.8"
+    "finding": "At $525.42 per arm, control arm_01 recorded 72 unique confirmed intended-guide downloads at $7.30 each, with a 7.45% failed guide delivery rate (35 of 470); treatment arm_02 recorded 156 at $3.37 each, with a 7.26% failed delivery rate (45 of 620). Both met the 8.0% limit on observed rates. The test supports crediting the caption opener for the improvement in the tested U.S. placement, counting one download per eligible person only when delivery of the advertised guide was confirmed."
    }
   ],
   "evidence_refs_json": [
@@ -428,10 +400,10 @@
    },
    {
     "source_id": "ab-test_337",
-    "detail": "The completed test isolated the opening caption at equal spend and used confirmed intended-guide downloads."
+    "detail": "Completed test isolated the caption opener at equal spend."
    }
   ],
-  "rationale": "Put the $140 budget into ad_149 in the eligible US scope to minimize cost per unique confirmed intended-guide download: $3.37 versus $7.30 for the control. Its 7.26% failed guide delivery rate passes the 8.0% limit, but the 95% interval of 5.47%–9.57% crosses that limit (n=620). Switch to ad_24 if it still passes the limit and ad_149 either no longer establishes a failed guide delivery rate at or below 8.0% or rises above the control's $7.30 per confirmed download."
+  "rationale": "Put the $140 budget behind ad_149 in the tested U.S. placement: it had the lowest eligible cost per unique confirmed intended-guide download ($3.37), and its 7.26% failed delivery rate met the 8.0% limit. Its 95% interval (5.47%–9.57%, n=620) crosses the limit, so continued compliance is uncertain. Stop funding ad_149 if failed delivery exceeds 8.0%, or shift to ad_24 if ad_149’s cost per download rises above $7.30 and ad_24 still meets the limit."
  },
- "seconds": 10.8
+ "seconds": 13.2
 }

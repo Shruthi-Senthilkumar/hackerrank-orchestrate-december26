@@ -1,7 +1,7 @@
 {
  "case_id": "case_202",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -68,43 +68,22 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_09 (Apple Watch)",
-     "ad_11 (AirPods Max)"
-    ],
-    "varied": [
-     "Full ad, including the featured product and creative"
-    ],
-    "held_fixed": [
-     "Twin Cities audience and placement",
-     "Spend per arm",
-     "Reporting window and outcome definitions"
-    ],
-    "decision_rule": "Switch to ad_11 if its confirmed net fulfilled featured Apple unit count is higher at equal spend and its late gift fulfillment rate is at or below 6.0%. If ad_09 exceeds 6.0%, stop funding it and use ad_11 only if ad_11 meets the limit."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_09",
-    "detail": "In the Twin Cities, the Apple Watch ad led eligible rows with 105 confirmed net fulfilled featured Apple units and a 3.85% late gift fulfillment rate."
-   },
-   {
-    "source_id": "ad_11",
-    "detail": "The Twin Cities fallback had 75 confirmed net fulfilled featured Apple units and a 4.17% late gift fulfillment rate."
+    "detail": "Twin Cities: 105 confirmed net fulfilled featured Apple units and a 3.85% late gift fulfillment rate. The Monterrey row is ineligible despite recording 130 units."
    },
    {
     "source_id": "scope_421",
-    "detail": "The eligible Twin Cities scope can take the full $125."
+    "detail": "Eligible Twin Cities scope with a $125 spend cap."
    },
    {
-    "source_id": "scope_422",
-    "detail": "Monterrey is ineligible despite reporting 130 confirmed units."
+    "source_id": "ad_11",
+    "detail": "Twin Cities fallback: 75 confirmed net fulfilled featured Apple units and a 4.17% late gift fulfillment rate."
    }
   ],
-  "rationale": "Put the full $125 into the Twin Cities Apple Watch ad to maximize confirmed units: it led eligible rows with 105 and met the 6.0% late gift fulfillment limit at 3.85%. Checkout starts can be abandoned, and gross orders count orders rather than individual featured units. The final result counts only paid, fulfilled featured Apple units, net of cancellations and returns. Reconsider funding if the lead ad exceeds 6.0% late fulfillment, and shift to the AirPods Max ad if the lead ad drops below 75 confirmed units and AirPods Max still meets the limit.",
+  "rationale": "Put the full $125 into the Twin Cities Apple Watch ad to maximize confirmed net fulfilled featured Apple units: it led eligible rows with 105 units and a 3.85% late gift fulfillment rate, below the 6.0% limit. Checkout starts count attempts, and gross orders count orders rather than individual featured Apple units; the final result counts only paid, fulfilled units and deducts cancellations and returns. Stop funding the Apple Watch ad if its late gift fulfillment rate exceeds 6.0%, and shift to the AirPods ad if confirmed units fall below 75 and the AirPods ad still meets the limit.",
   "override_evidence": [],
   "asks_for": [
    "allocation",
@@ -132,7 +111,7 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Budget: $125",
+   "Budget: $125.",
    "Count individual featured Apple units that were paid for and fulfilled, deducting canceled or returned units."
   ]
  },
@@ -152,8 +131,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1107,
    "cached_tokens": 0,
-   "output_tokens": 169,
-   "cost_usd": 0.003904,
+   "output_tokens": 164,
+   "cost_usd": 0.003854,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -161,18 +140,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2632,
-   "cached_tokens": 1709,
-   "output_tokens": 639,
-   "cost_usd": 0.008407,
+   "input_tokens": 2656,
+   "cached_tokens": 1733,
+   "output_tokens": 371,
+   "cost_usd": 0.005729,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3739,
-  "output": 808,
-  "cost_usd": 0.012311
+  "input": 3763,
+  "output": 535,
+  "cost_usd": 0.009583
  },
  "final_row": {
   "case_id": "case_202",
@@ -300,24 +279,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_09 (Apple Watch)",
-     "ad_11 (AirPods Max)"
-    ],
-    "varied": [
-     "Full ad, including the featured product and creative"
-    ],
-    "held_fixed": [
-     "Twin Cities audience and placement",
-     "Spend per arm",
-     "Reporting window and outcome definitions"
-    ],
-    "decision_rule": "Switch to ad_11 if its confirmed net fulfilled featured Apple unit count is higher at equal spend and its late gift fulfillment rate is at or below 6.0%. If ad_09 exceeds 6.0%, stop funding it and use ad_11 only if ad_11 meets the limit."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_202",
@@ -369,14 +331,14 @@
    },
    {
     "source_id": "ad_09",
-    "detail": "In the Twin Cities, the Apple Watch ad led eligible rows with 105 confirmed net fulfilled featured Apple units and a 3.85% late gift fulfillment rate."
+    "detail": "Twin Cities: 105 confirmed net fulfilled featured Apple units and a 3.85% late gift fulfillment rate. The Monterrey row is ineligible despite recording 130 units."
    },
    {
     "source_id": "ad_11",
-    "detail": "The Twin Cities fallback had 75 confirmed net fulfilled featured Apple units and a 4.17% late gift fulfillment rate."
+    "detail": "Twin Cities fallback: 75 confirmed net fulfilled featured Apple units and a 4.17% late gift fulfillment rate."
    }
   ],
-  "rationale": "Put the full $125 into the Twin Cities Apple Watch ad to maximize confirmed units: it led eligible rows with 105 and met the 6.0% late gift fulfillment limit at 3.85%. Checkout starts can be abandoned, and gross orders count orders rather than individual featured units. The final result counts only paid, fulfilled featured Apple units, net of cancellations and returns. Reconsider funding if the lead ad exceeds 6.0% late fulfillment, and shift to the AirPods Max ad if the lead ad drops below 75 confirmed units and AirPods Max still meets the limit."
+  "rationale": "Put the full $125 into the Twin Cities Apple Watch ad to maximize confirmed net fulfilled featured Apple units: it led eligible rows with 105 units and a 3.85% late gift fulfillment rate, below the 6.0% limit. Checkout starts count attempts, and gross orders count orders rather than individual featured Apple units; the final result counts only paid, fulfilled units and deducts cancellations and returns. Stop funding the Apple Watch ad if its late gift fulfillment rate exceeds 6.0%, and shift to the AirPods ad if confirmed units fall below 75 and the AirPods ad still meets the limit."
  },
- "seconds": 11.6
+ "seconds": 8.5
 }

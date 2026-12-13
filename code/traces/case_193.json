@@ -1,7 +1,7 @@
 {
  "case_id": "case_193",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -88,52 +88,37 @@
   ],
   "creative_recommendations": [
    {
-    "element": "Headline that gives the featured drinks a shared name",
-    "proposed_change": "Scene: Keep ad_102’s polaroid-style drink layout. Copy: Lead with “Tiramisu Tea Duo” and name the matcha and Da Hong Pao oolong options. CTA: “Choose your tiramisu tea for pickup.”",
-    "reference": "Gong cha Vietnam’s copy opens with “🪄TRIPLE MINT JOY ❄️” and calls the returning Mint Series a trio.",
-    "reason": "Borrow the idea of giving the featured drinks a memorable name as a group, not the peer’s performance as a target.",
+    "element": "Headline and product lineup",
+    "proposed_change": "Scene: Show the matcha and Da Hong Pao oolong tiramisu drinks side by side, with each flavor clearly labeled. Copy: “Two tiramisu teas. Which is your pick?” CTA: “Order for pickup.”",
+    "reference": "Gong cha Vietnam’s “TRIPLE MINT JOY” headline presents its returning Mint Series as a trio.",
+    "reason": "Adapt the peer’s lineup headline into a two-flavor choice for CHAGEE. Use it as creative inspiration, not as evidence of an engagement lift.",
     "source_id": "ad_105"
    }
   ],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "Control: ad_102 with its current question-led copy",
-     "Challenger: ad_102 with the “Tiramisu Tea Duo” headline"
-    ],
-    "varied": [
-     "Opening headline only"
-    ],
-    "held_fixed": [
-     "Polaroid-style layout",
-     "Featured drinks and pickup call to action",
-     "Los Angeles audience and Facebook Feed placement",
-     "Offer and measurement window",
-     "Count only fulfilled paid featured tiramisu drink orders, once per order ID"
-    ],
-    "decision_rule": "Switch to the challenger only if its confirmed cost per fulfilled paid featured tiramisu drink order is lower than the control’s and its confirmed paid pickup cancellation rate is at or below 8.0%."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_105",
-    "detail": "The requested delivery_2078 extract is not in the pack; the available peer extracts are delivery_740 and delivery_741. They report fulfilled mint-drink pickup orders and pickup cancellations, not engagement or the client’s success event and paid pickup cancellation metric. The Vietnam Instagram audience and reporting window are not established as comparable to the Los Angeles Facebook Feed client results."
+    "detail": "Not comparable for an engagement target: the Vietnam Instagram extracts report mint-drink pickup orders rather than engagement, use a different cancellation metric, and do not establish a comparable audience or reporting window. Neither extract is delivery_2078."
    },
    {
     "source_id": "ad_102",
-    "detail": "In scope_1164, ad_102 recorded 152 confirmed outcomes at $3.92 per outcome and a 4.35% paid pickup cancellation rate. Its scope_1163 report is pending and does not support funding."
-   },
-   {
-    "source_id": "ad_101",
-    "detail": "In scope_1164, ad_101 recorded 120 confirmed outcomes at $4.97 per outcome and a 5.56% paid pickup cancellation rate."
+    "detail": "In the eligible Los Angeles scope, the ad recorded 152 confirmed outcomes at $3.92 each with 4.35% paid pickup cancellations."
    },
    {
     "source_id": "scope_1164",
     "detail": "Eligible Los Angeles scope with a $135 spend cap."
+   },
+   {
+    "source_id": "ad_101",
+    "detail": "The eligible fallback recorded $4.97 per confirmed outcome and 5.56% paid pickup cancellations."
+   },
+   {
+    "source_id": "scope_1163",
+    "detail": "The report for ad_102 is still pending, and the scope is currently ineligible."
    }
   ],
-  "rationale": "Put the full $135 into ad_102 in Los Angeles: it has the lowest eligible cost at $3.92 per fulfilled paid featured tiramisu drink order, counted once per order ID, and its 4.35% paid pickup cancellation rate is below the 8.0% limit. Gong cha Vietnam is not a comparable engagement benchmark, and the requested delivery_2078 extract is missing. Switch to ad_101 if ad_102’s cost rises above $4.97 or its cancellation rate exceeds 8.0%, provided ad_101 still qualifies, and reassess when the pending scope_1163 report posts.",
+  "rationale": "Put the full $135 into ad_102 in the eligible Los Angeles scope: it has the lowest eligible cost at $3.92 per fulfilled, paid featured tiramisu drink order, counting each order ID once, and its 4.35% paid pickup cancellation rate is below the 8.0% limit. Gong cha Vietnam does not provide a comparable engagement benchmark, and the requested delivery_2078 extract is missing from the evidence pack. Switch to ad_101 if ad_102’s cost rises above $4.97, stop funding ad_102 if cancellations exceed 8.0%, and reassess the currently ineligible scope_1163 if its pending report posts and it becomes eligible.",
   "override_evidence": [],
   "asks_for": [
    "benchmark_check",
@@ -165,19 +150,37 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Use delivery_2078 as the reference extract for the review.",
+   "Use delivery_2078 as the reference extract.",
    "Suggest one idea from the peer creative and cite the detail that inspired it.",
-   "Count only fulfilled paid orders for featured tiramisu drinks, and count each order ID once."
+   "Count only fulfilled, paid orders for featured tiramisu drinks, and count each order ID only once."
   ]
  },
- "violations_initial": [],
- "repair_used": false,
- "fallback_used": false,
+ "violations_initial": [
+  {
+   "rule": "required.proposed_test",
+   "item": "comparisons",
+   "message": "a creative edit needs a proposed test (or an analyzed one covering it)"
+  }
+ ],
+ "repair_used": true,
+ "fallback_used": true,
  "template_test_used": false,
  "auto_cleaned": 0,
  "citations_dropped": [],
- "violations_after_repair": [],
- "violations_final": [],
+ "violations_after_repair": [
+  {
+   "rule": "cmp.decision_rule",
+   "item": "comparisons[0]",
+   "message": "decision_rule must name both the primary and the secondary metric"
+  }
+ ],
+ "violations_final": [
+  {
+   "rule": "required.proposed_test",
+   "item": "comparisons",
+   "message": "a creative edit needs a proposed test (or an analyzed one covering it)"
+  }
+ ],
  "notes": [],
  "calls": [
   {
@@ -186,8 +189,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1146,
    "cached_tokens": 0,
-   "output_tokens": 336,
-   "cost_usd": 0.005652,
+   "output_tokens": 386,
+   "cost_usd": 0.006152,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -195,18 +198,29 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3203,
-   "cached_tokens": 1709,
-   "output_tokens": 883,
-   "cost_usd": 0.011989,
+   "input_tokens": 3226,
+   "cached_tokens": 1733,
+   "output_tokens": 705,
+   "cost_usd": 0.010209,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1293,
+   "cached_tokens": 0,
+   "output_tokens": 809,
+   "cost_usd": 0.010676,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4349,
-  "output": 1219,
-  "cost_usd": 0.017641
+  "input": 5665,
+  "output": 1900,
+  "cost_usd": 0.027037
  },
  "final_row": {
   "case_id": "case_193",
@@ -364,33 +378,14 @@
   ],
   "creative_recommendations_json": [
    {
-    "element": "Headline that gives the featured drinks a shared name",
-    "proposed_change": "Scene: Keep ad_102’s polaroid-style drink layout. Copy: Lead with “Tiramisu Tea Duo” and name the matcha and Da Hong Pao oolong options. CTA: “Choose your tiramisu tea for pickup.”",
-    "reference": "Gong cha Vietnam’s copy opens with “🪄TRIPLE MINT JOY ❄️” and calls the returning Mint Series a trio.",
-    "reason": "Borrow the idea of giving the featured drinks a memorable name as a group, not the peer’s performance as a target.",
+    "element": "Headline and product lineup",
+    "proposed_change": "Scene: Show the matcha and Da Hong Pao oolong tiramisu drinks side by side, with each flavor clearly labeled. Copy: “Two tiramisu teas. Which is your pick?” CTA: “Order for pickup.”",
+    "reference": "Gong cha Vietnam’s “TRIPLE MINT JOY” headline presents its returning Mint Series as a trio.",
+    "reason": "Adapt the peer’s lineup headline into a two-flavor choice for CHAGEE. Use it as creative inspiration, not as evidence of an engagement lift.",
     "source_id": "ad_105"
    }
   ],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "Control: ad_102 with its current question-led copy",
-     "Challenger: ad_102 with the “Tiramisu Tea Duo” headline"
-    ],
-    "varied": [
-     "Opening headline only"
-    ],
-    "held_fixed": [
-     "Polaroid-style layout",
-     "Featured drinks and pickup call to action",
-     "Los Angeles audience and Facebook Feed placement",
-     "Offer and measurement window",
-     "Count only fulfilled paid featured tiramisu drink orders, once per order ID"
-    ],
-    "decision_rule": "Switch to the challenger only if its confirmed cost per fulfilled paid featured tiramisu drink order is lower than the control’s and its confirmed paid pickup cancellation rate is at or below 8.0%."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_193",
@@ -450,18 +445,18 @@
    },
    {
     "source_id": "ad_105",
-    "detail": "The requested delivery_2078 extract is not in the pack; the available peer extracts are delivery_740 and delivery_741. They report fulfilled mint-drink pickup orders and pickup cancellations, not engagement or the client’s success event and paid pickup cancellation metric. The Vietnam Instagram audience and reporting window are not established as comparable to the Los Angeles Facebook Feed client results."
+    "detail": "Not comparable for an engagement target: the Vietnam Instagram extracts report mint-drink pickup orders rather than engagement, use a different cancellation metric, and do not establish a comparable audience or reporting window. Neither extract is delivery_2078."
    },
    {
     "source_id": "ad_102",
-    "detail": "In scope_1164, ad_102 recorded 152 confirmed outcomes at $3.92 per outcome and a 4.35% paid pickup cancellation rate. Its scope_1163 report is pending and does not support funding."
+    "detail": "In the eligible Los Angeles scope, the ad recorded 152 confirmed outcomes at $3.92 each with 4.35% paid pickup cancellations."
    },
    {
     "source_id": "ad_101",
-    "detail": "In scope_1164, ad_101 recorded 120 confirmed outcomes at $4.97 per outcome and a 5.56% paid pickup cancellation rate."
+    "detail": "The eligible fallback recorded $4.97 per confirmed outcome and 5.56% paid pickup cancellations."
    }
   ],
-  "rationale": "Put the full $135 into ad_102 in Los Angeles: it has the lowest eligible cost at $3.92 per fulfilled paid featured tiramisu drink order, counted once per order ID, and its 4.35% paid pickup cancellation rate is below the 8.0% limit. Gong cha Vietnam is not a comparable engagement benchmark, and the requested delivery_2078 extract is missing. Switch to ad_101 if ad_102’s cost rises above $4.97 or its cancellation rate exceeds 8.0%, provided ad_101 still qualifies, and reassess when the pending scope_1163 report posts."
+  "rationale": "Put the full $135 into ad_102 in the eligible Los Angeles scope: it has the lowest eligible cost at $3.92 per fulfilled, paid featured tiramisu drink order, counting each order ID once, and its 4.35% paid pickup cancellation rate is below the 8.0% limit. Gong cha Vietnam does not provide a comparable engagement benchmark, and the requested delivery_2078 extract is missing from the evidence pack. Switch to ad_101 if ad_102’s cost rises above $4.97, stop funding ad_102 if cancellations exceed 8.0%, and reassess the currently ineligible scope_1163 if its pending report posts and it becomes eligible. Note: 1 model-written item(s) failed verification and were removed."
  },
- "seconds": 16.1
+ "seconds": 25.0
 }

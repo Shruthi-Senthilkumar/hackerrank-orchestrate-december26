@@ -1,7 +1,7 @@
 {
  "case_id": "case_474",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -79,9 +79,9 @@
    {
     "ad_variant_id": "ad_182",
     "element": "Opening caption line",
-    "proposed_change": "Apply the tested edit before the next New York flight: add “Check availability for the Coastal Collection open earbuds first.” before the original caption. Keep the image, original body copy, offer, and “Shop Now” CTA unchanged.",
+    "proposed_change": "Apply the tested edit in New York before the next flight: keep the availability line at the start of the caption and leave the image, original body copy, and Shop Now CTA unchanged.",
     "reference": "“Check availability for the Coastal Collection open earbuds first.”",
-    "reason": "The A/B test isolated this opening line. The treatment delivered higher net contribution from retained eligible orders and met the 8.0% return-rate limit on the observed result.",
+    "reason": "The New York A/B test isolated this line. The edited ad generated higher net contribution from retained eligible orders, and its observed return rate met the limit.",
     "source_id": "ad_182"
    }
   ],
@@ -94,65 +94,63 @@
      "arm_02"
     ],
     "varied": [
-     "Opening caption line: absent in arm_01, added in arm_02"
+     "Presence of the opening availability line"
     ],
     "held_fixed": [
      "Audience eligibility",
      "Platform and placement",
      "Delivery dates",
-     "Media asset",
+     "Image",
      "Offer",
      "Original body copy",
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "arm_01 (ad_123) generated $3,725.68 in net contribution from 104 retained eligible orders, with a 6.61% return rate (40/605). arm_02 (ad_182) generated $6,749.68 from 176 retained eligible orders, with a 7.53% return rate (56/744). Both met the ≤8.0% limit; the isolated opening-line edit produced higher net contribution."
+    "finding": "The New York control, arm_01 (ad_123), generated $3,725.68 in net contribution from 104 retained eligible orders, with a 6.61% return rate (40 of 605). The edited arm_02 (ad_182) generated $6,749.68 from 176 retained eligible orders, with a 7.53% return rate (56 of 744). Both met the 8.0% return-rate limit; the opening availability line was the only element changed."
    },
    {
     "status": "proposed",
     "arms": [
-     "ad_123: original caption",
-     "ad_182: original caption with availability opener"
+     "Edited caption with the opening availability line (ad_182)",
+     "Original caption without the opening availability line (ad_123)"
     ],
     "varied": [
-     "Presence of the tested opening caption line"
+     "Presence of the opening availability line"
     ],
     "held_fixed": [
-     "New York Instagram Feed audience and placement",
-     "Delivery dates",
-     "Media asset",
+     "New York audience eligibility",
+     "Instagram feed placement",
+     "Delivery window",
+     "Image",
      "Offer",
      "Original body copy",
      "Shop Now CTA",
-     "Equal arm spend",
-     "Order eligibility and returns measurement window"
+     "Equal arm spend"
     ],
-    "decision_rule": "At equal spend, compare confirmed net contribution from paid, fulfilled orders for featured Coastal Collection products after returns. Switch to the original caption if it confirms a Coastal Collection return rate of ≤8.0% and either delivers higher confirmed net contribution or the edited caption fails to establish a return rate of ≤8.0%. Fund neither arm if neither establishes that limit."
+    "decision_rule": "At equal spend, compare confirmed net contribution from paid, fulfilled orders for the featured Coastal Collection product after returns. Switch to the original caption if its confirmed Coastal Collection return rate is at or below 8.0% and it either delivers higher confirmed net contribution or the edited caption cannot establish that it meets the 8.0% limit. If neither arm establishes that it meets the limit, fund neither."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ab-test_474",
-    "detail": "The New York test isolated the opening caption line; the edited arm generated higher net contribution and both arms met the observed return-rate limit."
+    "detail": "The New York comparison isolated the opening caption line and reported confirmed net contribution and return rates for both arms."
    },
    {
     "source_id": "ad_182",
-    "detail": "The treatment copy supplies the exact opening line to apply before the next flight."
+    "detail": "The treatment copy contains the exact opening line to keep."
    },
    {
     "source_id": "scope_231",
-    "detail": "New York is eligible and supports the full $155 allocation."
-   },
-   {
-    "source_id": "ad_123",
-    "detail": "The original-caption control met the limit at 6.61% and is the supported fallback."
+    "detail": "New York is eligible and has a $155 spending cap."
    }
   ],
-  "rationale": "To maximize net contribution from paid, fulfilled orders for featured Coastal Collection products after returns, apply the tested opener before the next flight and put the full $155 New York budget behind ad_182. It delivered $6,749.68 in net contribution and passed the 8.0% return-rate limit at 7.53%, but its 95% interval of 5.84–9.65% (n=744) crosses the limit. Switch to ad_123 if ad_182 no longer confirms a return rate at or below 8.0% or its net value per dollar falls below 5.8 (now 10.508), provided ad_123 still meets the return-rate limit.",
+  "rationale": "Fund ad_182 in New York with the full $155 to maximize net contribution from paid, fulfilled Coastal Collection orders after returns. Its 7.53% return rate meets the 8.0% limit, but the 95% interval of 5.84–9.65% (n=744) crosses it. Stop funding ad_182 if its return rate exceeds 8.0%, and switch to ad_123 if it still meets the limit and ad_182’s net value per dollar falls below 5.8, versus 10.508 now.",
   "override_evidence": [],
   "asks_for": [
+   "allocation",
    "completed_test_analysis",
-   "creative_edit"
+   "creative_edit",
+   "ab_test_proposal"
   ]
  },
  "asks_declared_by_planner": false,
@@ -178,7 +176,7 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Apply the proposed creative edit before the next flight.",
+   "Assess whether the proposed creative edit can be applied in New York before the next flight.",
    "Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
   ]
  },
@@ -196,29 +194,29 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
-   "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "input_tokens": 1106,
+   "cached_tokens": 1103,
+   "output_tokens": 184,
+   "cost_usd": 0.001956,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3012,
-   "cached_tokens": 1709,
-   "output_tokens": 956,
-   "cost_usd": 0.012337,
+   "input_tokens": 3043,
+   "cached_tokens": 1733,
+   "output_tokens": 924,
+   "cost_usd": 0.012033,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3012,
-  "output": 956,
-  "cost_usd": 0.012337
+  "input": 4149,
+  "output": 1108,
+  "cost_usd": 0.013989
  },
  "final_row": {
   "case_id": "case_474",
@@ -337,9 +335,9 @@
    {
     "ad_variant_id": "ad_182",
     "element": "Opening caption line",
-    "proposed_change": "Apply the tested edit before the next New York flight: add “Check availability for the Coastal Collection open earbuds first.” before the original caption. Keep the image, original body copy, offer, and “Shop Now” CTA unchanged.",
+    "proposed_change": "Apply the tested edit in New York before the next flight: keep the availability line at the start of the caption and leave the image, original body copy, and Shop Now CTA unchanged.",
     "reference": "“Check availability for the Coastal Collection open earbuds first.”",
-    "reason": "The A/B test isolated this opening line. The treatment delivered higher net contribution from retained eligible orders and met the 8.0% return-rate limit on the observed result.",
+    "reason": "The New York A/B test isolated this line. The edited ad generated higher net contribution from retained eligible orders, and its observed return rate met the limit.",
     "source_id": "ad_182"
    }
   ],
@@ -352,40 +350,40 @@
      "arm_02"
     ],
     "varied": [
-     "Opening caption line: absent in arm_01, added in arm_02"
+     "Presence of the opening availability line"
     ],
     "held_fixed": [
      "Audience eligibility",
      "Platform and placement",
      "Delivery dates",
-     "Media asset",
+     "Image",
      "Offer",
      "Original body copy",
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "arm_01 (ad_123) generated $3,725.68 in net contribution from 104 retained eligible orders, with a 6.61% return rate (40/605). arm_02 (ad_182) generated $6,749.68 from 176 retained eligible orders, with a 7.53% return rate (56/744). Both met the ≤8.0% limit; the isolated opening-line edit produced higher net contribution."
+    "finding": "The New York control, arm_01 (ad_123), generated $3,725.68 in net contribution from 104 retained eligible orders, with a 6.61% return rate (40 of 605). The edited arm_02 (ad_182) generated $6,749.68 from 176 retained eligible orders, with a 7.53% return rate (56 of 744). Both met the 8.0% return-rate limit; the opening availability line was the only element changed."
    },
    {
     "status": "proposed",
     "arms": [
-     "ad_123: original caption",
-     "ad_182: original caption with availability opener"
+     "Edited caption with the opening availability line (ad_182)",
+     "Original caption without the opening availability line (ad_123)"
     ],
     "varied": [
-     "Presence of the tested opening caption line"
+     "Presence of the opening availability line"
     ],
     "held_fixed": [
-     "New York Instagram Feed audience and placement",
-     "Delivery dates",
-     "Media asset",
+     "New York audience eligibility",
+     "Instagram feed placement",
+     "Delivery window",
+     "Image",
      "Offer",
      "Original body copy",
      "Shop Now CTA",
-     "Equal arm spend",
-     "Order eligibility and returns measurement window"
+     "Equal arm spend"
     ],
-    "decision_rule": "At equal spend, compare confirmed net contribution from paid, fulfilled orders for featured Coastal Collection products after returns. Switch to the original caption if it confirms a Coastal Collection return rate of ≤8.0% and either delivers higher confirmed net contribution or the edited caption fails to establish a return rate of ≤8.0%. Fund neither arm if neither establishes that limit.",
+    "decision_rule": "At equal spend, compare confirmed net contribution from paid, fulfilled orders for the featured Coastal Collection product after returns. Switch to the original caption if its confirmed Coastal Collection return rate is at or below 8.0% and it either delivers higher confirmed net contribution or the edited caption cannot establish that it meets the 8.0% limit. If neither arm establishes that it meets the limit, fund neither.",
     "sample_size_per_arm": 1247,
     "power_basis": "two-proportion test on outcomes per click (observed 0.058 vs 0.086), alpha 0.05, power 0.8"
    }
@@ -441,18 +439,14 @@
    },
    {
     "source_id": "ab-test_474",
-    "detail": "The New York test isolated the opening caption line; the edited arm generated higher net contribution and both arms met the observed return-rate limit."
+    "detail": "The New York comparison isolated the opening caption line and reported confirmed net contribution and return rates for both arms."
    },
    {
     "source_id": "ad_182",
-    "detail": "The treatment copy supplies the exact opening line to apply before the next flight."
-   },
-   {
-    "source_id": "ad_123",
-    "detail": "The original-caption control met the limit at 6.61% and is the supported fallback."
+    "detail": "The treatment copy contains the exact opening line to keep."
    }
   ],
-  "rationale": "To maximize net contribution from paid, fulfilled orders for featured Coastal Collection products after returns, apply the tested opener before the next flight and put the full $155 New York budget behind ad_182. It delivered $6,749.68 in net contribution and passed the 8.0% return-rate limit at 7.53%, but its 95% interval of 5.84–9.65% (n=744) crosses the limit. Switch to ad_123 if ad_182 no longer confirms a return rate at or below 8.0% or its net value per dollar falls below 5.8 (now 10.508), provided ad_123 still meets the return-rate limit."
+  "rationale": "Fund ad_182 in New York with the full $155 to maximize net contribution from paid, fulfilled Coastal Collection orders after returns. Its 7.53% return rate meets the 8.0% limit, but the 95% interval of 5.84–9.65% (n=744) crosses it. Stop funding ad_182 if its return rate exceeds 8.0%, and switch to ad_123 if it still meets the limit and ad_182’s net value per dollar falls below 5.8, versus 10.508 now."
  },
- "seconds": 11.8
+ "seconds": 14.7
 }

@@ -1,7 +1,7 @@
 {
  "case_id": "case_327",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -65,42 +65,22 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_86 (current funded ad)",
-     "ad_85 (challenger)"
-    ],
-    "varied": [
-     "Full ad creative and copy"
-    ],
-    "held_fixed": [
-     "Hyderabad audience",
-     "Facebook Feed placement",
-     "iOS",
-     "Offer",
-     "Click attribution and order eligibility rules",
-     "Measurement window"
-    ],
-    "decision_rule": "For a future booking, favor ad_85 if it records at least 11 confirmed first paid, delivered, eligible app orders after an attributed click, beats ad_86 on cost per confirmed order (current benchmark: $6.33), and has a confirmed first-order delivery failure rate of 10.0% or less."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_86",
-    "detail": "13 confirmed qualifying orders at $6.33 each; first-order delivery failure rate is 8.22%; spend cap is $60."
+    "detail": "13 confirmed first paid, delivered, eligible app orders at $6.33 each; 8.22% delivery failure rate and a $60 ad cap."
    },
    {
     "source_id": "ad_85",
-    "detail": "First-order delivery failure rate is 7.08%, but the qualifying-order report is pending and settles after the booking deadline."
+    "detail": "Delivery failure rate is 7.08%, but the order report is pending and does not establish the 11 confirmed outcomes required before funding."
    },
    {
     "source_id": "scope_492",
-    "detail": "Eligible Hyderabad Facebook Feed scope on iOS."
+    "detail": "Eligible Hyderabad scope with a $120 spend limit."
    }
   ],
-  "rationale": "To minimize cost per qualifying first app order, commit $60 of the $120 budget to ad_86 at its cap and leave the rest unallocated. It has 13 confirmed orders at $6.33 each and passes the 10.0% delivery-failure limit at 8.22%, though its 95% interval of 3.82–16.79% crosses the limit. Ad_85 is still pending at the booking deadline and cannot establish the 11-order minimum. Revisit the plan if ad_86 exceeds the 10.0% limit or if ad_85’s November 21 report confirms at least 11 qualifying orders at a lower cost while meeting the limit.",
+  "rationale": "Commit $60 of the $120 budget today to ad_86 in Hyderabad and leave the rest unallocated: it reached its cap with 13 confirmed first paid, delivered, eligible app orders at $6.33 each. Its 8.22% delivery failure rate meets the 10.0% limit, but the 95% interval of 3.82–16.79% crosses it. Revisit the plan if ad_86 exceeds the 10.0% limit or if ad_85’s report, due November 21 after the booking deadline, confirms at least 11 orders at a competitive cost while meeting the limit.",
   "override_evidence": [],
   "asks_for": [
    "allocation"
@@ -126,10 +106,10 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "$120 remaining to commit today.",
+   "Commit the remaining $120 today.",
    "Provide a plan before the booking deadline.",
    "Require at least 11 confirmed outcomes before funding an unproven option.",
-   "Count only first app orders placed after an attributed ad click that are paid, delivered, and eligible."
+   "Count a first app order only if it follows an attributed ad click and is paid, delivered, and eligible."
   ]
  },
  "violations_initial": [],
@@ -148,8 +128,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1125,
    "cached_tokens": 0,
-   "output_tokens": 195,
-   "cost_usd": 0.0042,
+   "output_tokens": 198,
+   "cost_usd": 0.00423,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -157,18 +137,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2571,
-   "cached_tokens": 1709,
-   "output_tokens": 589,
-   "cost_usd": 0.007785,
+   "input_tokens": 2597,
+   "cached_tokens": 1733,
+   "output_tokens": 371,
+   "cost_usd": 0.005611,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3696,
-  "output": 784,
-  "cost_usd": 0.011985
+  "input": 3722,
+  "output": 569,
+  "cost_usd": 0.009841
  },
  "final_row": {
   "case_id": "case_327",
@@ -255,27 +235,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_86 (current funded ad)",
-     "ad_85 (challenger)"
-    ],
-    "varied": [
-     "Full ad creative and copy"
-    ],
-    "held_fixed": [
-     "Hyderabad audience",
-     "Facebook Feed placement",
-     "iOS",
-     "Offer",
-     "Click attribution and order eligibility rules",
-     "Measurement window"
-    ],
-    "decision_rule": "For a future booking, favor ad_85 if it records at least 11 confirmed first paid, delivered, eligible app orders after an attributed click, beats ad_86 on cost per confirmed order (current benchmark: $6.33), and has a confirmed first-order delivery failure rate of 10.0% or less."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_327",
@@ -315,14 +275,14 @@
    },
    {
     "source_id": "ad_86",
-    "detail": "13 confirmed qualifying orders at $6.33 each; first-order delivery failure rate is 8.22%; spend cap is $60."
+    "detail": "13 confirmed first paid, delivered, eligible app orders at $6.33 each; 8.22% delivery failure rate and a $60 ad cap."
    },
    {
     "source_id": "ad_85",
-    "detail": "First-order delivery failure rate is 7.08%, but the qualifying-order report is pending and settles after the booking deadline."
+    "detail": "Delivery failure rate is 7.08%, but the order report is pending and does not establish the 11 confirmed outcomes required before funding."
    }
   ],
-  "rationale": "To minimize cost per qualifying first app order, commit $60 of the $120 budget to ad_86 at its cap and leave the rest unallocated. It has 13 confirmed orders at $6.33 each and passes the 10.0% delivery-failure limit at 8.22%, though its 95% interval of 3.82–16.79% crosses the limit. Ad_85 is still pending at the booking deadline and cannot establish the 11-order minimum. Revisit the plan if ad_86 exceeds the 10.0% limit or if ad_85’s November 21 report confirms at least 11 qualifying orders at a lower cost while meeting the limit."
+  "rationale": "Commit $60 of the $120 budget today to ad_86 in Hyderabad and leave the rest unallocated: it reached its cap with 13 confirmed first paid, delivered, eligible app orders at $6.33 each. Its 8.22% delivery failure rate meets the 10.0% limit, but the 95% interval of 3.82–16.79% crosses it. Revisit the plan if ad_86 exceeds the 10.0% limit or if ad_85’s report, due November 21 after the booking deadline, confirms at least 11 orders at a competitive cost while meeting the limit."
  },
- "seconds": 11.4
+ "seconds": 8.7
 }

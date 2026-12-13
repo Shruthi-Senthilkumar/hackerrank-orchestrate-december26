@@ -1,7 +1,7 @@
 {
  "case_id": "case_632",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -79,10 +79,10 @@
    {
     "ad_variant_id": "ad_168",
     "element": "Caption opener",
-    "proposed_change": "Use the tested dealer-booking opener in Greater London and repeat the test against the original route-question opener.",
-    "reference": "“Ask a participating dealer to book a Kangoo E-Tech electric test drive.”",
-    "reason": "The completed test isolated the caption opener. The dealer-booking opener delivered more confirmed eligible test drives at a lower cost, and both arms met the no-show limit.",
-    "source_id": "ab-test_632"
+    "proposed_change": "Reuse the tested dealer-booking opener in Greater London without changing the image, offer, body copy, or Learn More CTA.",
+    "reference": "Ask a participating dealer to book a Kangoo E-Tech electric test drive.",
+    "reason": "The completed test isolated the opener and found a lower cost per eligible attended drive. The result supports reuse in the tested placement and audience, not a claim that the edit will work in other markets.",
+    "source_id": "ad_168"
    }
   ],
   "comparisons": [
@@ -94,7 +94,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opener: route question versus direct dealer-booking prompt"
+     "Caption opener: route-fit question versus a direct prompt to book through a participating dealer"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -106,55 +106,36 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "At $461.32 per arm, the route-question control (ad_75) recorded 48 confirmed eligible test drives at $9.61 each, with a 16.67% dealer no-show rate (63/378). The dealer-booking treatment (ad_168) recorded 104 at $4.44 each, with a 17.14% no-show rate (72/420). Both met the 18.0% limit. The test supports crediting the opener for the observed improvement in Greater London, but does not establish that the same improvement would carry over to another market."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Route-question opener (ad_75)",
-     "Dealer-booking opener (ad_168)"
-    ],
-    "varied": [
-     "Caption opener only"
-    ],
-    "held_fixed": [
-     "Greater London small-fleet audience on Instagram Feed for iOS",
-     "Delivery window",
-     "Media asset",
-     "Offer",
-     "Body copy after the opener",
-     "CTA label",
-     "Equal arm spend",
-     "Outcome counting: one attended test drive in the featured Kangoo E-Tech trim per eligible business"
-    ],
-    "decision_rule": "Keep the dealer-booking opener if it has the lower confirmed cost per eligible attended test drive among arms with a confirmed dealer no-show rate at or below 18.0%. Switch to the route-question opener if it meets that limit and is cheaper or the dealer-booking opener no longer establishes that it meets the limit; fund neither if neither establishes that it meets the limit."
+    "finding": "The test isolated the caption opener. The control (arm_01) recorded 48 eligible attended drives at $9.61 each and a 16.67% dealer no-show rate; the dealer-booking opener (arm_02) recorded 104 at $4.44 each and a 17.14% no-show rate. Both observed rates met the 18.0% limit, so the edit improved the primary result in this test but did not improve no-shows."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ab-test_632",
-    "detail": "The completed Greater London comparison isolated the caption opener."
+    "detail": "The completed test isolated the caption opener in Greater London; the result does not establish that the same edit would work elsewhere."
    },
    {
     "source_id": "scope_194",
-    "detail": "Repeat first with eligible Greater London small-fleet buyers on Instagram Feed for iOS."
+    "detail": "Repeat with small-fleet buyers planning a van replacement on Instagram Feed for iOS in Greater London, the tested and eligible scope."
    },
    {
     "source_id": "scope_195",
-    "detail": "West Midlands Android is currently ineligible; validate the opener separately there only if the scope becomes eligible. No comparable peer benchmark was supplied."
+    "detail": "West Midlands is ineligible for this spend and used Android and a different ad, so its performance does not validate transfer of the opener."
    }
   ],
-  "rationale": "Put the $155 budget into ad_168 in Greater London to minimize cost per confirmed eligible attended test drive, counting one in the featured trim per eligible business. It cost $4.44 per drive and met the 18.0% dealer no-show limit at 17.14%, though its 95% interval (13.84–21.04%) crosses the limit. Switch to ad_75 if ad_168 no longer meets the no-show limit or its cost rises above $9.61 per drive, provided ad_75 still meets the limit.",
+  "rationale": "Put the $155 budget behind the tested opener in Greater London to minimize cost per attended Kangoo E-Tech drive, counting only one drive in the featured trim per eligible business. The opener delivered a $4.44 cost per drive and a 17.14% dealer no-show rate against the 18.0% limit, but its 95% interval of 13.84–21.04% crosses that limit. There is no comparable peer benchmark in the pack. Revisit funding if the no-show rate exceeds 18.0%, or switch to the London control if the opener’s cost per drive rises above $9.61 and the control still meets the limit.",
   "override_evidence": [],
   "asks_for": [
-   "completed_test_analysis"
+   "completed_test_analysis",
+   "diagnosis"
   ]
  },
  "asks_declared_by_planner": false,
  "parsed": {
   "question_type": "claim_check",
   "asks_for": [
-   "completed_test_analysis"
+   "completed_test_analysis",
+   "diagnosis"
   ],
   "per_ad_unit_values": [],
   "min_confirmed_outcomes": null,
@@ -187,29 +168,40 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
-   "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "input_tokens": 1114,
+   "cached_tokens": 1111,
+   "output_tokens": 235,
+   "cost_usd": 0.002467,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
+  },
+  {
+   "purpose": "parse_question/reask",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1185,
+   "cached_tokens": 1111,
+   "output_tokens": 289,
+   "cost_usd": 0.003149,
+   "fallback_used": false,
+   "cache_hit": false
   },
   {
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3002,
-   "cached_tokens": 1709,
-   "output_tokens": 997,
-   "cost_usd": 0.012727,
+   "input_tokens": 3029,
+   "cached_tokens": 1733,
+   "output_tokens": 736,
+   "cost_usd": 0.010125,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3002,
-  "output": 997,
-  "cost_usd": 0.012727
+  "input": 5328,
+  "output": 1260,
+  "cost_usd": 0.015741
  },
  "final_row": {
   "case_id": "case_632",
@@ -340,10 +332,10 @@
    {
     "ad_variant_id": "ad_168",
     "element": "Caption opener",
-    "proposed_change": "Use the tested dealer-booking opener in Greater London and repeat the test against the original route-question opener.",
-    "reference": "“Ask a participating dealer to book a Kangoo E-Tech electric test drive.”",
-    "reason": "The completed test isolated the caption opener. The dealer-booking opener delivered more confirmed eligible test drives at a lower cost, and both arms met the no-show limit.",
-    "source_id": "ab-test_632"
+    "proposed_change": "Reuse the tested dealer-booking opener in Greater London without changing the image, offer, body copy, or Learn More CTA.",
+    "reference": "Ask a participating dealer to book a Kangoo E-Tech electric test drive.",
+    "reason": "The completed test isolated the opener and found a lower cost per eligible attended drive. The result supports reuse in the tested placement and audience, not a claim that the edit will work in other markets.",
+    "source_id": "ad_168"
    }
   ],
   "comparisons_json": [
@@ -355,7 +347,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opener: route question versus direct dealer-booking prompt"
+     "Caption opener: route-fit question versus a direct prompt to book through a participating dealer"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -367,30 +359,7 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "At $461.32 per arm, the route-question control (ad_75) recorded 48 confirmed eligible test drives at $9.61 each, with a 16.67% dealer no-show rate (63/378). The dealer-booking treatment (ad_168) recorded 104 at $4.44 each, with a 17.14% no-show rate (72/420). Both met the 18.0% limit. The test supports crediting the opener for the observed improvement in Greater London, but does not establish that the same improvement would carry over to another market."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Route-question opener (ad_75)",
-     "Dealer-booking opener (ad_168)"
-    ],
-    "varied": [
-     "Caption opener only"
-    ],
-    "held_fixed": [
-     "Greater London small-fleet audience on Instagram Feed for iOS",
-     "Delivery window",
-     "Media asset",
-     "Offer",
-     "Body copy after the opener",
-     "CTA label",
-     "Equal arm spend",
-     "Outcome counting: one attended test drive in the featured Kangoo E-Tech trim per eligible business"
-    ],
-    "decision_rule": "Keep the dealer-booking opener if it has the lower confirmed cost per eligible attended test drive among arms with a confirmed dealer no-show rate at or below 18.0%. Switch to the route-question opener if it meets that limit and is cheaper or the dealer-booking opener no longer establishes that it meets the limit; fund neither if neither establishes that it meets the limit.",
-    "sample_size_per_arm": 589,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.037 vs 0.074), alpha 0.05, power 0.8"
+    "finding": "The test isolated the caption opener. The control (arm_01) recorded 48 eligible attended drives at $9.61 each and a 16.67% dealer no-show rate; the dealer-booking opener (arm_02) recorded 104 at $4.44 each and a 17.14% no-show rate. Both observed rates met the 18.0% limit, so the edit improved the primary result in this test but did not improve no-shows."
    }
   ],
   "evidence_refs_json": [
@@ -444,10 +413,10 @@
    },
    {
     "source_id": "ab-test_632",
-    "detail": "The completed Greater London comparison isolated the caption opener."
+    "detail": "The completed test isolated the caption opener in Greater London; the result does not establish that the same edit would work elsewhere."
    }
   ],
-  "rationale": "Put the $155 budget into ad_168 in Greater London to minimize cost per confirmed eligible attended test drive, counting one in the featured trim per eligible business. It cost $4.44 per drive and met the 18.0% dealer no-show limit at 17.14%, though its 95% interval (13.84–21.04%) crosses the limit. Switch to ad_75 if ad_168 no longer meets the no-show limit or its cost rises above $9.61 per drive, provided ad_75 still meets the limit."
+  "rationale": "Put the $155 budget behind the tested opener in Greater London to minimize cost per attended Kangoo E-Tech drive, counting only one drive in the featured trim per eligible business. The opener delivered a $4.44 cost per drive and a 17.14% dealer no-show rate against the 18.0% limit, but its 95% interval of 13.84–21.04% crosses that limit. There is no comparable peer benchmark in the pack. Revisit funding if the no-show rate exceeds 18.0%, or switch to the London control if the opener’s cost per drive rises above $9.61 and the control still meets the limit."
  },
- "seconds": 12.6
+ "seconds": 17.9
 }

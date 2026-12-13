@@ -1,7 +1,7 @@
 {
  "case_id": "case_458",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -13,11 +13,11 @@
   ]
  },
  "parser_drops": [],
- "pack_tokens": 2010,
+ "pack_tokens": 1889,
  "pack_sections": [
   "video"
  ],
- "model_view_tokens": 1096,
+ "model_view_tokens": 974,
  "evidence_ids": [
   "ab-test_458",
   "ad_159",
@@ -36,11 +36,7 @@
   "scope_170",
   "secondary-report_678",
   "secondary-report_679",
-  "secondary-report_680",
-  "video-segment_139",
-  "video-segment_140",
-  "video-segment_145",
-  "video-segment_146"
+  "secondary-report_680"
  ],
  "suggested_allocations": [
   {
@@ -82,10 +78,10 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_159",
-    "element": "Caption opening line",
-    "proposed_change": "Apply the tested edit before the next Northeast flight: lead with the delivery-check line already used in ad_159. Keep the original body copy, video, offer, and “Shop now” CTA unchanged.",
+    "element": "Opening caption line",
+    "proposed_change": "Apply the tested edit before the next Northeast flight by running ad_159 as tested, with the delivery-check sentence before the existing body copy. Keep the video and “Shop now” CTA unchanged.",
     "reference": "“Check when the Cozy Cottage playset can arrive before ordering.”",
-    "reason": "The completed test isolated this opening line. The treatment generated $3,457.72 in confirmed net contribution versus $1,819.72 for the control at equal spend, and both met the late gift delivery limit.",
+    "reason": "The A/B test isolated this opening line. The treatment produced higher net contribution than the control, and both met the late gift delivery limit.",
     "source_id": "ad_159"
    }
   ],
@@ -98,7 +94,7 @@
      "arm_02"
     ],
     "varied": [
-     "Addition of the delivery-check line at the start of the caption"
+     "Addition of the delivery-check sentence at the start of the caption"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -110,50 +106,51 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "Control arm_01 (ad_50) produced $1,819.72 in confirmed net contribution from 98 retained eligible playset orders, with a 7.14% late gift delivery rate (43/602). Treatment arm_02 (ad_159) produced $3,457.72 from 161 retained eligible playset orders, with a 7.08% late gift delivery rate (48/678). Both met the 8.0% limit at $728.28 spend per arm; the delivery-check opening line was the only tested change."
+    "finding": "Control arm_01 (ad_50) generated $1,819.72 in net contribution from 98 confirmed retained eligible playset orders, with 7.14% late gift delivery (43/602). Treatment arm_02 (ad_159) generated $3,457.72 from 161 confirmed retained eligible playset orders, with 7.08% late gift delivery (48/678). Both met the ≤8.0% limit; the treatment with the added opening line had higher net contribution."
    },
    {
     "status": "proposed",
     "arms": [
-     "Control: ad_50 original caption",
-     "Treatment: ad_159 caption with the delivery-check opening line"
+     "Control: ad_50 without the added opening line",
+     "Treatment: ad_159 with the delivery-check opening line"
     ],
     "varied": [
-     "Presence of the delivery-check opening line"
+     "Presence of the delivery-check opening sentence"
     ],
     "held_fixed": [
      "Northeast audience eligibility",
-     "Instagram feed placement",
-     "Flight dates",
+     "Instagram Feed placement",
+     "Delivery dates",
      "Video asset",
      "Offer",
      "Original body copy",
-     "CTA label",
-     "Equal arm spend",
-     "Outcome definition and return-window measurement"
+     "Shop now CTA",
+     "Equal arm spend"
     ],
-    "decision_rule": "Compare confirmed net contribution at equal spend, counting only paid, fulfilled orders for eligible playsets that customers keep through the return window. Switch funding to ad_50 if it confirms a late gift delivery rate of 8.0% or less and either produces higher confirmed net contribution than ad_159 or ad_159 fails to confirm a rate of 8.0% or less. If neither arm confirms the delivery limit, fund neither."
+    "decision_rule": "Switch to the control if its confirmed late gift delivery rate is ≤8.0% and it either delivers higher net contribution than the treatment or the treatment cannot establish that it meets the limit. Count only paid, fulfilled orders for eligible playsets that customers keep through the return window. Fund neither arm if neither establishes that it meets the limit."
    }
   ],
   "evidence_refs": [
    {
+    "source_id": "scope_169",
+    "detail": "Eligible Northeast Instagram Feed scope with a $125 spend cap."
+   },
+   {
     "source_id": "ab-test_458",
-    "detail": "The equal-spend Northeast test isolated the caption opening line; the treatment led on confirmed net contribution and both arms met the delivery limit."
+    "detail": "The completed test isolated the added opening caption line; both arms met the late gift delivery limit."
    },
    {
     "source_id": "ad_159",
-    "detail": "Contains the exact delivery-check opening line to use before the next flight."
-   },
-   {
-    "source_id": "scope_169",
-    "detail": "Eligible Northeast Instagram feed scope with a $125 spend cap."
+    "detail": "Treatment caption opens with the delivery-check sentence and uses the Shop now CTA."
    }
   ],
-  "rationale": "Put the $125 Northeast budget into ad_159 to maximize net contribution from paid, fulfilled eligible playset orders kept through the return window. Its 7.08% late gift delivery rate meets the 8.0% limit, but the 95% interval of 5.38–9.26% crosses it (n=678). Revisit funding if the late gift delivery rate exceeds 8.0%, and switch to ad_50 if ad_159’s net value per dollar falls below 2.499 (currently 4.748) and ad_50 still meets the limit.",
+  "rationale": "To maximize net contribution from retained eligible playset orders, put the $125 Northeast budget into ad_159 with the tested opening line. It generated $3,457.72 in net contribution and met the ≤8.0% late gift delivery limit at 7.08%. Its 95% interval of 5.38–9.26% crosses the limit. Revisit funding if ad_159 no longer meets the 8.0% limit, or switch to ad_50 if ad_159’s net value per dollar falls below 2.499 from 4.748 and ad_50 still meets the limit.",
   "override_evidence": [],
   "asks_for": [
+   "allocation",
    "creative_edit",
-   "completed_test_analysis"
+   "completed_test_analysis",
+   "ab_test_proposal"
   ]
  },
  "asks_declared_by_planner": false,
@@ -197,29 +194,29 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
-   "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "input_tokens": 1105,
+   "cached_tokens": 1102,
+   "output_tokens": 223,
+   "cost_usd": 0.002346,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3198,
-   "cached_tokens": 1709,
-   "output_tokens": 939,
-   "cost_usd": 0.012539,
+   "input_tokens": 3068,
+   "cached_tokens": 1733,
+   "output_tokens": 1003,
+   "cost_usd": 0.012873,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3198,
-  "output": 939,
-  "cost_usd": 0.012539
+  "input": 4173,
+  "output": 1226,
+  "cost_usd": 0.015219
  },
  "final_row": {
   "case_id": "case_458",
@@ -337,10 +334,10 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_159",
-    "element": "Caption opening line",
-    "proposed_change": "Apply the tested edit before the next Northeast flight: lead with the delivery-check line already used in ad_159. Keep the original body copy, video, offer, and “Shop now” CTA unchanged.",
+    "element": "Opening caption line",
+    "proposed_change": "Apply the tested edit before the next Northeast flight by running ad_159 as tested, with the delivery-check sentence before the existing body copy. Keep the video and “Shop now” CTA unchanged.",
     "reference": "“Check when the Cozy Cottage playset can arrive before ordering.”",
-    "reason": "The completed test isolated this opening line. The treatment generated $3,457.72 in confirmed net contribution versus $1,819.72 for the control at equal spend, and both met the late gift delivery limit.",
+    "reason": "The A/B test isolated this opening line. The treatment produced higher net contribution than the control, and both met the late gift delivery limit.",
     "source_id": "ad_159"
    }
   ],
@@ -353,7 +350,7 @@
      "arm_02"
     ],
     "varied": [
-     "Addition of the delivery-check line at the start of the caption"
+     "Addition of the delivery-check sentence at the start of the caption"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -365,29 +362,28 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "Control arm_01 (ad_50) produced $1,819.72 in confirmed net contribution from 98 retained eligible playset orders, with a 7.14% late gift delivery rate (43/602). Treatment arm_02 (ad_159) produced $3,457.72 from 161 retained eligible playset orders, with a 7.08% late gift delivery rate (48/678). Both met the 8.0% limit at $728.28 spend per arm; the delivery-check opening line was the only tested change."
+    "finding": "Control arm_01 (ad_50) generated $1,819.72 in net contribution from 98 confirmed retained eligible playset orders, with 7.14% late gift delivery (43/602). Treatment arm_02 (ad_159) generated $3,457.72 from 161 confirmed retained eligible playset orders, with 7.08% late gift delivery (48/678). Both met the ≤8.0% limit; the treatment with the added opening line had higher net contribution."
    },
    {
     "status": "proposed",
     "arms": [
-     "Control: ad_50 original caption",
-     "Treatment: ad_159 caption with the delivery-check opening line"
+     "Control: ad_50 without the added opening line",
+     "Treatment: ad_159 with the delivery-check opening line"
     ],
     "varied": [
-     "Presence of the delivery-check opening line"
+     "Presence of the delivery-check opening sentence"
     ],
     "held_fixed": [
      "Northeast audience eligibility",
-     "Instagram feed placement",
-     "Flight dates",
+     "Instagram Feed placement",
+     "Delivery dates",
      "Video asset",
      "Offer",
      "Original body copy",
-     "CTA label",
-     "Equal arm spend",
-     "Outcome definition and return-window measurement"
+     "Shop now CTA",
+     "Equal arm spend"
     ],
-    "decision_rule": "Compare confirmed net contribution at equal spend, counting only paid, fulfilled orders for eligible playsets that customers keep through the return window. Switch funding to ad_50 if it confirms a late gift delivery rate of 8.0% or less and either produces higher confirmed net contribution than ad_159 or ad_159 fails to confirm a rate of 8.0% or less. If neither arm confirms the delivery limit, fund neither.",
+    "decision_rule": "Switch to the control if its confirmed late gift delivery rate is ≤8.0% and it either delivers higher net contribution than the treatment or the treatment cannot establish that it meets the limit. Count only paid, fulfilled orders for eligible playsets that customers keep through the return window. Fund neither arm if neither establishes that it meets the limit.",
     "sample_size_per_arm": 1316,
     "power_basis": "two-proportion test on outcomes per click (observed 0.056 vs 0.083), alpha 0.05, power 0.8"
    }
@@ -443,14 +439,14 @@
    },
    {
     "source_id": "ab-test_458",
-    "detail": "The equal-spend Northeast test isolated the caption opening line; the treatment led on confirmed net contribution and both arms met the delivery limit."
+    "detail": "The completed test isolated the added opening caption line; both arms met the late gift delivery limit."
    },
    {
     "source_id": "ad_159",
-    "detail": "Contains the exact delivery-check opening line to use before the next flight."
+    "detail": "Treatment caption opens with the delivery-check sentence and uses the Shop now CTA."
    }
   ],
-  "rationale": "Put the $125 Northeast budget into ad_159 to maximize net contribution from paid, fulfilled eligible playset orders kept through the return window. Its 7.08% late gift delivery rate meets the 8.0% limit, but the 95% interval of 5.38–9.26% crosses it (n=678). Revisit funding if the late gift delivery rate exceeds 8.0%, and switch to ad_50 if ad_159’s net value per dollar falls below 2.499 (currently 4.748) and ad_50 still meets the limit."
+  "rationale": "To maximize net contribution from retained eligible playset orders, put the $125 Northeast budget into ad_159 with the tested opening line. It generated $3,457.72 in net contribution and met the ≤8.0% late gift delivery limit at 7.08%. Its 95% interval of 5.38–9.26% crosses the limit. Revisit funding if ad_159 no longer meets the 8.0% limit, or switch to ad_50 if ad_159’s net value per dollar falls below 2.499 from 4.748 and ad_50 still meets the limit."
  },
- "seconds": 11.7
+ "seconds": 16.2
 }

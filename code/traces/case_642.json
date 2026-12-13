@@ -1,7 +1,7 @@
 {
  "case_id": "case_642",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -84,7 +84,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption language: English vs. Spanish"
+     "Caption language: English versus Spanish"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -94,58 +94,31 @@
      "Offer",
      "Destination",
      "CTA label",
-     "Total arm spend"
+     "Arm spend"
     ],
-    "finding": "The English caption cost $8.05 per confirmed first checkout (14 outcomes) and met the 2.0% live-mode misrouting limit at 0.99% (1 of 101). The Spanish caption cost $4.03 per confirmed first checkout (28 outcomes); its test misrouting report is pending, but the cutoff audit establishes a best case of 0% and a worst case of 2.0%. It can tolerate at most two additional misroutes and meets today's authorization limit even if both unresolved checkouts were misrouted."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "English caption with existing video",
-     "Spanish caption with existing video"
-    ],
-    "varied": [
-     "Caption language"
-    ],
-    "held_fixed": [
-     "US Eastern audience eligibility",
-     "Facebook feed placement",
-     "Delivery window",
-     "Video",
-     "Offer",
-     "Destination",
-     "CTA",
-     "Arm spend",
-     "Routing audit criteria"
-    ],
-    "decision_rule": "For the next allocation, switch to English if it meets the live-mode misrouting limit of 2.0% and either Spanish fails to establish that it meets the same limit or English has a lower confirmed cost per first completed assigned test-mode checkout."
+    "finding": "English (arm_01) had 14 confirmed outcomes at $8.05 each and met the misrouting limit at 0.99% (1 of 101). Spanish (arm_02) had 28 confirmed outcomes at $4.03 each; its standard misrouting report is pending and does not establish a pass, but the fixed-cohort routing audit independently meets today's limit even in the worst case. Caption language was the only element varied."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ad_191",
-    "detail": "Spanish variant: $4.03 per confirmed first checkout. The cutoff audit records no misroutes among 98 adjudicated checkouts in the fixed 100-checkout cohort, with at most one misroute for each of the two unresolved checkouts."
-   },
-   {
-    "source_id": "ad_107",
-    "detail": "English variant: $8.05 per confirmed first checkout and 0.99% live-mode misrouting; its 95% interval of 0.17%–5.4% crosses the limit."
-   },
-   {
-    "source_id": "scope_1462",
-    "detail": "Eligible US Eastern scope with a $140 spend cap."
+    "detail": "The supplied Spanish routing-audit handoff covers 100 checkouts: 98 adjudicated with 0 misroutes and 2 unresolved, each able to add at most 1 misroute."
    },
    {
     "source_id": "ab-test_642",
-    "detail": "The English and Spanish arms used the same video, isolating caption language."
+    "detail": "The caption-language test shows a lower confirmed cost per outcome for Spanish than English."
+   },
+   {
+    "source_id": "scope_1462",
+    "detail": "US Eastern is eligible and capped at $140."
    }
   ],
-  "rationale": "Commit the $140 US Eastern budget to Spanish to minimize cost per confirmed first checkout on the assigned test-mode Payment Link: $4.03 versus $8.05 for English. The cutoff audit puts Spanish misrouting at 0% best case and 2.0% worst case, so it meets the 2.0% limit and can absorb both unresolved checkouts as misroutes. English passes at 0.99%, but its 95% interval of 0.17%–5.4% crosses the limit. The pending Spanish report could change the next allocation if it invalidates the audit bound or shows misrouting above 2.0%; English remains a fallback only while it meets the limit.",
-  "override_reason": "The suggestion excludes Spanish because its standard misrouting report is pending. The cutoff audit independently establishes that Spanish meets today's worst-case limit, so its lower confirmed cost per outcome ranks it first.",
+  "rationale": "Commit the $140 US Eastern budget to Spanish: it costs $4.03 per confirmed first completed checkout on the assigned Payment Link in test mode, versus $8.05 for English. The fixed 100-checkout Spanish audit gives a best case of 0% and a worst case of 2%, exactly the limit; it can tolerate at most 2 additional misroutes. English's reported 0.99% passes, but its 95% interval of 0.17–5.4% crosses the limit. For a later decision, stop spending if a corrected audit puts the Spanish worst case above 2%, and reassess when the pending Spanish report settles; neither is assumed available after today's cutoff.",
+  "override_reason": "The request makes the latest fixed-cohort Spanish audit the gate for today's authorization. The audit establishes a worst case at the 2% limit without relying on the pending standard report, so the lower-cost Spanish row takes priority.",
   "override_evidence": [
    "ad_191",
-   "ad_107",
-   "scope_1462",
-   "ab-test_642"
+   "ab-test_642",
+   "scope_1462"
   ],
   "asks_for": [
    "allocation"
@@ -173,11 +146,10 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Commit today's budget for the US Eastern Payment Link rollout.",
-   "The English and Spanish arms used the same video.",
-   "Use the latest routing audit for Spanish delivery: the denominator is fixed at 100 checkouts, 98 have been adjudicated with 0 misroutes, and two are unresolved.",
-   "Each unresolved checkout can add at most one misroute.",
-   "Authorize Spanish spend today only if its worst-case misrouting rate is at or below 2%."
+   "Commit today’s budget only if the Spanish variant’s worst-case live-mode misrouting rate is at or below 2%.",
+   "Use the latest Spanish delivery routing audit and assume no new reports after the request cutoff.",
+   "The audit cohort is fixed at 100 checkouts: 98 adjudicated with 0 misroutes and 2 unresolved. Each unresolved checkout can add at most 1 misroute, and the denominator remains 100.",
+   "Credit only the merchant’s first completed checkout on the assigned Payment Link in test mode."
   ]
  },
  "violations_initial": [],
@@ -198,8 +170,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1237,
    "cached_tokens": 0,
-   "output_tokens": 571,
-   "cost_usd": 0.008184,
+   "output_tokens": 403,
+   "cost_usd": 0.006504,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -207,18 +179,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3202,
-   "cached_tokens": 1709,
-   "output_tokens": 1047,
-   "cost_usd": 0.013627,
+   "input_tokens": 3242,
+   "cached_tokens": 1733,
+   "output_tokens": 727,
+   "cost_usd": 0.010461,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4439,
-  "output": 1618,
-  "cost_usd": 0.021811
+  "input": 4479,
+  "output": 1130,
+  "cost_usd": 0.016965
  },
  "final_row": {
   "case_id": "case_642",
@@ -351,7 +323,7 @@
      "arm_02"
     ],
     "varied": [
-     "Caption language: English vs. Spanish"
+     "Caption language: English versus Spanish"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -361,33 +333,9 @@
      "Offer",
      "Destination",
      "CTA label",
-     "Total arm spend"
+     "Arm spend"
     ],
-    "finding": "The English caption cost $8.05 per confirmed first checkout (14 outcomes) and met the 2.0% live-mode misrouting limit at 0.99% (1 of 101). The Spanish caption cost $4.03 per confirmed first checkout (28 outcomes); its test misrouting report is pending, but the cutoff audit establishes a best case of 0% and a worst case of 2.0%. It can tolerate at most two additional misroutes and meets today's authorization limit even if both unresolved checkouts were misrouted."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "English caption with existing video",
-     "Spanish caption with existing video"
-    ],
-    "varied": [
-     "Caption language"
-    ],
-    "held_fixed": [
-     "US Eastern audience eligibility",
-     "Facebook feed placement",
-     "Delivery window",
-     "Video",
-     "Offer",
-     "Destination",
-     "CTA",
-     "Arm spend",
-     "Routing audit criteria"
-    ],
-    "decision_rule": "For the next allocation, switch to English if it meets the live-mode misrouting limit of 2.0% and either Spanish fails to establish that it meets the same limit or English has a lower confirmed cost per first completed assigned test-mode checkout.",
-    "sample_size_per_arm": 871,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.053 vs 0.087), alpha 0.05, power 0.8"
+    "finding": "English (arm_01) had 14 confirmed outcomes at $8.05 each and met the misrouting limit at 0.99% (1 of 101). Spanish (arm_02) had 28 confirmed outcomes at $4.03 each; its standard misrouting report is pending and does not establish a pass, but the fixed-cohort routing audit independently meets today's limit even in the worst case. Caption language was the only element varied."
    }
   ],
   "evidence_refs_json": [
@@ -441,18 +389,14 @@
    },
    {
     "source_id": "ad_191",
-    "detail": "Spanish variant: $4.03 per confirmed first checkout. The cutoff audit records no misroutes among 98 adjudicated checkouts in the fixed 100-checkout cohort, with at most one misroute for each of the two unresolved checkouts."
-   },
-   {
-    "source_id": "ad_107",
-    "detail": "English variant: $8.05 per confirmed first checkout and 0.99% live-mode misrouting; its 95% interval of 0.17%–5.4% crosses the limit."
+    "detail": "The supplied Spanish routing-audit handoff covers 100 checkouts: 98 adjudicated with 0 misroutes and 2 unresolved, each able to add at most 1 misroute."
    },
    {
     "source_id": "ab-test_642",
-    "detail": "The English and Spanish arms used the same video, isolating caption language."
+    "detail": "The caption-language test shows a lower confirmed cost per outcome for Spanish than English."
    }
   ],
-  "rationale": "Commit the $140 US Eastern budget to Spanish to minimize cost per confirmed first checkout on the assigned test-mode Payment Link: $4.03 versus $8.05 for English. The cutoff audit puts Spanish misrouting at 0% best case and 2.0% worst case, so it meets the 2.0% limit and can absorb both unresolved checkouts as misroutes. English passes at 0.99%, but its 95% interval of 0.17%–5.4% crosses the limit. The pending Spanish report could change the next allocation if it invalidates the audit bound or shows misrouting above 2.0%; English remains a fallback only while it meets the limit."
+  "rationale": "Commit the $140 US Eastern budget to Spanish: it costs $4.03 per confirmed first completed checkout on the assigned Payment Link in test mode, versus $8.05 for English. The fixed 100-checkout Spanish audit gives a best case of 0% and a worst case of 2%, exactly the limit; it can tolerate at most 2 additional misroutes. English's reported 0.99% passes, but its 95% interval of 0.17–5.4% crosses the limit. For a later decision, stop spending if a corrected audit puts the Spanish worst case above 2%, and reassess when the pending Spanish report settles; neither is assumed available after today's cutoff."
  },
- "seconds": 20.6
+ "seconds": 15.5
 }

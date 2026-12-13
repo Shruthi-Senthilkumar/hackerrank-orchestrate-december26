@@ -1,7 +1,7 @@
 {
  "case_id": "case_638",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -90,9 +90,9 @@
    {
     "ad_variant_id": "ad_188",
     "element": "Storefront image placement crop",
-    "proposed_change": "Use only the top 76% of the existing image. Before authorizing spend, verify that the signed placement preview is ready by 2026-05-24 and shows no part of the Sambhajinagar address or any other store address. Keep the confirmed Marathi Panchvati copy and the “Learn more” CTA unchanged; make no other edits. If the signed crop does not pass inspection by the deadline, do not launch.",
+    "proposed_change": "Use the signed crop showing only the top 76% of the image. Before releasing spend, verify in the final Facebook Feed preview that no part of the Sambhajinagar address remains visible and that no other store address appears. Keep the Marathi Panchvati copy and the “Learn more” CTA unchanged; make no other edits.",
     "reference": "On-image address: “PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136”",
-    "reason": "The shared uncropped image names a Sambhajinagar location, not Panchvati. Neither historical asset can run uncropped, and the final crop has not yet been verified.",
+    "reason": "Both historical arms share an image that names a different location. Neither original can go live as-is, and the source inspection does not verify what is visible in the final crop.",
     "source_id": "ad_188"
    }
   ],
@@ -105,7 +105,7 @@
      "arm_02"
     ],
     "varied": [
-     "Primary copy language: English versus Marathi"
+     "Primary ad copy language: English versus Marathi"
     ],
     "held_fixed": [
      "Storefront image",
@@ -117,54 +117,32 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "English arm_01 (ad_71) recorded 16 verified eligible purchases at $7.23 each and a 9.17% invalid campaign code rate (10/109). Marathi arm_02 (ad_188) recorded 27 at $4.28 each and an 8.41% invalid campaign code rate (9/107). Both met the 10.0% limit. The test isolated copy language, not the storefront image or a crop."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Historical uncropped ad_188 (reference only; no new delivery)",
-     "Signed top-76% crop of ad_188 (live only after address check)"
-    ],
-    "varied": [
-     "Storefront image crop"
-    ],
-    "held_fixed": [
-     "Confirmed Marathi Panchvati copy",
-     "Learn more CTA",
-     "Nashik audience eligibility",
-     "Facebook feed placement",
-     "Offer and destination",
-     "One eligible paid parlour purchase per campaign code, verified by store receipt"
-    ],
-    "finding": "Use the historical arm as a reference rather than rerunning a noncompliant asset. Because the delivery windows differ, this follow-up checks rollout performance but does not isolate the crop's effect.",
-    "decision_rule": "Keep the signed Marathi crop if its confirmed cost per verified eligible purchase is at or below $7.23 and its confirmed invalid campaign code rate is at or below 10.0%. If cost rises above $7.23, consider shifting to ad_71 only if its own signed crop clears the address check and its invalid campaign code rate is confirmed at or below 10.0%; if the Marathi crop fails or cannot establish the code-rate limit, stop funding it."
+    "finding": "The historical test isolated copy language, not the image or crop. English arm_01 cost $7.23 per verified eligible purchase and had a 9.17% invalid campaign code rate. Marathi arm_02 cost $4.28 per verified eligible purchase overall and had an 8.41% invalid code rate in the aggregate Nashik row; its two reported slices were $8.67 at 8.33% and $2.43 at 8.51%. Both arms met the 10.0% limit."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ad_188",
-    "detail": "Lower historical cost per verified purchase; creative inspection shows a Sambhajinagar address alongside confirmed Panchvati copy."
+    "detail": "Marathi Panchvati copy, unchanged CTA, inspected Sambhajinagar address, and best eligible cost per verified purchase."
    },
    {
     "source_id": "ad_71",
-    "detail": "English cost comparator at $7.23 per verified purchase; shares the same uncropped storefront image."
+    "detail": "English Panchvati comparator at $7.23 per verified purchase; it shares the original storefront image."
    },
    {
     "source_id": "scope_1453",
-    "detail": "Eligible Nashik Facebook feed placement with a $150 spend cap."
+    "detail": "Eligible Nashik Facebook Feed scope with a $150 spend cap."
    },
    {
     "source_id": "ab-test_638",
-    "detail": "Historical test held the storefront image fixed and isolated primary copy language."
+    "detail": "Historical comparison isolated copy language, holding the storefront image fixed."
    }
   ],
-  "rationale": "Plan the $150 Nashik budget for ad_188 to minimize cost per receipt-verified eligible purchase ($4.28), but release spend only after the signed top-76% crop passes the address check. Its 8.41% invalid campaign code rate meets the 10.0% limit, but the 95% interval of 4.49–15.22% crosses it. Hold spend if the crop misses approval or the code rate no longer passes, and shift to a compliant ad_71 if ad_188's cost rises above $7.23.",
+  "rationale": "Reserve the $150 Nashik budget for ad_188 to minimize cost per receipt-verified eligible purchase, but release it only after the signed crop passes the address check. It cost $4.28 per purchase and met the 10.0% invalid-code limit at 8.41%. Its 95% interval of 4.49–15.22% crosses that limit. Hold spend if the crop fails verification or the invalid-code rate exceeds 10.0%; if ad_188 rises above $7.23 per purchase, switch to ad_71 only if its crop and invalid-code rate also pass.",
   "override_evidence": [],
   "asks_for": [
-   "allocation",
    "creative_edit",
-   "completed_test_analysis",
-   "ab_test_proposal"
+   "completed_test_analysis"
   ]
  },
  "asks_declared_by_planner": false,
@@ -190,11 +168,11 @@
   ],
   "ads_named": [],
   "constraints": [
+   "Both historical test arms use the same storefront image.",
    "Check the address visible in the asset and the account’s production rule before authorizing spend.",
-   "Use confirmed Panchvati copy with creative that shows the correct location or displays no other store address.",
-   "The signed placement crop must be ready before the deadline and display only the top 76% of the image.",
-   "Keep the copy and CTA unchanged. No other asset changes are approved.",
-   "Count one eligible paid parlour purchase per campaign code, verified by the store receipt."
+   "A rollout ad can use confirmed Panchvati copy with a creative that shows the correct location or displays no other store address.",
+   "The signed placement crop may be shipped before the deadline and must display only the top 76% of the image.",
+   "Keep the copy and CTA unchanged. No other asset changes are approved."
   ]
  },
  "violations_initial": [],
@@ -213,8 +191,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1193,
    "cached_tokens": 0,
-   "output_tokens": 391,
-   "cost_usd": 0.006296,
+   "output_tokens": 350,
+   "cost_usd": 0.005886,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -222,10 +200,10 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3328,
-   "cached_tokens": 1709,
-   "output_tokens": 31,
-   "cost_usd": 0.003719,
+   "input_tokens": 3351,
+   "cached_tokens": 1733,
+   "output_tokens": 120,
+   "cost_usd": 0.004609,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -233,18 +211,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3607,
-   "cached_tokens": 3325,
-   "output_tokens": 1409,
-   "cost_usd": 0.014986,
+   "input_tokens": 3630,
+   "cached_tokens": 3348,
+   "output_tokens": 1109,
+   "cost_usd": 0.011989,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 8128,
-  "output": 1831,
-  "cost_usd": 0.025001
+  "input": 8174,
+  "output": 1579,
+  "cost_usd": 0.022484
  },
  "final_row": {
   "case_id": "case_638",
@@ -375,9 +353,9 @@
    {
     "ad_variant_id": "ad_188",
     "element": "Storefront image placement crop",
-    "proposed_change": "Use only the top 76% of the existing image. Before authorizing spend, verify that the signed placement preview is ready by 2026-05-24 and shows no part of the Sambhajinagar address or any other store address. Keep the confirmed Marathi Panchvati copy and the “Learn more” CTA unchanged; make no other edits. If the signed crop does not pass inspection by the deadline, do not launch.",
+    "proposed_change": "Use the signed crop showing only the top 76% of the image. Before releasing spend, verify in the final Facebook Feed preview that no part of the Sambhajinagar address remains visible and that no other store address appears. Keep the Marathi Panchvati copy and the “Learn more” CTA unchanged; make no other edits.",
     "reference": "On-image address: “PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136”",
-    "reason": "The shared uncropped image names a Sambhajinagar location, not Panchvati. Neither historical asset can run uncropped, and the final crop has not yet been verified.",
+    "reason": "Both historical arms share an image that names a different location. Neither original can go live as-is, and the source inspection does not verify what is visible in the final crop.",
     "source_id": "ad_188"
    }
   ],
@@ -390,7 +368,7 @@
      "arm_02"
     ],
     "varied": [
-     "Primary copy language: English versus Marathi"
+     "Primary ad copy language: English versus Marathi"
     ],
     "held_fixed": [
      "Storefront image",
@@ -402,29 +380,7 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "English arm_01 (ad_71) recorded 16 verified eligible purchases at $7.23 each and a 9.17% invalid campaign code rate (10/109). Marathi arm_02 (ad_188) recorded 27 at $4.28 each and an 8.41% invalid campaign code rate (9/107). Both met the 10.0% limit. The test isolated copy language, not the storefront image or a crop."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Historical uncropped ad_188 (reference only; no new delivery)",
-     "Signed top-76% crop of ad_188 (live only after address check)"
-    ],
-    "varied": [
-     "Storefront image crop"
-    ],
-    "held_fixed": [
-     "Confirmed Marathi Panchvati copy",
-     "Learn more CTA",
-     "Nashik audience eligibility",
-     "Facebook feed placement",
-     "Offer and destination",
-     "One eligible paid parlour purchase per campaign code, verified by store receipt"
-    ],
-    "finding": "Use the historical arm as a reference rather than rerunning a noncompliant asset. Because the delivery windows differ, this follow-up checks rollout performance but does not isolate the crop's effect.",
-    "decision_rule": "Keep the signed Marathi crop if its confirmed cost per verified eligible purchase is at or below $7.23 and its confirmed invalid campaign code rate is at or below 10.0%. If cost rises above $7.23, consider shifting to ad_71 only if its own signed crop clears the address check and its invalid campaign code rate is confirmed at or below 10.0%; if the Marathi crop fails or cannot establish the code-rate limit, stop funding it.",
-    "sample_size_per_arm": 6533,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.023 vs 0.016), alpha 0.05, power 0.8"
+    "finding": "The historical test isolated copy language, not the image or crop. English arm_01 cost $7.23 per verified eligible purchase and had a 9.17% invalid campaign code rate. Marathi arm_02 cost $4.28 per verified eligible purchase overall and had an 8.41% invalid code rate in the aggregate Nashik row; its two reported slices were $8.67 at 8.33% and $2.43 at 8.51%. Both arms met the 10.0% limit."
    }
   ],
   "evidence_refs_json": [
@@ -490,18 +446,18 @@
    },
    {
     "source_id": "ad_188",
-    "detail": "Lower historical cost per verified purchase; creative inspection shows a Sambhajinagar address alongside confirmed Panchvati copy."
+    "detail": "Marathi Panchvati copy, unchanged CTA, inspected Sambhajinagar address, and best eligible cost per verified purchase."
    },
    {
     "source_id": "ad_71",
-    "detail": "English cost comparator at $7.23 per verified purchase; shares the same uncropped storefront image."
+    "detail": "English Panchvati comparator at $7.23 per verified purchase; it shares the original storefront image."
    },
    {
     "source_id": "ab-test_638",
-    "detail": "Historical test held the storefront image fixed and isolated primary copy language."
+    "detail": "Historical comparison isolated copy language, holding the storefront image fixed."
    }
   ],
-  "rationale": "Plan the $150 Nashik budget for ad_188 to minimize cost per receipt-verified eligible purchase ($4.28), but release spend only after the signed top-76% crop passes the address check. Its 8.41% invalid campaign code rate meets the 10.0% limit, but the 95% interval of 4.49–15.22% crosses it. Hold spend if the crop misses approval or the code rate no longer passes, and shift to a compliant ad_71 if ad_188's cost rises above $7.23."
+  "rationale": "Reserve the $150 Nashik budget for ad_188 to minimize cost per receipt-verified eligible purchase, but release it only after the signed crop passes the address check. It cost $4.28 per purchase and met the 10.0% invalid-code limit at 8.41%. Its 95% interval of 4.49–15.22% crosses that limit. Hold spend if the crop fails verification or the invalid-code rate exceeds 10.0%; if ad_188 rises above $7.23 per purchase, switch to ad_71 only if its crop and invalid-code rate also pass."
  },
- "seconds": 24.2
+ "seconds": 21.0
 }

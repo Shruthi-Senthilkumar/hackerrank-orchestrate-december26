@@ -1,7 +1,7 @@
 {
  "case_id": "case_65",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -70,44 +70,26 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_58 (current winner)",
-     "ad_61 (challenger)"
-    ],
-    "varied": [
-     "Full ad"
-    ],
-    "held_fixed": [
-     "US Eastern audience",
-     "Placement",
-     "Outcome and failure definitions",
-     "Reporting window and time for scheduled posts to settle"
-    ],
-    "decision_rule": "Switch to ad_61 if its two-channel publication failure rate is confirmed at or below 12.0% and it either beats ad_58 on cost per workspace with a confirmed first announcement live on both channels or ad_58 no longer meets the failure-rate limit."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_58",
-    "detail": "The CTA asks users to schedule a test post, not to complete publication. In US Eastern, the ad recorded 69 confirmed outcomes at $4.36 each and a 9.38% two-channel publication failure rate (27 of 288)."
+    "detail": "The CTA asks users to schedule a test post, not confirm publication. In US Eastern, the ad recorded 69 confirmed outcomes at $4.36 each."
    },
    {
     "source_id": "ad_61",
-    "detail": "The US Eastern fallback recorded 51 confirmed outcomes at $5.90 each and a 9.3% two-channel publication failure rate (24 of 258)."
+    "detail": "In US Eastern, the alternate ad recorded 51 confirmed outcomes at $5.90 each, with a 9.3% publication failure rate."
    },
    {
     "source_id": "scope_347",
-    "detail": "US Eastern is eligible and capped at $135."
+    "detail": "US Eastern is eligible and can take the full $135."
    },
    {
     "source_id": "scope_348",
-    "detail": "Sydney is ineligible despite a measured cost of $3.58 per confirmed outcome."
+    "detail": "Sydney is ineligible despite its lower reported cost per outcome."
    }
   ],
-  "rationale": "Put all $135 into ad_58 in US Eastern: at $4.36, it has the lowest eligible cost per workspace whose first announcement is confirmed live on both assigned channels. Scheduling is an earlier step, so a scheduled post does not count unless publication is confirmed on both channels, and each workspace counts only once. The 9.38% failure rate passes the 12.0% limit, but its 95% interval of 6.52–13.3% crosses that limit. Switch to ad_61 if ad_58 exceeds the 12.0% failure limit or its cost rises above $5.90, provided ad_61 still meets the limit.",
+  "rationale": "Scheduling is an intermediate step: a workspace counts only once its first announcement is confirmed live on both assigned channels. Put the full $135 into ad_58 in US Eastern to minimize cost per confirmed workspace at $4.36. Its 9.38% publication failure rate passes the 12.0% limit, but the 95% interval of 6.52%–13.3% crosses it. Reallocate to ad_61 if ad_58's failure rate exceeds 12.0% or its cost per confirmed workspace rises above $5.90, provided ad_61 still meets the failure limit.",
   "override_evidence": [],
   "asks_for": [
    "allocation",
@@ -135,8 +117,8 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Budget: $135.",
-   "Count a workspace once its first announcement is confirmed live on both assigned channels."
+   "Next-spend budget is $135.",
+   "A workspace counts once its first announcement is confirmed live on both assigned channels."
   ]
  },
  "violations_initial": [],
@@ -155,8 +137,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1097,
    "cached_tokens": 0,
-   "output_tokens": 165,
-   "cost_usd": 0.003844,
+   "output_tokens": 168,
+   "cost_usd": 0.003874,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -164,18 +146,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2521,
-   "cached_tokens": 1709,
-   "output_tokens": 627,
-   "cost_usd": 0.008065,
+   "input_tokens": 2548,
+   "cached_tokens": 1733,
+   "output_tokens": 406,
+   "cost_usd": 0.005863,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3618,
-  "output": 792,
-  "cost_usd": 0.011909
+  "input": 3645,
+  "output": 574,
+  "cost_usd": 0.009737
  },
  "final_row": {
   "case_id": "case_65",
@@ -303,25 +285,7 @@
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_58 (current winner)",
-     "ad_61 (challenger)"
-    ],
-    "varied": [
-     "Full ad"
-    ],
-    "held_fixed": [
-     "US Eastern audience",
-     "Placement",
-     "Outcome and failure definitions",
-     "Reporting window and time for scheduled posts to settle"
-    ],
-    "decision_rule": "Switch to ad_61 if its two-channel publication failure rate is confirmed at or below 12.0% and it either beats ad_58 on cost per workspace with a confirmed first announcement live on both channels or ad_58 no longer meets the failure-rate limit."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_65",
@@ -373,14 +337,14 @@
    },
    {
     "source_id": "ad_58",
-    "detail": "The CTA asks users to schedule a test post, not to complete publication. In US Eastern, the ad recorded 69 confirmed outcomes at $4.36 each and a 9.38% two-channel publication failure rate (27 of 288)."
+    "detail": "The CTA asks users to schedule a test post, not confirm publication. In US Eastern, the ad recorded 69 confirmed outcomes at $4.36 each."
    },
    {
     "source_id": "ad_61",
-    "detail": "The US Eastern fallback recorded 51 confirmed outcomes at $5.90 each and a 9.3% two-channel publication failure rate (24 of 258)."
+    "detail": "In US Eastern, the alternate ad recorded 51 confirmed outcomes at $5.90 each, with a 9.3% publication failure rate."
    }
   ],
-  "rationale": "Put all $135 into ad_58 in US Eastern: at $4.36, it has the lowest eligible cost per workspace whose first announcement is confirmed live on both assigned channels. Scheduling is an earlier step, so a scheduled post does not count unless publication is confirmed on both channels, and each workspace counts only once. The 9.38% failure rate passes the 12.0% limit, but its 95% interval of 6.52–13.3% crosses that limit. Switch to ad_61 if ad_58 exceeds the 12.0% failure limit or its cost rises above $5.90, provided ad_61 still meets the limit."
+  "rationale": "Scheduling is an intermediate step: a workspace counts only once its first announcement is confirmed live on both assigned channels. Put the full $135 into ad_58 in US Eastern to minimize cost per confirmed workspace at $4.36. Its 9.38% publication failure rate passes the 12.0% limit, but the 95% interval of 6.52%–13.3% crosses it. Reallocate to ad_61 if ad_58's failure rate exceeds 12.0% or its cost per confirmed workspace rises above $5.90, provided ad_61 still meets the failure limit."
  },
- "seconds": 11.1
+ "seconds": 8.8
 }

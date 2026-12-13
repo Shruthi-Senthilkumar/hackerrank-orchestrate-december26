@@ -1,7 +1,7 @@
 {
  "case_id": "case_106",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -82,7 +82,15 @@
    "text": "funding shifts from ad_117@scope_1118 to ad_118@scope_1118 if the top row's cost per outcome rises above 7.02 (now 5.15)"
   }
  ],
- "tool_calls": [],
+ "tool_calls": [
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2014"
+   },
+   "error": "delivery_id is not part of this case"
+  }
+ ],
  "raw_plan": {
   "allocations": [
    {
@@ -93,56 +101,33 @@
   ],
   "creative_recommendations": [
    {
-    "element": "Outfit-led opening",
-    "proposed_change": "Scene: Show a close-up of how JBL Soundgear Clips sit on the ear as the wearer switches from a casual outfit to a travel outfit, then return to ad_117’s existing video. Copy: “See how JBL Soundgear Clips fit your look.” CTA: “Shop now.”",
-    "reference": "ad_119 copy: “a look for every outfit.”",
-    "reason": "The available peer copy suggests an outfit-led way to show fit. Use it as creative inspiration, not as evidence that the hook improves engagement or retained orders. The requested delivery_2014 extract is unavailable in the pack, so this idea is sourced to the visible copy instead.",
+    "element": "Outfit-led fit demonstration",
+    "proposed_change": "Scene: Show the same person switching from a travel outfit to a casual outfit, with a close-up of how JBL Soundgear Clips sit on the ear in each look. Copy: “Different looks. Same open-ear fit.” CTA: “Shop now.”",
+    "reference": "Anker soundcore ad_119 copy: “a look for every outfit.”",
+    "reason": "Borrow the peer’s outfit framing to make the Soundgear Clips fit easy to see, without treating peer performance as evidence that the idea will work.",
     "source_id": "ad_119"
    }
   ],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "Control: ad_117 with its existing airport opening",
-     "Challenger: ad_117 with the outfit-led fit opening and matching hook copy"
-    ],
-    "varied": [
-     "Opening scene and hook copy as a package"
-    ],
-    "held_fixed": [
-     "Rest of the video",
-     "Shop now CTA",
-     "Landing page",
-     "California Facebook Feed iOS audience",
-     "Measurement and return windows"
-    ],
-    "decision_rule": "Switch to the challenger only if its confirmed cost per paid, fulfilled Soundgear Clips order kept through the return window is lower than the concurrent control’s and its confirmed eligible Soundgear Clips return rate is at or below 10.0%. Track engagement as a diagnostic, not as the switching criterion."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_119",
-    "detail": "Not comparable as an engagement benchmark: the available peer rows provide no engagement result, count retained AeroClip orders rather than retained Soundgear Clips orders, and use a different return-rate measure. The requested delivery_2014 extract is not in the pack."
+    "detail": "Not comparable as an engagement benchmark: the peer reports retained AeroClip orders and a different return-rate measure, not engagement. Its outfit line is useful as creative inspiration only."
    },
    {
     "source_id": "ad_117",
-    "detail": "In California, 195 confirmed retained orders at $5.15 each and an 8.33% eligible return rate."
+    "detail": "In eligible California scope_1118, the ad recorded 195 retained Soundgear Clips orders at $5.15 each, with an 8.33% return rate."
    },
    {
     "source_id": "ad_118",
-    "detail": "The eligible California alternative had 143 confirmed retained orders at $7.02 each and a 7.14% eligible return rate."
-   },
-   {
-    "source_id": "scope_1118",
-    "detail": "Eligible California scope with a $150 spend cap."
+    "detail": "In eligible California scope_1118, the ad recorded 143 retained orders at $7.02 each, with a 7.14% return rate."
    },
    {
     "source_id": "scope_1119",
     "detail": "Florida is ineligible for this allocation."
    }
   ],
-  "rationale": "To minimize cost per paid, fulfilled Soundgear Clips order kept through the return window, put the $150 budget into ad_117 in California at $5.15 per retained order. Its 8.33% return rate passes the 10.0% limit, though the 95% interval of 5.86%–11.71% (n=348) crosses it. Do not use Anker soundcore to set the engagement target: the available peer evidence is not comparable, and delivery_2014 is not in the pack. Reallocate to ad_118 if ad_117’s return rate exceeds 10.0% or its cost per retained order rises above $7.02, provided ad_118 still meets the return-rate limit.",
+  "rationale": "Use the $150 budget on ad_117 in California to minimize cost per paid, fulfilled Soundgear Clips order kept through the return window: $5.15 per order at an 8.33% return rate, below the 10.0% limit. Its 95% return-rate interval of 5.86%–11.71% crosses the limit (n=348). The requested delivery_2014 extract was unavailable, and the available Anker evidence does not support an engagement target. Shift funding to California ad_118 if ad_117’s return rate exceeds 10.0% or its cost per retained order rises above $7.02, provided ad_118 still meets the return-rate limit.",
   "override_evidence": [],
   "asks_for": [
    "benchmark_check",
@@ -177,8 +162,14 @@
    "Count only paid, fulfilled Soundgear Clips orders that customers keep through the return window."
   ]
  },
- "violations_initial": [],
- "repair_used": false,
+ "violations_initial": [
+  {
+   "rule": "required.proposed_test",
+   "item": "comparisons",
+   "message": "a creative edit needs a proposed test (or an analyzed one covering it)"
+  }
+ ],
+ "repair_used": true,
  "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
@@ -193,8 +184,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1140,
    "cached_tokens": 0,
-   "output_tokens": 445,
-   "cost_usd": 0.00673,
+   "output_tokens": 440,
+   "cost_usd": 0.00668,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -202,18 +193,40 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3431,
-   "cached_tokens": 1709,
-   "output_tokens": 1005,
-   "cost_usd": 0.013665,
+   "input_tokens": 3455,
+   "cached_tokens": 1733,
+   "output_tokens": 214,
+   "cost_usd": 0.005757,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3536,
+   "cached_tokens": 3452,
+   "output_tokens": 653,
+   "cost_usd": 0.007043,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1264,
+   "cached_tokens": 0,
+   "output_tokens": 795,
+   "cost_usd": 0.010478,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4571,
-  "output": 1450,
-  "cost_usd": 0.020395
+  "input": 9395,
+  "output": 2102,
+  "cost_usd": 0.029958
  },
  "final_row": {
   "case_id": "case_106",
@@ -342,10 +355,10 @@
   ],
   "creative_recommendations_json": [
    {
-    "element": "Outfit-led opening",
-    "proposed_change": "Scene: Show a close-up of how JBL Soundgear Clips sit on the ear as the wearer switches from a casual outfit to a travel outfit, then return to ad_117’s existing video. Copy: “See how JBL Soundgear Clips fit your look.” CTA: “Shop now.”",
-    "reference": "ad_119 copy: “a look for every outfit.”",
-    "reason": "The available peer copy suggests an outfit-led way to show fit. Use it as creative inspiration, not as evidence that the hook improves engagement or retained orders. The requested delivery_2014 extract is unavailable in the pack, so this idea is sourced to the visible copy instead.",
+    "element": "Outfit-led fit demonstration",
+    "proposed_change": "Scene: Show the same person switching from a travel outfit to a casual outfit, with a close-up of how JBL Soundgear Clips sit on the ear in each look. Copy: “Different looks. Same open-ear fit.” CTA: “Shop now.”",
+    "reference": "Anker soundcore ad_119 copy: “a look for every outfit.”",
+    "reason": "Borrow the peer’s outfit framing to make the Soundgear Clips fit easy to see, without treating peer performance as evidence that the idea will work.",
     "source_id": "ad_119"
    }
   ],
@@ -353,20 +366,18 @@
    {
     "status": "proposed",
     "arms": [
-     "Control: ad_117 with its existing airport opening",
-     "Challenger: ad_117 with the outfit-led fit opening and matching hook copy"
+     "ad_117 unchanged",
+     "ad_117 with the proposed outfit-led fit demonstration, copy, and CTA"
     ],
     "varied": [
-     "Opening scene and hook copy as a package"
+     "Outfit-led fit demonstration, copy, and CTA as one creative package"
     ],
     "held_fixed": [
-     "Rest of the video",
-     "Shop now CTA",
-     "Landing page",
-     "California Facebook Feed iOS audience",
-     "Measurement and return windows"
+     "California scope_1118",
+     "Audience eligibility, placements, bid strategy, and landing page",
+     "Equal budget per arm and the same measurement window"
     ],
-    "decision_rule": "Switch to the challenger only if its confirmed cost per paid, fulfilled Soundgear Clips order kept through the return window is lower than the concurrent control’s and its confirmed eligible Soundgear Clips return rate is at or below 10.0%. Track engagement as a diagnostic, not as the switching criterion."
+    "decision_rule": "After the return window closes for both arms, adopt the edited creative only if it has a lower cost per paid, fulfilled Soundgear Clips order kept through the return window than the unchanged ad_117 and its return rate is no higher than 10.0%. Otherwise, do not adopt the edit."
    }
   ],
   "evidence_refs_json": [
@@ -420,18 +431,18 @@
    },
    {
     "source_id": "ad_119",
-    "detail": "Not comparable as an engagement benchmark: the available peer rows provide no engagement result, count retained AeroClip orders rather than retained Soundgear Clips orders, and use a different return-rate measure. The requested delivery_2014 extract is not in the pack."
+    "detail": "Not comparable as an engagement benchmark: the peer reports retained AeroClip orders and a different return-rate measure, not engagement. Its outfit line is useful as creative inspiration only."
    },
    {
     "source_id": "ad_117",
-    "detail": "In California, 195 confirmed retained orders at $5.15 each and an 8.33% eligible return rate."
+    "detail": "In eligible California scope_1118, the ad recorded 195 retained Soundgear Clips orders at $5.15 each, with an 8.33% return rate."
    },
    {
     "source_id": "ad_118",
-    "detail": "The eligible California alternative had 143 confirmed retained orders at $7.02 each and a 7.14% eligible return rate."
+    "detail": "In eligible California scope_1118, the ad recorded 143 retained orders at $7.02 each, with a 7.14% return rate."
    }
   ],
-  "rationale": "To minimize cost per paid, fulfilled Soundgear Clips order kept through the return window, put the $150 budget into ad_117 in California at $5.15 per retained order. Its 8.33% return rate passes the 10.0% limit, though the 95% interval of 5.86%–11.71% (n=348) crosses it. Do not use Anker soundcore to set the engagement target: the available peer evidence is not comparable, and delivery_2014 is not in the pack. Reallocate to ad_118 if ad_117’s return rate exceeds 10.0% or its cost per retained order rises above $7.02, provided ad_118 still meets the return-rate limit."
+  "rationale": "Use the $150 budget on ad_117 in California to minimize cost per paid, fulfilled Soundgear Clips order kept through the return window: $5.15 per order at an 8.33% return rate, below the 10.0% limit. Its 95% return-rate interval of 5.86%–11.71% crosses the limit (n=348). The requested delivery_2014 extract was unavailable, and the available Anker evidence does not support an engagement target. Shift funding to California ad_118 if ad_117’s return rate exceeds 10.0% or its cost per retained order rises above $7.02, provided ad_118 still meets the return-rate limit."
  },
- "seconds": 18.7
+ "seconds": 29.0
 }

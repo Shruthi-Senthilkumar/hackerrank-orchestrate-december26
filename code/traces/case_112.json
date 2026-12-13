@@ -1,7 +1,7 @@
 {
  "case_id": "case_112",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -85,7 +85,8 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opener: first-order offer first versus PIN-code delivery check first"
+     "Caption opening: first-order offer first vs. PIN-code delivery check first",
+     "Recorded CTA: Shop Now vs. Learn More"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -96,55 +97,32 @@
      "Original body copy",
      "Total arm spend"
     ],
-    "finding": "In Hyderabad, arm_01 recorded 112 confirmed first paid, delivered, eligible app orders after an attributed click at $7.71 per order, with 9.09% first-order delivery failure. Arm_02 recorded 224 at $3.85 per order, with 8.85% failure. Both met the 10.0% limit. The test record identifies the caption opener as the isolated edit, but the ad records list different CTAs. The treatment performed better in this test; credit the opener alone only if delivery records confirm the CTA was held fixed."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Offer-first opener",
-     "PIN-code delivery-first opener"
-    ],
-    "varied": [
-     "Caption opener only"
-    ],
-    "held_fixed": [
-     "CTA",
-     "Media asset",
-     "Body copy",
-     "Offer",
-     "Hyderabad iOS audience",
-     "Google Display placement",
-     "Delivery window",
-     "Arm spend",
-     "Order attribution and eligibility rules"
-    ],
-    "finding": "Repeat in Hyderabad iOS Google Display. Pune Android is ineligible for this spend and does not establish that the result transfers.",
-    "decision_rule": "Favor the opener with the lower confirmed cost per first paid, delivered, eligible app order after an attributed click, provided its first-order delivery failure rate is at or below 10.0%. Switch to the offer-first opener if it costs less than the delivery-first opener and meets the limit, or if it meets the limit and the delivery-first opener does not."
+    "finding": "In Hyderabad, control arm_01 recorded 112 confirmed first orders at $7.71 each, with 9.09% delivery failure (55/605); treatment arm_02 recorded 224 at $3.85 each, with 8.85% delivery failure (80/904). Both met the 10.0% limit. The treatment performed better on the primary metric, but although the test is labeled as isolating the caption opening, the ad records also list different CTAs, so the opening alone cannot be credited without verifying which CTA each arm served."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ab-test_112",
-    "detail": "The completed Hyderabad test reports better observed results for the delivery-first arm and identifies the caption opener as the isolated edit."
-   },
-   {
-    "source_id": "ad_172",
-    "detail": "The delivery-first ad lists Learn More as its CTA."
+    "detail": "Completed equal-spend comparison of confirmed first orders that followed an attributed ad click and were paid, delivered, and eligible."
    },
    {
     "source_id": "ad_85",
-    "detail": "The offer-first ad lists Shop Now as its CTA, so CTA delivery needs verification before making an opener-only claim."
+    "detail": "Control opens with the first-order offer and lists Shop Now as its CTA."
+   },
+   {
+    "source_id": "ad_172",
+    "detail": "Treatment opens with a PIN-code delivery check and lists Learn More as its CTA."
    },
    {
     "source_id": "scope_204",
-    "detail": "Hyderabad iOS Google Display is the eligible repeat scope and supports the full $120 allocation."
+    "detail": "Repeat the tested treatment with eligible new Flipkart app shoppers checking PIN-code delivery on Hyderabad iOS Google Display."
    },
    {
     "source_id": "scope_205",
-    "detail": "Pune Android is ineligible and is not a like-for-like repeat; no peer benchmark was supplied to support transfer."
+    "detail": "Pune Android is ineligible for this allocation, and no comparable peer benchmark was supplied to support extending the result there."
    }
   ],
-  "rationale": "Put the $120 budget behind ad_172 in Hyderabad to minimize cost per confirmed first paid, delivered, eligible app order after an attributed click. Its $3.85 cost per order is lowest in the eligible scope, and its 8.85% delivery failure rate passes the 10.0% limit, although the 95% interval of 7.17–10.88% crosses it. Revisit funding if ad_172 exceeds the 10.0% failure limit, and shift to ad_85 if ad_172's cost per order rises above $7.71 while ad_85 still meets the limit.",
+  "rationale": "Spend the $120 budget on the Hyderabad treatment to minimize cost per confirmed first order: $3.85 versus $7.71 for the control. Its 8.85% delivery failure rate passes the 10.0% limit, but the 95% interval of 7.17–10.88% (n=904) crosses it. Revisit the allocation if delivery failure exceeds 10.0%, and switch to the control if the treatment’s cost per confirmed order rises above $7.71 and the control still meets the limit.",
   "override_evidence": [],
   "asks_for": [
    "completed_test_analysis"
@@ -189,8 +167,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1113,
    "cached_tokens": 0,
-   "output_tokens": 207,
-   "cost_usd": 0.004296,
+   "output_tokens": 307,
+   "cost_usd": 0.005296,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -198,18 +176,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2951,
-   "cached_tokens": 1709,
-   "output_tokens": 1028,
-   "cost_usd": 0.012935,
+   "input_tokens": 2975,
+   "cached_tokens": 1733,
+   "output_tokens": 745,
+   "cost_usd": 0.010107,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4064,
-  "output": 1235,
-  "cost_usd": 0.017231
+  "input": 4088,
+  "output": 1052,
+  "cost_usd": 0.015403
  },
  "final_row": {
   "case_id": "case_112",
@@ -346,7 +324,8 @@
      "arm_02"
     ],
     "varied": [
-     "Caption opener: first-order offer first versus PIN-code delivery check first"
+     "Caption opening: first-order offer first vs. PIN-code delivery check first",
+     "Recorded CTA: Shop Now vs. Learn More"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -357,32 +336,7 @@
      "Original body copy",
      "Total arm spend"
     ],
-    "finding": "In Hyderabad, arm_01 recorded 112 confirmed first paid, delivered, eligible app orders after an attributed click at $7.71 per order, with 9.09% first-order delivery failure. Arm_02 recorded 224 at $3.85 per order, with 8.85% failure. Both met the 10.0% limit. The test record identifies the caption opener as the isolated edit, but the ad records list different CTAs. The treatment performed better in this test; credit the opener alone only if delivery records confirm the CTA was held fixed."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Offer-first opener",
-     "PIN-code delivery-first opener"
-    ],
-    "varied": [
-     "Caption opener only"
-    ],
-    "held_fixed": [
-     "CTA",
-     "Media asset",
-     "Body copy",
-     "Offer",
-     "Hyderabad iOS audience",
-     "Google Display placement",
-     "Delivery window",
-     "Arm spend",
-     "Order attribution and eligibility rules"
-    ],
-    "finding": "Repeat in Hyderabad iOS Google Display. Pune Android is ineligible for this spend and does not establish that the result transfers.",
-    "decision_rule": "Favor the opener with the lower confirmed cost per first paid, delivered, eligible app order after an attributed click, provided its first-order delivery failure rate is at or below 10.0%. Switch to the offer-first opener if it costs less than the delivery-first opener and meets the limit, or if it meets the limit and the delivery-first opener does not.",
-    "sample_size_per_arm": 949,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.034 vs 0.062), alpha 0.05, power 0.8"
+    "finding": "In Hyderabad, control arm_01 recorded 112 confirmed first orders at $7.71 each, with 9.09% delivery failure (55/605); treatment arm_02 recorded 224 at $3.85 each, with 8.85% delivery failure (80/904). Both met the 10.0% limit. The treatment performed better on the primary metric, but although the test is labeled as isolating the caption opening, the ad records also list different CTAs, so the opening alone cannot be credited without verifying which CTA each arm served."
    }
   ],
   "evidence_refs_json": [
@@ -436,18 +390,18 @@
    },
    {
     "source_id": "ab-test_112",
-    "detail": "The completed Hyderabad test reports better observed results for the delivery-first arm and identifies the caption opener as the isolated edit."
-   },
-   {
-    "source_id": "ad_172",
-    "detail": "The delivery-first ad lists Learn More as its CTA."
+    "detail": "Completed equal-spend comparison of confirmed first orders that followed an attributed ad click and were paid, delivered, and eligible."
    },
    {
     "source_id": "ad_85",
-    "detail": "The offer-first ad lists Shop Now as its CTA, so CTA delivery needs verification before making an opener-only claim."
+    "detail": "Control opens with the first-order offer and lists Shop Now as its CTA."
+   },
+   {
+    "source_id": "ad_172",
+    "detail": "Treatment opens with a PIN-code delivery check and lists Learn More as its CTA."
    }
   ],
-  "rationale": "Put the $120 budget behind ad_172 in Hyderabad to minimize cost per confirmed first paid, delivered, eligible app order after an attributed click. Its $3.85 cost per order is lowest in the eligible scope, and its 8.85% delivery failure rate passes the 10.0% limit, although the 95% interval of 7.17–10.88% crosses it. Revisit funding if ad_172 exceeds the 10.0% failure limit, and shift to ad_85 if ad_172's cost per order rises above $7.71 while ad_85 still meets the limit."
+  "rationale": "Spend the $120 budget on the Hyderabad treatment to minimize cost per confirmed first order: $3.85 versus $7.71 for the control. Its 8.85% delivery failure rate passes the 10.0% limit, but the 95% interval of 7.17–10.88% (n=904) crosses it. Revisit the allocation if delivery failure exceeds 10.0%, and switch to the control if the treatment’s cost per confirmed order rises above $7.71 and the control still meets the limit."
  },
- "seconds": 16.4
+ "seconds": 14.0
 }

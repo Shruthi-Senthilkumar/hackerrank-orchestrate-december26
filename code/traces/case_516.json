@@ -1,7 +1,7 @@
 {
  "case_id": "case_516",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -75,52 +75,34 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_11",
-    "element": "Product image, product name, and lead copy",
-    "proposed_change": "Keep the nested AirPods Max 2 headphones and the on-image “AirPods Max 2” name visible. Ship with “Listening. Remastered.” as the opener and retain the “Shop Now” CTA. Test “Check holiday pickup availability for AirPods Max 2 before you order.” as an alternate opener, not as the default.",
-    "reference": "Nested headphones in the product image, the on-image “AirPods Max 2” name, and the opening line “Listening. Remastered.”",
-    "reason": "The product image and name keep the placement approval requirement explicit. The pickup-led example is an Apple Watch ad from an ineligible market, so it does not establish that pickup should lead the AirPods Max 2 ad.",
+    "element": "Product image, headline, and pickup message",
+    "proposed_change": "Keep the nested headphones and the on-image “AirPods Max 2” label visible. Keep “Listening. Remastered.” as the copy lead and retain the “Shop Now” CTA. If holiday pickup is verified for the placement, mention it after the product message rather than leading with it.",
+    "reference": "Nested headphones, on-image “AirPods Max 2” label, and opening copy “Listening. Remastered.”",
+    "reason": "The product image and label make the required AirPods Max 2 creative unmistakable. The pickup-first example is an Apple Watch ad in an ineligible market, so it does not establish that pickup should lead here.",
     "source_id": "ad_11"
    }
   ],
-  "comparisons": [
-   {
-    "status": "proposed",
-    "arms": [
-     "AirPods Max 2 product-led control: “Listening. Remastered.”",
-     "AirPods Max 2 pickup-led challenger: “Check holiday pickup availability for AirPods Max 2 before you order.”"
-    ],
-    "varied": [
-     "Opening copy line"
-    ],
-    "held_fixed": [
-     "Nested AirPods Max 2 product image and on-image name",
-     "Remaining copy, offer, and “Shop Now” CTA",
-     "Twin Cities audience, placement, spend, and test window",
-     "Outcome and fulfillment measurement"
-    ],
-    "decision_rule": "Switch to the pickup-led opener only if it produces more confirmed net fulfilled featured Apple units than the product-led control and its confirmed late gift fulfillment rate is at or below 6.0%."
-   }
-  ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_11",
-    "detail": "AirPods Max 2 creative with 170 confirmed net fulfilled featured Apple units and 2.94% late gift fulfillment in the eligible Twin Cities scope."
+    "detail": "AirPods Max 2 creative with 170 confirmed net fulfilled featured Apple units and 2.94% late gift fulfillment in the Twin Cities."
    },
    {
     "source_id": "ad_09",
-    "detail": "Suggested Apple Watch creative does not satisfy placement approval; its 4.17% late gift fulfillment estimate has a 95% interval of 2.71–6.35%, crossing the 6.0% limit."
+    "detail": "The suggested Apple Watch ad also has 170 confirmed units and a 4.17% late gift fulfillment rate, but it does not meet the creative requirement."
    },
    {
     "source_id": "scope_1325",
-    "detail": "Eligible Twin Cities placement with a $125 spend cap."
+    "detail": "The eligible Twin Cities scope permits the full $125 allocation."
    },
    {
     "source_id": "ad_145",
-    "detail": "The pickup-led example promotes Apple Watch in ineligible Chicago and does not isolate the effect of the opener."
+    "detail": "The pickup-first example features Apple Watch and ran in the ineligible Chicago scope."
    }
   ],
-  "rationale": "Put the full $125 into the approved AirPods Max 2 ad in the Twin Cities to maximize confirmed featured Apple units paid for and fulfilled, net of cancellations and returns. It recorded 170 units and a 2.94% late gift fulfillment rate, below the 6.0% limit. The suggested Apple Watch ad is not approvable, and its 95% interval of 2.71–6.35% crosses the limit. Keep funding the AirPods Max 2 ad only while it meets the 6.0% limit, and switch to pickup-first copy only if the test delivers more confirmed net units than the control while meeting that same limit.",
-  "override_reason": "The suggested ad_09 promotes Apple Watch, but placement approval requires AirPods Max 2 creative. Fund ad_11 instead: it passes the fulfillment limit and can take the full budget in the eligible Twin Cities scope.",
+  "rationale": "To maximize individual featured Apple units paid for and fulfilled, net of cancellations and returns, spend the $125 budget on ad_11 in the Twin Cities. It has 170 confirmed units and a 2.94% late gift fulfillment rate, below the 6.0% limit. The suggested Apple Watch ad fails placement review, and its 4.17% rate has a 95% interval of 2.71–6.35% that crosses the limit. Revisit funding if ad_11 no longer demonstrates a late gift fulfillment rate at or below 6.0%; ad_09 is not a fallback under the current placement rule.",
+  "override_reason": "The suggested ad_09 features Apple Watch, but placement approval requires AirPods Max 2 creative. Ad_11 meets that requirement and the fulfillment limit, ties ad_09 on confirmed units, and can take the full budget in the eligible scope.",
   "override_evidence": [
    "ad_09",
    "ad_11",
@@ -152,12 +134,18 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Placement approval requires the shipped creative to use AirPods Max 2 creative.",
-   "Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted."
+   "Placement approval requires the shipped ad to use AirPods Max 2 creative.",
+   "Count individual featured Apple units that were paid for and fulfilled, deducting canceled or returned units."
   ]
  },
- "violations_initial": [],
- "repair_used": false,
+ "violations_initial": [
+  {
+   "rule": "required.proposed_test",
+   "item": "comparisons",
+   "message": "a creative edit needs a proposed test (or an analyzed one covering it)"
+  }
+ ],
+ "repair_used": true,
  "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
@@ -165,7 +153,7 @@
  "violations_after_repair": [],
  "violations_final": [],
  "notes": [
-  "override_accepted: The suggested ad_09 promotes Apple Watch, but placement approval requires AirPods Max 2 creative. Fund ad_11 instead: it passes the fulfillment limit and can ta (cites ['ad_09', 'ad_11', 'scope_1325'])"
+  "override_accepted: The suggested ad_09 features Apple Watch, but placement approval requires AirPods Max 2 creative. Ad_11 meets that requirement and the fulfillment limit, ties a (cites ['ad_09', 'ad_11', 'scope_1325'])"
  ],
  "calls": [
   {
@@ -174,8 +162,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1126,
    "cached_tokens": 0,
-   "output_tokens": 351,
-   "cost_usd": 0.005762,
+   "output_tokens": 332,
+   "cost_usd": 0.005572,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -183,18 +171,29 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2842,
-   "cached_tokens": 1709,
-   "output_tokens": 908,
-   "cost_usd": 0.011517,
+   "input_tokens": 2866,
+   "cached_tokens": 1733,
+   "output_tokens": 665,
+   "cost_usd": 0.009089,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1329,
+   "cached_tokens": 0,
+   "output_tokens": 866,
+   "cost_usd": 0.011318,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3968,
-  "output": 1259,
-  "cost_usd": 0.017279
+  "input": 5321,
+  "output": 1863,
+  "cost_usd": 0.025979
  },
  "final_row": {
   "case_id": "case_516",
@@ -324,10 +323,10 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_11",
-    "element": "Product image, product name, and lead copy",
-    "proposed_change": "Keep the nested AirPods Max 2 headphones and the on-image “AirPods Max 2” name visible. Ship with “Listening. Remastered.” as the opener and retain the “Shop Now” CTA. Test “Check holiday pickup availability for AirPods Max 2 before you order.” as an alternate opener, not as the default.",
-    "reference": "Nested headphones in the product image, the on-image “AirPods Max 2” name, and the opening line “Listening. Remastered.”",
-    "reason": "The product image and name keep the placement approval requirement explicit. The pickup-led example is an Apple Watch ad from an ineligible market, so it does not establish that pickup should lead the AirPods Max 2 ad.",
+    "element": "Product image, headline, and pickup message",
+    "proposed_change": "Keep the nested headphones and the on-image “AirPods Max 2” label visible. Keep “Listening. Remastered.” as the copy lead and retain the “Shop Now” CTA. If holiday pickup is verified for the placement, mention it after the product message rather than leading with it.",
+    "reference": "Nested headphones, on-image “AirPods Max 2” label, and opening copy “Listening. Remastered.”",
+    "reason": "The product image and label make the required AirPods Max 2 creative unmistakable. The pickup-first example is an Apple Watch ad in an ineligible market, so it does not establish that pickup should lead here.",
     "source_id": "ad_11"
    }
   ],
@@ -335,19 +334,18 @@
    {
     "status": "proposed",
     "arms": [
-     "AirPods Max 2 product-led control: “Listening. Remastered.”",
-     "AirPods Max 2 pickup-led challenger: “Check holiday pickup availability for AirPods Max 2 before you order.”"
+     "ad_11 with no holiday pickup mention",
+     "ad_11 with verified holiday pickup mentioned after the product message"
     ],
     "varied": [
-     "Opening copy line"
+     "Presence of a holiday pickup message after the product message"
     ],
     "held_fixed": [
-     "Nested AirPods Max 2 product image and on-image name",
-     "Remaining copy, offer, and “Shop Now” CTA",
-     "Twin Cities audience, placement, spend, and test window",
-     "Outcome and fulfillment measurement"
+     "Nested headphones image and on-image “AirPods Max 2” label",
+     "“Listening. Remastered.” copy lead and “Shop Now” CTA",
+     "Placement, audience, and equal spend per arm within scope_1325"
     ],
-    "decision_rule": "Switch to the pickup-led opener only if it produces more confirmed net fulfilled featured Apple units than the product-led control and its confirmed late gift fulfillment rate is at or below 6.0%."
+    "decision_rule": "Run the test only if holiday pickup is verified for the placement. Adopt the pickup message only if it yields more confirmed net fulfilled featured Apple units at equal spend and the late gift fulfillment rate stays at or below 6.0%; otherwise retain the version without the pickup message."
    }
   ],
   "evidence_refs_json": [
@@ -401,18 +399,18 @@
    },
    {
     "source_id": "ad_11",
-    "detail": "AirPods Max 2 creative with 170 confirmed net fulfilled featured Apple units and 2.94% late gift fulfillment in the eligible Twin Cities scope."
+    "detail": "AirPods Max 2 creative with 170 confirmed net fulfilled featured Apple units and 2.94% late gift fulfillment in the Twin Cities."
    },
    {
     "source_id": "ad_09",
-    "detail": "Suggested Apple Watch creative does not satisfy placement approval; its 4.17% late gift fulfillment estimate has a 95% interval of 2.71–6.35%, crossing the 6.0% limit."
+    "detail": "The suggested Apple Watch ad also has 170 confirmed units and a 4.17% late gift fulfillment rate, but it does not meet the creative requirement."
    },
    {
     "source_id": "ad_145",
-    "detail": "The pickup-led example promotes Apple Watch in ineligible Chicago and does not isolate the effect of the opener."
+    "detail": "The pickup-first example features Apple Watch and ran in the ineligible Chicago scope."
    }
   ],
-  "rationale": "Put the full $125 into the approved AirPods Max 2 ad in the Twin Cities to maximize confirmed featured Apple units paid for and fulfilled, net of cancellations and returns. It recorded 170 units and a 2.94% late gift fulfillment rate, below the 6.0% limit. The suggested Apple Watch ad is not approvable, and its 95% interval of 2.71–6.35% crosses the limit. Keep funding the AirPods Max 2 ad only while it meets the 6.0% limit, and switch to pickup-first copy only if the test delivers more confirmed net units than the control while meeting that same limit."
+  "rationale": "To maximize individual featured Apple units paid for and fulfilled, net of cancellations and returns, spend the $125 budget on ad_11 in the Twin Cities. It has 170 confirmed units and a 2.94% late gift fulfillment rate, below the 6.0% limit. The suggested Apple Watch ad fails placement review, and its 4.17% rate has a 95% interval of 2.71–6.35% that crosses the limit. Revisit funding if ad_11 no longer demonstrates a late gift fulfillment rate at or below 6.0%; ad_09 is not a fallback under the current placement rule."
  },
- "seconds": 16.8
+ "seconds": 24.6
 }

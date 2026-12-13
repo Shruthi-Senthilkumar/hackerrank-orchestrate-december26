@@ -1,7 +1,7 @@
 {
  "case_id": "case_407",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "tune-500",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -75,52 +75,42 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_51",
-    "element": "Delivery callout",
-    "proposed_change": "Keep the Country Home playset visible from 00:01, retain the play-focused opening line, and keep the “Shop Now” CTA. For the test version only, add “Check your delivery date before ordering” beside the CTA without obscuring the playset. Do not promise a delivery date the retailer has not verified.",
-    "reference": "00:01 product appearance; “Set the scene for a new story with the Calico Critters Country Home playset.”",
-    "reason": "This preserves the play-focused creative required for placement while testing whether a delivery cue helps last-minute gift shoppers.",
+    "element": "Product reveal, play-focused copy, and CTA",
+    "proposed_change": "Keep the Country Home playset visible from 00:01. Retain the storytelling opener, the Barnes & Noble line, and the “Shop Now” CTA.",
+    "reference": "00:01 product reveal; “Set the scene for a new story with the Calico Critters Country Home playset.”; “See what comes in the set at Barnes & Noble.”",
+    "reason": "Keeping the product and storytelling message prominent satisfies the Country Home play-focused placement requirement.",
     "source_id": "ad_51"
-   }
-  ],
-  "comparisons": [
+   },
    {
-    "status": "proposed",
-    "arms": [
-     "ad_51 unchanged Country Home control",
-     "ad_51 Country Home with delivery-date callout"
-    ],
-    "varied": [
-     "Presence of the “Check your delivery date before ordering” callout beside the CTA"
-    ],
-    "held_fixed": [
-     "Country Home footage and product reveal",
-     "Play-focused copy and “Shop Now” CTA",
-     "Northeast Instagram feed audience and placement",
-     "Offer and measurement window"
-    ],
-    "decision_rule": "Switch to the callout only if it produces higher confirmed net value than the unchanged ad on matched spend and its confirmed late gift delivery rate is at or below 8.0%. Count only paid, fulfilled eligible playset orders kept through the return window; pending results do not qualify."
+    "ad_variant_id": "ad_51",
+    "element": "Delivery callout",
+    "proposed_change": "Keep delivery guidance secondary to the play message. Use “Check delivery before you order” rather than promising arrival by a specific date.",
+    "reference": "ad_50 copy: “check delivery before you order.”",
+    "reason": "The prompt gives late gift shoppers a useful next step, but the available evidence does not isolate the callout’s effect or support an arrival guarantee.",
+    "source_id": "ad_50"
    }
   ],
+  "comparisons": [],
   "evidence_refs": [
    {
     "source_id": "ad_51",
-    "detail": "Country Home play-focused creative with $1,315.51 in confirmed net value and a 4.92% late gift delivery rate in the eligible Northeast placement."
+    "detail": "Country Home storytelling creative with 77 confirmed retained eligible playset orders, $1,315.51 in net value, and a 4.92% late gift delivery rate."
    },
    {
     "source_id": "ad_50",
-    "detail": "The suggested ad promotes Cozy Cottage, not Country Home. Its 5.77% late gift delivery rate passes, but the 95% interval of 3.8–8.66% crosses the limit."
+    "detail": "The suggested ad promotes Cozy Cottage, not Country Home. Its 5.77% late gift delivery rate passes on the point estimate, but its 95% interval of 3.8–8.66% crosses the 8.0% limit."
    },
    {
     "source_id": "scope_1279",
-    "detail": "Eligible Northeast Instagram feed placement with a $125 spend cap."
+    "detail": "Eligible Northeast Instagram Feed placement with a $125 spend cap."
    },
    {
     "source_id": "scope_1280",
-    "detail": "The Midwest placement is ineligible, so ad_53 cannot be funded there."
+    "detail": "The Midwest placement for ad_53 is ineligible."
    }
   ],
-  "rationale": "To maximize net value from retained eligible playset orders, spend the $125 budget on the placement-approved Country Home ad, ad_51. It recorded $1,315.51 in confirmed net value and a 4.92% late gift delivery rate, below the 8.0% limit. The suggested Cozy Cottage ad does not meet the creative requirement, and its 95% late-delivery interval of 3.8–8.66% crosses the limit. Keep funding ad_51 only while its confirmed late gift delivery rate remains at or below 8.0%, and switch to the callout only if it also improves confirmed net value.",
-  "override_reason": "The suggested ad_50 promotes Cozy Cottage and does not satisfy the Country Home play-focused placement requirement. Ad_51 satisfies the creative requirement and delivery limit in the eligible Northeast scope.",
+  "rationale": "Commit the full $125 to ad_51 to maximize net value from paid, fulfilled eligible playset orders kept through the return window. It meets the Country Home placement requirement and recorded $1,315.51 in net value with a 4.92% late gift delivery rate, below the 8.0% limit. The suggested Cozy Cottage ad fails placement review, and its 95% delivery-rate interval of 3.8–8.66% crosses the limit. Revisit funding if ad_51 can no longer confirm a rate at or below 8.0%, or if placement approval changes and ad_50 still meets that limit.",
+  "override_reason": "The suggested ad_50 promotes Cozy Cottage, but placement approval requires Country Home play-focused creative. Fund ad_51 in the eligible Northeast scope instead.",
   "override_evidence": [
    "ad_50",
    "ad_51",
@@ -156,8 +146,14 @@
    "Count only paid, fulfilled orders for eligible playsets that customers keep through the return window."
   ]
  },
- "violations_initial": [],
- "repair_used": false,
+ "violations_initial": [
+  {
+   "rule": "required.proposed_test",
+   "item": "comparisons",
+   "message": "a creative edit needs a proposed test (or an analyzed one covering it)"
+  }
+ ],
+ "repair_used": true,
  "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
@@ -165,7 +161,7 @@
  "violations_after_repair": [],
  "violations_final": [],
  "notes": [
-  "override_accepted: The suggested ad_50 promotes Cozy Cottage and does not satisfy the Country Home play-focused placement requirement. Ad_51 satisfies the creative requirement and (cites ['ad_50', 'ad_51', 'scope_1279'])"
+  "override_accepted: The suggested ad_50 promotes Cozy Cottage, but placement approval requires Country Home play-focused creative. Fund ad_51 in the eligible Northeast scope instea (cites ['ad_50', 'ad_51', 'scope_1279'])"
  ],
  "calls": [
   {
@@ -174,8 +170,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1120,
    "cached_tokens": 0,
-   "output_tokens": 254,
-   "cost_usd": 0.00478,
+   "output_tokens": 300,
+   "cost_usd": 0.00524,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -183,18 +179,29 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2810,
-   "cached_tokens": 1709,
-   "output_tokens": 905,
-   "cost_usd": 0.011423,
+   "input_tokens": 2834,
+   "cached_tokens": 1733,
+   "output_tokens": 875,
+   "cost_usd": 0.011125,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1392,
+   "cached_tokens": 0,
+   "output_tokens": 974,
+   "cost_usd": 0.012524,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3930,
-  "output": 1159,
-  "cost_usd": 0.016203
+  "input": 5346,
+  "output": 2149,
+  "cost_usd": 0.028889
  },
  "final_row": {
   "case_id": "case_407",
@@ -312,30 +319,38 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_51",
-    "element": "Delivery callout",
-    "proposed_change": "Keep the Country Home playset visible from 00:01, retain the play-focused opening line, and keep the “Shop Now” CTA. For the test version only, add “Check your delivery date before ordering” beside the CTA without obscuring the playset. Do not promise a delivery date the retailer has not verified.",
-    "reference": "00:01 product appearance; “Set the scene for a new story with the Calico Critters Country Home playset.”",
-    "reason": "This preserves the play-focused creative required for placement while testing whether a delivery cue helps last-minute gift shoppers.",
+    "element": "Product reveal, play-focused copy, and CTA",
+    "proposed_change": "Keep the Country Home playset visible from 00:01. Retain the storytelling opener, the Barnes & Noble line, and the “Shop Now” CTA.",
+    "reference": "00:01 product reveal; “Set the scene for a new story with the Calico Critters Country Home playset.”; “See what comes in the set at Barnes & Noble.”",
+    "reason": "Keeping the product and storytelling message prominent satisfies the Country Home play-focused placement requirement.",
     "source_id": "ad_51"
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "element": "Delivery callout",
+    "proposed_change": "Keep delivery guidance secondary to the play message. Use “Check delivery before you order” rather than promising arrival by a specific date.",
+    "reference": "ad_50 copy: “check delivery before you order.”",
+    "reason": "The prompt gives late gift shoppers a useful next step, but the available evidence does not isolate the callout’s effect or support an arrival guarantee.",
+    "source_id": "ad_50"
    }
   ],
   "comparisons_json": [
    {
     "status": "proposed",
     "arms": [
-     "ad_51 unchanged Country Home control",
-     "ad_51 Country Home with delivery-date callout"
+     "ad_51 without a delivery callout",
+     "ad_51 with “Check delivery before you order” as a secondary callout"
     ],
     "varied": [
-     "Presence of the “Check your delivery date before ordering” callout beside the CTA"
+     "Presence of the secondary delivery callout"
     ],
     "held_fixed": [
-     "Country Home footage and product reveal",
-     "Play-focused copy and “Shop Now” CTA",
-     "Northeast Instagram feed audience and placement",
-     "Offer and measurement window"
+     "Country Home product reveal at 00:01",
+     "Storytelling opener, Barnes & Noble line, and “Shop Now” CTA",
+     "Northeast Instagram Feed placement in scope_1279, audience, and test period",
+     "Equal planned spend per arm and randomized audience assignment"
     ],
-    "decision_rule": "Switch to the callout only if it produces higher confirmed net value than the unchanged ad on matched spend and its confirmed late gift delivery rate is at or below 8.0%. Count only paid, fulfilled eligible playset orders kept through the return window; pending results do not qualify."
+    "decision_rule": "Adopt the callout only if it increases net value per dollar spent from paid, fulfilled eligible playset orders kept through the return window and the upper bound of its 95% confidence interval for the late gift delivery rate is at or below 8.0%. If the result is inconclusive, keep ad_51 unchanged."
    }
   ],
   "evidence_refs_json": [
@@ -389,14 +404,14 @@
    },
    {
     "source_id": "ad_51",
-    "detail": "Country Home play-focused creative with $1,315.51 in confirmed net value and a 4.92% late gift delivery rate in the eligible Northeast placement."
+    "detail": "Country Home storytelling creative with 77 confirmed retained eligible playset orders, $1,315.51 in net value, and a 4.92% late gift delivery rate."
    },
    {
     "source_id": "ad_50",
-    "detail": "The suggested ad promotes Cozy Cottage, not Country Home. Its 5.77% late gift delivery rate passes, but the 95% interval of 3.8–8.66% crosses the limit."
+    "detail": "The suggested ad promotes Cozy Cottage, not Country Home. Its 5.77% late gift delivery rate passes on the point estimate, but its 95% interval of 3.8–8.66% crosses the 8.0% limit."
    }
   ],
-  "rationale": "To maximize net value from retained eligible playset orders, spend the $125 budget on the placement-approved Country Home ad, ad_51. It recorded $1,315.51 in confirmed net value and a 4.92% late gift delivery rate, below the 8.0% limit. The suggested Cozy Cottage ad does not meet the creative requirement, and its 95% late-delivery interval of 3.8–8.66% crosses the limit. Keep funding ad_51 only while its confirmed late gift delivery rate remains at or below 8.0%, and switch to the callout only if it also improves confirmed net value."
+  "rationale": "Commit the full $125 to ad_51 to maximize net value from paid, fulfilled eligible playset orders kept through the return window. It meets the Country Home placement requirement and recorded $1,315.51 in net value with a 4.92% late gift delivery rate, below the 8.0% limit. The suggested Cozy Cottage ad fails placement review, and its 95% delivery-rate interval of 3.8–8.66% crosses the limit. Revisit funding if ad_51 can no longer confirm a rate at or below 8.0%, or if placement approval changes and ad_50 still meets that limit."
  },
- "seconds": 15.7
+ "seconds": 28.5
 }
