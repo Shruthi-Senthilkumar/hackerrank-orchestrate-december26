@@ -346,7 +346,13 @@ EVALUATOR_CHANGES = (
     "- incentive) - reservation, with status `projected`. The secondary recompute check recomputes "
     "projected rows the same way. The 10 cases were rerun as `fix14-nv`: 9 now fund the formula's best "
     "booking and case_470 still holds. The writer now emits `\"comparison_id\": null` and "
-    "`\"ad_variant_id\": null` as in the worked plans; that is serialization only, applied on `--finalize`.")
+    "`\"ad_variant_id\": null` as in the worked plans; that is serialization only, applied on `--finalize`.",
+    "- Phase 16: the agent verifier requires a proposed test with a creative edit only when a test is asked for, "
+    "and it counts a new-creative brief written as an edit of an existing ad. This was accepted on 4-run sample "
+    "means: every field equal, creative presence 34.75 against 34.50. Test terms are filled from signed notes when "
+    "the parser leaves them empty (a clearance date as the start date; the largest feasible of two quote slots). "
+    "62 rows were rerun with `--fresh` as `top5-b`: no row now carries an unrequested test, and all 4 dated tests "
+    "report `fits_deadline`.")
 
 
 def _header_lines(results, args):

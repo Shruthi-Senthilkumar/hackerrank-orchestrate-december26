@@ -1,7 +1,7 @@
 {
  "case_id": "case_399",
  "input": "marketing_requests.csv",
- "run_id": "tune-500",
+ "run_id": "top5-b",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -76,11 +76,11 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_123",
-    "element": "Opening caption line",
-    "proposed_change": "Keep “Looking for the open-ear option?” for the next New York flight. Use “Check availability for the Coastal Collection open earbuds first.” only in a controlled follow-up until it clears the return-rate limit.",
-    "reference": "Control caption: “Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.”",
-    "reason": "The test isolated the caption opener. The edited opener delivered higher confirmed net contribution, but its return rate is pending, so it does not yet qualify for rollout.",
-    "source_id": "ab-test_399"
+    "element": "Caption opening",
+    "proposed_change": "Keep the control opening for the next New York flight. Do not add the treatment’s availability-first line before the return-rate report confirms it meets the limit.",
+    "reference": "“Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.”",
+    "reason": "The control meets the return-rate limit. The treatment earned higher confirmed net contribution, but its return rate is pending and is due after the decision deadline.",
+    "source_id": "ad_123"
    }
   ],
   "comparisons": [
@@ -92,7 +92,7 @@
      "arm_02"
     ],
     "varied": [
-     "Opening caption line"
+     "Caption opening: the treatment added “Check availability for the Coastal Collection open earbuds first.”"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -104,55 +104,32 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "Control arm_01 generated $2,356.60 in confirmed net contribution from 65 retained eligible orders and met the 8.0% return-rate limit at 6.61% (16 of 242). Edited arm_02 generated $4,246.60 from 110 retained eligible orders, but its return rate is pending, so it has not established that it meets the limit."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Control: “Looking for the open-ear option?”",
-     "Edited opener: “Check availability for the Coastal Collection open earbuds first.”"
-    ],
-    "varied": [
-     "Opening caption line only"
-    ],
-    "held_fixed": [
-     "New York audience eligibility",
-     "Instagram feed placement",
-     "Delivery dates",
-     "Media asset",
-     "Offer",
-     "Remaining caption copy",
-     "Shop Now CTA",
-     "Equal arm spend"
-    ],
-    "decision_rule": "Switch to the edited opener only if it produces higher confirmed net contribution than the control from paid, fulfilled featured Coastal Collection orders after returns, and its confirmed Coastal Collection return rate is at or below 8.0%."
+    "finding": "The test isolated the caption opening. Control arm_01 delivered $2,356.60 in confirmed net contribution from 65 retained eligible orders and met the 8.0% return-rate limit at 6.61% (16 of 242). Treatment arm_02 delivered $4,246.60 in confirmed net contribution from 110 retained eligible orders, but its return rate is pending, so it has not established that it meets the limit."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "scope_233",
-    "detail": "Eligible New York scope with a $155 spend cap."
-   },
-   {
-    "source_id": "ad_123",
-    "detail": "Current caption opener to retain for the next flight."
-   },
-   {
-    "source_id": "ad_182",
-    "detail": "Edited caption opener; its return-rate report is pending."
+    "detail": "New York is the eligible market and has a $155.00 spend cap."
    },
    {
     "source_id": "ab-test_399",
-    "detail": "Isolated comparison of the New York caption openers."
+    "detail": "The completed comparison isolated the caption opening; only the control has a confirmed return rate that meets the limit."
+   },
+   {
+    "source_id": "ad_123",
+    "detail": "The current caption opens with “Looking for the open-ear option?”"
+   },
+   {
+    "source_id": "ad_182",
+    "detail": "The treatment adds an availability-first line; its return-rate report is pending."
    }
   ],
-  "rationale": "Allocate the $155 New York budget to ad_123 to maximize confirmed net contribution from paid, fulfilled featured Coastal Collection orders after returns. It delivered $2,356.60 and met the 8.0% return-rate limit at 6.61%, although its 95% interval of 4.11%–10.47% crosses the limit. Keep the control while its confirmed rate stays at or below 8.0%; reconsider the higher-value edit if its pending report, due June 24, confirms it also meets the limit.",
+  "rationale": "Put New York’s full $155 budget behind the control to maximize net contribution from paid, fulfilled orders for featured Coastal Collection products after returns. The control delivered $2,356.60 and passes the 8.0% return-rate limit at 6.61%, though its 95% interval of 4.11–10.47% crosses the limit. Keep the control caption for this flight; reconsider if its return rate exceeds 8.0% or if the treatment’s report, due June 24 after the June 23 deadline, confirms a return rate at or below 8.0% while its net contribution remains higher.",
   "override_evidence": [],
   "asks_for": [
-   "allocation",
    "completed_test_analysis",
-   "creative_edit",
-   "ab_test_proposal"
+   "creative_edit"
   ]
  },
  "asks_declared_by_planner": false,
@@ -179,7 +156,7 @@
   "ads_named": [],
   "constraints": [
    "Apply the proposed creative edit before the next flight.",
-   "Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
+   "Use only paid, fulfilled orders for a featured Coastal Collection product, after accounting for returns."
   ]
  },
  "violations_initial": [],
@@ -198,8 +175,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1106,
    "cached_tokens": 0,
-   "output_tokens": 177,
-   "cost_usd": 0.003982,
+   "output_tokens": 179,
+   "cost_usd": 0.004002,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -207,18 +184,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3014,
+   "input_tokens": 3023,
    "cached_tokens": 1733,
-   "output_tokens": 933,
-   "cost_usd": 0.012065,
+   "output_tokens": 735,
+   "cost_usd": 0.010103,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4120,
-  "output": 1110,
-  "cost_usd": 0.016047
+  "input": 4129,
+  "output": 914,
+  "cost_usd": 0.014105
  },
  "final_row": {
   "case_id": "case_399",
@@ -332,11 +309,11 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_123",
-    "element": "Opening caption line",
-    "proposed_change": "Keep “Looking for the open-ear option?” for the next New York flight. Use “Check availability for the Coastal Collection open earbuds first.” only in a controlled follow-up until it clears the return-rate limit.",
-    "reference": "Control caption: “Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.”",
-    "reason": "The test isolated the caption opener. The edited opener delivered higher confirmed net contribution, but its return rate is pending, so it does not yet qualify for rollout.",
-    "source_id": "ab-test_399"
+    "element": "Caption opening",
+    "proposed_change": "Keep the control opening for the next New York flight. Do not add the treatment’s availability-first line before the return-rate report confirms it meets the limit.",
+    "reference": "“Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.”",
+    "reason": "The control meets the return-rate limit. The treatment earned higher confirmed net contribution, but its return rate is pending and is due after the decision deadline.",
+    "source_id": "ad_123"
    }
   ],
   "comparisons_json": [
@@ -348,7 +325,7 @@
      "arm_02"
     ],
     "varied": [
-     "Opening caption line"
+     "Caption opening: the treatment added “Check availability for the Coastal Collection open earbuds first.”"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -360,30 +337,7 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "Control arm_01 generated $2,356.60 in confirmed net contribution from 65 retained eligible orders and met the 8.0% return-rate limit at 6.61% (16 of 242). Edited arm_02 generated $4,246.60 from 110 retained eligible orders, but its return rate is pending, so it has not established that it meets the limit."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Control: “Looking for the open-ear option?”",
-     "Edited opener: “Check availability for the Coastal Collection open earbuds first.”"
-    ],
-    "varied": [
-     "Opening caption line only"
-    ],
-    "held_fixed": [
-     "New York audience eligibility",
-     "Instagram feed placement",
-     "Delivery dates",
-     "Media asset",
-     "Offer",
-     "Remaining caption copy",
-     "Shop Now CTA",
-     "Equal arm spend"
-    ],
-    "decision_rule": "Switch to the edited opener only if it produces higher confirmed net contribution than the control from paid, fulfilled featured Coastal Collection orders after returns, and its confirmed Coastal Collection return rate is at or below 8.0%.",
-    "sample_size_per_arm": 906,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.053 vs 0.086), alpha 0.05, power 0.8"
+    "finding": "The test isolated the caption opening. Control arm_01 delivered $2,356.60 in confirmed net contribution from 65 retained eligible orders and met the 8.0% return-rate limit at 6.61% (16 of 242). Treatment arm_02 delivered $4,246.60 in confirmed net contribution from 110 retained eligible orders, but its return rate is pending, so it has not established that it meets the limit."
    }
   ],
   "evidence_refs_json": [
@@ -436,19 +390,19 @@
     "detail": "coastal_collection_return_rate for ad_182 in scope_233: None of None (None%), status pending."
    },
    {
+    "source_id": "ab-test_399",
+    "detail": "The completed comparison isolated the caption opening; only the control has a confirmed return rate that meets the limit."
+   },
+   {
     "source_id": "ad_123",
-    "detail": "Current caption opener to retain for the next flight."
+    "detail": "The current caption opens with “Looking for the open-ear option?”"
    },
    {
     "source_id": "ad_182",
-    "detail": "Edited caption opener; its return-rate report is pending."
-   },
-   {
-    "source_id": "ab-test_399",
-    "detail": "Isolated comparison of the New York caption openers."
+    "detail": "The treatment adds an availability-first line; its return-rate report is pending."
    }
   ],
-  "rationale": "Allocate the $155 New York budget to ad_123 to maximize confirmed net contribution from paid, fulfilled featured Coastal Collection orders after returns. It delivered $2,356.60 and met the 8.0% return-rate limit at 6.61%, although its 95% interval of 4.11%–10.47% crosses the limit. Keep the control while its confirmed rate stays at or below 8.0%; reconsider the higher-value edit if its pending report, due June 24, confirms it also meets the limit."
+  "rationale": "Put New York’s full $155 budget behind the control to maximize net contribution from paid, fulfilled orders for featured Coastal Collection products after returns. The control delivered $2,356.60 and passes the 8.0% return-rate limit at 6.61%, though its 95% interval of 4.11–10.47% crosses the limit. Keep the control caption for this flight; reconsider if its return rate exceeds 8.0% or if the treatment’s report, due June 24 after the June 23 deadline, confirms a return rate at or below 8.0% while its net contribution remains higher."
  },
- "seconds": 14.9
+ "seconds": 13.0
 }

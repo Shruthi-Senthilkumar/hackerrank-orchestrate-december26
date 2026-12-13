@@ -1,7 +1,7 @@
 {
  "case_id": "case_128",
  "input": "marketing_requests.csv",
- "run_id": "tune-500",
+ "run_id": "top5-b",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -76,10 +76,10 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_09",
-    "element": "Opening caption line",
-    "proposed_change": "Keep “Apple Watch Series 12.” as the opening for the next funded flight. Test prepending “Check holiday pickup availability for this Apple Watch before you order.” without changing the rest of the caption.",
-    "reference": "The control opens with “Apple Watch Series 12.”",
-    "reason": "The pickup reminder was the only tested change. Its arm recorded more confirmed net fulfilled units, but its late gift fulfillment rate is still pending, so the edit is not cleared for the next funded flight.",
+    "element": "Caption opener",
+    "proposed_change": "Keep the current opener for the next flight. Do not add the treatment’s opening line, “Check holiday pickup availability for this Apple Watch before you order.”",
+    "reference": "“Apple Watch Series 12. Buy now & save 5% with Target Circle Card.”",
+    "reason": "The A/B test isolated the opener. The treatment had more confirmed net fulfilled units, but its late gift fulfillment rate is pending and cannot be shown to meet the 6.0% limit before the decision deadline.",
     "source_id": "ad_09"
    }
   ],
@@ -92,7 +92,7 @@
      "arm_02"
     ],
     "varied": [
-     "Opening caption: existing product-name opener versus a holiday pickup reminder prepended to the existing copy"
+     "Caption opener: product and offer first versus holiday pickup availability first"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -104,55 +104,28 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "The control (arm_01) recorded 91 confirmed net fulfilled featured Apple units and 5.49% late gift fulfillment (35 of 637), meeting the 6.0% limit. The pickup-reminder treatment (arm_02) recorded 154 confirmed net fulfilled featured Apple units, but its late gift fulfillment rate is pending, so it has not established that it meets the limit."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Control: ad_09 product-name opener",
-     "Treatment: ad_145 holiday pickup reminder before the product name"
-    ],
-    "varied": [
-     "Whether the caption opens with “Check holiday pickup availability for this Apple Watch before you order.”"
-    ],
-    "held_fixed": [
-     "Twin Cities audience eligibility",
-     "Facebook feed placement",
-     "Delivery dates",
-     "Media asset",
-     "Offer",
-     "Original body copy",
-     "Shop Now CTA",
-     "Equal arm spend"
-    ],
-    "decision_rule": "Switch to the pickup-reminder opener if it delivers more confirmed net fulfilled featured Apple units than the control at equal spend and its confirmed late gift fulfillment rate is at or below 6.0%. Count individual paid and fulfilled featured units, deducting canceled or returned units; a pending rate does not qualify."
+    "finding": "The control (arm_01, ad_09) recorded 91 confirmed net fulfilled featured Apple units and met the late gift fulfillment limit at 5.49% (35 of 637). The treatment (arm_02, ad_145) recorded 154 confirmed units, but its late gift fulfillment rate is pending, so it has not established that it meets the 6.0% limit."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "scope_133",
-    "detail": "Twin Cities is eligible for the $125 allocation."
-   },
-   {
-    "source_id": "ad_09",
-    "detail": "The control has 91 confirmed net fulfilled featured Apple units and a 5.49% late gift fulfillment rate."
-   },
-   {
-    "source_id": "ad_145",
-    "detail": "The pickup-reminder treatment has 154 confirmed net fulfilled featured Apple units, but its late gift fulfillment report is pending."
+    "detail": "Eligible Twin Cities scope with a $125 spend cap."
    },
    {
     "source_id": "ab-test_128",
-    "detail": "The completed comparison isolated the opening caption change."
+    "detail": "Isolates the caption opener and reports confirmed unit counts for both arms, with the treatment’s secondary result pending."
+   },
+   {
+    "source_id": "ad_145",
+    "detail": "Contains the proposed holiday pickup availability opener."
    }
   ],
-  "rationale": "Put the $125 Twin Cities budget on the unedited control to maximize confirmed net fulfilled featured Apple units within the 6.0% late gift fulfillment limit. It recorded 91 units and a 5.49% rate, though the 95% interval (3.98–7.55%) crosses the limit. Do not apply the pickup reminder before the next flight because its rate is still pending at the decision deadline. Revisit funding if the control rises above 6.0% or the treatment report due December 23 confirms a rate at or below 6.0%.",
+  "rationale": "Spend the $125 Twin Cities budget on ad_09 to maximize confirmed individual featured Apple units paid for and fulfilled, net of cancellations and returns, while keeping late gift fulfillment at or below 6.0%. Its observed rate is 5.49%, but the 95% interval of 3.98%–7.55% crosses the limit. Keep the original opener for the next flight because the treatment’s rate is still pending at the December 22 decision deadline. Revisit the plan if the control exceeds 6.0% or if the treatment’s report, due December 23, confirms a rate at or below 6.0%.",
   "override_evidence": [],
   "asks_for": [
-   "allocation",
    "completed_test_analysis",
-   "creative_edit",
-   "ab_test_proposal"
+   "creative_edit"
   ]
  },
  "asks_declared_by_planner": false,
@@ -179,7 +152,7 @@
   "ads_named": [],
   "constraints": [
    "Apply the proposed creative edit before the next flight.",
-   "Count individual featured Apple units that were paid for and fulfilled, deducting canceled or returned units."
+   "Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted."
   ]
  },
  "violations_initial": [],
@@ -207,18 +180,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3077,
+   "input_tokens": 3084,
    "cached_tokens": 1733,
-   "output_tokens": 919,
-   "cost_usd": 0.012051,
+   "output_tokens": 690,
+   "cost_usd": 0.009775,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4189,
-  "output": 1099,
-  "cost_usd": 0.016075
+  "input": 4196,
+  "output": 870,
+  "cost_usd": 0.013799
  },
  "final_row": {
   "case_id": "case_128",
@@ -344,10 +317,10 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_09",
-    "element": "Opening caption line",
-    "proposed_change": "Keep “Apple Watch Series 12.” as the opening for the next funded flight. Test prepending “Check holiday pickup availability for this Apple Watch before you order.” without changing the rest of the caption.",
-    "reference": "The control opens with “Apple Watch Series 12.”",
-    "reason": "The pickup reminder was the only tested change. Its arm recorded more confirmed net fulfilled units, but its late gift fulfillment rate is still pending, so the edit is not cleared for the next funded flight.",
+    "element": "Caption opener",
+    "proposed_change": "Keep the current opener for the next flight. Do not add the treatment’s opening line, “Check holiday pickup availability for this Apple Watch before you order.”",
+    "reference": "“Apple Watch Series 12. Buy now & save 5% with Target Circle Card.”",
+    "reason": "The A/B test isolated the opener. The treatment had more confirmed net fulfilled units, but its late gift fulfillment rate is pending and cannot be shown to meet the 6.0% limit before the decision deadline.",
     "source_id": "ad_09"
    }
   ],
@@ -360,7 +333,7 @@
      "arm_02"
     ],
     "varied": [
-     "Opening caption: existing product-name opener versus a holiday pickup reminder prepended to the existing copy"
+     "Caption opener: product and offer first versus holiday pickup availability first"
     ],
     "held_fixed": [
      "Audience eligibility",
@@ -372,30 +345,7 @@
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "The control (arm_01) recorded 91 confirmed net fulfilled featured Apple units and 5.49% late gift fulfillment (35 of 637), meeting the 6.0% limit. The pickup-reminder treatment (arm_02) recorded 154 confirmed net fulfilled featured Apple units, but its late gift fulfillment rate is pending, so it has not established that it meets the limit."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "Control: ad_09 product-name opener",
-     "Treatment: ad_145 holiday pickup reminder before the product name"
-    ],
-    "varied": [
-     "Whether the caption opens with “Check holiday pickup availability for this Apple Watch before you order.”"
-    ],
-    "held_fixed": [
-     "Twin Cities audience eligibility",
-     "Facebook feed placement",
-     "Delivery dates",
-     "Media asset",
-     "Offer",
-     "Original body copy",
-     "Shop Now CTA",
-     "Equal arm spend"
-    ],
-    "decision_rule": "Switch to the pickup-reminder opener if it delivers more confirmed net fulfilled featured Apple units than the control at equal spend and its confirmed late gift fulfillment rate is at or below 6.0%. Count individual paid and fulfilled featured units, deducting canceled or returned units; a pending rate does not qualify.",
-    "sample_size_per_arm": 1721,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.050 vs 0.072), alpha 0.05, power 0.8"
+    "finding": "The control (arm_01, ad_09) recorded 91 confirmed net fulfilled featured Apple units and met the late gift fulfillment limit at 5.49% (35 of 637). The treatment (arm_02, ad_145) recorded 154 confirmed units, but its late gift fulfillment rate is pending, so it has not established that it meets the 6.0% limit."
    }
   ],
   "evidence_refs_json": [
@@ -448,19 +398,15 @@
     "detail": "late_gift_fulfillment_rate for ad_145 in scope_133: None of None (None%), status pending."
    },
    {
-    "source_id": "ad_09",
-    "detail": "The control has 91 confirmed net fulfilled featured Apple units and a 5.49% late gift fulfillment rate."
+    "source_id": "ab-test_128",
+    "detail": "Isolates the caption opener and reports confirmed unit counts for both arms, with the treatment’s secondary result pending."
    },
    {
     "source_id": "ad_145",
-    "detail": "The pickup-reminder treatment has 154 confirmed net fulfilled featured Apple units, but its late gift fulfillment report is pending."
-   },
-   {
-    "source_id": "ab-test_128",
-    "detail": "The completed comparison isolated the opening caption change."
+    "detail": "Contains the proposed holiday pickup availability opener."
    }
   ],
-  "rationale": "Put the $125 Twin Cities budget on the unedited control to maximize confirmed net fulfilled featured Apple units within the 6.0% late gift fulfillment limit. It recorded 91 units and a 5.49% rate, though the 95% interval (3.98–7.55%) crosses the limit. Do not apply the pickup reminder before the next flight because its rate is still pending at the decision deadline. Revisit funding if the control rises above 6.0% or the treatment report due December 23 confirms a rate at or below 6.0%."
+  "rationale": "Spend the $125 Twin Cities budget on ad_09 to maximize confirmed individual featured Apple units paid for and fulfilled, net of cancellations and returns, while keeping late gift fulfillment at or below 6.0%. Its observed rate is 5.49%, but the 95% interval of 3.98%–7.55% crosses the limit. Keep the original opener for the next flight because the treatment’s rate is still pending at the December 22 decision deadline. Revisit the plan if the control exceeds 6.0% or if the treatment’s report, due December 23, confirms a rate at or below 6.0%."
  },
- "seconds": 14.9
+ "seconds": 12.8
 }

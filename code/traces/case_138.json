@@ -1,7 +1,7 @@
 {
  "case_id": "case_138",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "top5-b",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -99,10 +99,10 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_21",
-    "element": "Participating-poster prompt",
-    "proposed_change": "Add the overlay “Find a participating Secret Santa poster” to the opening booth shot, before the existing Learn More CTA.",
-    "reference": "Opening purple postal-service window; existing CTA at 00:01.",
-    "reason": "This tests whether telling viewers where to start sooner lowers the cost per confirmed eligible gift claim, while keeping the approved booth cut available for rollout.",
+    "element": "Timing of the poster-finder overlay",
+    "proposed_change": "For the London test only, show “Find a participating Secret Santa poster near you” as the postal window opens. Keep the approved booth cut unchanged for rollout.",
+    "reference": "The purple postal window opens to reveal a smiling man; the listed CTA appears at 00:01.",
+    "reason": "Moving the instruction earlier tests whether viewers act on it sooner without changing the booth footage or CTA.",
     "source_id": "ad_21"
    }
   ],
@@ -110,48 +110,42 @@
    {
     "status": "proposed",
     "arms": [
-     "Control: approved London booth cut",
-     "Challenger: London booth cut with the earlier participating-poster overlay"
+     "London control: approved ad_21 booth cut with the overlay at its existing timing",
+     "London challenger: ad_21 booth cut with the same poster-finder overlay moved to the opening"
     ],
     "varied": [
-     "Early participating-poster overlay"
+     "Timing of the poster-finder overlay"
     ],
     "held_fixed": [
-     "London Facebook Feed iOS audience",
-     "Underlying booth footage and audio",
-     "Existing ad copy and Learn More CTA",
-     "Delivery window and per-arm budget",
-     "Claim eligibility and confirmation rules"
+     "Overlay wording and styling across arms",
+     "Booth footage, audio, ad copy, and Learn More CTA",
+     "Greater London audience, Facebook Feed placement, and iOS targeting",
+     "Claim confirmation criteria and reporting window"
     ],
-    "finding": "The parsed production terms give a price of $23 per arm. Both arms can settle by December 13 if the overlay launches when clearance begins on December 10 and capacity holds: each arm needs 19, has 24 available, can handle 21 per day, and requires 2 days for review. No completed A/B test or arm-level results were supplied; the rollout rows are not a controlled comparison.",
-    "decision_rule": "Switch London to the overlay only if it beats the concurrent control on cost per confirmed eligible gift claim and its rejected eligible-area claim rate is at or below 8.0%. Count a claim only once the eligible participant receives confirmation that their bar will be sent; pending claims do not count."
+    "finding": "Fund rollout first. The production-note price is $23 per arm; the pack does not provide a computed experiment total. On the supplied schedule, both arms can settle by December 13 if the test starts at London talent clearance on December 10: each arm needs 19, with 24 available, daily capacity of 21, and a 2-day review.",
+    "decision_rule": "Replace the approved London cut only if the challenger has a lower cost per confirmed eligible gift claim than the control and a confirmed rejected eligible-area claim rate of 8.0% or less. Count a claim only after the eligible participant receives confirmation that their bar will be sent; do not switch on pending results."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ad_21",
-    "detail": "The approved London booth cut costs $4.67 per confirmed eligible gift claim and passes the rejection limit at 5.88%; its 95% interval is 2.02%–15.92% (n=51)."
-   },
-   {
-    "source_id": "ad_23",
-    "detail": "West Midlands costs $6.22 per confirmed eligible gift claim and passes at 6.25%; its 95% interval is 2.15%–16.84% (n=48). The London row is cheaper at $3.61 but fails at 10.17%."
+    "detail": "The approved London booth cut is the rollout choice and the proposed timing-test control."
    },
    {
     "source_id": "scope_295",
-    "detail": "Greater London is eligible; the supported booth cut is capped at $58."
+    "detail": "In Greater London, ad_21 costs $4.67 per confirmed claim and passes at 5.88%; ad_23 is cheaper at $3.61 but fails at 10.17%."
    },
    {
     "source_id": "scope_296",
-    "detail": "West Midlands is eligible; the supported row is capped at $77."
+    "detail": "In the West Midlands, ad_23 costs $6.22 per confirmed claim and passes at 6.25%."
    }
   ],
-  "rationale": "Use the $181 budget to minimize cost per confirmed eligible gift claim while keeping rejected eligible-area claims at or below 8.0%. Fund the supported rollout first: $58 in London at $4.67 per claim and $77 in West Midlands at $6.22 per claim. Both pass at 5.88% and 6.25%, respectively, but both 95% intervals cross the limit. Drop either row if it exceeds 8.0%, prioritize West Midlands if the booth cut rises above $6.22 per claim, or prioritize the $3.61 London alternative if its rejection rate falls to 8.0% or lower.",
+  "rationale": "Use the $181 budget to minimize cost per confirmed eligible gift claim, funding rollout first: London is at $4.67 per claim with 5.88% rejected, and West Midlands is at $6.22 with 6.25% rejected, both within the 8.0% limit. Both 95% intervals cross the limit, so the passes are uncertain. No completed test results were supplied for analysis. London ad_23 would take priority if its rejection rate fell to 8.0% or less while its cost stayed at $3.61.",
   "override_evidence": [],
   "asks_for": [
    "allocation",
    "ab_test_proposal",
-   "creative_edit",
-   "completed_test_analysis"
+   "creative_edit"
   ]
  },
  "asks_declared_by_planner": false,
@@ -167,7 +161,7 @@
   "per_arm_test_cost_usd": 23.0,
   "one_time_fees": [],
   "number_of_arms": 2,
-  "test_start_date": null,
+  "test_start_date": "2026-12-10",
   "required_per_arm": 19.0,
   "available_per_arm": 24.0,
   "daily_capacity_per_arm": 21.0,
@@ -179,11 +173,11 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Fund the supported London and West Midlands rollout first.",
-   "Test an earlier prompt to find a participating poster in the London video.",
-   "Count a gift claim once an eligible participant receives confirmation that their bar will be sent.",
+   "Fund the supported London and West Midlands rollout before the London video experiment.",
+   "Test an earlier prompt to find a participating poster.",
    "London talent clearance for the new overlay begins on 2026-12-10.",
-   "The existing booth cut remains approved for rollout."
+   "The existing booth cut remains approved for rollout.",
+   "Count a gift claim once an eligible participant receives confirmation that their bar will be sent."
   ]
  },
  "violations_initial": [],
@@ -196,7 +190,7 @@
  "violations_final": [],
  "notes": [
   "test cost: 2 arms x 23.0 + fees 0 = 46.0 vs available 46.0",
-  "result_needed_by given but start date, sample size, capacity or review days are missing: fits_deadline left unset"
+  "result ready 2026-12-13 vs needed 2026-12-13"
  ],
  "calls": [
   {
@@ -205,8 +199,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1273,
    "cached_tokens": 0,
-   "output_tokens": 409,
-   "cost_usd": 0.006636,
+   "output_tokens": 472,
+   "cost_usd": 0.007266,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -214,18 +208,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2962,
-   "cached_tokens": 1709,
-   "output_tokens": 1149,
-   "cost_usd": 0.014167,
+   "input_tokens": 2997,
+   "cached_tokens": 1733,
+   "output_tokens": 1020,
+   "cost_usd": 0.012901,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4235,
-  "output": 1558,
-  "cost_usd": 0.020803
+  "input": 4270,
+  "output": 1492,
+  "cost_usd": 0.020167
  },
  "final_row": {
   "case_id": "case_138",
@@ -362,10 +356,10 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_21",
-    "element": "Participating-poster prompt",
-    "proposed_change": "Add the overlay “Find a participating Secret Santa poster” to the opening booth shot, before the existing Learn More CTA.",
-    "reference": "Opening purple postal-service window; existing CTA at 00:01.",
-    "reason": "This tests whether telling viewers where to start sooner lowers the cost per confirmed eligible gift claim, while keeping the approved booth cut available for rollout.",
+    "element": "Timing of the poster-finder overlay",
+    "proposed_change": "For the London test only, show “Find a participating Secret Santa poster near you” as the postal window opens. Keep the approved booth cut unchanged for rollout.",
+    "reference": "The purple postal window opens to reveal a smiling man; the listed CTA appears at 00:01.",
+    "reason": "Moving the instruction earlier tests whether viewers act on it sooner without changing the booth footage or CTA.",
     "source_id": "ad_21"
    }
   ],
@@ -373,27 +367,32 @@
    {
     "status": "proposed",
     "arms": [
-     "Control: approved London booth cut",
-     "Challenger: London booth cut with the earlier participating-poster overlay"
+     "London control: approved ad_21 booth cut with the overlay at its existing timing",
+     "London challenger: ad_21 booth cut with the same poster-finder overlay moved to the opening"
     ],
     "varied": [
-     "Early participating-poster overlay"
+     "Timing of the poster-finder overlay"
     ],
     "held_fixed": [
-     "London Facebook Feed iOS audience",
-     "Underlying booth footage and audio",
-     "Existing ad copy and Learn More CTA",
-     "Delivery window and per-arm budget",
-     "Claim eligibility and confirmation rules"
+     "Overlay wording and styling across arms",
+     "Booth footage, audio, ad copy, and Learn More CTA",
+     "Greater London audience, Facebook Feed placement, and iOS targeting",
+     "Claim confirmation criteria and reporting window"
     ],
-    "finding": "The parsed production terms give a price of $23 per arm. Both arms can settle by December 13 if the overlay launches when clearance begins on December 10 and capacity holds: each arm needs 19, has 24 available, can handle 21 per day, and requires 2 days for review. No completed A/B test or arm-level results were supplied; the rollout rows are not a controlled comparison.",
-    "decision_rule": "Switch London to the overlay only if it beats the concurrent control on cost per confirmed eligible gift claim and its rejected eligible-area claim rate is at or below 8.0%. Count a claim only once the eligible participant receives confirmation that their bar will be sent; pending claims do not count.",
+    "finding": "Fund rollout first. The production-note price is $23 per arm; the pack does not provide a computed experiment total. On the supplied schedule, both arms can settle by December 13 if the test starts at London talent clearance on December 10: each arm needs 19, with 24 available, daily capacity of 21, and a 2-day review.",
+    "decision_rule": "Replace the approved London cut only if the challenger has a lower cost per confirmed eligible gift claim than the control and a confirmed rejected eligible-area claim rate of 8.0% or less. Count a claim only after the eligible participant receives confirmation that their bar will be sent; do not switch on pending results.",
     "estimated_cost_usd": 46,
     "available_for_test_usd": 46,
     "fits_budget": true,
     "required_per_arm": 19,
     "available_per_arm": 24,
-    "enough_sample": true
+    "enough_sample": true,
+    "test_start_date": "2026-12-10",
+    "delivery_days": 1,
+    "review_days": 2,
+    "result_ready_on": "2026-12-13",
+    "result_needed_by": "2026-12-13",
+    "fits_deadline": true
    }
   ],
   "evidence_refs_json": [
@@ -451,14 +450,10 @@
    },
    {
     "source_id": "ad_21",
-    "detail": "The approved London booth cut costs $4.67 per confirmed eligible gift claim and passes the rejection limit at 5.88%; its 95% interval is 2.02%–15.92% (n=51)."
-   },
-   {
-    "source_id": "ad_23",
-    "detail": "West Midlands costs $6.22 per confirmed eligible gift claim and passes at 6.25%; its 95% interval is 2.15%–16.84% (n=48). The London row is cheaper at $3.61 but fails at 10.17%."
+    "detail": "The approved London booth cut is the rollout choice and the proposed timing-test control."
    }
   ],
-  "rationale": "Use the $181 budget to minimize cost per confirmed eligible gift claim while keeping rejected eligible-area claims at or below 8.0%. Fund the supported rollout first: $58 in London at $4.67 per claim and $77 in West Midlands at $6.22 per claim. Both pass at 5.88% and 6.25%, respectively, but both 95% intervals cross the limit. Drop either row if it exceeds 8.0%, prioritize West Midlands if the booth cut rises above $6.22 per claim, or prioritize the $3.61 London alternative if its rejection rate falls to 8.0% or lower."
+  "rationale": "Use the $181 budget to minimize cost per confirmed eligible gift claim, funding rollout first: London is at $4.67 per claim with 5.88% rejected, and West Midlands is at $6.22 with 6.25% rejected, both within the 8.0% limit. Both 95% intervals cross the limit, so the passes are uncertain. No completed test results were supplied for analysis. London ad_23 would take priority if its rejection rate fell to 8.0% or less while its cost stayed at $3.61."
  },
- "seconds": 20.4
+ "seconds": 19.2
 }

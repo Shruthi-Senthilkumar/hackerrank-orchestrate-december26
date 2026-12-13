@@ -1,7 +1,7 @@
 {
  "case_id": "case_260",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "top5-b",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -72,9 +72,9 @@
    {
     "ad_variant_id": "ad_46",
     "element": "CTA",
-    "proposed_change": "Keep the current CTA unchanged for now; defer a revision and follow-up test.",
-    "reference": "Learn more",
-    "reason": "The Northeast cohort's confirmed download count is pending, not a settled zero.",
+    "proposed_change": "If the Northeast cohort settles at zero confirmed downloads, prepare a version that replaces “Learn more” with “Download,” leaving the image and body copy unchanged.",
+    "reference": "Current CTA: “Learn more”",
+    "reason": "“Download” tells readers what action to take. The pending count does not establish that the current CTA underperformed.",
     "source_id": "ad_46"
    }
   ],
@@ -82,18 +82,18 @@
   "evidence_refs": [
    {
     "source_id": "ad_47",
-    "detail": "The Northeast row recorded 36 unique confirmed guide downloads at $5.29 each and has a $60.00 spend cap."
+    "detail": "In the eligible Northeast scope, 36 confirmed downloads cost $5.29 each, and the 5.31% failed-delivery rate meets the limit. The ad is capped at $60."
    },
    {
     "source_id": "ad_46",
-    "detail": "The Northeast outcome count is pending until 2026-08-23, after the 2026-08-22 decision deadline. The West Coast row recorded 6 confirmed downloads at $13.36 each but is ineligible for spend. No completed A/B test record was supplied, so these delivery rows cannot establish a creative effect."
+    "detail": "The Northeast outcome count is pending, not zero. The confirmed West Coast results are from an ineligible scope and do not settle the Northeast cohort."
    },
    {
     "source_id": "scope_457",
-    "detail": "The Northeast is the only eligible scope."
+    "detail": "The ad_46 report settles on 2026-08-23, after the 2026-08-22 decision deadline. No completed A/B test arms are supplied."
    }
   ],
-  "rationale": "To minimize cost per unique confirmed AI factory guide download, commit $60.00 of the $120.00 budget to ad_47 in the Northeast at $5.29 per download and leave the rest unallocated. Its 5.31% failed guide delivery rate passes the 8.0% limit, but the 95% interval of 3.06–9.05% crosses it. Keep ad_47 funded only while its rate stays at or below 8.0%, and revisit an ad_46 follow-up test only if its report settles at zero confirmed downloads on 2026-08-23.",
+  "rationale": "To minimize cost per unique confirmed guide download, commit $60 of the $120 budget to ad_47 at $5.29 per download and leave the rest unallocated. Its 5.31% failed-delivery rate meets the 8.0% limit, but the 95% interval of 3.06%–9.05% (n=226) crosses it. No completed A/B test is documented, and ad_46’s Northeast count is still pending, so do not propose the follow-up now. Keep ad_47 funded while its failed-delivery rate stays at or below 8.0%, and revisit ad_46 when its report settles on 2026-08-23, proposing a follow-up only if the settled count is zero.",
   "override_evidence": [],
   "asks_for": [
    "allocation",
@@ -125,16 +125,11 @@
    "ad_46"
   ],
   "constraints": [
-   "Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero.",
+   "A follow-up creative test for ad_46 is conditional on the current cohort having a settled count of zero.",
    "Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click."
   ]
  },
  "violations_initial": [
-  {
-   "rule": "required.proposed_test",
-   "item": "comparisons",
-   "message": "a creative edit needs a proposed test (or an analyzed one covering it)"
-  },
   {
    "rule": "required.proposed_test",
    "item": "comparisons",
@@ -154,21 +149,21 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
+   "input_tokens": 1139,
    "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "output_tokens": 270,
+   "cost_usd": 0.004978,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2674,
-   "cached_tokens": 1709,
-   "output_tokens": 675,
-   "cost_usd": 0.008851,
+   "input_tokens": 2698,
+   "cached_tokens": 1733,
+   "output_tokens": 609,
+   "cost_usd": 0.008193,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -176,18 +171,18 @@
    "purpose": "repair",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 1192,
+   "input_tokens": 1217,
    "cached_tokens": 0,
-   "output_tokens": 719,
-   "cost_usd": 0.009574,
+   "output_tokens": 677,
+   "cost_usd": 0.009204,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3866,
-  "output": 1394,
-  "cost_usd": 0.018425
+  "input": 5054,
+  "output": 1556,
+  "cost_usd": 0.022375
  },
  "final_row": {
   "case_id": "case_260",
@@ -314,9 +309,9 @@
    {
     "ad_variant_id": "ad_46",
     "element": "CTA",
-    "proposed_change": "Keep the current CTA unchanged for now; defer a revision and follow-up test.",
-    "reference": "Learn more",
-    "reason": "The Northeast cohort's confirmed download count is pending, not a settled zero.",
+    "proposed_change": "If the Northeast cohort settles at zero confirmed downloads, prepare a version that replaces “Learn more” with “Download,” leaving the image and body copy unchanged.",
+    "reference": "Current CTA: “Learn more”",
+    "reason": "“Download” tells readers what action to take. The pending count does not establish that the current CTA underperformed.",
     "source_id": "ad_46"
    }
   ],
@@ -324,20 +319,18 @@
    {
     "status": "proposed",
     "arms": [
-     "ad_46 with the current CTA (Learn more)",
-     "ad_46 with a revised CTA"
+     "ad_46 with “Learn more”",
+     "ad_46 with “Download”"
     ],
     "varied": [
-     "CTA copy"
+     "CTA"
     ],
     "held_fixed": [
-     "Northeast scope (scope_457)",
-     "Audience eligibility",
-     "All other creative elements",
-     "Landing page and guide delivery flow",
-     "Spend per arm and delivery settings"
+     "Image",
+     "Body copy",
+     "Northeast scope"
     ],
-    "decision_rule": "Run a randomized comparison only if the Northeast report settles at zero confirmed downloads on 2026-08-23. Adopt the revised CTA only if it produces a reliably lower cost per unique confirmed guide download than the current CTA and its failed guide delivery rate is at or below 8.0%; otherwise keep the current CTA."
+    "decision_rule": "Run the test only if the Northeast report settles at zero confirmed downloads on 2026-08-23. Prefer the arm with the lower cost per unique confirmed guide download among arms that meet the 8.0% failed-delivery limit."
    }
   ],
   "evidence_refs_json": [
@@ -395,14 +388,14 @@
    },
    {
     "source_id": "ad_47",
-    "detail": "The Northeast row recorded 36 unique confirmed guide downloads at $5.29 each and has a $60.00 spend cap."
+    "detail": "In the eligible Northeast scope, 36 confirmed downloads cost $5.29 each, and the 5.31% failed-delivery rate meets the limit. The ad is capped at $60."
    },
    {
     "source_id": "ad_46",
-    "detail": "The Northeast outcome count is pending until 2026-08-23, after the 2026-08-22 decision deadline. The West Coast row recorded 6 confirmed downloads at $13.36 each but is ineligible for spend. No completed A/B test record was supplied, so these delivery rows cannot establish a creative effect."
+    "detail": "The Northeast outcome count is pending, not zero. The confirmed West Coast results are from an ineligible scope and do not settle the Northeast cohort."
    }
   ],
-  "rationale": "To minimize cost per unique confirmed AI factory guide download, commit $60.00 of the $120.00 budget to ad_47 in the Northeast at $5.29 per download and leave the rest unallocated. Its 5.31% failed guide delivery rate passes the 8.0% limit, but the 95% interval of 3.06–9.05% crosses it. Keep ad_47 funded only while its rate stays at or below 8.0%, and revisit an ad_46 follow-up test only if its report settles at zero confirmed downloads on 2026-08-23."
+  "rationale": "To minimize cost per unique confirmed guide download, commit $60 of the $120 budget to ad_47 at $5.29 per download and leave the rest unallocated. Its 5.31% failed-delivery rate meets the 8.0% limit, but the 95% interval of 3.06%–9.05% (n=226) crosses it. No completed A/B test is documented, and ad_46’s Northeast count is still pending, so the proposed follow-up is conditional. Keep ad_47 funded while its failed-delivery rate stays at or below 8.0%, and run the follow-up only if ad_46’s Northeast report settles at zero confirmed downloads on 2026-08-23."
  },
- "seconds": 18.3
+ "seconds": 21.6
 }

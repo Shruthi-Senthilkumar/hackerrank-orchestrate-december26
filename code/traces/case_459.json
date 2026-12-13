@@ -1,7 +1,7 @@
 {
  "case_id": "case_459",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "top5-b",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -86,9 +86,9 @@
    {
     "ad_variant_id": "ad_24",
     "element": "Opening copy",
-    "proposed_change": "Test replacing the opening question with “Give every API a clear owner.” Keep the rest of the ad unchanged.",
-    "reference": "“Teams building the same API twice?”",
-    "reason": "This tests whether leading with API ownership rather than duplicate work lowers the cost per successfully delivered guide.",
+    "proposed_change": "For the challenger, replace only the opening question with “Struggling to keep track of who owns each API?” Keep the rest of the copy, image, PDF, Download CTA, and placement unchanged.",
+    "reference": "Teams building the same API twice?",
+    "reason": "Test whether calling out unclear API ownership directly lowers the cost per confirmed guide download compared with the duplicate-work hook.",
     "source_id": "ad_24"
    }
   ],
@@ -96,39 +96,34 @@
    {
     "status": "proposed",
     "arms": [
-     "Control: “Teams building the same API twice?”",
-     "Challenger: “Give every API a clear owner.”"
+     "Control — Teams building the same API twice?",
+     "Challenger — Struggling to keep track of who owns each API?"
     ],
     "varied": [
-     "Opening sentence only"
+     "Opening question only"
     ],
     "held_fixed": [
-     "US platform engineering leads in scope_1306",
-     "General-guide PDF",
-     "Download CTA",
-     "Facebook Feed placement",
-     "Image and remaining ad copy",
-     "Eligibility, enrollment window and measurement rules"
+     "Remaining ad copy and image",
+     "General-guide PDF and Download CTA",
+     "Eligible US platform engineering audience and Facebook Feed placement",
+     "Equal randomized assignment and the same delivery and measurement settings",
+     "One successfully delivered intended guide per eligible downloader"
     ],
-    "finding": "A February 25 readout is not yet confirmed: the pack contains neither the latest eligible enrollment roster nor the approved slot quotes. After funding the rollout, verify which approved slot can enroll enough eligible participants, fit the remaining budget, and complete the two-day review by February 25. If both slots qualify, choose the larger sample. Randomly assign eligible participants to the two arms and count at most one successfully delivered intended guide per eligible downloader.",
-    "decision_rule": "Switch to the challenger only if the February 25 readout shows a reliably lower cost per unique confirmed intended guide download than the control and establishes a failed guide delivery rate of 8.0% or less for the challenger. If either result is inconclusive, do not switch based on this test."
+    "finding": "The February 25 readout is not confirmed. The planning inputs list 24 required and 30 available per arm, daily capacity of 12 per arm, and 2 review days, but the pack does not include the latest eligible roster or approved slot quotes. After funding the rollout, launch only if those records confirm a slot fits the remaining budget and allows enrollment and review by February 25; choose the larger sample if both slots fit.",
+    "decision_rule": "Switch to the challenger only if the planned sample is complete, the challenger has a credibly lower cost per unique confirmed intended guide download than the control, and its confirmed failed guide delivery rate is at or below 8.0%. Pending or inconclusive results do not justify a switch."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ad_24",
-    "detail": "Supported US general-guide ad and the source of the opening-copy control."
+    "detail": "The US general-guide ad is the supported rollout: $5.29 per confirmed intended guide download and 4.65% failed delivery. Its duplicate-work opening is the test control."
    },
    {
     "source_id": "scope_1306",
     "detail": "Eligible US Facebook Feed scope with a $110 spend cap."
-   },
-   {
-    "source_id": "ad_25",
-    "detail": "Alternative in the same eligible US scope at $7.40 per confirmed intended guide download and a 6.38% failed guide delivery rate."
    }
   ],
-  "rationale": "To minimize cost per confirmed intended guide download, fund the supported US general guide at its $110 cap from the $140 budget. It costs $5.29 per confirmed download and passes the 8.0% failed-delivery limit at 4.65%, though its 95% interval of 1.28%–15.46% crosses the limit. The latest roster and approved slot quotes are missing, so a meaningful February 25 readout is not yet confirmed. Revisit the rollout if failed delivery rises above 8.0% or cost per confirmed download rises above the eligible alternative’s $7.40.",
+  "rationale": "To minimize cost per confirmed intended guide download within the $140 budget, fund the US general guide to its $110 cap at $5.29 per outcome. Its 4.65% failed delivery rate meets the 8.0% limit, but the 95% interval of 1.28–15.46% crosses that limit. Treat the February 25 test as unconfirmed until the current roster and approved quotes establish feasibility. Revisit funding if failed delivery exceeds 8.0% or if cost per outcome rises above ad_25’s $7.40 while that alternative still meets the delivery limit.",
   "override_evidence": [],
   "asks_for": [
    "ab_test_proposal",
@@ -144,13 +139,13 @@
   ],
   "per_ad_unit_values": [],
   "min_confirmed_outcomes": null,
-  "per_arm_test_cost_usd": null,
+  "per_arm_test_cost_usd": 14.0,
   "one_time_fees": [],
   "number_of_arms": 2,
   "test_start_date": "2026-02-22",
-  "required_per_arm": null,
-  "available_per_arm": null,
-  "daily_capacity_per_arm": null,
+  "required_per_arm": 24.0,
+  "available_per_arm": 30.0,
+  "daily_capacity_per_arm": 12.0,
   "review_days": 2.0,
   "result_needed_by": "2026-02-25",
   "markets_named": [
@@ -174,7 +169,8 @@
  "violations_after_repair": [],
  "violations_final": [],
  "notes": [
-  "result_needed_by given but start date, sample size, capacity or review days are missing: fits_deadline left unset"
+  "test cost: 2 arms x 14.0 + fees 0 = 28.0 vs available 30.0",
+  "result ready 2026-02-26 vs needed 2026-02-25"
  ],
  "calls": [
   {
@@ -183,8 +179,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1358,
    "cached_tokens": 0,
-   "output_tokens": 528,
-   "cost_usd": 0.007996,
+   "output_tokens": 526,
+   "cost_usd": 0.007976,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -192,18 +188,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2871,
-   "cached_tokens": 1709,
-   "output_tokens": 823,
-   "cost_usd": 0.010725,
+   "input_tokens": 2931,
+   "cached_tokens": 1733,
+   "output_tokens": 877,
+   "cost_usd": 0.011339,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4229,
-  "output": 1351,
-  "cost_usd": 0.018721
+  "input": 4289,
+  "output": 1403,
+  "cost_usd": 0.019315
  },
  "final_row": {
   "case_id": "case_459",
@@ -363,9 +359,9 @@
    {
     "ad_variant_id": "ad_24",
     "element": "Opening copy",
-    "proposed_change": "Test replacing the opening question with “Give every API a clear owner.” Keep the rest of the ad unchanged.",
-    "reference": "“Teams building the same API twice?”",
-    "reason": "This tests whether leading with API ownership rather than duplicate work lowers the cost per successfully delivered guide.",
+    "proposed_change": "For the challenger, replace only the opening question with “Struggling to keep track of who owns each API?” Keep the rest of the copy, image, PDF, Download CTA, and placement unchanged.",
+    "reference": "Teams building the same API twice?",
+    "reason": "Test whether calling out unclear API ownership directly lowers the cost per confirmed guide download compared with the duplicate-work hook.",
     "source_id": "ad_24"
    }
   ],
@@ -373,22 +369,33 @@
    {
     "status": "proposed",
     "arms": [
-     "Control: “Teams building the same API twice?”",
-     "Challenger: “Give every API a clear owner.”"
+     "Control — Teams building the same API twice?",
+     "Challenger — Struggling to keep track of who owns each API?"
     ],
     "varied": [
-     "Opening sentence only"
+     "Opening question only"
     ],
     "held_fixed": [
-     "US platform engineering leads in scope_1306",
-     "General-guide PDF",
-     "Download CTA",
-     "Facebook Feed placement",
-     "Image and remaining ad copy",
-     "Eligibility, enrollment window and measurement rules"
+     "Remaining ad copy and image",
+     "General-guide PDF and Download CTA",
+     "Eligible US platform engineering audience and Facebook Feed placement",
+     "Equal randomized assignment and the same delivery and measurement settings",
+     "One successfully delivered intended guide per eligible downloader"
     ],
-    "finding": "A February 25 readout is not yet confirmed: the pack contains neither the latest eligible enrollment roster nor the approved slot quotes. After funding the rollout, verify which approved slot can enroll enough eligible participants, fit the remaining budget, and complete the two-day review by February 25. If both slots qualify, choose the larger sample. Randomly assign eligible participants to the two arms and count at most one successfully delivered intended guide per eligible downloader.",
-    "decision_rule": "Switch to the challenger only if the February 25 readout shows a reliably lower cost per unique confirmed intended guide download than the control and establishes a failed guide delivery rate of 8.0% or less for the challenger. If either result is inconclusive, do not switch based on this test."
+    "finding": "The February 25 readout is not confirmed. The planning inputs list 24 required and 30 available per arm, daily capacity of 12 per arm, and 2 review days, but the pack does not include the latest eligible roster or approved slot quotes. After funding the rollout, launch only if those records confirm a slot fits the remaining budget and allows enrollment and review by February 25; choose the larger sample if both slots fit.",
+    "decision_rule": "Switch to the challenger only if the planned sample is complete, the challenger has a credibly lower cost per unique confirmed intended guide download than the control, and its confirmed failed guide delivery rate is at or below 8.0%. Pending or inconclusive results do not justify a switch.",
+    "estimated_cost_usd": 28,
+    "available_for_test_usd": 30,
+    "fits_budget": true,
+    "required_per_arm": 24,
+    "available_per_arm": 30,
+    "enough_sample": true,
+    "test_start_date": "2026-02-22",
+    "delivery_days": 2,
+    "review_days": 2,
+    "result_ready_on": "2026-02-26",
+    "result_needed_by": "2026-02-25",
+    "fits_deadline": false
    }
   ],
   "evidence_refs_json": [
@@ -454,14 +461,10 @@
    },
    {
     "source_id": "ad_24",
-    "detail": "Supported US general-guide ad and the source of the opening-copy control."
-   },
-   {
-    "source_id": "ad_25",
-    "detail": "Alternative in the same eligible US scope at $7.40 per confirmed intended guide download and a 6.38% failed guide delivery rate."
+    "detail": "The US general-guide ad is the supported rollout: $5.29 per confirmed intended guide download and 4.65% failed delivery. Its duplicate-work opening is the test control."
    }
   ],
-  "rationale": "To minimize cost per confirmed intended guide download, fund the supported US general guide at its $110 cap from the $140 budget. It costs $5.29 per confirmed download and passes the 8.0% failed-delivery limit at 4.65%, though its 95% interval of 1.28%–15.46% crosses the limit. The latest roster and approved slot quotes are missing, so a meaningful February 25 readout is not yet confirmed. Revisit the rollout if failed delivery rises above 8.0% or cost per confirmed download rises above the eligible alternative’s $7.40."
+  "rationale": "To minimize cost per confirmed intended guide download within the $140 budget, fund the US general guide to its $110 cap at $5.29 per outcome. Its 4.65% failed delivery rate meets the 8.0% limit, but the 95% interval of 1.28–15.46% crosses that limit. Treat the February 25 test as unconfirmed until the current roster and approved quotes establish feasibility. Revisit funding if failed delivery exceeds 8.0% or if cost per outcome rises above ad_25’s $7.40 while that alternative still meets the delivery limit."
  },
- "seconds": 17.8
+ "seconds": 18.3
 }

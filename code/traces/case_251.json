@@ -1,7 +1,7 @@
 {
  "case_id": "case_251",
  "input": "marketing_requests.csv",
- "run_id": "tune-500",
+ "run_id": "top5-b",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -78,10 +78,10 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_183",
-    "element": "Opening caption line",
-    "proposed_change": "Apply the tested edit before the Northeast flight by running ad_183 as tested. Keep its stock-first opening line, and leave the video, remaining body copy, and “Shop Now” CTA unchanged.",
-    "reference": "“Look for the Affogato Creme Bar in your retailer’s current stock.”",
-    "reason": "The completed test isolated the opening line. The stock-first version had a lower cost per retained order, and both versions met the substitution limit.",
+    "element": "Caption opener",
+    "proposed_change": "Apply the tested opener before the next Northeast flight: “Look for the Affogato Creme Bar in your retailer’s current stock.” Keep the rest of the ad unchanged.",
+    "reference": "ad_183 opening copy: “Look for the Affogato Creme Bar in your retailer’s current stock.”",
+    "reason": "The A/B test isolated the caption opener. The treatment lowered cost per retained featured-bar order from $6.09 to $3.70 and met the substitution-rate limit.",
     "source_id": "ad_183"
    }
   ],
@@ -94,64 +94,40 @@
      "arm_02"
     ],
     "varied": [
-     "Opening caption line: order-first control versus stock-first treatment"
+     "Caption opener"
     ],
     "held_fixed": [
      "Audience eligibility",
      "Platform and placement",
      "Delivery dates",
-     "Video asset",
+     "Media asset",
      "Offer",
-     "Remaining body copy",
+     "Original body copy",
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "Control arm_01 (ad_127) delivered 98 confirmed retained orders at $6.09 per order, with an 8.79% featured-bar substitution rate. Treatment arm_02 (ad_183) delivered 161 at $3.70 per order, with an 8.77% substitution rate. Both met the 10.0% limit; the test isolated the opening caption line, and the stock-first treatment had the lower cost per retained order."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_127 — original order-first opening",
-     "ad_183 — tested stock-first opening"
-    ],
-    "varied": [
-     "Opening caption line only"
-    ],
-    "held_fixed": [
-     "Northeast audience eligibility",
-     "Facebook feed placement",
-     "Delivery window",
-     "Video asset",
-     "Offer",
-     "Remaining body copy",
-     "Shop Now CTA",
-     "Equal arm spend",
-     "Outcome definition: a paid, fulfilled order that retains a featured Creme Bar after returns and substitutions"
-    ],
-    "decision_rule": "Compare confirmed cost per retained order containing a featured Creme Bar and require a confirmed featured-bar substitution rate of 10.0% or less. Switch to the original opening if it meets the limit and either has a lower confirmed cost per retained order than the stock-first opening or the stock-first opening cannot establish that it meets the limit. Fund neither arm if neither establishes that it meets the limit."
+    "finding": "Control arm_01 (ad_127) delivered 98 confirmed retained orders at $6.09 each, with an 8.79% featured-bar substitution rate. Treatment arm_02 (ad_183) delivered 161 at $3.70 each, with an 8.77% substitution rate. Both met the 10.0% limit; the tested opener lowered cost per retained order."
    }
   ],
   "evidence_refs": [
    {
-    "source_id": "scope_235",
-    "detail": "Northeast is eligible and has a $160 spend cap."
-   },
-   {
     "source_id": "ab-test_251",
-    "detail": "The completed Northeast test isolated the caption opener; both arms met the substitution limit, and the stock-first opener had the lower cost per retained order."
+    "detail": "The Northeast A/B test isolated the caption opener."
    },
    {
     "source_id": "ad_183",
-    "detail": "Source for the exact stock-first caption line to retain."
+    "detail": "Source for the exact retailer-stock opener to use before the next flight."
+   },
+   {
+    "source_id": "scope_235",
+    "detail": "Eligible Northeast scope with a $160 spend cap."
    }
   ],
-  "rationale": "To minimize cost per paid, fulfilled order that retains a featured Creme Bar after returns and substitutions, put the full $160 Northeast budget behind ad_183 with the tested edit in place. It delivered retained orders at $3.70 each and met the 10.0% substitution limit at 8.77%, though its 95% interval of 6.37–11.96% crosses the limit. Keep ad_183 funded while it meets the limit and costs no more than $6.09 per retained order; otherwise switch to ad_127 if it still qualifies.",
+  "rationale": "Apply the edit before the next Northeast flight and put the full $160 behind ad_183 to minimize cost per paid, fulfilled order that still contains a featured Creme Bar after returns and substitutions. It costs $3.70 per retained order, and its 8.77% substitution rate meets the 10.0% limit, though the 95% interval of 6.37%–11.96% crosses that limit (n=399). Stop funding ad_183 if its substitution rate exceeds 10.0%, and shift to ad_127 if ad_183’s cost per retained order rises above $6.09 and ad_127 still meets the limit.",
   "override_evidence": [],
   "asks_for": [
-   "allocation",
    "completed_test_analysis",
-   "creative_edit",
-   "ab_test_proposal"
+   "creative_edit"
   ]
  },
  "asks_declared_by_planner": false,
@@ -178,7 +154,7 @@
   "ads_named": [],
   "constraints": [
    "Apply the proposed creative edit before the next flight.",
-   "Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions."
+   "Count only paid and fulfilled orders that retain a featured Creme Bar after returns and substitutions."
   ]
  },
  "violations_initial": [],
@@ -197,8 +173,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1111,
    "cached_tokens": 0,
-   "output_tokens": 181,
-   "cost_usd": 0.004032,
+   "output_tokens": 179,
+   "cost_usd": 0.004012,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -206,18 +182,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3061,
+   "input_tokens": 3066,
    "cached_tokens": 1733,
-   "output_tokens": 952,
-   "cost_usd": 0.012349,
+   "output_tokens": 684,
+   "cost_usd": 0.009679,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4172,
-  "output": 1133,
-  "cost_usd": 0.016381
+  "input": 4177,
+  "output": 863,
+  "cost_usd": 0.013691
  },
  "final_row": {
   "case_id": "case_251",
@@ -347,10 +323,10 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_183",
-    "element": "Opening caption line",
-    "proposed_change": "Apply the tested edit before the Northeast flight by running ad_183 as tested. Keep its stock-first opening line, and leave the video, remaining body copy, and “Shop Now” CTA unchanged.",
-    "reference": "“Look for the Affogato Creme Bar in your retailer’s current stock.”",
-    "reason": "The completed test isolated the opening line. The stock-first version had a lower cost per retained order, and both versions met the substitution limit.",
+    "element": "Caption opener",
+    "proposed_change": "Apply the tested opener before the next Northeast flight: “Look for the Affogato Creme Bar in your retailer’s current stock.” Keep the rest of the ad unchanged.",
+    "reference": "ad_183 opening copy: “Look for the Affogato Creme Bar in your retailer’s current stock.”",
+    "reason": "The A/B test isolated the caption opener. The treatment lowered cost per retained featured-bar order from $6.09 to $3.70 and met the substitution-rate limit.",
     "source_id": "ad_183"
    }
   ],
@@ -363,43 +339,19 @@
      "arm_02"
     ],
     "varied": [
-     "Opening caption line: order-first control versus stock-first treatment"
+     "Caption opener"
     ],
     "held_fixed": [
      "Audience eligibility",
      "Platform and placement",
      "Delivery dates",
-     "Video asset",
+     "Media asset",
      "Offer",
-     "Remaining body copy",
+     "Original body copy",
      "CTA label",
      "Total arm spend"
     ],
-    "finding": "Control arm_01 (ad_127) delivered 98 confirmed retained orders at $6.09 per order, with an 8.79% featured-bar substitution rate. Treatment arm_02 (ad_183) delivered 161 at $3.70 per order, with an 8.77% substitution rate. Both met the 10.0% limit; the test isolated the opening caption line, and the stock-first treatment had the lower cost per retained order."
-   },
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_127 — original order-first opening",
-     "ad_183 — tested stock-first opening"
-    ],
-    "varied": [
-     "Opening caption line only"
-    ],
-    "held_fixed": [
-     "Northeast audience eligibility",
-     "Facebook feed placement",
-     "Delivery window",
-     "Video asset",
-     "Offer",
-     "Remaining body copy",
-     "Shop Now CTA",
-     "Equal arm spend",
-     "Outcome definition: a paid, fulfilled order that retains a featured Creme Bar after returns and substitutions"
-    ],
-    "decision_rule": "Compare confirmed cost per retained order containing a featured Creme Bar and require a confirmed featured-bar substitution rate of 10.0% or less. Switch to the original opening if it meets the limit and either has a lower confirmed cost per retained order than the stock-first opening or the stock-first opening cannot establish that it meets the limit. Fund neither arm if neither establishes that it meets the limit.",
-    "sample_size_per_arm": 1409,
-    "power_basis": "two-proportion test on outcomes per click (observed 0.064 vs 0.092), alpha 0.05, power 0.8"
+    "finding": "Control arm_01 (ad_127) delivered 98 confirmed retained orders at $6.09 each, with an 8.79% featured-bar substitution rate. Treatment arm_02 (ad_183) delivered 161 at $3.70 each, with an 8.77% substitution rate. Both met the 10.0% limit; the tested opener lowered cost per retained order."
    }
   ],
   "evidence_refs_json": [
@@ -453,14 +405,14 @@
    },
    {
     "source_id": "ab-test_251",
-    "detail": "The completed Northeast test isolated the caption opener; both arms met the substitution limit, and the stock-first opener had the lower cost per retained order."
+    "detail": "The Northeast A/B test isolated the caption opener."
    },
    {
     "source_id": "ad_183",
-    "detail": "Source for the exact stock-first caption line to retain."
+    "detail": "Source for the exact retailer-stock opener to use before the next flight."
    }
   ],
-  "rationale": "To minimize cost per paid, fulfilled order that retains a featured Creme Bar after returns and substitutions, put the full $160 Northeast budget behind ad_183 with the tested edit in place. It delivered retained orders at $3.70 each and met the 10.0% substitution limit at 8.77%, though its 95% interval of 6.37–11.96% crosses the limit. Keep ad_183 funded while it meets the limit and costs no more than $6.09 per retained order; otherwise switch to ad_127 if it still qualifies."
+  "rationale": "Apply the edit before the next Northeast flight and put the full $160 behind ad_183 to minimize cost per paid, fulfilled order that still contains a featured Creme Bar after returns and substitutions. It costs $3.70 per retained order, and its 8.77% substitution rate meets the 10.0% limit, though the 95% interval of 6.37%–11.96% crosses that limit (n=399). Stop funding ad_183 if its substitution rate exceeds 10.0%, and shift to ad_127 if ad_183’s cost per retained order rises above $6.09 and ad_127 still meets the limit."
  },
- "seconds": 15.1
+ "seconds": 12.3
 }

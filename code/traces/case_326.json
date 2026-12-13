@@ -1,7 +1,7 @@
 {
  "case_id": "case_326",
  "input": "marketing_requests.csv",
- "run_id": "tune-500",
+ "run_id": "top5-b",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -73,10 +73,10 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_61",
-    "element": "Scheduled-post preview instruction, checklist, and CTA",
-    "proposed_change": "Keep “Open on the scheduled post preview,” “Scheduling checklist,” and the “Schedule a test post” CTA visible. Add this checklist instruction: “Open the scheduled post preview, then check the publishing status for each assigned channel. Your workspace counts only when its first announcement is confirmed live on both channels.”",
+    "element": "Scheduled-post preview wording and publishing checklist",
+    "proposed_change": "Keep “Open on the scheduled post preview,” “Scheduling checklist,” and the “Schedule a test post” CTA visible. Add this checklist instruction: “Open the scheduled post preview, then check the publishing status for each assigned channel. Count the workspace only when its first announcement is confirmed live on both channels.”",
     "reference": "“Open on the scheduled post preview” and “Scheduling checklist”",
-    "reason": "This preserves the wording required for placement approval and makes clear that scheduling alone does not count: both channels must confirm publication.",
+    "reason": "The existing preview wording and checklist satisfy placement review. The added instruction makes clear that previewing or scheduling alone does not count as a confirmed outcome.",
     "source_id": "ad_61"
    }
   ],
@@ -84,23 +84,23 @@
   "evidence_refs": [
    {
     "source_id": "ad_61",
-    "detail": "Uses the required scheduled-post preview wording and checklist; cost per confirmed outcome is $4.81 and the two-channel publication failure rate is 8.2%."
+    "detail": "Uses the required scheduled-post preview wording and checklist; recorded 45 confirmed outcomes at $4.81 each and an 8.2% two-channel publication failure rate."
    },
    {
     "source_id": "ad_58",
-    "detail": "Ties at $4.81 per confirmed outcome but uses calendar wording and lacks the required checklist."
+    "detail": "Ties at $4.81 per confirmed outcome but uses calendar wording and lacks the checklist. Its 9.68% failure estimate passes, but its 95% interval of 6.21–14.78% crosses the limit."
    },
    {
     "source_id": "scope_1240",
-    "detail": "US Eastern is eligible and has a $135 spend cap."
+    "detail": "Eligible US Eastern placement with a $135 spend cap."
    },
    {
     "source_id": "scope_1241",
-    "detail": "US Pacific is not eligible."
+    "detail": "The US Pacific placement is ineligible."
    }
   ],
-  "rationale": "Use the $135 budget to minimize cost per confirmed first announcement live on both channels: ad_61 costs $4.81 per outcome and its 8.2% failure rate passes the 12.0% limit. Ad_58 ties on cost but fails the placement wording requirement, and its 9.68% failure rate has a 95% interval of 6.21–14.78%, crossing the limit. Leave spend unallocated if ad_61 no longer passes the 12.0% limit, unless another placement-approved ad establishes that it passes.",
-  "override_reason": "The suggested ad_58 uses calendar wording and lacks a checklist, so it does not meet placement approval. Ad_61 uses the required preview wording and checklist, ties on cost, and passes the failure-rate limit in the eligible scope.",
+  "rationale": "Spend the $135 budget on ad_61 in US Eastern to minimize cost per confirmed two-channel first announcement: $4.81 per outcome with an 8.2% failure rate, below the 12.0% limit. Ad_58 ties on cost but lacks the required preview wording and checklist, and its 95% failure-rate interval of 6.21–14.78% crosses the limit. Keep ad_61 funded while it remains placement-approved and meets the failure limit; switch only if another approved row passes the limit and offers a lower confirmed cost, or withhold spend if no approved row can establish that it passes.",
+  "override_reason": "The suggested ad_58 uses calendar wording and lacks the required checklist. Ad_61 already satisfies the placement requirement, ties on confirmed cost per outcome, and meets the failure limit.",
   "override_evidence": [
    "ad_58",
    "ad_61",
@@ -132,18 +132,12 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Placement approval requires the shipped creative to use scheduled-post preview wording with a checklist.",
+   "Placement approval requires the shipped creative to use scheduled-post preview wording with checklist.",
    "A workspace counts once its first announcement is confirmed live on both assigned channels."
   ]
  },
- "violations_initial": [
-  {
-   "rule": "required.proposed_test",
-   "item": "comparisons",
-   "message": "a creative edit needs a proposed test (or an analyzed one covering it)"
-  }
- ],
- "repair_used": true,
+ "violations_initial": [],
+ "repair_used": false,
  "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
@@ -151,7 +145,7 @@
  "violations_after_repair": [],
  "violations_final": [],
  "notes": [
-  "override_accepted: The suggested ad_58 uses calendar wording and lacks a checklist, so it does not meet placement approval. Ad_61 uses the required preview wording and checklist,  (cites ['ad_58', 'ad_61', 'scope_1240'])"
+  "override_accepted: The suggested ad_58 uses calendar wording and lacks the required checklist. Ad_61 already satisfies the placement requirement, ties on confirmed cost per outcom (cites ['ad_58', 'ad_61', 'scope_1240'])"
  ],
  "calls": [
   {
@@ -160,8 +154,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1123,
    "cached_tokens": 0,
-   "output_tokens": 176,
-   "cost_usd": 0.004006,
+   "output_tokens": 335,
+   "cost_usd": 0.005596,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -169,29 +163,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2619,
+   "input_tokens": 2618,
    "cached_tokens": 1733,
-   "output_tokens": 604,
-   "cost_usd": 0.007985,
-   "fallback_used": false,
-   "cache_hit": false
-  },
-  {
-   "purpose": "repair",
-   "provider": "openai",
-   "model": "gpt-6.2-sol",
-   "input_tokens": 1268,
-   "cached_tokens": 0,
-   "output_tokens": 826,
-   "cost_usd": 0.010796,
+   "output_tokens": 641,
+   "cost_usd": 0.008353,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 5010,
-  "output": 1606,
-  "cost_usd": 0.022787
+  "input": 3741,
+  "output": 976,
+  "cost_usd": 0.013949
  },
  "final_row": {
   "case_id": "case_326",
@@ -321,31 +304,14 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_61",
-    "element": "Scheduled-post preview instruction, checklist, and CTA",
-    "proposed_change": "Keep “Open on the scheduled post preview,” “Scheduling checklist,” and the “Schedule a test post” CTA visible. Add this checklist instruction: “Open the scheduled post preview, then check the publishing status for each assigned channel. Your workspace counts only when its first announcement is confirmed live on both channels.”",
+    "element": "Scheduled-post preview wording and publishing checklist",
+    "proposed_change": "Keep “Open on the scheduled post preview,” “Scheduling checklist,” and the “Schedule a test post” CTA visible. Add this checklist instruction: “Open the scheduled post preview, then check the publishing status for each assigned channel. Count the workspace only when its first announcement is confirmed live on both channels.”",
     "reference": "“Open on the scheduled post preview” and “Scheduling checklist”",
-    "reason": "This preserves the wording required for placement approval and makes clear that scheduling alone does not count: both channels must confirm publication.",
+    "reason": "The existing preview wording and checklist satisfy placement review. The added instruction makes clear that previewing or scheduling alone does not count as a confirmed outcome.",
     "source_id": "ad_61"
    }
   ],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_61 as-is",
-     "ad_61 with the added checklist instruction"
-    ],
-    "varied": [
-     "Whether the checklist includes the added instruction to check publishing status and confirm that the first announcement is live on both channels"
-    ],
-    "held_fixed": [
-     "Scope scope_1240 and placement settings",
-     "Scheduled-post preview wording, checklist heading, CTA, and all other creative elements",
-     "Outcome definition: first announcement confirmed live on both channels"
-    ],
-    "decision_rule": "Adopt the edited creative only if it remains placement-approved, lowers the cost per confirmed outcome relative to the unchanged creative, and meets the 12.0% two-channel publication failure-rate limit."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_326",
@@ -397,14 +363,14 @@
    },
    {
     "source_id": "ad_61",
-    "detail": "Uses the required scheduled-post preview wording and checklist; cost per confirmed outcome is $4.81 and the two-channel publication failure rate is 8.2%."
+    "detail": "Uses the required scheduled-post preview wording and checklist; recorded 45 confirmed outcomes at $4.81 each and an 8.2% two-channel publication failure rate."
    },
    {
     "source_id": "ad_58",
-    "detail": "Ties at $4.81 per confirmed outcome but uses calendar wording and lacks the required checklist."
+    "detail": "Ties at $4.81 per confirmed outcome but uses calendar wording and lacks the checklist. Its 9.68% failure estimate passes, but its 95% interval of 6.21–14.78% crosses the limit."
    }
   ],
-  "rationale": "Use the $135 budget to minimize cost per confirmed first announcement live on both channels: ad_61 costs $4.81 per outcome and its 8.2% failure rate passes the 12.0% limit. Ad_58 ties on cost but fails the placement wording requirement, and its 9.68% failure rate has a 95% interval of 6.21–14.78%, crossing the limit. Leave spend unallocated if ad_61 no longer passes the 12.0% limit, unless another placement-approved ad establishes that it passes."
+  "rationale": "Spend the $135 budget on ad_61 in US Eastern to minimize cost per confirmed two-channel first announcement: $4.81 per outcome with an 8.2% failure rate, below the 12.0% limit. Ad_58 ties on cost but lacks the required preview wording and checklist, and its 95% failure-rate interval of 6.21–14.78% crosses the limit. Keep ad_61 funded while it remains placement-approved and meets the failure limit; switch only if another approved row passes the limit and offers a lower confirmed cost, or withhold spend if no approved row can establish that it passes."
  },
- "seconds": 21.8
+ "seconds": 14.0
 }

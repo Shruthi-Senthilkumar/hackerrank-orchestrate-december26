@@ -1,7 +1,7 @@
 {
  "case_id": "case_433",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "top5-b",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -79,10 +79,10 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_24",
-    "element": "Opening copy line",
-    "proposed_change": "Replace the opening line with “Platform engineering leads: Are your teams building the same API twice?” Keep the rest of the copy, the image, the general PDF, and the “Download” CTA unchanged.",
-    "reference": "Teams building the same API twice?",
-    "reason": "The edit calls out platform engineering leads directly while preserving the original problem and offer, so the test can isolate the effect of the opener.",
+    "element": "Opening line",
+    "proposed_change": "Test “Platform engineering leads: are your teams building the same API twice?” Keep the rest of the copy, the general PDF, and the “Download” CTA unchanged.",
+    "reference": "“Teams building the same API twice?”",
+    "reason": "Calling out platform engineering leads directly tests whether naming the audience lowers the cost per confirmed download without changing the offer.",
     "source_id": "ad_24"
    }
   ],
@@ -90,37 +90,43 @@
    {
     "status": "proposed",
     "arms": [
-     "Control — ad_24 with the current opener, “Teams building the same API twice?”",
-     "Challenger — ad_24 with the opener, “Platform engineering leads: Are your teams building the same API twice?”"
+     "Control: Teams building the same API twice?",
+     "Challenger: Platform engineering leads: are your teams building the same API twice?"
     ],
     "varied": [
-     "Opening copy line only"
+     "Opening line only"
     ],
     "held_fixed": [
-     "Random assignment under the same signed US eligibility rules and selected-slot minimums for both arms",
-     "Facebook Feed placement, image, remaining copy, general PDF version, and Download CTA",
-     "Outcome counting: credit only the first confirmed delivery of the advertised guide per eligible person",
-     "Failed guide delivery measurement and the same review window for both arms"
+     "General PDF version",
+     "Current Download CTA",
+     "Image and remaining ad copy",
+     "US platform engineering lead eligibility and assignment rules",
+     "Delivery and review schedule",
+     "Outcome counting: credit only the first confirmed delivery of the advertised guide per eligible person"
     ],
-    "finding": "Do not book a slot on the evidence provided. The documented $28 standard slot has 30 available users per arm but requires 24 assignments per arm, and its capacity of 12 per arm per day is too low to meet that minimum in the delivery window left after reserving two review days before February 25. The other mutually exclusive slot is not documented well enough to verify feasibility. To make the standard slot viable, secure capacity to assign 24 users per arm in the available delivery window, or start earlier or move the deadline later to allow enough delivery time plus the full review.",
-    "decision_rule": "Switch the rollout opener to the challenger only if both arms meet the signed slot minimums, both reports are settled, and the challenger has a lower cost per unique confirmed intended-guide download than the control with a failed guide delivery rate of 8.0% or less. Otherwise do not switch; continue funding the control only while it meets the delivery limit."
+    "finding": "Use only the signed $22 accelerated slot. Each arm needs 16 assigned users, has 17 approved unique users available for the slot, and can deliver to 16 per day. Starting February 22, delivery and the 2 full review days fit the February 25 deadline. The $28 standard slot has 30 available per arm but requires 24 per arm at a capacity of 12 per arm per day, so it cannot settle by the deadline.",
+    "decision_rule": "Switch the rollout to the challenger only if its settled cost per unique confirmed intended guide download is lower than the control’s and its confirmed failed guide delivery rate is at or below 8.0%. Keep the control on a tie or if the challenger’s result is pending or unavailable, provided the control still meets the limit."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ad_24",
-    "detail": "General-guide control and source for the opener-only edit; its eligible US row recorded $5.29 per confirmed outcome and a 5.56% failed guide delivery rate."
+    "detail": "The current opening line supplies the control, and the Download CTA stays fixed."
    },
    {
     "source_id": "scope_253",
-    "detail": "Eligible US Facebook Feed audience of platform engineering leads, with a $110 rollout cap."
+    "detail": "Eligible US rollout scope for platform engineering leads, capped at $110."
    },
    {
     "source_id": "ad_27",
-    "detail": "The report is still pending, and its current scope is ineligible for funding."
+    "detail": "The report is pending, so it does not support funding."
+   },
+   {
+    "source_id": "scope_255",
+    "detail": "The scope is currently ineligible; a posted report alone would not make it fundable."
    }
   ],
-  "rationale": "To minimize cost per confirmed US general-guide download within the $140 budget, fund ad_24 at its $110 rollout cap. Its $5.29 cost per outcome and 5.56% failed delivery rate support rollout under the 8.0% limit, but the 95% interval of 0.99–25.76% (n=18) crosses that limit. Revisit the plan if ad_24 exceeds the limit, ad_27’s pending report posts and its scope becomes eligible, or signed capacity or timing makes the opener test feasible.",
+  "rationale": "To minimize cost per confirmed US general-guide download within the $140 budget, fund ad_24 to its $110 cap at an observed $5.29 per download. Its 5.56% failed-delivery rate meets the 8.0% limit, but the 95% interval of 0.99–25.76% (n=18) crosses it. Use the $22 accelerated slot for the first-line test. Revisit the rollout if the challenger wins under the decision rule, ad_24 exceeds the failure limit, or ad_27’s pending report posts and its scope becomes eligible.",
   "override_evidence": [],
   "asks_for": [
    "ab_test_proposal",
@@ -136,13 +142,13 @@
   ],
   "per_ad_unit_values": [],
   "min_confirmed_outcomes": null,
-  "per_arm_test_cost_usd": null,
+  "per_arm_test_cost_usd": 11.0,
   "one_time_fees": [],
   "number_of_arms": 2,
   "test_start_date": "2026-02-22",
-  "required_per_arm": null,
-  "available_per_arm": null,
-  "daily_capacity_per_arm": null,
+  "required_per_arm": 16.0,
+  "available_per_arm": 17.0,
+  "daily_capacity_per_arm": 16.0,
   "review_days": 2.0,
   "result_needed_by": "2026-02-25",
   "markets_named": [
@@ -150,11 +156,11 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Aim the first line at platform engineering leads; keep the general PDF and current CTA.",
-   "Use the signed test inventory. Choose the largest feasible slot with a settled result by the deadline, or explain what inventory or timing change would make a trial possible.",
-   "Credit only the first confirmed delivery of the advertised guide per eligible person.",
-   "Both slots use the same general PDF version and US population rules. The slots are mutually exclusive, and the minimums apply to both arms.",
-   "Standard slot: $28 total, 24 assigned users required per arm, 30 available per arm in total, and delivery capacity of 12 per arm per day."
+   "Test the first line for platform engineering leads; keep the general PDF and current CTA.",
+   "Both signed slots use the same general PDF version and US population rules. The slots are mutually exclusive, and each slot's minimum applies to both arms.",
+   "Standard slot: $28 total; 24 assigned users required per arm; 30 available per arm; delivery capacity of 12 per arm per day.",
+   "Accelerated slot: $22 total; 16 users required per arm; 17 approved unique users available per arm for the entire slot; delivery capacity of 16 per arm per day.",
+   "Result timing is measured from the start date in full delivery days plus full review days."
   ]
  },
  "violations_initial": [],
@@ -166,7 +172,8 @@
  "violations_after_repair": [],
  "violations_final": [],
  "notes": [
-  "result_needed_by given but start date, sample size, capacity or review days are missing: fits_deadline left unset"
+  "test cost: 2 arms x 11.0 + fees 0 = 22.0 vs available 30.0",
+  "result ready 2026-02-25 vs needed 2026-02-25"
  ],
  "calls": [
   {
@@ -175,8 +182,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1370,
    "cached_tokens": 0,
-   "output_tokens": 494,
-   "cost_usd": 0.00768,
+   "output_tokens": 556,
+   "cost_usd": 0.0083,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -184,18 +191,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3048,
-   "cached_tokens": 1709,
-   "output_tokens": 1080,
-   "cost_usd": 0.013649,
+   "input_tokens": 3116,
+   "cached_tokens": 1733,
+   "output_tokens": 925,
+   "cost_usd": 0.012189,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4418,
-  "output": 1574,
-  "cost_usd": 0.021329
+  "input": 4486,
+  "output": 1481,
+  "cost_usd": 0.020489
  },
  "final_row": {
   "case_id": "case_433",
@@ -354,10 +361,10 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_24",
-    "element": "Opening copy line",
-    "proposed_change": "Replace the opening line with “Platform engineering leads: Are your teams building the same API twice?” Keep the rest of the copy, the image, the general PDF, and the “Download” CTA unchanged.",
-    "reference": "Teams building the same API twice?",
-    "reason": "The edit calls out platform engineering leads directly while preserving the original problem and offer, so the test can isolate the effect of the opener.",
+    "element": "Opening line",
+    "proposed_change": "Test “Platform engineering leads: are your teams building the same API twice?” Keep the rest of the copy, the general PDF, and the “Download” CTA unchanged.",
+    "reference": "“Teams building the same API twice?”",
+    "reason": "Calling out platform engineering leads directly tests whether naming the audience lowers the cost per confirmed download without changing the offer.",
     "source_id": "ad_24"
    }
   ],
@@ -365,20 +372,34 @@
    {
     "status": "proposed",
     "arms": [
-     "Control — ad_24 with the current opener, “Teams building the same API twice?”",
-     "Challenger — ad_24 with the opener, “Platform engineering leads: Are your teams building the same API twice?”"
+     "Control: Teams building the same API twice?",
+     "Challenger: Platform engineering leads: are your teams building the same API twice?"
     ],
     "varied": [
-     "Opening copy line only"
+     "Opening line only"
     ],
     "held_fixed": [
-     "Random assignment under the same signed US eligibility rules and selected-slot minimums for both arms",
-     "Facebook Feed placement, image, remaining copy, general PDF version, and Download CTA",
-     "Outcome counting: credit only the first confirmed delivery of the advertised guide per eligible person",
-     "Failed guide delivery measurement and the same review window for both arms"
+     "General PDF version",
+     "Current Download CTA",
+     "Image and remaining ad copy",
+     "US platform engineering lead eligibility and assignment rules",
+     "Delivery and review schedule",
+     "Outcome counting: credit only the first confirmed delivery of the advertised guide per eligible person"
     ],
-    "finding": "Do not book a slot on the evidence provided. The documented $28 standard slot has 30 available users per arm but requires 24 assignments per arm, and its capacity of 12 per arm per day is too low to meet that minimum in the delivery window left after reserving two review days before February 25. The other mutually exclusive slot is not documented well enough to verify feasibility. To make the standard slot viable, secure capacity to assign 24 users per arm in the available delivery window, or start earlier or move the deadline later to allow enough delivery time plus the full review.",
-    "decision_rule": "Switch the rollout opener to the challenger only if both arms meet the signed slot minimums, both reports are settled, and the challenger has a lower cost per unique confirmed intended-guide download than the control with a failed guide delivery rate of 8.0% or less. Otherwise do not switch; continue funding the control only while it meets the delivery limit."
+    "finding": "Use only the signed $22 accelerated slot. Each arm needs 16 assigned users, has 17 approved unique users available for the slot, and can deliver to 16 per day. Starting February 22, delivery and the 2 full review days fit the February 25 deadline. The $28 standard slot has 30 available per arm but requires 24 per arm at a capacity of 12 per arm per day, so it cannot settle by the deadline.",
+    "decision_rule": "Switch the rollout to the challenger only if its settled cost per unique confirmed intended guide download is lower than the control’s and its confirmed failed guide delivery rate is at or below 8.0%. Keep the control on a tie or if the challenger’s result is pending or unavailable, provided the control still meets the limit.",
+    "estimated_cost_usd": 22,
+    "available_for_test_usd": 30,
+    "fits_budget": true,
+    "required_per_arm": 16,
+    "available_per_arm": 17,
+    "enough_sample": true,
+    "test_start_date": "2026-02-22",
+    "delivery_days": 1,
+    "review_days": 2,
+    "result_ready_on": "2026-02-25",
+    "result_needed_by": "2026-02-25",
+    "fits_deadline": true
    }
   ],
   "evidence_refs_json": [
@@ -448,14 +469,14 @@
    },
    {
     "source_id": "ad_24",
-    "detail": "General-guide control and source for the opener-only edit; its eligible US row recorded $5.29 per confirmed outcome and a 5.56% failed guide delivery rate."
+    "detail": "The current opening line supplies the control, and the Download CTA stays fixed."
    },
    {
     "source_id": "ad_27",
-    "detail": "The report is still pending, and its current scope is ineligible for funding."
+    "detail": "The report is pending, so it does not support funding."
    }
   ],
-  "rationale": "To minimize cost per confirmed US general-guide download within the $140 budget, fund ad_24 at its $110 rollout cap. Its $5.29 cost per outcome and 5.56% failed delivery rate support rollout under the 8.0% limit, but the 95% interval of 0.99–25.76% (n=18) crosses that limit. Revisit the plan if ad_24 exceeds the limit, ad_27’s pending report posts and its scope becomes eligible, or signed capacity or timing makes the opener test feasible."
+  "rationale": "To minimize cost per confirmed US general-guide download within the $140 budget, fund ad_24 to its $110 cap at an observed $5.29 per download. Its 5.56% failed-delivery rate meets the 8.0% limit, but the 95% interval of 0.99–25.76% (n=18) crosses it. Use the $22 accelerated slot for the first-line test. Revisit the rollout if the challenger wins under the decision rule, ad_24 exceeds the failure limit, or ad_27’s pending report posts and its scope becomes eligible."
  },
- "seconds": 20.6
+ "seconds": 19.1
 }

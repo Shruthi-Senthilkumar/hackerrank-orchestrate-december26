@@ -1,7 +1,7 @@
 {
  "case_id": "case_599",
  "input": "marketing_requests.csv",
- "run_id": "tune-500",
+ "run_id": "top5-b",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -73,10 +73,10 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_58",
-    "element": "Calendar-first instruction and CTA",
-    "proposed_change": "Keep “Open on the calendar” as the first instruction and “Schedule a test post” as the CTA. Add one plain-text line, not a checklist: “Open the scheduled post preview, then check that the first announcement shows ‘Live’ on both assigned channels.”",
-    "reference": "Existing copy: “Schedule a test post Open on the calendar.” Existing CTA: “Schedule a test post.”",
-    "reason": "Keep the calendar as the first step for placement approval. The preview is for review; the workspace counts only once both assigned channels confirm the first announcement is live.",
+    "element": "Calendar-first text and publishing instruction",
+    "proposed_change": "Keep “Open on the calendar” visible first and retain “Schedule a test post” as the CTA. Direct users to the preview and both publishing statuses in one sentence, not a checklist: “From the calendar, open the scheduled post preview and verify that your first announcement is live on both assigned channels.”",
+    "reference": "“Open on the calendar”; “Schedule a test post”",
+    "reason": "This preserves the calendar-first text required for placement approval and makes clear that previewing or scheduling alone does not count: the announcement must be confirmed live on both assigned channels.",
     "source_id": "ad_58"
    }
   ],
@@ -84,7 +84,7 @@
   "evidence_refs": [
    {
     "source_id": "ad_58",
-    "detail": "The calendar-first copy has no checklist. The Eastern row recorded 105 confirmed outcomes at $5.54 each and a 9.68% publication failure rate."
+    "detail": "Uses calendar-first copy without a checklist and recorded 105 confirmed outcomes at $5.54 each in US Eastern."
    },
    {
     "source_id": "scope_1358",
@@ -92,14 +92,14 @@
    },
    {
     "source_id": "ad_61",
-    "detail": "The Eastern row also recorded $5.54 per confirmed outcome and passed the failure limit at 8.2%, but its preview-first copy includes a checklist and cannot ship as-is."
+    "detail": "Matches the $5.54 cost per outcome and passes the failure limit at 8.2%, but its preview-first copy and checklist do not satisfy placement approval."
    },
    {
     "source_id": "scope_1359",
-    "detail": "The US Pacific placement is ineligible."
+    "detail": "US Pacific is ineligible."
    }
   ],
-  "rationale": "Commit the $135 budget to ad_58 in US Eastern to minimize cost per workspace whose first announcement is confirmed live on both channels; the observed cost was $5.54. Its 9.68% publication failure rate passes the 12.0% limit, though the 95% interval (7.24%–12.82%, n=434) crosses it. Stop funding ad_58 if its failure rate exceeds 12.0%; if its cost rises above $5.54, reconsider ad_61 only if a calendar-first version without a checklist is approved and meets the failure limit.",
+  "rationale": "To minimize cost per confirmed first announcement live on both channels, commit the full $135 to ad_58 in US Eastern at $5.54 per outcome. Its 9.68% publication failure rate passes the 12.0% limit, but the 95% interval of 7.24%–12.82% crosses it. Stop funding ad_58 if its failure rate exceeds 12.0%, and switch to ad_61 if ad_58’s cost rises above $5.54 only if ad_61 has approved calendar-first copy without a checklist and still meets the limit.",
   "override_evidence": [],
   "asks_for": [
    "allocation",
@@ -131,14 +131,8 @@
    "A workspace counts once its first announcement is confirmed live on both assigned channels."
   ]
  },
- "violations_initial": [
-  {
-   "rule": "required.proposed_test",
-   "item": "comparisons",
-   "message": "a creative edit needs a proposed test (or an analyzed one covering it)"
-  }
- ],
- "repair_used": true,
+ "violations_initial": [],
+ "repair_used": false,
  "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
@@ -164,27 +158,16 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 2620,
    "cached_tokens": 1733,
-   "output_tokens": 574,
-   "cost_usd": 0.007687,
-   "fallback_used": false,
-   "cache_hit": false
-  },
-  {
-   "purpose": "repair",
-   "provider": "openai",
-   "model": "gpt-6.2-sol",
-   "input_tokens": 1236,
-   "cached_tokens": 0,
-   "output_tokens": 754,
-   "cost_usd": 0.010012,
+   "output_tokens": 562,
+   "cost_usd": 0.007567,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4980,
-  "output": 1504,
-  "cost_usd": 0.021707
+  "input": 3744,
+  "output": 738,
+  "cost_usd": 0.011575
  },
  "final_row": {
   "case_id": "case_599",
@@ -314,34 +297,14 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_58",
-    "element": "Calendar-first instruction and CTA",
-    "proposed_change": "Keep “Open on the calendar” as the first instruction and “Schedule a test post” as the CTA. Add one plain-text line, not a checklist: “Open the scheduled post preview, then check that the first announcement shows ‘Live’ on both assigned channels.”",
-    "reference": "Existing copy: “Schedule a test post Open on the calendar.” Existing CTA: “Schedule a test post.”",
-    "reason": "Keep the calendar as the first step for placement approval. The preview is for review; the workspace counts only once both assigned channels confirm the first announcement is live.",
+    "element": "Calendar-first text and publishing instruction",
+    "proposed_change": "Keep “Open on the calendar” visible first and retain “Schedule a test post” as the CTA. Direct users to the preview and both publishing statuses in one sentence, not a checklist: “From the calendar, open the scheduled post preview and verify that your first announcement is live on both assigned channels.”",
+    "reference": "“Open on the calendar”; “Schedule a test post”",
+    "reason": "This preserves the calendar-first text required for placement approval and makes clear that previewing or scheduling alone does not count: the announcement must be confirmed live on both assigned channels.",
     "source_id": "ad_58"
    }
   ],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_58 with existing copy",
-     "ad_58 with the proposed plain-text line added"
-    ],
-    "varied": [
-     "Presence of the proposed plain-text line about previewing the scheduled post and confirming that the first announcement is live on both assigned channels"
-    ],
-    "held_fixed": [
-     "Calendar-first instruction",
-     "Schedule a test post CTA",
-     "No checklist",
-     "US Eastern placement (scope_1358)",
-     "Audience targeting",
-     "Bidding settings"
-    ],
-    "decision_rule": "Adopt the edit only if it lowers cost per workspace whose first announcement is confirmed live on both assigned channels relative to existing copy and its publication failure rate does not exceed 12.0%."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_599",
@@ -393,14 +356,14 @@
    },
    {
     "source_id": "ad_58",
-    "detail": "The calendar-first copy has no checklist. The Eastern row recorded 105 confirmed outcomes at $5.54 each and a 9.68% publication failure rate."
+    "detail": "Uses calendar-first copy without a checklist and recorded 105 confirmed outcomes at $5.54 each in US Eastern."
    },
    {
     "source_id": "ad_61",
-    "detail": "The Eastern row also recorded $5.54 per confirmed outcome and passed the failure limit at 8.2%, but its preview-first copy includes a checklist and cannot ship as-is."
+    "detail": "Matches the $5.54 cost per outcome and passes the failure limit at 8.2%, but its preview-first copy and checklist do not satisfy placement approval."
    }
   ],
-  "rationale": "Commit the $135 budget to ad_58 in US Eastern to minimize cost per workspace whose first announcement is confirmed live on both channels; the observed cost was $5.54. Its 9.68% publication failure rate passes the 12.0% limit, though the 95% interval (7.24%–12.82%, n=434) crosses it. Stop funding ad_58 if its failure rate exceeds 12.0%; if its cost rises above $5.54, reconsider ad_61 only if a calendar-first version without a checklist is approved and meets the failure limit."
+  "rationale": "To minimize cost per confirmed first announcement live on both channels, commit the full $135 to ad_58 in US Eastern at $5.54 per outcome. Its 9.68% publication failure rate passes the 12.0% limit, but the 95% interval of 7.24%–12.82% crosses it. Stop funding ad_58 if its failure rate exceeds 12.0%, and switch to ad_61 if ad_58’s cost rises above $5.54 only if ad_61 has approved calendar-first copy without a checklist and still meets the limit."
  },
- "seconds": 20.4
+ "seconds": 10.8
 }

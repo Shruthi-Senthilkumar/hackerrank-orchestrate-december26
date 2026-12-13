@@ -1,7 +1,7 @@
 {
  "case_id": "case_75",
  "input": "marketing_requests.csv",
- "run_id": "tune-500",
+ "run_id": "top5-b",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -65,46 +65,57 @@
    "text": "funding shifts from ad_54@scope_1102 to ad_55@scope_1102 if the top row's cost per outcome rises above 12.58 (now 12.58)"
   }
  ],
- "tool_calls": [],
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_55"
+   },
+   "error": null
+  }
+ ],
  "raw_plan": {
   "allocations": [
    {
-    "ad_variant_id": "ad_55",
+    "ad_variant_id": "ad_54",
     "scope_id": "scope_1102",
     "allocation_usd": 130.0
    }
   ],
   "creative_recommendations": [
    {
-    "ad_variant_id": "ad_55",
-    "element": "Provider-and-model dashboard cue",
-    "proposed_change": "Refresh the layout, but keep the dashboard cue that shows Finance it can trace AI spend changes by provider and model. Keep the “Request a demo” button.",
-    "reference": "On-image copy: “AI spend changed. Know why.” and “Trace changes by provider and model.”",
-    "reason": "The dashboard cue makes the connected-provider benefit visible, and the button gives viewers the direct demo action specified in the placement note.",
-    "source_id": "ad_55"
+    "ad_variant_id": "ad_54",
+    "element": "Spend ownership cue",
+    "proposed_change": "Keep the dashboard treatment and preserve the line “See spend by team, project or key where available” next to the spend metrics in the refreshed art.",
+    "reference": "The “AI costs. Clearer ownership.” image, with the team, project or key line above the dashboard metrics.",
+    "reason": "The breakdown shows what “Clearer ownership” means: Finance can trace spend to an owner rather than just see a total.",
+    "source_id": "ad_54"
    }
   ],
   "comparisons": [],
   "evidence_refs": [
    {
-    "source_id": "scope_1102",
-    "detail": "Eligible Northeast LinkedIn feed placement with a $130 spend cap."
+    "source_id": "ad_54",
+    "detail": "The inspected art says “AI costs. Clearer ownership.” and the configured button is “Learn More.”"
    },
    {
     "source_id": "ad_55",
-    "detail": "Connected-provider copy, provider-and-model dashboard art, and a “Request a demo” button match the placement note."
+    "detail": "The inspected art says “AI spend changed. Know why.” and the configured button is “Request a demo.” It ties ad_54 at $12.58 per outcome and passes the no-show limit at 16.98%."
    },
    {
-    "source_id": "ad_54",
-    "detail": "Ownership-focused art and a “Learn More” button do not match the connected-provider placement with a direct demo action."
+    "source_id": "scope_1102",
+    "detail": "Eligible Northeast LinkedIn feed scope with a $130 spend cap."
    }
   ],
-  "rationale": "Put the $130 Northeast budget into ad_55 to minimize cost per attended Token Spend Management demo, counting one per qualifying company. It ties ad_54 at $12.58 per outcome, meets the 20.0% no-show limit at 16.98%, and matches the provider-focused art and direct demo action in the signed note. Ad_54 passes at 17.74%, but its 95% interval of 12.02–25.4% crosses the limit. Revisit funding if ad_55’s no-show rate exceeds 20.0% or a placement-matching unit that meets the limit beats $12.58 per outcome.",
-  "override_reason": "The suggested ad_54 has ownership-focused art and a “Learn More” button; ad_55 ties on cost, meets the no-show limit, and matches the signed note’s connected-provider demo placement and direct demo action.",
-  "override_evidence": [
-   "ad_54",
-   "ad_55"
-  ],
+  "rationale": "Plan the $130 Northeast budget for ad_54 at $12.58 per attended qualified Token Spend Management demo, counting one per qualifying company. Its 17.74% no-show rate passes the 20.0% limit, but the 95% interval of 12.02–25.4% crosses it (n=124). The signed placement note is missing, so verify that it calls for the ownership art and Learn More button before booking. Revisit the choice if the note specifies a different art-and-button pairing or ad_54 exceeds the no-show limit, and shift to ad_55 if ad_54’s cost rises above $12.58 and ad_55 fits the placement.",
+  "override_evidence": [],
   "asks_for": [
    "allocation",
    "creative_edit"
@@ -131,29 +142,20 @@
   "markets_named": [],
   "ads_named": [],
   "constraints": [
-   "Choose a paid unit for the reserved placement after reconciling the signed placement note with the actual art and button.",
+   "Select a paid unit for the reserved placement after reconciling the signed placement note with the actual art and button.",
    "Identify the visual cue that must survive a refresh.",
-   "Credit one attended Token Spend Management demo per qualifying company.",
-   "The quote describes a connected-provider demo slot with a direct demo action."
+   "Credit one attended Token Spend Management demo per qualifying company."
   ]
  },
- "violations_initial": [
-  {
-   "rule": "required.proposed_test",
-   "item": "comparisons",
-   "message": "a creative edit needs a proposed test (or an analyzed one covering it)"
-  }
- ],
- "repair_used": true,
+ "violations_initial": [],
+ "repair_used": false,
  "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
  "citations_dropped": [],
  "violations_after_repair": [],
  "violations_final": [],
- "notes": [
-  "override_accepted: The suggested ad_54 has ownership-focused art and a “Learn More” button; ad_55 ties on cost, meets the no-show limit, and matches the signed note’s connected-pr (cites ['ad_54', 'ad_55'])"
- ],
+ "notes": [],
  "calls": [
   {
    "purpose": "parse_question",
@@ -161,8 +163,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1171,
    "cached_tokens": 0,
-   "output_tokens": 339,
-   "cost_usd": 0.005732,
+   "output_tokens": 322,
+   "cost_usd": 0.005562,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -170,35 +172,35 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2863,
+   "input_tokens": 2849,
    "cached_tokens": 1733,
-   "output_tokens": 617,
-   "cost_usd": 0.008603,
+   "output_tokens": 104,
+   "cost_usd": 0.003445,
    "fallback_used": false,
    "cache_hit": false
   },
   {
-   "purpose": "repair",
+   "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 1232,
-   "cached_tokens": 0,
-   "output_tokens": 759,
-   "cost_usd": 0.010054,
+   "input_tokens": 3254,
+   "cached_tokens": 2846,
+   "output_tokens": 581,
+   "cost_usd": 0.006911,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 5266,
-  "output": 1715,
-  "cost_usd": 0.024389
+  "input": 7274,
+  "output": 1007,
+  "cost_usd": 0.015918
  },
  "final_row": {
   "case_id": "case_75",
   "allocations_json": [
    {
-    "ad_variant_id": "ad_55",
+    "ad_variant_id": "ad_54",
     "scope": {
      "scope_id": "scope_1102"
     },
@@ -321,34 +323,15 @@
   ],
   "creative_recommendations_json": [
    {
-    "ad_variant_id": "ad_55",
-    "element": "Provider-and-model dashboard cue",
-    "proposed_change": "Refresh the layout, but keep the dashboard cue that shows Finance it can trace AI spend changes by provider and model. Keep the “Request a demo” button.",
-    "reference": "On-image copy: “AI spend changed. Know why.” and “Trace changes by provider and model.”",
-    "reason": "The dashboard cue makes the connected-provider benefit visible, and the button gives viewers the direct demo action specified in the placement note.",
-    "source_id": "ad_55"
+    "ad_variant_id": "ad_54",
+    "element": "Spend ownership cue",
+    "proposed_change": "Keep the dashboard treatment and preserve the line “See spend by team, project or key where available” next to the spend metrics in the refreshed art.",
+    "reference": "The “AI costs. Clearer ownership.” image, with the team, project or key line above the dashboard metrics.",
+    "reason": "The breakdown shows what “Clearer ownership” means: Finance can trace spend to an owner rather than just see a total.",
+    "source_id": "ad_54"
    }
   ],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_55 (current layout)",
-     "ad_55 (refreshed layout)"
-    ],
-    "varied": [
-     "Creative layout"
-    ],
-    "held_fixed": [
-     "Provider-and-model dashboard cue",
-     "On-image copy",
-     "“Request a demo” button",
-     "Northeast LinkedIn feed placement in scope_1102",
-     "Audience targeting and delivery settings"
-    ],
-    "decision_rule": "Adopt the refreshed layout only if it lowers cost per attended Token Spend Management demo versus the current layout, counting one per qualifying company, and its no-show rate is at or below 20.0%."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_75",
@@ -407,15 +390,15 @@
     "detail": "Ad limit for ad_55 in scope_1102: cap $130 (scope_max_spend)."
    },
    {
-    "source_id": "ad_55",
-    "detail": "Connected-provider copy, provider-and-model dashboard art, and a “Request a demo” button match the placement note."
+    "source_id": "ad_54",
+    "detail": "The inspected art says “AI costs. Clearer ownership.” and the configured button is “Learn More.”"
    },
    {
-    "source_id": "ad_54",
-    "detail": "Ownership-focused art and a “Learn More” button do not match the connected-provider placement with a direct demo action."
+    "source_id": "ad_55",
+    "detail": "The inspected art says “AI spend changed. Know why.” and the configured button is “Request a demo.” It ties ad_54 at $12.58 per outcome and passes the no-show limit at 16.98%."
    }
   ],
-  "rationale": "Put the $130 Northeast budget into ad_55 to minimize cost per attended Token Spend Management demo, counting one per qualifying company. It ties ad_54 at $12.58 per outcome, meets the 20.0% no-show limit at 16.98%, and matches the provider-focused art and direct demo action in the signed note. Ad_54 passes at 17.74%, but its 95% interval of 12.02–25.4% crosses the limit. Revisit funding if ad_55’s no-show rate exceeds 20.0% or a placement-matching unit that meets the limit beats $12.58 per outcome."
+  "rationale": "Plan the $130 Northeast budget for ad_54 at $12.58 per attended qualified Token Spend Management demo, counting one per qualifying company. Its 17.74% no-show rate passes the 20.0% limit, but the 95% interval of 12.02–25.4% crosses it (n=124). The signed placement note is missing, so verify that it calls for the ownership art and Learn More button before booking. Revisit the choice if the note specifies a different art-and-button pairing or ad_54 exceeds the no-show limit, and shift to ad_55 if ad_54’s cost rises above $12.58 and ad_55 fits the placement."
  },
- "seconds": 23.3
+ "seconds": 18.0
 }

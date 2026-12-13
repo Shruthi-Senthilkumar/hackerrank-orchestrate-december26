@@ -1,7 +1,7 @@
 {
  "case_id": "case_513",
  "input": "marketing_requests.csv",
- "run_id": "tune-500",
+ "run_id": "top5-b",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -61,10 +61,10 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_101",
-    "element": "Product-card imagery and copy",
-    "proposed_change": "Preserve the CHAGEE branding, layered matcha drink photo, and exact product name and tasting notes for a later approved run. Do not substitute the polaroid-style image for this slot.",
+    "element": "Product card",
+    "proposed_change": "For a later approved run, preserve the CHAGEE branding, layered drink photo, exact product name, and flavor descriptors. Keep the product-card layout rather than swapping in the polaroid-style image.",
     "reference": "CHAGEE | ① te'aramisu Matcha Latte | (earthy, creamy, smooth)",
-    "reason": "These details identify the inventory-approved product card. The placement is blocked by the cancellation rate, not by a demonstrated creative issue.",
+    "reason": "These details identify the product card requested for the pickup slot. The current block is due to cancellations, not a demonstrated creative problem.",
     "source_id": "ad_101"
    }
   ],
@@ -72,19 +72,19 @@
   "evidence_refs": [
    {
     "source_id": "ad_101",
-    "detail": "The matching product-card image names the te'aramisu Matcha Latte. Its latest closed LA cohort had 31 cancellations out of 348 paid pickups (8.91%), above the 8.0% limit."
+    "detail": "The named Matcha Latte image matches the requested product card. Its latest closed LA cohort recorded 31 cancellations out of 348 paid pickups (8.91%), above the 8.0% limit."
    },
    {
     "source_id": "ad_102",
-    "detail": "The suggested polaroid-style image is not the required product card. Its LA cancellation rate was 5.88% (18 of 306), but its 95% interval of 3.75–9.11% crosses the 8.0% limit."
+    "detail": "The suggested polaroid-style image is not the requested product card. Its LA cancellation rate was 5.88% (18 of 306), with a 95% interval of 3.75–9.11% that crosses the limit."
    },
    {
     "source_id": "scope_1323",
-    "detail": "The eligible Los Angeles placement has a $135 spend cap."
+    "detail": "Eligible Los Angeles Facebook Feed pickup placement."
    }
   ],
-  "rationale": "LA’s goal is to minimize cost per paid featured-drink order, counting each order once after fulfillment, with a $135 budget. The approved card delivered orders at $5.33 each, but its latest closed cancellation rate was 8.91% (31 of 348), above the 8.0% limit. Reserve nothing today: the suggested alternate is not the required card, and its cancellation interval crosses the limit. Reconsider the approved card when a closed cohort confirms a cancellation rate at or below 8.0%.",
-  "override_reason": "The suggested allocation is for ad_102, the polaroid-style image, not the required inventory-approved product card. The matching card, ad_101, fails the cancellation limit, so the full $135 remains unallocated.",
+  "rationale": "LA's goal is to minimize cost per paid featured-drink order, counting each order once after fulfillment. Reserve nothing and leave the full $135 unallocated: the matching card, ad_101, cost $5.33 per fulfilled order but recorded 8.91% cancellations in the latest closed cohort, above the 8.0% limit. The suggested ad_102 is not the requested card; its 5.88% rate passes on the point estimate, but its 95% interval of 3.75–9.11% crosses the limit. Reconsider funding the approved card when its latest closed LA cohort shows a cancellation rate at or below 8.0%.",
+  "override_reason": "The slot requires the inventory-approved product card, so the suggested ad_102 cannot substitute for ad_101. The matching card fails the cancellation limit, leaving no supported reservation.",
   "override_evidence": [
    "ad_101",
    "ad_102",
@@ -121,22 +121,11 @@
    "Use the inventory-approved product card for the CHAGEE pickup slot.",
    "Check the latest closed cancellation cohort.",
    "If the placement is blocked, tell the designer what to preserve for a later approved run.",
-   "Credit each paid featured-drink order once, after fulfillment."
+   "Credit each paid featured-drink order once after fulfillment."
   ]
  },
- "violations_initial": [
-  {
-   "rule": "creative.quote_not_found",
-   "item": "creative_recommendations[0]",
-   "message": "quoted text not found in ad copy or on-screen text: CHAGEE | ① te'aramisu Matcha Latte | (earthy, creamy, smooth"
-  },
-  {
-   "rule": "required.proposed_test",
-   "item": "comparisons",
-   "message": "a creative edit needs a proposed test (or an analyzed one covering it)"
-  }
- ],
- "repair_used": true,
+ "violations_initial": [],
+ "repair_used": false,
  "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
@@ -144,7 +133,7 @@
  "violations_after_repair": [],
  "violations_final": [],
  "notes": [
-  "override_accepted: The suggested allocation is for ad_102, the polaroid-style image, not the required inventory-approved product card. The matching card, ad_101, fails the cancell (cites ['ad_101', 'ad_102', 'scope_1323'])"
+  "override_accepted: The slot requires the inventory-approved product card, so the suggested ad_102 cannot substitute for ad_101. The matching card fails the cancellation limit, lea (cites ['ad_101', 'ad_102', 'scope_1323'])"
  ],
  "calls": [
   {
@@ -153,8 +142,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1132,
    "cached_tokens": 0,
-   "output_tokens": 425,
-   "cost_usd": 0.006514,
+   "output_tokens": 313,
+   "cost_usd": 0.005394,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -162,29 +151,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2850,
+   "input_tokens": 2849,
    "cached_tokens": 1733,
-   "output_tokens": 637,
-   "cost_usd": 0.008777,
-   "fallback_used": false,
-   "cache_hit": false
-  },
-  {
-   "purpose": "repair",
-   "provider": "openai",
-   "model": "gpt-6.2-sol",
-   "input_tokens": 1308,
-   "cached_tokens": 0,
-   "output_tokens": 852,
-   "cost_usd": 0.011136,
+   "output_tokens": 623,
+   "cost_usd": 0.008635,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 5290,
-  "output": 1914,
-  "cost_usd": 0.026427
+  "input": 3981,
+  "output": 936,
+  "cost_usd": 0.014029
  },
  "final_row": {
   "case_id": "case_513",
@@ -306,33 +284,14 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_101",
-    "element": "Product-card imagery and copy",
-    "proposed_change": "Preserve the CHAGEE branding, layered matcha drink photo, and exact product name and tasting notes for a later approved run. Do not substitute the polaroid-style image for this slot.",
-    "reason": "These details identify the inventory-approved product card. The placement is blocked by the cancellation rate, not by a demonstrated creative issue.",
+    "element": "Product card",
+    "proposed_change": "For a later approved run, preserve the CHAGEE branding, layered drink photo, exact product name, and flavor descriptors. Keep the product-card layout rather than swapping in the polaroid-style image.",
+    "reference": "CHAGEE | ① te'aramisu Matcha Latte | (earthy, creamy, smooth)",
+    "reason": "These details identify the product card requested for the pickup slot. The current block is due to cancellations, not a demonstrated creative problem.",
     "source_id": "ad_101"
    }
   ],
-  "comparisons_json": [
-   {
-    "status": "proposed",
-    "arms": [
-     "ad_101",
-     "ad_102"
-    ],
-    "varied": [
-     "Creative: branded product card with layered matcha drink photo and product copy versus polaroid-style creative"
-    ],
-    "held_fixed": [
-     "Los Angeles audience",
-     "Placement",
-     "Featured-drink offer",
-     "Schedule",
-     "Budget per arm",
-     "Order counting and cancellation measurement"
-    ],
-    "decision_rule": "Run only in a future LA placement where both variants are approved, not in the slot that requires the product card. Randomly split traffic and compare cost per paid featured-drink order, counting each order once after fulfillment. Prefer the lower-cost arm among those with a cancellation rate at or below 8.0% in a closed cohort. Keep the product-card requirement unchanged for the current slot."
-   }
-  ],
+  "comparisons_json": [],
   "evidence_refs_json": [
    {
     "source_id": "case_513",
@@ -392,14 +351,14 @@
    },
    {
     "source_id": "ad_101",
-    "detail": "The matching product-card image names the te'aramisu Matcha Latte. Its latest closed LA cohort had 31 cancellations out of 348 paid pickups (8.91%), above the 8.0% limit."
+    "detail": "The named Matcha Latte image matches the requested product card. Its latest closed LA cohort recorded 31 cancellations out of 348 paid pickups (8.91%), above the 8.0% limit."
    },
    {
     "source_id": "ad_102",
-    "detail": "The suggested polaroid-style image is not the required product card. Its LA cancellation rate was 5.88% (18 of 306), but its 95% interval of 3.75–9.11% crosses the 8.0% limit."
+    "detail": "The suggested polaroid-style image is not the requested product card. Its LA cancellation rate was 5.88% (18 of 306), with a 95% interval of 3.75–9.11% that crosses the limit."
    }
   ],
-  "rationale": "LA’s goal is to minimize cost per paid featured-drink order, counting each order once after fulfillment, with a $135 budget. The approved card delivered orders at $5.33 each, but its latest closed cancellation rate was 8.91% (31 of 348), above the 8.0% limit. Reserve nothing today: the suggested alternate is not the required card, and its cancellation interval crosses the limit. Reconsider the approved card when a closed cohort confirms a cancellation rate at or below 8.0%."
+  "rationale": "LA's goal is to minimize cost per paid featured-drink order, counting each order once after fulfillment. Reserve nothing and leave the full $135 unallocated: the matching card, ad_101, cost $5.33 per fulfilled order but recorded 8.91% cancellations in the latest closed cohort, above the 8.0% limit. The suggested ad_102 is not the requested card; its 5.88% rate passes on the point estimate, but its 95% interval of 3.75–9.11% crosses the limit. Reconsider funding the approved card when its latest closed LA cohort shows a cancellation rate at or below 8.0%."
  },
- "seconds": 24.9
+ "seconds": 13.1
 }
