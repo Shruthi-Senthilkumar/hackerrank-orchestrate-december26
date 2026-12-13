@@ -24,9 +24,9 @@ def test_recompute_matches_a_worked_plan_and_catches_a_wrong_value(tmp_path):
     checked, skipped, mism = recompute_check.run(out, req, config.DATASET)
     assert checked >= 1 and mism == []
     metrics = json.loads(row["decision_metrics_json"])
-    metrics[0]["primary"]["value"] = 999.0
     funded = {(a["ad_variant_id"], a["scope"]["scope_id"]) for a in json.loads(row["allocations_json"])}
-    assert (metrics[0]["ad_variant_id"], metrics[0]["scope"]["scope_id"]) in funded
+    target = next(m for m in metrics if (m["ad_variant_id"], m["scope"]["scope_id"]) in funded)
+    target["primary"]["value"] = 999.0
     bad = dict(row, decision_metrics_json=json.dumps(metrics))
     with open(out, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(row))
