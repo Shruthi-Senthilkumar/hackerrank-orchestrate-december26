@@ -1,6 +1,6 @@
 # Evaluation
 
-Output: `output.csv`; requests: `marketing_requests.csv`; cases evaluated: 500; judge: on, run id `20261213-144929` (calls and cost per judge run: `usage_report.md`).
+Output: `output.csv`; requests: `marketing_requests.csv`; cases evaluated: 500; judge: on, run id `20261213-152738` (calls and cost per judge run: `usage_report.md`).
 
 Each case is checked from the output row, its agent trace and the dataset: Evidence (brief and scopes retrieved, every cited ID exists and was reported by `as_of`), Reasoning (metrics recomputed from the cited reports, creative timestamp and quote checks, completeness of proposed tests with cost and timing) and Decision (campaign ads and eligible scopes only, caps, budget arithmetic, secondary limit).
 
@@ -369,7 +369,7 @@ WARN cases are grouped by the checks that were not ok. A group named "judge only
 - `case_423` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_424` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_425` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
-- `case_426` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
+- `case_426` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_427` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_429` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_430` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
@@ -410,7 +410,7 @@ WARN cases are grouped by the checks that were not ok. A group named "judge only
 - `case_467` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_468` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
 - `case_469` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
-- `case_470` **PASS** - all checks passed; judge 3/5 (steps not ok: none)
+- `case_470` **PASS** - all checks passed; judge 5/5 (steps not ok: none)
 - `case_471` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_472` **PASS** - all checks passed; judge 4/5 (steps not ok: none)
 - `case_473` **PASS** - all checks passed; judge 5/5 (steps not ok: none)

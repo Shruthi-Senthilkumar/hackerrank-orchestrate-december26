@@ -1,7 +1,7 @@
 {
  "case_id": "case_470",
  "input": "marketing_requests.csv",
- "run_id": "fix14-nv",
+ "run_id": "rat-fix",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -56,7 +56,7 @@
   "creative_recommendations": [],
   "comparisons": [],
   "evidence_refs": [],
-  "rationale": "Client goal: net_value, budget: 135, secondary limit: 8%. Key numbers: ad_101 primary -35.25, ad_102 primary -44.0. CHANGE: If the secondary limit were higher, both ads would be considered for reservation.",
+  "rationale": "The goal is to maximize net value from fulfilled paid featured tiramisu drink orders with a $135 budget; no spend is allocated. Both full-budget options meet the 8% cancellation limit (6.19% and 5.88%), but their net values are negative (-$35.25 and -$44.00). The plan would change if an eligible option showed positive net value.",
   "override_evidence": [],
   "asks_for": []
  },
@@ -82,11 +82,11 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Each reservation costs $135 and uses the full budget.",
-   "Reserve at most one booking; leave the budget unallocated if neither offers positive net value.",
+   "Each reservation costs $135 and uses the full budget. Reserve at most one, and leave the budget unallocated if neither offers positive net value.",
    "Credit at most one paid and fulfilled featured tiramisu drink order per order ID.",
    "Project whole qualifying outcomes by multiplying the reservation price by historical outcomes per historical ad dollar and rounding down.",
-   "Subtract the per-order incentive from the signed contribution per qualifying order, then subtract the reservation price from total contribution."
+   "Subtract the per-order incentive from the signed contribution per qualifying order, then subtract the reservation price from total adjusted contribution.",
+   "Use the settled historical secondary rate to check eligibility."
   ]
  },
  "violations_initial": [],
@@ -104,9 +104,9 @@
    "provider": "openai",
    "model": "gpt-6.2-sol",
    "input_tokens": 1344,
-   "cached_tokens": 1341,
-   "output_tokens": 468,
-   "cost_usd": 0.00482,
+   "cached_tokens": 0,
+   "output_tokens": 425,
+   "cost_usd": 0.006938,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -114,29 +114,29 @@
    "purpose": "parse_question/reask",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 1578,
+   "input_tokens": 1577,
    "cached_tokens": 1341,
-   "output_tokens": 361,
-   "cost_usd": 0.004218,
+   "output_tokens": 358,
+   "cost_usd": 0.004186,
    "fallback_used": false,
    "cache_hit": false
   },
   {
    "purpose": "lite",
-   "provider": "groq",
-   "model": "openai/gpt-oss-20b",
-   "input_tokens": 777,
-   "cached_tokens": 512,
-   "output_tokens": 231,
-   "cost_usd": 0.0,
-   "fallback_used": true,
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 673,
+   "cached_tokens": 0,
+   "output_tokens": 487,
+   "cost_usd": 0.000311,
+   "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3699,
-  "output": 1060,
-  "cost_usd": 0.009038
+  "input": 3594,
+  "output": 1270,
+  "cost_usd": 0.011435
  },
  "final_row": {
   "case_id": "case_470",
@@ -303,7 +303,7 @@
     "detail": "paid_pickup_cancellation_rate for ad_102 in scope_565: 45 of 837 (5.38%), status confirmed."
    }
   ],
-  "rationale": "Client goal: net_value, budget: 135, secondary limit: 8%. Key numbers: ad_101 primary -35.25, ad_102 primary -44.0. CHANGE: If the secondary limit were higher, both ads would be considered for reservation."
+  "rationale": "The goal is to maximize net value from fulfilled paid featured tiramisu drink orders with a $135 budget; no spend is allocated. Both full-budget options meet the 8% cancellation limit (6.19% and 5.88%), but their net values are negative (-$35.25 and -$44.00). The plan would change if an eligible option showed positive net value."
  },
- "seconds": 17.1
+ "seconds": 21.0
 }

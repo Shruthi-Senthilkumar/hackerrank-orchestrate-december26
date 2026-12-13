@@ -108,3 +108,19 @@ def test_integrity_manifest_detects_any_change(tmp_path):
     (tmp_path / "dataset" / "b.csv").write_text("y\n", encoding="utf-8")
     probs = vi.verify(manifest, tmp_path)
     assert "output_csv: hash changed" in probs and any("b.csv not in the manifest" in p for p in probs)
+
+
+@pytest.mark.skipif(not SCRIPTS.is_dir(), reason="repo scripts/ are not shipped in code.zip")
+def test_integrity_ignores_line_endings_of_text_files_only(tmp_path):
+    sys.path.insert(0, str(SCRIPTS))
+    import integrity_manifest as im
+    a, b = tmp_path / "t.json", tmp_path / "t2.json"
+    a.write_bytes(b'{\n"x": 1\n}\n')
+    b.write_bytes(b'{\r\n"x": 1\r\n}\r\n')
+    assert im.sha256_file(a) == im.sha256_file(b)
+    c, d = tmp_path / "m.mp4", tmp_path / "m2.mp4"
+    c.write_bytes(b"\x00\r\n\x01")
+    d.write_bytes(b"\x00\n\x01")
+    assert im.sha256_file(c) != im.sha256_file(d)            # binary files stay byte-exact
+    a.write_bytes(b'{\n"x": 2\n}\n')
+    assert im.sha256_file(a) != im.sha256_file(b)            # a real content change is still caught

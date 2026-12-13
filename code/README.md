@@ -54,9 +54,10 @@ The submitted file combines one full run with targeted reruns. Each case's row c
 | `tune-500` | 188 | Planner prompt change: propose a test only when the request asks for one. Rows that carried an unrequested test were rerun with `--fresh` |
 | `fix14-nv` | 10 | Signed contribution terms (ad-limit notes) now reach the agent, and the request's projection formula is applied in code (status `projected`), rerun with `--fresh` |
 | `top5-b` | 62 | A creative edit needs a test only when one is asked for; a brief may be an edit of an existing ad; test terms filled from signed notes. Accepted on 4-run sample means, rerun with `--fresh` |
+| `rat-fix` | 2 | Rationale-only reruns (no code change) of case_44 and case_470. A row was accepted only if every other column was identical; three other cases tried kept their old rows |
 
 `code/run_manifest.json` lists every rerun case id with its reason, built by `code/evaluation/compose_manifest.py`.
-`evaluation/usage_report.md` counts every model call of all six run ids. The CSV can be rebuilt from the shipped
+`evaluation/usage_report.md` counts every model call of all seven run ids. The CSV can be rebuilt from the shipped
 traces with no model calls:
 
 ```
@@ -97,7 +98,7 @@ after the manifest is written.
 OFFLINE=1 python -m pytest code/tests -q        # PowerShell: $env:OFFLINE="1"; python -m pytest code/tests -q
 ```
 
-188 tests, offline (no model calls; the response cache and mocks stand in). A few tests exercise repository tooling in
+189 tests, offline (no model calls; the response cache and mocks stand in). A few tests exercise repository tooling in
 `scripts/` (devlog, packaging); they are skipped when the solution is run from `code.zip` alone.
 
 Static check (dev only, not in `requirements.txt`): `python -m pip install pyflakes && python -m pyflakes code scripts`. It is clean.
@@ -153,10 +154,10 @@ free-tier models are $0. `SPEND_CAP_USD` (30) and `CASE_CAP_USD` (0.25) stop pai
 the submitted run are in `evaluation/usage_report.md`. The creative descriptions are cached in `creative_cache/creatives.json`, so
 no vision call is needed to reproduce the run.
 
-Submitted run (`--run-id 5b-full`, 500 requests). It also includes 19 case reruns under the same run id after the phase 8 audit, 5 reruns as `5b-full-8b`, 11 as `5b-full-9b` , 188 as `tune-500`, 10 as `fix14-nv` and 62 as `top5-b`, all with `--fresh`, which skips cached responses for those cases. `code/evaluation/compose_manifest.py` lists the reruns and their reasons in `run_manifest.json`:
+Submitted run (`--run-id 5b-full`, 500 requests). It also includes 19 case reruns under the same run id after the phase 8 audit, 5 reruns as `5b-full-8b`, 11 as `5b-full-9b` , 188 as `tune-500`, 10 as `fix14-nv`, 62 as `top5-b` and 2 as `rat-fix`, all with `--fresh`, which skips cached responses for those cases. `code/evaluation/compose_manifest.py` lists the reruns and their reasons in `run_manifest.json`:
 planner `openai:gpt-6.2-sol`, lite `openai:gpt-6-luna`, Groq `gpt-oss-120b` / `gpt-oss-20b` as fallbacks
-The run made 1,722 model calls, with 213 more served from the cache, and used 4.14M tokens (about 8,275 per
-request, reruns included). It cost about $10.74 (about $0.021 per request). The evaluator judge (`gpt-6-luna`) adds
+The run made 1,758 model calls, with 213 more served from the cache, and used 4.25M tokens (about 8,499 per
+request, reruns included). It cost about $10.96 (about $0.022 per request). The evaluator judge (`gpt-6-luna`) adds
 roughly $0.2 for 500 cases. Full figures are in `evaluation/usage_report.md`.
 
 ## Nondeterminism and reproducibility

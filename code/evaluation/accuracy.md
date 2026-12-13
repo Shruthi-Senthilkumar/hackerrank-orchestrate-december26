@@ -205,3 +205,15 @@ are 0 final violations. case_09 is excluded and reported separately.
 - All 4 dated tests report `fits_deadline`.
 - 2 allocations changed, both to the code suggestion (case_75, case_89).
 - Evaluator: 466 PASS / 34 WARN / 0 FAIL before, 469 / 31 / 0 after. All 31 WARNs are judge-only.
+
+## Rationale-only reruns (`rat-fix`, no code change)
+
+The output quality check flagged five weak rationales: case_470, 638, 246, 44 and 305. Each was rerun with
+`--fresh`, and a new row was accepted only if every column except the rationale was identical.
+- **case_470 accepted.** It now says both projected net values are negative, instead of blaming the secondary
+  limit. The judge moved from 3/5 to 5/5.
+- **case_44 accepted.** It no longer calls a historical net value "projected".
+- **case_638, 246 and 305 kept their old rows after 3 tries each.** On the full path, every fresh run also rewrites
+  the creative, comparison and evidence text, and case_246 once changed its allocation.
+
+Evaluator: 469 PASS / 31 WARN / 0 FAIL, unchanged. Cost: $0.23.

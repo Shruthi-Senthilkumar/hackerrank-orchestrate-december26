@@ -1,5 +1,6 @@
 """Write code/evaluation/integrity.json: SHA-256 of output.csv, of every member of code.zip, of every dataset file
-and of every agent trace. scripts/verify_integrity.py recomputes them and reports mismatches.
+and of every agent trace. scripts/verify_integrity.py recomputes them and reports mismatches. Text files are hashed
+with line endings normalised (CRLF -> LF); binary files byte for byte.
 
 The manifest ships inside code.zip, so the member evaluation/integrity.json is left out of the code.zip list.
 Order: build code.zip, run this, rebuild code.zip (the other members are unchanged), then verify.
@@ -16,23 +17,31 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SELF_MEMBER = "evaluation/integrity.json"
+# text files are hashed with CRLF normalised to LF, so a git checkout that rewrites line endings is not a change
+TEXT_SUFFIXES = (".json", ".csv", ".md", ".py", ".txt", ".html", ".example", ".toml", ".cfg", ".ini", ".yml", ".yaml")
 
 
 def sha256_bytes(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def _is_text(name):
+    return str(name).lower().endswith(TEXT_SUFFIXES)
+
+
+def sha256_content(name, data):
+    """SHA-256 of a file's bytes; text files (by suffix) have CRLF normalised to LF first."""
+    return sha256_bytes(data.replace(b"\r\n", b"\n") if _is_text(name) else data)
+
+
 def sha256_file(path):
-    h = hashlib.sha256()
     with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+        return sha256_content(path, f.read())
 
 
 def zip_members(path):
     with zipfile.ZipFile(path) as z:
-        return {i.filename: sha256_bytes(z.read(i)) for i in z.infolist()
+        return {i.filename: sha256_content(i.filename, z.read(i)) for i in z.infolist()
                 if not i.is_dir() and i.filename != SELF_MEMBER}
 
 
