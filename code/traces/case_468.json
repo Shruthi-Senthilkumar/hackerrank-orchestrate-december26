@@ -1,0 +1,269 @@
+{
+ "case_id": "case_468",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1053,
+ "pack_sections": [],
+ "model_view_tokens": 638,
+ "evidence_ids": [
+  "ad-limit_365",
+  "ad-limit_367",
+  "ad_123",
+  "ad_124",
+  "case_468",
+  "delivery_1764",
+  "delivery_1765",
+  "outcome-report_3707",
+  "outcome-report_3709",
+  "scope_947",
+  "scope_948",
+  "secondary-report_1833",
+  "secondary-report_1834"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_123",
+   "scope_id": "scope_947",
+   "allocation_usd": 155.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_123@scope_947",
+   "margin_pp": 3.24,
+   "text": "ad_123@scope_947 stays funded while coastal_collection_return_rate stays <= 8.0% (now 4.76%, margin 3.24 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_123@scope_947",
+   "runner_up": "ad_124@scope_948",
+   "current": 12.215,
+   "threshold": 8.767,
+   "text": "funding shifts from ad_123@scope_947 to ad_124@scope_948 if the top row's net value per dollar falls below 8.767 (now 12.215)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope_id": "scope_947",
+    "allocation_usd": 155.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "For net value from retained-eligible Coastal Collection orders, the $155 budget is fully allocated to ad_123/scope_947, with $0 unallocated; its return rate is 4.76%, within the 8% limit. Funding stays there while the return rate remains at or below 8%; it shifts to ad_124/scope_948 if ad_123’s net value per dollar falls below 8.767 (currently 12.215).",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Additional spend must be usable before the next operating cutoff.",
+   "Count only paid, fulfilled orders for a featured Coastal Collection product, after accounting for returns."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1097,
+   "cached_tokens": 0,
+   "output_tokens": 270,
+   "cost_usd": 0.004894,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 703,
+   "cached_tokens": 0,
+   "output_tokens": 392,
+   "cost_usd": 0.000266,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 1800,
+  "output": 662,
+  "cost_usd": 0.00516
+ },
+ "final_row": {
+  "case_id": "case_468",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_947"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_947"
+    },
+    "spend_usd": 804.1,
+    "qualifying_outcomes": 253,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 9821.9,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 4.76,
+     "status": "confirmed",
+     "numerator": 16,
+     "denominator": 336,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 2.95,
+      "high": 7.59,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_948"
+    },
+    "spend_usd": 804.1,
+    "qualifying_outcomes": 187,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 7049.9,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 4.35,
+     "status": "confirmed",
+     "numerator": 11,
+     "denominator": 253,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 2.44,
+      "high": 7.62,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_468",
+    "detail": "Request: net_value with $155 budget, secondary coastal_collection_return_rate <= 8%, evidence cutoff 2026-06-18."
+   },
+   {
+    "source_id": "scope_947",
+    "detail": "Eligible placement in New York. Spend cap $155."
+   },
+   {
+    "source_id": "delivery_1764",
+    "detail": "Delivery of ad_123 in scope_947: pooled spend $804.1."
+   },
+   {
+    "source_id": "outcome-report_3707",
+    "detail": "Qualifying outcome report for ad_123 in scope_947: 253 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1833",
+    "detail": "coastal_collection_return_rate for ad_123 in scope_947: 16 of 336 (4.76%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_365",
+    "detail": "Ad limit for ad_123 in scope_947: cap $155 (scope_max_spend)."
+   },
+   {
+    "source_id": "scope_948",
+    "detail": "Eligible placement in Massachusetts. Spend cap $125."
+   },
+   {
+    "source_id": "delivery_1765",
+    "detail": "Delivery of ad_124 in scope_948: pooled spend $804.1."
+   },
+   {
+    "source_id": "outcome-report_3709",
+    "detail": "Qualifying outcome report for ad_124 in scope_948: 187 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1834",
+    "detail": "coastal_collection_return_rate for ad_124 in scope_948: 11 of 253 (4.35%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_367",
+    "detail": "Ad limit for ad_124 in scope_948: cap $77 (ad_limit_max_spend)."
+   }
+  ],
+  "rationale": "For net value from retained-eligible Coastal Collection orders, the $155 budget is fully allocated to ad_123/scope_947, with $0 unallocated; its return rate is 4.76%, within the 8% limit. Funding stays there while the return rate remains at or below 8%; it shifts to ad_124/scope_948 if ad_123’s net value per dollar falls below 8.767 (currently 12.215)."
+ },
+ "seconds": 8.0
+}

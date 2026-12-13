@@ -1,0 +1,479 @@
+{
+ "case_id": "case_117",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1926,
+ "pack_sections": [],
+ "model_view_tokens": 766,
+ "evidence_ids": [
+  "ad_21",
+  "ad_23",
+  "case_117",
+  "delivery_1393",
+  "delivery_1394",
+  "delivery_1395",
+  "delivery_1396",
+  "delivery_1397",
+  "delivery_1398",
+  "outcome-report_2934",
+  "outcome-report_2936",
+  "outcome-report_2938",
+  "outcome-report_2940",
+  "outcome-report_2942",
+  "outcome-report_2944",
+  "scope_706",
+  "scope_707",
+  "scope_708",
+  "secondary-report_1462",
+  "secondary-report_1463",
+  "secondary-report_1464",
+  "secondary-report_1465",
+  "secondary-report_1466",
+  "secondary-report_1467"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_21",
+   "scope_id": "scope_706",
+   "allocation_usd": 135.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_21@scope_706",
+   "margin_pp": 3.08,
+   "text": "ad_21@scope_706 stays funded while rejected_eligible_area_claim_rate stays <= 8.0% (now 4.92%, margin 3.08 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_21@scope_706",
+   "runner_up": "ad_23@scope_706",
+   "current": 4.1,
+   "threshold": 7.75,
+   "text": "funding shifts from ad_21@scope_706 to ad_23@scope_706 if the top row's cost per outcome rises above 7.75 (now 4.1)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope_id": "scope_706",
+    "allocation_usd": 135.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "The goal is to minimize cost per confirmed eligible gift claim, so the ad-by-scope breakdown matters: ad_21 in scope_706 gets the full $135 budget at 4.1 per outcome, compared with 7.75 for ad_23 in that scope. The secondary limit is a rejected eligible-area claim rate of 8% or less; the funded row is at 4.92%. Funding shifts to ad_23 in scope_706 if ad_21’s cost per outcome rises above 7.75.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "A gift claim counts once an eligible participant receives confirmation that their bar will be sent."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1103,
+   "cached_tokens": 0,
+   "output_tokens": 152,
+   "cost_usd": 0.003726,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 816,
+   "cached_tokens": 0,
+   "output_tokens": 441,
+   "cost_usd": 0.000302,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 1919,
+  "output": 593,
+  "cost_usd": 0.004028
+ },
+ "final_row": {
+  "case_id": "case_117",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_706"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_706"
+    },
+    "spend_usd": 627.75,
+    "qualifying_outcomes": 153,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.1,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 4.92,
+     "status": "confirmed",
+     "numerator": 24,
+     "denominator": 488,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.5,
+      "high": 4.84,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.33,
+      "high": 7.21,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_707"
+    },
+    "spend_usd": 627.75,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.72,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 5.62,
+     "status": "confirmed",
+     "numerator": 30,
+     "denominator": 534,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.92,
+      "high": 11.14,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.96,
+      "high": 7.91,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_708"
+    },
+    "spend_usd": 1673.82,
+    "qualifying_outcomes": 180,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.3,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 4.69,
+     "status": "confirmed",
+     "numerator": 27,
+     "denominator": 576,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 8.04,
+      "high": 10.82,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.24,
+      "high": 6.73,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_706"
+    },
+    "spend_usd": 627.75,
+    "qualifying_outcomes": 81,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.75,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 3.45,
+     "status": "confirmed",
+     "numerator": 9,
+     "denominator": 261,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.24,
+      "high": 9.76,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 1.82,
+      "high": 6.42,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_707"
+    },
+    "spend_usd": 627.75,
+    "qualifying_outcomes": 189,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.32,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 3.51,
+     "status": "confirmed",
+     "numerator": 18,
+     "denominator": 513,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.88,
+      "high": 3.85,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.23,
+      "high": 5.48,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_708"
+    },
+    "spend_usd": 1185.57,
+    "qualifying_outcomes": 261,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.54,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 5.0,
+     "status": "confirmed",
+     "numerator": 36,
+     "denominator": 720,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.02,
+      "high": 5.15,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.63,
+      "high": 6.84,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_117",
+    "detail": "Request: cost_per_outcome with $135 budget, secondary rejected_eligible_area_claim_rate <= 8%, evidence cutoff 2026-12-12."
+   },
+   {
+    "source_id": "scope_706",
+    "detail": "Eligible placement in Greater London. Spend cap $135."
+   },
+   {
+    "source_id": "delivery_1393",
+    "detail": "Delivery of ad_21 in scope_706: pooled spend $627.75."
+   },
+   {
+    "source_id": "outcome-report_2934",
+    "detail": "Qualifying outcome report for ad_21 in scope_706: 153 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1462",
+    "detail": "rejected_eligible_area_claim_rate for ad_21 in scope_706: 24 of 488 (4.92%), status confirmed."
+   },
+   {
+    "source_id": "scope_707",
+    "detail": "Eligible placement in Greater London. Spend cap $0."
+   },
+   {
+    "source_id": "delivery_1395",
+    "detail": "Delivery of ad_21 in scope_707: pooled spend $627.75."
+   },
+   {
+    "source_id": "outcome-report_2938",
+    "detail": "Qualifying outcome report for ad_21 in scope_707: 72 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1464",
+    "detail": "rejected_eligible_area_claim_rate for ad_21 in scope_707: 30 of 534 (5.62%), status confirmed."
+   },
+   {
+    "source_id": "scope_708",
+    "detail": "Eligible placement in West Midlands. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1397",
+    "detail": "Delivery of ad_21 in scope_708: pooled spend $1673.82."
+   },
+   {
+    "source_id": "outcome-report_2942",
+    "detail": "Qualifying outcome report for ad_21 in scope_708: 180 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1466",
+    "detail": "rejected_eligible_area_claim_rate for ad_21 in scope_708: 27 of 576 (4.69%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1394",
+    "detail": "Delivery of ad_23 in scope_706: pooled spend $627.75."
+   },
+   {
+    "source_id": "outcome-report_2936",
+    "detail": "Qualifying outcome report for ad_23 in scope_706: 81 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1463",
+    "detail": "rejected_eligible_area_claim_rate for ad_23 in scope_706: 9 of 261 (3.45%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1396",
+    "detail": "Delivery of ad_23 in scope_707: pooled spend $627.75."
+   },
+   {
+    "source_id": "outcome-report_2940",
+    "detail": "Qualifying outcome report for ad_23 in scope_707: 189 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1465",
+    "detail": "rejected_eligible_area_claim_rate for ad_23 in scope_707: 18 of 513 (3.51%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1398",
+    "detail": "Delivery of ad_23 in scope_708: pooled spend $1185.57."
+   },
+   {
+    "source_id": "outcome-report_2944",
+    "detail": "Qualifying outcome report for ad_23 in scope_708: 261 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1467",
+    "detail": "rejected_eligible_area_claim_rate for ad_23 in scope_708: 36 of 720 (5.0%), status confirmed."
+   }
+  ],
+  "rationale": "The goal is to minimize cost per confirmed eligible gift claim, so the ad-by-scope breakdown matters: ad_21 in scope_706 gets the full $135 budget at 4.1 per outcome, compared with 7.75 for ad_23 in that scope. The secondary limit is a rejected eligible-area claim rate of 8% or less; the funded row is at 4.92%. Funding shifts to ad_23 in scope_706 if ad_21’s cost per outcome rises above 7.75."
+ },
+ "seconds": 6.8
+}

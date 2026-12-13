@@ -1,0 +1,322 @@
+{
+ "case_id": "case_619",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 968,
+ "pack_sections": [],
+ "model_view_tokens": 570,
+ "evidence_ids": [
+  "ad-limit_127",
+  "ad_81",
+  "ad_82",
+  "case_619",
+  "delivery_1300",
+  "delivery_1301",
+  "outcome-report_2736",
+  "outcome-report_2737",
+  "scope_647",
+  "secondary-report_1369",
+  "secondary-report_1370"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_82",
+   "scope_id": "scope_647",
+   "allocation_usd": 80.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "min_confirmed_outcomes rule",
+ "risk_notes": [
+  "ad_82@scope_647: substitution_rate 7.53% passes <= 10.0% but its 95% interval 3.69-14.73% (n=93) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_82@scope_647",
+   "margin_pp": 2.47,
+   "text": "ad_82@scope_647 stays funded while substitution_rate stays <= 10.0% (now 7.53%, margin 2.47 points)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_81@scope_647",
+   "settles_on": "2026-07-06",
+   "text": "ad_81@scope_647 has a report still pending (settles 2026-07-06); the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope_id": "scope_647",
+    "allocation_usd": 80.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_82 (incumbent)",
+     "ad_81 (challenger)"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "Atlanta Instagram Reels audience and placement",
+     "Measurement window",
+     "Outcome definition: one paid and fulfilled first grocery order per eligible customer"
+    ],
+    "decision_rule": "Prioritize ad_81 over ad_82 in a future booking if it records at least 10 confirmed outcomes, beats ad_82's $8.91 cost per confirmed fulfilled first grocery order, and has a confirmed substitution rate of 10.0% or less."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_82",
+    "detail": "12 confirmed outcomes at $8.91 each, a 7.53% substitution rate, and an $80 spend cap."
+   },
+   {
+    "source_id": "ad_81",
+    "detail": "The 7.89% substitution rate passes, but the outcome report is pending until 2026-07-06, after the 2026-07-05 booking deadline."
+   },
+   {
+    "source_id": "scope_647",
+    "detail": "Eligible Atlanta Instagram Reels scope with a $160 spend ceiling."
+   }
+  ],
+  "rationale": "To minimize the cost per paid and fulfilled first grocery order, commit $80 of the $160 budget to ad_82 at its cap and leave the rest unallocated. It has 12 confirmed orders at $8.91 each, clearing the 10-order minimum. Its 7.53% substitution rate passes the 10.0% limit, but the 95% interval of 3.69–14.73% crosses that limit. Revisit the plan if ad_82's substitution rate rises above 10.0% or if ad_81's report, due after the booking deadline, confirms enough orders at a lower cost while meeting the same limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": 10.0,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Commit the remaining $160 today.",
+   "Provide a plan before the booking deadline.",
+   "Require at least 10 confirmed outcomes before funding an unproven option.",
+   "Count one paid and fulfilled first grocery order per eligible customer."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2564,
+   "cached_tokens": 1709,
+   "output_tokens": 583,
+   "cost_usd": 0.007711,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2564,
+  "output": 583,
+  "cost_usd": 0.007711
+ },
+ "final_row": {
+  "case_id": "case_619",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_647"
+    },
+    "allocation_usd": 80
+   }
+  ],
+  "unallocated_budget_usd": 80,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_647"
+    },
+    "spend_usd": 106.89,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 7.89,
+     "status": "confirmed",
+     "numerator": 9,
+     "denominator": 114,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 4.21,
+      "high": 14.33,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_647"
+    },
+    "spend_usd": 106.89,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.91,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 7.53,
+     "status": "confirmed",
+     "numerator": 7,
+     "denominator": 93,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.1,
+      "high": 17.26,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.69,
+      "high": 14.73,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_82 (incumbent)",
+     "ad_81 (challenger)"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "Atlanta Instagram Reels audience and placement",
+     "Measurement window",
+     "Outcome definition: one paid and fulfilled first grocery order per eligible customer"
+    ],
+    "decision_rule": "Prioritize ad_81 over ad_82 in a future booking if it records at least 10 confirmed outcomes, beats ad_82's $8.91 cost per confirmed fulfilled first grocery order, and has a confirmed substitution rate of 10.0% or less."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_619",
+    "detail": "Request: cost_per_outcome with $160 budget, secondary substitution_rate <= 10%, evidence cutoff 2026-07-01."
+   },
+   {
+    "source_id": "scope_647",
+    "detail": "Eligible placement in Atlanta. Spend cap $160."
+   },
+   {
+    "source_id": "delivery_1300",
+    "detail": "Delivery of ad_81 in scope_647: pooled spend $106.89."
+   },
+   {
+    "source_id": "outcome-report_2737",
+    "detail": "Qualifying outcome report for ad_81 in scope_647: None outcomes."
+   },
+   {
+    "source_id": "secondary-report_1369",
+    "detail": "substitution_rate for ad_81 in scope_647: 9 of 114 (7.89%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1301",
+    "detail": "Delivery of ad_82 in scope_647: pooled spend $106.89."
+   },
+   {
+    "source_id": "outcome-report_2736",
+    "detail": "Qualifying outcome report for ad_82 in scope_647: 12 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1370",
+    "detail": "substitution_rate for ad_82 in scope_647: 7 of 93 (7.53%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_127",
+    "detail": "Ad limit for ad_82 in scope_647: cap $80 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_82",
+    "detail": "12 confirmed outcomes at $8.91 each, a 7.53% substitution rate, and an $80 spend cap."
+   },
+   {
+    "source_id": "ad_81",
+    "detail": "The 7.89% substitution rate passes, but the outcome report is pending until 2026-07-06, after the 2026-07-05 booking deadline."
+   }
+  ],
+  "rationale": "To minimize the cost per paid and fulfilled first grocery order, commit $80 of the $160 budget to ad_82 at its cap and leave the rest unallocated. It has 12 confirmed orders at $8.91 each, clearing the 10-order minimum. Its 7.53% substitution rate passes the 10.0% limit, but the 95% interval of 3.69–14.73% crosses that limit. Revisit the plan if ad_82's substitution rate rises above 10.0% or if ad_81's report, due after the booking deadline, confirms enough orders at a lower cost while meeting the same limit."
+ },
+ "seconds": 7.9
+}

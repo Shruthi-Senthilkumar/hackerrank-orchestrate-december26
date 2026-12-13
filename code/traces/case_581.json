@@ -1,0 +1,421 @@
+{
+ "case_id": "case_581",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1521,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 931,
+ "evidence_ids": [
+  "ad_67",
+  "ad_68",
+  "ad_70",
+  "case_581",
+  "delivery_2325",
+  "delivery_2326",
+  "delivery_2327",
+  "outcome-report_4883",
+  "outcome-report_4885",
+  "outcome-report_4887",
+  "scope_1344",
+  "scope_1345",
+  "secondary-report_2341",
+  "secondary-report_2342",
+  "secondary-report_2343",
+  "video-segment_175",
+  "video-segment_176",
+  "video-segment_181",
+  "video-segment_182",
+  "video-segment_183",
+  "video-segment_184"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_67",
+   "scope_id": "scope_1344",
+   "allocation_usd": 145.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_67@scope_1344",
+   "margin_pp": 3.0,
+   "text": "ad_67@scope_1344 stays funded while stock_related_cancellation_rate stays <= 8.0% (now 5.0%, margin 3.0 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_67@scope_1344",
+   "runner_up": "ad_68@scope_1344",
+   "current": 4.48,
+   "threshold": 4.48,
+   "text": "funding shifts from ad_67@scope_1344 to ad_68@scope_1344 if the top row's cost per outcome rises above 4.48 (now 4.48)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope_id": "scope_1344",
+    "allocation_usd": 145.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_67",
+    "element": "Festive opening and retailer availability cue",
+    "proposed_change": "Keep the festive get-together video and the featured multipack visible from 00:00 in the funded ad. Test showing “Check availability at a participating retailer” over the opening shot, before the montage continues, rather than replacing the festive opening with an availability card.",
+    "reference": "00:00–00:02.680: animated reindeer and partygoers with angel wings; the featured multipack appears at 00:00.",
+    "reason": "Keeping the opening preserves the festive multipack video required for placement approval. The available results do not isolate availability timing, so test the earlier cue before shipping it.",
+    "source_id": "video-segment_175"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: unchanged ad_67 with the retailer message in the existing ad copy",
+     "Challenger: ad_67 with a retailer availability overlay at 00:00"
+    ],
+    "varied": [
+     "Presence of an on-video retailer availability cue over the opening shot"
+    ],
+    "held_fixed": [
+     "Festive montage and underlying footage",
+     "Featured multipack appearance at 00:00",
+     "Existing ad copy and Learn more CTA",
+     "Greater London Facebook Feed audience on iOS",
+     "Delivery window, spend per arm, and fulfillment counting rule"
+    ],
+    "decision_rule": "Switch to the challenger only if its confirmed cost per fulfilled featured multipack order is lower than the control’s and its confirmed stock-related cancellation rate is at or below 8.0%. Count each paid order once, only after fulfillment."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_67",
+    "detail": "Festive get-together multipack video with a retailer mention in the copy; 136 confirmed fulfilled orders at $4.48 per order and 5.0% stock-related cancellations."
+   },
+   {
+    "source_id": "video-segment_175",
+    "detail": "Opening festive party scene to preserve when testing the availability overlay."
+   },
+   {
+    "source_id": "ad_68",
+    "detail": "Greater London alternative at $4.48 per fulfilled order and 6.0% stock-related cancellations; its full-ad results do not isolate availability timing."
+   },
+   {
+    "source_id": "scope_1344",
+    "detail": "Eligible Greater London Facebook Feed placement on iOS, with a $145 spend cap."
+   },
+   {
+    "source_id": "scope_1345",
+    "detail": "West Midlands placement is ineligible."
+   }
+  ],
+  "rationale": "Put the $145 budget into ad_67 in Greater London to minimize cost per fulfilled featured multipack order while meeting placement review. It costs $4.48 per fulfilled order and has a 5.0% stock-related cancellation rate, below the 8.0% limit. Reassess if cancellations exceed 8.0%, shift to ad_68 if ad_67’s cost rises above $4.48 and ad_68 still qualifies, and ship the early availability cue only if it beats the control on cost while meeting the cancellation limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "creative_edit",
+  "asks_for": [
+   "allocation",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Placement approval requires the shipped creative to use festive get-together multipack video.",
+   "Count each paid order for the featured multipack once it is fulfilled."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1119,
+   "cached_tokens": 0,
+   "output_tokens": 176,
+   "cost_usd": 0.003998,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2911,
+   "cached_tokens": 1709,
+   "output_tokens": 829,
+   "cost_usd": 0.010865,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4030,
+  "output": 1005,
+  "cost_usd": 0.014863
+ },
+ "final_row": {
+  "case_id": "case_581",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1344"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1344"
+    },
+    "spend_usd": 609.76,
+    "qualifying_outcomes": 136,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.48,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 5.0,
+     "status": "confirmed",
+     "numerator": 24,
+     "denominator": 480,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.79,
+      "high": 5.34,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.38,
+      "high": 7.33,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1344"
+    },
+    "spend_usd": 609.76,
+    "qualifying_outcomes": 136,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.48,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 6.0,
+     "status": "confirmed",
+     "numerator": 24,
+     "denominator": 400,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.79,
+      "high": 5.34,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.06,
+      "high": 8.77,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_70",
+    "scope": {
+     "scope_id": "scope_1345"
+    },
+    "spend_usd": 724.16,
+    "qualifying_outcomes": 184,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.94,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 5.79,
+     "status": "confirmed",
+     "numerator": 56,
+     "denominator": 968,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.41,
+      "high": 4.57,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.48,
+      "high": 7.44,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "element": "Festive opening and retailer availability cue",
+    "proposed_change": "Keep the festive get-together video and the featured multipack visible from 00:00 in the funded ad. Test showing “Check availability at a participating retailer” over the opening shot, before the montage continues, rather than replacing the festive opening with an availability card.",
+    "reference": "00:00–00:02.680: animated reindeer and partygoers with angel wings; the featured multipack appears at 00:00.",
+    "reason": "Keeping the opening preserves the festive multipack video required for placement approval. The available results do not isolate availability timing, so test the earlier cue before shipping it.",
+    "source_id": "video-segment_175"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: unchanged ad_67 with the retailer message in the existing ad copy",
+     "Challenger: ad_67 with a retailer availability overlay at 00:00"
+    ],
+    "varied": [
+     "Presence of an on-video retailer availability cue over the opening shot"
+    ],
+    "held_fixed": [
+     "Festive montage and underlying footage",
+     "Featured multipack appearance at 00:00",
+     "Existing ad copy and Learn more CTA",
+     "Greater London Facebook Feed audience on iOS",
+     "Delivery window, spend per arm, and fulfillment counting rule"
+    ],
+    "decision_rule": "Switch to the challenger only if its confirmed cost per fulfilled featured multipack order is lower than the control’s and its confirmed stock-related cancellation rate is at or below 8.0%. Count each paid order once, only after fulfillment."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_581",
+    "detail": "Request: cost_per_outcome with $145 budget, secondary stock_related_cancellation_rate <= 8%, evidence cutoff 2026-12-18."
+   },
+   {
+    "source_id": "scope_1344",
+    "detail": "Eligible placement in Greater London. Spend cap $145."
+   },
+   {
+    "source_id": "delivery_2325",
+    "detail": "Delivery of ad_67 in scope_1344: pooled spend $609.76."
+   },
+   {
+    "source_id": "outcome-report_4883",
+    "detail": "Qualifying outcome report for ad_67 in scope_1344: 136 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2341",
+    "detail": "stock_related_cancellation_rate for ad_67 in scope_1344: 24 of 480 (5.0%), status confirmed."
+   },
+   {
+    "source_id": "delivery_2326",
+    "detail": "Delivery of ad_68 in scope_1344: pooled spend $609.76."
+   },
+   {
+    "source_id": "outcome-report_4885",
+    "detail": "Qualifying outcome report for ad_68 in scope_1344: 136 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2342",
+    "detail": "stock_related_cancellation_rate for ad_68 in scope_1344: 24 of 400 (6.0%), status confirmed."
+   },
+   {
+    "source_id": "scope_1345",
+    "detail": "Eligible placement in West Midlands. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2327",
+    "detail": "Delivery of ad_70 in scope_1345: pooled spend $724.16."
+   },
+   {
+    "source_id": "outcome-report_4887",
+    "detail": "Qualifying outcome report for ad_70 in scope_1345: 184 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2343",
+    "detail": "stock_related_cancellation_rate for ad_70 in scope_1345: 56 of 968 (5.79%), status confirmed."
+   },
+   {
+    "source_id": "ad_67",
+    "detail": "Festive get-together multipack video with a retailer mention in the copy; 136 confirmed fulfilled orders at $4.48 per order and 5.0% stock-related cancellations."
+   },
+   {
+    "source_id": "video-segment_175",
+    "detail": "Opening festive party scene to preserve when testing the availability overlay."
+   },
+   {
+    "source_id": "ad_68",
+    "detail": "Greater London alternative at $4.48 per fulfilled order and 6.0% stock-related cancellations; its full-ad results do not isolate availability timing."
+   }
+  ],
+  "rationale": "Put the $145 budget into ad_67 in Greater London to minimize cost per fulfilled featured multipack order while meeting placement review. It costs $4.48 per fulfilled order and has a 5.0% stock-related cancellation rate, below the 8.0% limit. Reassess if cancellations exceed 8.0%, shift to ad_68 if ad_67’s cost rises above $4.48 and ad_68 still qualifies, and ship the early availability cue only if it beats the control on cost while meeting the cancellation limit."
+ },
+ "seconds": 13.9
+}

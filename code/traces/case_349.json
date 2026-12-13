@@ -1,0 +1,322 @@
+{
+ "case_id": "case_349",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1418,
+ "pack_sections": [],
+ "model_view_tokens": 775,
+ "evidence_ids": [
+  "ad_24",
+  "ad_25",
+  "case_349",
+  "delivery_1086",
+  "delivery_1087",
+  "delivery_1088",
+  "outcome-report_2256",
+  "outcome-report_2258",
+  "outcome-report_2261",
+  "scope_507",
+  "scope_508",
+  "secondary-report_2501",
+  "secondary-report_2502"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_25",
+   "scope_id": "scope_507",
+   "allocation_usd": 140.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [
+  "ad_25@scope_507: intended_audience_share_of_delivered_guides 80.0% passes >= 80.0% but its 95% interval 72.31-85.97% (n=130) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_25@scope_507",
+   "margin_pp": 0.0,
+   "text": "ad_25@scope_507 stays funded while intended_audience_share_of_delivered_guides stays >= 80.0% (now 80.0%, margin 0.0 points)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_24@scope_507",
+   "secondary_pct": 77.5,
+   "limit_pct": 80.0,
+   "text": "ad_24@scope_507 has a better cost_per_outcome (5.01) but its intended_audience_share_of_delivered_guides 77.5% misses >= 80.0%; it would win if that reached 80.0% or better"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_24@scope_508",
+   "settles_on": null,
+   "text": "ad_24@scope_508 has a report still pending; the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope_id": "scope_507",
+    "allocation_usd": 140.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "The goal is to minimize cost per confirmed intended-guide download while meeting the audience audit limit of at least 80%. The full $140 budget funds ad_25 at a cost per outcome of $7.01, with an 80.0% audience share. The plan would change if ad_24’s audience share rose from 77.5% to at least 80%, since its cost per outcome is lower at $5.01.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "US"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Budget: USD 140.",
+   "Minimize cost per unique confirmed intended-guide download among ads that pass the audience audit.",
+   "Credit only the first confirmed delivery to each person of the guide version advertised to them.",
+   "At least 80% of audited successful PDF deliveries must go to people whose verified roles match the advertised guide's audience list.",
+   "Use all audited successful PDF deliveries as the denominator; exclude failed deliveries."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1161,
+   "cached_tokens": 0,
+   "output_tokens": 228,
+   "cost_usd": 0.004602,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 848,
+   "cached_tokens": 0,
+   "output_tokens": 356,
+   "cost_usd": 0.000263,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2009,
+  "output": 584,
+  "cost_usd": 0.004865
+ },
+ "final_row": {
+  "case_id": "case_349",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_507"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_507"
+    },
+    "spend_usd": 631.08,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.01,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "intended_audience_share_of_delivered_guides",
+     "unit": "percent",
+     "value": 77.5,
+     "status": "confirmed",
+     "numerator": 93,
+     "denominator": 120,
+     "operator": ">=",
+     "limit": 80.0,
+     "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 4.21,
+      "high": 6.01,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 69.24,
+      "high": 84.05,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_508"
+    },
+    "spend_usd": 631.08,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.05,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "intended_audience_share_of_delivered_guides",
+     "unit": "percent",
+     "value": null,
+     "status": "unavailable",
+     "numerator": null,
+     "denominator": null,
+     "operator": ">=",
+     "limit": 80.0,
+     "meets_limit": null
+    },
+    "interval": {
+     "primary": {
+      "low": 3.46,
+      "high": 4.76,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_507"
+    },
+    "spend_usd": 631.08,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.01,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "intended_audience_share_of_delivered_guides",
+     "unit": "percent",
+     "value": 80.0,
+     "status": "confirmed",
+     "numerator": 104,
+     "denominator": 130,
+     "operator": ">=",
+     "limit": 80.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.7,
+      "high": 8.72,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 72.31,
+      "high": 85.97,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_349",
+    "detail": "Request: cost_per_outcome with $140 budget, secondary intended_audience_share_of_delivered_guides >= 80%, evidence cutoff 2026-02-20."
+   },
+   {
+    "source_id": "scope_507",
+    "detail": "Eligible placement in United States. Spend cap $140."
+   },
+   {
+    "source_id": "delivery_1086",
+    "detail": "Delivery of ad_24 in scope_507: pooled spend $631.08."
+   },
+   {
+    "source_id": "outcome-report_2256",
+    "detail": "Qualifying outcome report for ad_24 in scope_507: 126 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2501",
+    "detail": "intended_audience_share_of_delivered_guides for ad_24 in scope_507: 93 of 120 (77.5%), status confirmed."
+   },
+   {
+    "source_id": "scope_508",
+    "detail": "Eligible placement in Berlin. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1088",
+    "detail": "Delivery of ad_24 in scope_508: pooled spend $631.08."
+   },
+   {
+    "source_id": "outcome-report_2261",
+    "detail": "Qualifying outcome report for ad_24 in scope_508: 156 outcomes."
+   },
+   {
+    "source_id": "delivery_1087",
+    "detail": "Delivery of ad_25 in scope_507: pooled spend $631.08."
+   },
+   {
+    "source_id": "outcome-report_2258",
+    "detail": "Qualifying outcome report for ad_25 in scope_507: 90 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2502",
+    "detail": "intended_audience_share_of_delivered_guides for ad_25 in scope_507: 104 of 130 (80.0%), status confirmed."
+   }
+  ],
+  "rationale": "The goal is to minimize cost per confirmed intended-guide download while meeting the audience audit limit of at least 80%. The full $140 budget funds ad_25 at a cost per outcome of $7.01, with an 80.0% audience share. The plan would change if ad_24’s audience share rose from 77.5% to at least 80%, since its cost per outcome is lower at $5.01."
+ },
+ "seconds": 7.0
+}

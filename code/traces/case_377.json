@@ -1,0 +1,441 @@
+{
+ "case_id": "case_377",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1610,
+ "pack_sections": [
+  "peers"
+ ],
+ "model_view_tokens": 968,
+ "evidence_ids": [
+  "ad_12",
+  "ad_13",
+  "ad_17",
+  "case_377",
+  "delivery_2215",
+  "delivery_2216",
+  "delivery_2217",
+  "delivery_724",
+  "delivery_725",
+  "outcome-report_1050",
+  "outcome-report_1052",
+  "outcome-report_4655",
+  "outcome-report_4657",
+  "outcome-report_4659",
+  "scope_1266",
+  "scope_1267",
+  "scope_261",
+  "scope_262",
+  "secondary-report_2245",
+  "secondary-report_2246",
+  "secondary-report_2247",
+  "secondary-report_586",
+  "secondary-report_587"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_13",
+   "scope_id": "scope_1266",
+   "allocation_usd": 130.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_13@scope_1266",
+   "margin_pp": 3.48,
+   "text": "ad_13@scope_1266 stays funded while seven_day_uninstall_rate stays <= 10.0% (now 6.52%, margin 3.48 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_13@scope_1266",
+   "runner_up": "ad_12@scope_1266",
+   "current": 4.42,
+   "threshold": 5.53,
+   "text": "funding shifts from ad_13@scope_1266 to ad_12@scope_1266 if the top row's cost per outcome rises above 5.53 (now 4.42)"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2218"
+   },
+   "error": "delivery_id is not part of this case"
+  }
+ ],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope_id": "scope_1266",
+    "allocation_usd": 130.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "element": "On-screen copy for a new video variant",
+    "proposed_change": "Scene: Retain the existing iced-drink handoff. Copy: “Order in the app. Choose a pickup time. Pick up at a participating store.” CTA: “Install Now.”",
+    "reference": "Dunkin’ copy: “a bacon, egg & cheese, medium coffee, and six hash browns for $6.”",
+    "reason": "Borrow the peer’s itemized format, not its price or offer, to make the Starbucks pickup process easy to scan.",
+    "source_id": "ad_17"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: existing ad_13",
+     "Challenger: ad_13 with itemized pickup copy"
+    ],
+    "varied": [
+     "On-screen copy: existing coffee-break hook versus itemized pickup steps"
+    ],
+    "held_fixed": [
+     "Video footage and timing",
+     "Install Now CTA",
+     "Seattle Facebook Feed audience and placement",
+     "Measurement window and order-counting rule"
+    ],
+    "decision_rule": "Switch Seattle spend to the challenger only if its confirmed cost per first fulfilled attributed app order is lower than the concurrent control’s and its confirmed seven-day uninstall rate is at or below 10.0%. Count only one first paid app order per new customer after an ad-attributed install, and only after a participating store fulfills it."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_17",
+    "detail": "Dunkin’ is not a comparable engagement benchmark: the supplied results contain no engagement metric. The order event and uninstall metric match, but the peer reports a 48-hour order window for a broad US audience, and comparability with the client’s audience and order window is not established."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "Seattle reported 320 confirmed first fulfilled attributed app orders at $4.42 each, with a 6.52% seven-day uninstall rate."
+   },
+   {
+    "source_id": "ad_12",
+    "detail": "The Seattle fallback reported $5.53 per confirmed first fulfilled attributed app order and a 7.69% seven-day uninstall rate."
+   },
+   {
+    "source_id": "scope_1266",
+    "detail": "Seattle is eligible and can take the full $130 budget."
+   },
+   {
+    "source_id": "scope_1267",
+    "detail": "Boston is ineligible despite its lower reported cost per order."
+   }
+  ],
+  "rationale": "Put the full $130 into ad_13 in Seattle: it has the lowest eligible cost per confirmed first fulfilled order at $4.42 and meets the 10.0% seven-day uninstall limit at 6.52%. Dunkin’ supplies a creative idea, not an engagement target, and the requested delivery_2218 extract could not be verified. Shift to ad_12 if ad_13 rises above $5.53 per order or no longer meets the uninstall limit, provided ad_12 still meets it.",
+  "override_evidence": [],
+  "asks_for": [
+   "benchmark_check",
+   "allocation",
+   "new_creative_brief"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "benchmark_check",
+  "asks_for": [
+   "benchmark_check",
+   "allocation",
+   "new_creative_brief"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Use delivery_2218 as the reference extract for the review.",
+   "Suggest one idea from the peer creative and cite the detail that inspired it.",
+   "Count only one first paid app order per new customer after an ad-attributed install, and only once a participating store fulfills it."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1141,
+   "cached_tokens": 0,
+   "output_tokens": 382,
+   "cost_usd": 0.006102,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3004,
+   "cached_tokens": 1709,
+   "output_tokens": 286,
+   "cost_usd": 0.005621,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3085,
+   "cached_tokens": 3001,
+   "output_tokens": 971,
+   "cost_usd": 0.010178,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 7230,
+  "output": 1639,
+  "cost_usd": 0.021901
+ },
+ "final_row": {
+  "case_id": "case_377",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1266"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1266"
+    },
+    "spend_usd": 1414.72,
+    "qualifying_outcomes": 256,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.53,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.69,
+     "status": "confirmed",
+     "numerator": 60,
+     "denominator": 780,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.89,
+      "high": 6.27,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.02,
+      "high": 9.78,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1267"
+    },
+    "spend_usd": 1666.08,
+    "qualifying_outcomes": 480,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.47,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.87,
+     "status": "confirmed",
+     "numerator": 130,
+     "denominator": 1651,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.17,
+      "high": 3.8,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.67,
+      "high": 9.27,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1266"
+    },
+    "spend_usd": 1414.72,
+    "qualifying_outcomes": 320,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.42,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 6.52,
+     "status": "confirmed",
+     "numerator": 39,
+     "denominator": 598,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.96,
+      "high": 4.95,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.81,
+      "high": 8.79,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "element": "On-screen copy for a new video variant",
+    "proposed_change": "Scene: Retain the existing iced-drink handoff. Copy: “Order in the app. Choose a pickup time. Pick up at a participating store.” CTA: “Install Now.”",
+    "reference": "Dunkin’ copy: “a bacon, egg & cheese, medium coffee, and six hash browns for $6.”",
+    "reason": "Borrow the peer’s itemized format, not its price or offer, to make the Starbucks pickup process easy to scan.",
+    "source_id": "ad_17"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: existing ad_13",
+     "Challenger: ad_13 with itemized pickup copy"
+    ],
+    "varied": [
+     "On-screen copy: existing coffee-break hook versus itemized pickup steps"
+    ],
+    "held_fixed": [
+     "Video footage and timing",
+     "Install Now CTA",
+     "Seattle Facebook Feed audience and placement",
+     "Measurement window and order-counting rule"
+    ],
+    "decision_rule": "Switch Seattle spend to the challenger only if its confirmed cost per first fulfilled attributed app order is lower than the concurrent control’s and its confirmed seven-day uninstall rate is at or below 10.0%. Count only one first paid app order per new customer after an ad-attributed install, and only after a participating store fulfills it."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_377",
+    "detail": "Request: cost_per_outcome with $130 budget, secondary seven_day_uninstall_rate <= 10%, evidence cutoff 2026-06-06."
+   },
+   {
+    "source_id": "scope_1266",
+    "detail": "Eligible placement in Seattle. Spend cap $130."
+   },
+   {
+    "source_id": "delivery_2216",
+    "detail": "Delivery of ad_12 in scope_1266: pooled spend $1414.72."
+   },
+   {
+    "source_id": "outcome-report_4657",
+    "detail": "Qualifying outcome report for ad_12 in scope_1266: 256 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2246",
+    "detail": "seven_day_uninstall_rate for ad_12 in scope_1266: 60 of 780 (7.69%), status confirmed."
+   },
+   {
+    "source_id": "scope_1267",
+    "detail": "Eligible placement in Boston. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2217",
+    "detail": "Delivery of ad_12 in scope_1267: pooled spend $1666.08."
+   },
+   {
+    "source_id": "outcome-report_4659",
+    "detail": "Qualifying outcome report for ad_12 in scope_1267: 480 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2247",
+    "detail": "seven_day_uninstall_rate for ad_12 in scope_1267: 130 of 1651 (7.87%), status confirmed."
+   },
+   {
+    "source_id": "delivery_2215",
+    "detail": "Delivery of ad_13 in scope_1266: pooled spend $1414.72."
+   },
+   {
+    "source_id": "outcome-report_4655",
+    "detail": "Qualifying outcome report for ad_13 in scope_1266: 320 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2245",
+    "detail": "seven_day_uninstall_rate for ad_13 in scope_1266: 39 of 598 (6.52%), status confirmed."
+   },
+   {
+    "source_id": "ad_17",
+    "detail": "Dunkin’ is not a comparable engagement benchmark: the supplied results contain no engagement metric. The order event and uninstall metric match, but the peer reports a 48-hour order window for a broad US audience, and comparability with the client’s audience and order window is not established."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "Seattle reported 320 confirmed first fulfilled attributed app orders at $4.42 each, with a 6.52% seven-day uninstall rate."
+   },
+   {
+    "source_id": "ad_12",
+    "detail": "The Seattle fallback reported $5.53 per confirmed first fulfilled attributed app order and a 7.69% seven-day uninstall rate."
+   }
+  ],
+  "rationale": "Put the full $130 into ad_13 in Seattle: it has the lowest eligible cost per confirmed first fulfilled order at $4.42 and meets the 10.0% seven-day uninstall limit at 6.52%. Dunkin’ supplies a creative idea, not an engagement target, and the requested delivery_2218 extract could not be verified. Shift to ad_12 if ad_13 rises above $5.53 per order or no longer meets the uninstall limit, provided ad_12 still meets it."
+ },
+ "seconds": 22.5
+}

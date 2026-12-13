@@ -1,0 +1,330 @@
+{
+ "case_id": "case_149",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1009,
+ "pack_sections": [],
+ "model_view_tokens": 581,
+ "evidence_ids": [
+  "ad-limit_86",
+  "ad_131",
+  "ad_132",
+  "case_149",
+  "delivery_912",
+  "delivery_913",
+  "outcome-report_1855",
+  "outcome-report_1857",
+  "scope_393",
+  "secondary-report_981",
+  "secondary-report_982"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_131",
+   "scope_id": "scope_393",
+   "allocation_usd": 120.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "min_confirmed_outcomes rule",
+ "risk_notes": [
+  "ad_131@scope_393: first_sandbox_publish_failure_rate 7.28% passes <= 10.0% but its 95% interval 4.12-12.57% (n=151) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_131@scope_393",
+   "margin_pp": 2.72,
+   "text": "ad_131@scope_393 stays funded while first_sandbox_publish_failure_rate stays <= 10.0% (now 7.28%, margin 2.72 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_131@scope_393",
+   "runner_up": "ad_132@scope_393",
+   "current": 5.82,
+   "threshold": 11.05,
+   "text": "funding shifts from ad_131@scope_393 to ad_132@scope_393 if the top row's cost per outcome rises above 11.05 (now 5.82)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope_id": "scope_393",
+    "allocation_usd": 120.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_131",
+     "ad_132"
+    ],
+    "varied": [
+     "Full ad"
+    ],
+    "held_fixed": [
+     "Texas agency-buyer audience",
+     "LinkedIn feed placement",
+     "Measurement window",
+     "One verified first sandbox campaign publish per eligible organization"
+    ],
+    "decision_rule": "Re-rank the ads by confirmed cost per verified first sandbox campaign publish, considering only arms with at least 8 confirmed outcomes and a confirmed first sandbox publish failure rate of 10.0% or less. Shift funding to ad_132 up to its cap if it qualifies and either has a lower cost per outcome than ad_131 or ad_131 no longer meets the failure-rate limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_131",
+    "detail": "19 confirmed outcomes at $5.82 each; 7.28% first sandbox publish failure rate."
+   },
+   {
+    "source_id": "ad_132",
+    "detail": "10 confirmed outcomes at $11.05 each; 8.14% first sandbox publish failure rate; $60 cap."
+   },
+   {
+    "source_id": "scope_393",
+    "detail": "Eligible Texas scope with a $120 spend cap."
+   }
+  ],
+  "rationale": "Commit the remaining $120 today to ad_131 in Texas, ahead of the August 28 booking deadline, to minimize cost per verified first sandbox campaign publish, counting each eligible organization once. It has 19 confirmed outcomes at $5.82 each, above the 8-outcome minimum, and its 7.28% failure rate passes the 10.0% limit, though the 95% interval of 4.12–12.57% crosses that limit. Shift funding to ad_132 up to its $60 cap if ad_131's failure rate exceeds 10.0% or its cost per outcome rises above $11.05, provided ad_132 still qualifies.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": 8.0,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Commit no more than the remaining $120 today (2026-08-25).",
+   "Provide a plan before the booking deadline.",
+   "Require at least 8 confirmed outcomes before funding an unproven option.",
+   "Count each eligible organization once, only when its first sandbox campaign is verified as published."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1120,
+   "cached_tokens": 0,
+   "output_tokens": 204,
+   "cost_usd": 0.00428,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2620,
+   "cached_tokens": 1709,
+   "output_tokens": 536,
+   "cost_usd": 0.007353,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3740,
+  "output": 740,
+  "cost_usd": 0.011633
+ },
+ "final_row": {
+  "case_id": "case_149",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_393"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_393"
+    },
+    "spend_usd": 110.51,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.82,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 7.28,
+     "status": "confirmed",
+     "numerator": 11,
+     "denominator": 151,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.72,
+      "high": 9.67,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.12,
+      "high": 12.57,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_393"
+    },
+    "spend_usd": 110.51,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 11.05,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 8.14,
+     "status": "confirmed",
+     "numerator": 7,
+     "denominator": 86,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.01,
+      "high": 23.08,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.0,
+      "high": 15.86,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_131",
+     "ad_132"
+    ],
+    "varied": [
+     "Full ad"
+    ],
+    "held_fixed": [
+     "Texas agency-buyer audience",
+     "LinkedIn feed placement",
+     "Measurement window",
+     "One verified first sandbox campaign publish per eligible organization"
+    ],
+    "decision_rule": "Re-rank the ads by confirmed cost per verified first sandbox campaign publish, considering only arms with at least 8 confirmed outcomes and a confirmed first sandbox publish failure rate of 10.0% or less. Shift funding to ad_132 up to its cap if it qualifies and either has a lower cost per outcome than ad_131 or ad_131 no longer meets the failure-rate limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_149",
+    "detail": "Request: cost_per_outcome with $120 budget, secondary first_sandbox_publish_failure_rate <= 10%, evidence cutoff 2026-08-25."
+   },
+   {
+    "source_id": "scope_393",
+    "detail": "Eligible placement in Texas. Spend cap $120."
+   },
+   {
+    "source_id": "delivery_912",
+    "detail": "Delivery of ad_131 in scope_393: pooled spend $110.51."
+   },
+   {
+    "source_id": "outcome-report_1857",
+    "detail": "Qualifying outcome report for ad_131 in scope_393: 19 outcomes."
+   },
+   {
+    "source_id": "secondary-report_981",
+    "detail": "first_sandbox_publish_failure_rate for ad_131 in scope_393: 11 of 151 (7.28%), status confirmed."
+   },
+   {
+    "source_id": "delivery_913",
+    "detail": "Delivery of ad_132 in scope_393: pooled spend $110.51."
+   },
+   {
+    "source_id": "outcome-report_1855",
+    "detail": "Qualifying outcome report for ad_132 in scope_393: 10 outcomes."
+   },
+   {
+    "source_id": "secondary-report_982",
+    "detail": "first_sandbox_publish_failure_rate for ad_132 in scope_393: 7 of 86 (8.14%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_86",
+    "detail": "Ad limit for ad_132 in scope_393: cap $60 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_131",
+    "detail": "19 confirmed outcomes at $5.82 each; 7.28% first sandbox publish failure rate."
+   },
+   {
+    "source_id": "ad_132",
+    "detail": "10 confirmed outcomes at $11.05 each; 8.14% first sandbox publish failure rate; $60 cap."
+   }
+  ],
+  "rationale": "Commit the remaining $120 today to ad_131 in Texas, ahead of the August 28 booking deadline, to minimize cost per verified first sandbox campaign publish, counting each eligible organization once. It has 19 confirmed outcomes at $5.82 each, above the 8-outcome minimum, and its 7.28% failure rate passes the 10.0% limit, though the 95% interval of 4.12–12.57% crosses that limit. Shift funding to ad_132 up to its $60 cap if ad_131's failure rate exceeds 10.0% or its cost per outcome rises above $11.05, provided ad_132 still qualifies."
+ },
+ "seconds": 10.8
+}

@@ -1,0 +1,447 @@
+{
+ "case_id": "case_328",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1368,
+ "pack_sections": [],
+ "model_view_tokens": 759,
+ "evidence_ids": [
+  "ad-limit_542",
+  "ad-limit_543",
+  "ad_117",
+  "ad_118",
+  "ad_121",
+  "case_328",
+  "delivery_2413",
+  "delivery_2414",
+  "delivery_2415",
+  "outcome-report_5062",
+  "outcome-report_5064",
+  "outcome-report_5066",
+  "scope_1409",
+  "scope_1410",
+  "secondary-report_2424",
+  "secondary-report_2425",
+  "secondary-report_2426"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_117",
+   "scope_id": "scope_1409",
+   "allocation_usd": 90.0
+  },
+  {
+   "ad_variant_id": "ad_118",
+   "scope_id": "scope_1410",
+   "allocation_usd": 60.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_117@scope_1409",
+   "margin_pp": 3.55,
+   "text": "ad_117@scope_1409 stays funded while eligible_soundgear_clips_return_rate stays <= 10.0% (now 6.45%, margin 3.55 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_118@scope_1410",
+   "margin_pp": 3.33,
+   "text": "ad_118@scope_1410 stays funded while eligible_soundgear_clips_return_rate stays <= 10.0% (now 6.67%, margin 3.33 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_117@scope_1409",
+   "runner_up": "ad_118@scope_1410",
+   "current": 3.8,
+   "threshold": 5.57,
+   "text": "funding shifts from ad_117@scope_1409 to ad_118@scope_1410 if the top row's cost per outcome rises above 5.57 (now 3.8)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_121@scope_1409",
+   "secondary_pct": 14.94,
+   "limit_pct": 10.0,
+   "text": "ad_121@scope_1409 has a better cost_per_outcome (2.78) but its eligible_soundgear_clips_return_rate 14.94% misses <= 10.0%; it would win if that reached 10.0% or better"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope_id": "scope_1409",
+    "allocation_usd": 90.0
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope_id": "scope_1410",
+    "allocation_usd": 60.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_117",
+    "element": "Opening shot",
+    "proposed_change": "Open with a close-up of the same traveler wearing JBL Soundgear Clips in the airport, so the viewer sees how the clips sit on her ear. Keep the airport travel use case and the rest of the ad unchanged.",
+    "reference": "The current opening shows a woman smiling and dancing in an airport terminal; the product appears at 00:06.",
+    "reason": "This tests whether showing ear fit immediately lowers the cost per retained order without changing the use case.",
+    "source_id": "ad_117"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_117 with the current airport opening",
+     "Challenger: ad_117 with an ear-fit close-up in the opening shot"
+    ],
+    "varied": [
+     "Opening shot: current airport opening versus an immediate on-ear fit close-up"
+    ],
+    "held_fixed": [
+     "Airport travel use case and featured traveler",
+     "Opening shot duration, subsequent footage, audio, copy, and Shop now CTA",
+     "California Instagram Feed audience, placement, delivery window, and outcome measurement"
+    ],
+    "finding": "Awaiting approval; this comparison should not affect today's spend.",
+    "decision_rule": "Switch the California rollout to the challenger only if, after the return window closes, it has a lower confirmed cost per paid, fulfilled Soundgear Clips order kept through the return window than the control and a confirmed eligible Soundgear Clips return rate of 10.0% or less."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_117",
+    "detail": "California: $3.80 per retained order and a 6.45% return rate; fund to the $90 cap. The existing airport opening is the proposed test control."
+   },
+   {
+    "source_id": "ad_118",
+    "detail": "Florida: $5.57 per retained order and a 6.67% return rate; fund the remaining $60."
+   },
+   {
+    "source_id": "ad_121",
+    "detail": "California: $2.78 per retained order, but the 14.94% return rate exceeds the limit."
+   }
+  ],
+  "rationale": "Allocate $90 to California and $60 to Florida to minimize cost per retained order within the $150 budget; both funded ads are below the 10.0% return-rate limit. The proposed comparison is awaiting approval and does not change today's spend. No completed A/B test record is provided, so the rollout results do not establish a creative winner. Revisit the split if a funded ad exceeds the return-rate limit, California's funded ad rises above Florida's $5.57 cost per retained order, or ad_121 reaches a return rate of 10.0% or less.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Allocate $150 across the two approved markets.",
+   "Count only paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+   "The proposed comparison should test showing ear fit in the first shot while holding the use case fixed.",
+   "The proposed test is awaiting approval."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2860,
+   "cached_tokens": 1709,
+   "output_tokens": 777,
+   "cost_usd": 0.010243,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2860,
+  "output": 777,
+  "cost_usd": 0.010243
+ },
+ "final_row": {
+  "case_id": "case_328",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1409"
+    },
+    "allocation_usd": 90
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1410"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1409"
+    },
+    "spend_usd": 751.77,
+    "qualifying_outcomes": 198,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.8,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 6.45,
+     "status": "confirmed",
+     "numerator": 18,
+     "denominator": 279,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.3,
+      "high": 4.39,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.12,
+      "high": 9.97,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1410"
+    },
+    "spend_usd": 751.77,
+    "qualifying_outcomes": 135,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.57,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 6.67,
+     "status": "confirmed",
+     "numerator": 27,
+     "denominator": 405,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.7,
+      "high": 6.64,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.62,
+      "high": 9.53,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_121",
+    "scope": {
+     "scope_id": "scope_1409"
+    },
+    "spend_usd": 751.77,
+    "qualifying_outcomes": 270,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.78,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 14.94,
+     "status": "confirmed",
+     "numerator": 91,
+     "denominator": 609,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 2.47,
+      "high": 3.15,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 12.33,
+      "high": 17.99,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "element": "Opening shot",
+    "proposed_change": "Open with a close-up of the same traveler wearing JBL Soundgear Clips in the airport, so the viewer sees how the clips sit on her ear. Keep the airport travel use case and the rest of the ad unchanged.",
+    "reference": "The current opening shows a woman smiling and dancing in an airport terminal; the product appears at 00:06.",
+    "reason": "This tests whether showing ear fit immediately lowers the cost per retained order without changing the use case.",
+    "source_id": "ad_117"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_117 with the current airport opening",
+     "Challenger: ad_117 with an ear-fit close-up in the opening shot"
+    ],
+    "varied": [
+     "Opening shot: current airport opening versus an immediate on-ear fit close-up"
+    ],
+    "held_fixed": [
+     "Airport travel use case and featured traveler",
+     "Opening shot duration, subsequent footage, audio, copy, and Shop now CTA",
+     "California Instagram Feed audience, placement, delivery window, and outcome measurement"
+    ],
+    "finding": "Awaiting approval; this comparison should not affect today's spend.",
+    "decision_rule": "Switch the California rollout to the challenger only if, after the return window closes, it has a lower confirmed cost per paid, fulfilled Soundgear Clips order kept through the return window than the control and a confirmed eligible Soundgear Clips return rate of 10.0% or less."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_328",
+    "detail": "Request: cost_per_outcome with $150 budget, secondary eligible_soundgear_clips_return_rate <= 10%, evidence cutoff 2026-07-14."
+   },
+   {
+    "source_id": "scope_1409",
+    "detail": "Eligible placement in California. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2413",
+    "detail": "Delivery of ad_117 in scope_1409: pooled spend $751.77."
+   },
+   {
+    "source_id": "outcome-report_5062",
+    "detail": "Qualifying outcome report for ad_117 in scope_1409: 198 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2424",
+    "detail": "eligible_soundgear_clips_return_rate for ad_117 in scope_1409: 18 of 279 (6.45%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_542",
+    "detail": "Ad limit for ad_117 in scope_1409: cap $90 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "scope_1410",
+    "detail": "Eligible placement in Florida. Spend cap $130."
+   },
+   {
+    "source_id": "delivery_2414",
+    "detail": "Delivery of ad_118 in scope_1410: pooled spend $751.77."
+   },
+   {
+    "source_id": "outcome-report_5064",
+    "detail": "Qualifying outcome report for ad_118 in scope_1410: 135 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2425",
+    "detail": "eligible_soundgear_clips_return_rate for ad_118 in scope_1410: 27 of 405 (6.67%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_543",
+    "detail": "Ad limit for ad_118 in scope_1410: cap $85 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "delivery_2415",
+    "detail": "Delivery of ad_121 in scope_1409: pooled spend $751.77."
+   },
+   {
+    "source_id": "outcome-report_5066",
+    "detail": "Qualifying outcome report for ad_121 in scope_1409: 270 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2426",
+    "detail": "eligible_soundgear_clips_return_rate for ad_121 in scope_1409: 91 of 609 (14.94%), status confirmed."
+   },
+   {
+    "source_id": "ad_117",
+    "detail": "California: $3.80 per retained order and a 6.45% return rate; fund to the $90 cap. The existing airport opening is the proposed test control."
+   },
+   {
+    "source_id": "ad_118",
+    "detail": "Florida: $5.57 per retained order and a 6.67% return rate; fund the remaining $60."
+   },
+   {
+    "source_id": "ad_121",
+    "detail": "California: $2.78 per retained order, but the 14.94% return rate exceeds the limit."
+   }
+  ],
+  "rationale": "Allocate $90 to California and $60 to Florida to minimize cost per retained order within the $150 budget; both funded ads are below the 10.0% return-rate limit. The proposed comparison is awaiting approval and does not change today's spend. No completed A/B test record is provided, so the rollout results do not establish a creative winner. Revisit the split if a funded ad exceeds the return-rate limit, California's funded ad rises above Florida's $5.57 cost per retained order, or ad_121 reaches a return rate of 10.0% or less."
+ },
+ "seconds": 10.0
+}

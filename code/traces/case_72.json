@@ -1,0 +1,435 @@
+{
+ "case_id": "case_72",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1913,
+ "pack_sections": [
+  "peers"
+ ],
+ "model_view_tokens": 1314,
+ "evidence_ids": [
+  "ad_85",
+  "ad_86",
+  "ad_88",
+  "ad_91",
+  "case_72",
+  "delivery_1981",
+  "delivery_1982",
+  "delivery_1983",
+  "delivery_734",
+  "delivery_735",
+  "delivery_736",
+  "delivery_737",
+  "outcome-report_1070",
+  "outcome-report_1072",
+  "outcome-report_1074",
+  "outcome-report_1076",
+  "outcome-report_4163",
+  "outcome-report_4165",
+  "outcome-report_4167",
+  "scope_1097",
+  "scope_1098",
+  "scope_271",
+  "scope_272",
+  "scope_273",
+  "scope_274",
+  "secondary-report_2047",
+  "secondary-report_2048",
+  "secondary-report_2049",
+  "secondary-report_596",
+  "secondary-report_597",
+  "secondary-report_598",
+  "secondary-report_599"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_85",
+   "scope_id": "scope_1097",
+   "allocation_usd": 120.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_85@scope_1097: first_order_delivery_failure_rate 6.25% passes <= 10.0% but its 95% interval 3.76-10.22% (n=224) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_85@scope_1097",
+   "margin_pp": 3.75,
+   "text": "ad_85@scope_1097 stays funded while first_order_delivery_failure_rate stays <= 10.0% (now 6.25%, margin 3.75 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_85@scope_1097",
+   "runner_up": "ad_86@scope_1097",
+   "current": 5.23,
+   "threshold": 6.46,
+   "text": "funding shifts from ad_85@scope_1097 to ad_86@scope_1097 if the top row's cost per outcome rises above 6.46 (now 5.23)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope_id": "scope_1097",
+    "allocation_usd": 120.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "element": "Offer-first headline",
+    "proposed_change": "Keep the existing Flipkart apparel image. Lead with the copy: “First Flipkart order? Check your welcome offer and see what delivers to your PIN code.” Keep the CTA “Shop Now.”",
+    "reference": "Meesho copy: “Get up to 35% off on your first order!”",
+    "reason": "Borrow the placement of the first-order benefit, not the discount claim or the peer's performance. Keeping the image and CTA unchanged lets the test isolate the copy.",
+    "source_id": "ad_91"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_85 current copy",
+     "Challenger: offer-first Flipkart copy"
+    ],
+    "varied": [
+     "Opening copy: lead with the first-order offer"
+    ],
+    "held_fixed": [
+     "Apparel image and Shop Now CTA",
+     "Hyderabad Facebook Feed iOS audience",
+     "Offer, landing page, and attribution window"
+    ],
+    "decision_rule": "Shift spend to the challenger only if its confirmed cost per first paid, delivered, eligible app order after an attributed ad click is lower than the concurrent control's and its confirmed first-order delivery failure rate is at or below 10.0%. Pending or unavailable results do not qualify."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_91",
+    "detail": "The requested delivery_1984 extract is not in the pack. The available first-order Meesho extracts report cancellations rather than delivery failures and provide no engagement result for setting a target. Use the copy as inspiration only."
+   },
+   {
+    "source_id": "ad_88",
+    "detail": "The returning-shopper extracts use a different audience, order event, and secondary metric, so they are not comparable benchmarks."
+   },
+   {
+    "source_id": "ad_85",
+    "detail": "The lowest eligible cost per confirmed order is $5.23 in Hyderabad, with a 6.25% first-order delivery failure rate."
+   },
+   {
+    "source_id": "ad_86",
+    "detail": "The Hyderabad fallback costs $6.46 per confirmed order and has a 6.9% delivery failure rate."
+   },
+   {
+    "source_id": "scope_1098",
+    "detail": "Pune is ineligible for this allocation despite its $4.17 cost per confirmed order."
+   }
+  ],
+  "rationale": "To minimize cost per first paid, delivered, eligible app order after an attributed click, put the full $120 into Hyderabad ad_85 at $5.23 per confirmed order. Its 6.25% delivery failure rate passes the 10.0% limit, but the 95% interval of 3.76–10.22% crosses it. Meesho can inspire the copy, but it cannot set the engagement target from this evidence. Revisit funding if ad_85 can no longer establish that it meets the delivery failure limit, or shift to ad_86 if ad_85's cost rises above $6.46 and ad_86 still passes the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "benchmark_check",
+   "allocation",
+   "new_creative_brief"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "benchmark_check",
+  "asks_for": [
+   "benchmark_check",
+   "allocation",
+   "new_creative_brief"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Use delivery_1984 as the reference extract for this review.",
+   "Suggest one idea from the peer creative and cite the detail that inspired it.",
+   "A first app order counts after an attributed ad click only if it is paid, delivered, and eligible."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1142,
+   "cached_tokens": 0,
+   "output_tokens": 282,
+   "cost_usd": 0.005104,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3423,
+   "cached_tokens": 1709,
+   "output_tokens": 1169,
+   "cost_usd": 0.015289,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4565,
+  "output": 1451,
+  "cost_usd": 0.020393
+ },
+ "final_row": {
+  "case_id": "case_72",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1097"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1097"
+    },
+    "spend_usd": 768.74,
+    "qualifying_outcomes": 147,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.23,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 6.25,
+     "status": "confirmed",
+     "numerator": 14,
+     "denominator": 224,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.45,
+      "high": 6.19,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.76,
+      "high": 10.22,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1097"
+    },
+    "spend_usd": 768.74,
+    "qualifying_outcomes": 119,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.46,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 6.9,
+     "status": "confirmed",
+     "numerator": 28,
+     "denominator": 406,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.4,
+      "high": 7.8,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.81,
+      "high": 9.79,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1098"
+    },
+    "spend_usd": 905.38,
+    "qualifying_outcomes": 217,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.17,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 7.69,
+     "status": "confirmed",
+     "numerator": 63,
+     "denominator": 819,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.65,
+      "high": 4.79,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.06,
+      "high": 9.72,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "element": "Offer-first headline",
+    "proposed_change": "Keep the existing Flipkart apparel image. Lead with the copy: “First Flipkart order? Check your welcome offer and see what delivers to your PIN code.” Keep the CTA “Shop Now.”",
+    "reference": "Meesho copy: “Get up to 35% off on your first order!”",
+    "reason": "Borrow the placement of the first-order benefit, not the discount claim or the peer's performance. Keeping the image and CTA unchanged lets the test isolate the copy.",
+    "source_id": "ad_91"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_85 current copy",
+     "Challenger: offer-first Flipkart copy"
+    ],
+    "varied": [
+     "Opening copy: lead with the first-order offer"
+    ],
+    "held_fixed": [
+     "Apparel image and Shop Now CTA",
+     "Hyderabad Facebook Feed iOS audience",
+     "Offer, landing page, and attribution window"
+    ],
+    "decision_rule": "Shift spend to the challenger only if its confirmed cost per first paid, delivered, eligible app order after an attributed ad click is lower than the concurrent control's and its confirmed first-order delivery failure rate is at or below 10.0%. Pending or unavailable results do not qualify."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_72",
+    "detail": "Request: cost_per_outcome with $120 budget, secondary first_order_delivery_failure_rate <= 10%, evidence cutoff 2026-11-21."
+   },
+   {
+    "source_id": "scope_1097",
+    "detail": "Eligible placement in Hyderabad. Spend cap $120."
+   },
+   {
+    "source_id": "delivery_1981",
+    "detail": "Delivery of ad_85 in scope_1097: pooled spend $768.74."
+   },
+   {
+    "source_id": "outcome-report_4163",
+    "detail": "Qualifying outcome report for ad_85 in scope_1097: 147 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2047",
+    "detail": "first_order_delivery_failure_rate for ad_85 in scope_1097: 14 of 224 (6.25%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1982",
+    "detail": "Delivery of ad_86 in scope_1097: pooled spend $768.74."
+   },
+   {
+    "source_id": "outcome-report_4165",
+    "detail": "Qualifying outcome report for ad_86 in scope_1097: 119 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2048",
+    "detail": "first_order_delivery_failure_rate for ad_86 in scope_1097: 28 of 406 (6.9%), status confirmed."
+   },
+   {
+    "source_id": "scope_1098",
+    "detail": "Eligible placement in Pune. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1983",
+    "detail": "Delivery of ad_86 in scope_1098: pooled spend $905.38."
+   },
+   {
+    "source_id": "outcome-report_4167",
+    "detail": "Qualifying outcome report for ad_86 in scope_1098: 217 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2049",
+    "detail": "first_order_delivery_failure_rate for ad_86 in scope_1098: 63 of 819 (7.69%), status confirmed."
+   },
+   {
+    "source_id": "ad_91",
+    "detail": "The requested delivery_1984 extract is not in the pack. The available first-order Meesho extracts report cancellations rather than delivery failures and provide no engagement result for setting a target. Use the copy as inspiration only."
+   },
+   {
+    "source_id": "ad_88",
+    "detail": "The returning-shopper extracts use a different audience, order event, and secondary metric, so they are not comparable benchmarks."
+   },
+   {
+    "source_id": "ad_85",
+    "detail": "The lowest eligible cost per confirmed order is $5.23 in Hyderabad, with a 6.25% first-order delivery failure rate."
+   },
+   {
+    "source_id": "ad_86",
+    "detail": "The Hyderabad fallback costs $6.46 per confirmed order and has a 6.9% delivery failure rate."
+   }
+  ],
+  "rationale": "To minimize cost per first paid, delivered, eligible app order after an attributed click, put the full $120 into Hyderabad ad_85 at $5.23 per confirmed order. Its 6.25% delivery failure rate passes the 10.0% limit, but the 95% interval of 3.76–10.22% crosses it. Meesho can inspire the copy, but it cannot set the engagement target from this evidence. Revisit funding if ad_85 can no longer establish that it meets the delivery failure limit, or shift to ad_86 if ad_85's cost rises above $6.46 and ad_86 still passes the limit."
+ },
+ "seconds": 18.8
+}

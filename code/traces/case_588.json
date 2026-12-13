@@ -1,0 +1,509 @@
+{
+ "case_id": "case_588",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1964,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 992,
+ "evidence_ids": [
+  "ab-test_588",
+  "ad-limit_933",
+  "ad-limit_934",
+  "ad_173",
+  "ad_218",
+  "ad_219",
+  "arm_01",
+  "arm_02",
+  "case_588",
+  "delivery_2336",
+  "delivery_2337",
+  "delivery_2338",
+  "outcome-report_4910",
+  "outcome-report_5272",
+  "outcome-report_5273",
+  "scope_1353",
+  "scope_1354",
+  "secondary-report_2350",
+  "secondary-report_2351",
+  "secondary-report_2352"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_219",
+   "scope_id": "scope_1353",
+   "allocation_usd": 125.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_219@scope_1353",
+   "margin_pp": 2.98,
+   "text": "ad_219@scope_1353 stays funded while eligible_air_monarch_iv_return_rate stays <= 10.0% (now 7.02%, margin 2.98 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_219@scope_1353",
+   "runner_up": "ad_218@scope_1353",
+   "current": 5.57,
+   "threshold": 7.51,
+   "text": "funding shifts from ad_219@scope_1353 to ad_218@scope_1353 if the top row's cost per outcome rises above 7.51 (now 5.57)"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_219"
+   },
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_218"
+   },
+   "error": null
+  }
+ ],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_219",
+    "scope_id": "scope_1353",
+    "allocation_usd": 125.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_219",
+    "element": "Ad copy",
+    "proposed_change": "Test “Check which Nike Air Monarch IV sizes are available before you order.” Keep the approved shoe still and the Shop Now CTA unchanged.",
+    "reference": "Current copy: “See available sizes for the Nike Air Monarch IV before ordering.”",
+    "reason": "Test a more direct size-check prompt without changing the SKU presentation or implying that any particular size is in stock.",
+    "source_id": "ad_219"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_588",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Shoe still: ad_218 shows a single black sneaker on white; ad_219 uses the white-tagged studio product shot on a plain background."
+    ],
+    "held_fixed": [
+     "Eligible randomized audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer",
+     "Destination",
+     "Ad copy",
+     "Shop Now CTA"
+    ],
+    "finding": "arm_01 (ad_218) recorded 69 confirmed retained eligible orders at $7.51 per order and a 7.14% return rate (23 of 322). arm_02 (ad_219) recorded 93 at $5.57 per order and a 7.02% return rate (28 of 399). Both met the 10.0% return-rate limit; arm_02 won on cost per retained order. The isolated change was the shoe still, not the copy or CTA."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_219 with current size-check copy",
+     "Treatment: ad_219 with revised size-check copy"
+    ],
+    "varied": [
+     "Ad copy only"
+    ],
+    "held_fixed": [
+     "Approved Air Monarch IV shoe still and SKU cue",
+     "Eligible randomized California audience",
+     "Placement",
+     "Offer",
+     "Destination",
+     "Shop Now CTA",
+     "Delivery window and order-counting rules"
+    ],
+    "decision_rule": "Switch to the revised copy only if it has a lower confirmed cost per retained eligible Air Monarch IV order than the control and a confirmed eligible Air Monarch IV return rate of 10.0% or less. Count each paid and fulfilled eligible order once, only after it is retained past the returns window."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_219",
+    "detail": "The catalog tags the studio shoe still white and describes a plain background; the served copy names the Nike Air Monarch IV and the CTA is Shop Now. Use this unchanged still for today's rollout."
+   },
+   {
+    "source_id": "ad_218",
+    "detail": "The comparison still shows a single black sneaker against a clean white background, with the same copy and CTA as ad_219."
+   },
+   {
+    "source_id": "ab-test_588",
+    "detail": "The completed randomized comparison isolates the shoe still; both arms have confirmed outcomes and return rates."
+   },
+   {
+    "source_id": "scope_1353",
+    "detail": "Eligible California placement with a $125 spend cap."
+   }
+  ],
+  "rationale": "Put the full $125 California budget live today on ad_219 with its unchanged white-tagged studio still and Air Monarch IV size-check copy. It has the lowest eligible cost per confirmed retained order at $5.57 and a 7.02% return rate, 2.98 percentage points below the 10.0% limit. Stop funding ad_219 if its return rate exceeds 10.0%, or shift to ad_218 if ad_219’s cost per retained order rises above $7.51 and ad_218 still meets the return-rate limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "creative_edit",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "creative_edit",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "California"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "California has one Air Monarch IV placement under a retailer inventory reservation.",
+   "Match the current handoff to the actual shoe still before choosing a budget plan.",
+   "Count each paid and fulfilled eligible Air Monarch IV order once, only after it is retained past the returns window.",
+   "Decide what can go live today and cite a specific timestamp, image detail, or line of copy.",
+   "Report both completed arms and what actually changed."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3001,
+   "cached_tokens": 1709,
+   "output_tokens": 135,
+   "cost_usd": 0.004105,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3234,
+   "cached_tokens": 2998,
+   "output_tokens": 987,
+   "cost_usd": 0.010642,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 6235,
+  "output": 1122,
+  "cost_usd": 0.014747
+ },
+ "final_row": {
+  "case_id": "case_588",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_219",
+    "scope": {
+     "scope_id": "scope_1353"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_173",
+    "scope": {
+     "scope_id": "scope_1354"
+    },
+    "spend_usd": 469.08,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.55,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 7.64,
+     "status": "confirmed",
+     "numerator": 44,
+     "denominator": 576,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.0,
+      "high": 4.25,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.74,
+      "high": 10.1,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_218",
+    "scope": {
+     "scope_id": "scope_1353"
+    },
+    "spend_usd": 518.14,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.51,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "status": "confirmed",
+     "numerator": 23,
+     "denominator": 322,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.93,
+      "high": 9.65,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.81,
+      "high": 10.49,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_219",
+    "scope": {
+     "scope_id": "scope_1353"
+    },
+    "spend_usd": 518.14,
+    "qualifying_outcomes": 93,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.57,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 7.02,
+     "status": "confirmed",
+     "numerator": 28,
+     "denominator": 399,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.55,
+      "high": 6.9,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.9,
+      "high": 9.96,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_219",
+    "element": "Ad copy",
+    "proposed_change": "Test “Check which Nike Air Monarch IV sizes are available before you order.” Keep the approved shoe still and the Shop Now CTA unchanged.",
+    "reference": "Current copy: “See available sizes for the Nike Air Monarch IV before ordering.”",
+    "reason": "Test a more direct size-check prompt without changing the SKU presentation or implying that any particular size is in stock.",
+    "source_id": "ad_219"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_588",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Shoe still: ad_218 shows a single black sneaker on white; ad_219 uses the white-tagged studio product shot on a plain background."
+    ],
+    "held_fixed": [
+     "Eligible randomized audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer",
+     "Destination",
+     "Ad copy",
+     "Shop Now CTA"
+    ],
+    "finding": "arm_01 (ad_218) recorded 69 confirmed retained eligible orders at $7.51 per order and a 7.14% return rate (23 of 322). arm_02 (ad_219) recorded 93 at $5.57 per order and a 7.02% return rate (28 of 399). Both met the 10.0% return-rate limit; arm_02 won on cost per retained order. The isolated change was the shoe still, not the copy or CTA."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_219 with current size-check copy",
+     "Treatment: ad_219 with revised size-check copy"
+    ],
+    "varied": [
+     "Ad copy only"
+    ],
+    "held_fixed": [
+     "Approved Air Monarch IV shoe still and SKU cue",
+     "Eligible randomized California audience",
+     "Placement",
+     "Offer",
+     "Destination",
+     "Shop Now CTA",
+     "Delivery window and order-counting rules"
+    ],
+    "decision_rule": "Switch to the revised copy only if it has a lower confirmed cost per retained eligible Air Monarch IV order than the control and a confirmed eligible Air Monarch IV return rate of 10.0% or less. Count each paid and fulfilled eligible order once, only after it is retained past the returns window.",
+    "sample_size_per_arm": 2813,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.098 vs 0.077), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_588",
+    "detail": "Request: cost_per_outcome with $125 budget, secondary eligible_air_monarch_iv_return_rate <= 10%, evidence cutoff 2026-09-25."
+   },
+   {
+    "source_id": "scope_1354",
+    "detail": "Eligible placement in New York. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2338",
+    "detail": "Delivery of ad_173 in scope_1354: pooled spend $469.08."
+   },
+   {
+    "source_id": "outcome-report_4910",
+    "detail": "Qualifying outcome report for ad_173 in scope_1354: 132 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2352",
+    "detail": "eligible_air_monarch_iv_return_rate for ad_173 in scope_1354: 44 of 576 (7.64%), status confirmed."
+   },
+   {
+    "source_id": "scope_1353",
+    "detail": "Eligible placement in California. Spend cap $125."
+   },
+   {
+    "source_id": "delivery_2337",
+    "detail": "Delivery of ad_218 in scope_1353: pooled spend $518.14."
+   },
+   {
+    "source_id": "outcome-report_5273",
+    "detail": "Qualifying outcome report for ad_218 in scope_1353: 69 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2351",
+    "detail": "eligible_air_monarch_iv_return_rate for ad_218 in scope_1353: 23 of 322 (7.14%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_934",
+    "detail": "Ad limit for ad_218 in scope_1353: cap $125 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_2336",
+    "detail": "Delivery of ad_219 in scope_1353: pooled spend $518.14."
+   },
+   {
+    "source_id": "outcome-report_5272",
+    "detail": "Qualifying outcome report for ad_219 in scope_1353: 93 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2350",
+    "detail": "eligible_air_monarch_iv_return_rate for ad_219 in scope_1353: 28 of 399 (7.02%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_933",
+    "detail": "Ad limit for ad_219 in scope_1353: cap $125 (scope_max_spend)."
+   },
+   {
+    "source_id": "ad_219",
+    "detail": "The catalog tags the studio shoe still white and describes a plain background; the served copy names the Nike Air Monarch IV and the CTA is Shop Now. Use this unchanged still for today's rollout."
+   },
+   {
+    "source_id": "ad_218",
+    "detail": "The comparison still shows a single black sneaker against a clean white background, with the same copy and CTA as ad_219."
+   },
+   {
+    "source_id": "ab-test_588",
+    "detail": "The completed randomized comparison isolates the shoe still; both arms have confirmed outcomes and return rates."
+   }
+  ],
+  "rationale": "Put the full $125 California budget live today on ad_219 with its unchanged white-tagged studio still and Air Monarch IV size-check copy. It has the lowest eligible cost per confirmed retained order at $5.57 and a 7.02% return rate, 2.98 percentage points below the 10.0% limit. Stop funding ad_219 if its return rate exceeds 10.0%, or shift to ad_218 if ad_219’s cost per retained order rises above $7.51 and ad_218 still meets the return-rate limit."
+ },
+ "seconds": 15.2
+}

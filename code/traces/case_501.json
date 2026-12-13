@@ -1,0 +1,439 @@
+{
+ "case_id": "case_501",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1999,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 1011,
+ "evidence_ids": [
+  "ab-test_501",
+  "ad_164",
+  "ad_63",
+  "ad_64",
+  "arm_01",
+  "arm_02",
+  "case_501",
+  "delivery_605",
+  "delivery_606",
+  "delivery_607",
+  "outcome-report_1266",
+  "outcome-report_1268",
+  "outcome-report_1270",
+  "scope_181",
+  "scope_182",
+  "secondary-report_697",
+  "secondary-report_698",
+  "secondary-report_699"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_164",
+   "scope_id": "scope_181",
+   "allocation_usd": 140.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_164@scope_181: install_eligibility_rejection_rate 3.74% passes <= 5.0% but its 95% interval 2.15-6.42% (n=321) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_164@scope_181",
+   "margin_pp": 1.26,
+   "text": "ad_164@scope_181 stays funded while install_eligibility_rejection_rate stays <= 5.0% (now 3.74%, margin 1.26 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_164@scope_181",
+   "runner_up": "ad_63@scope_181",
+   "current": 3.19,
+   "threshold": 6.63,
+   "text": "funding shifts from ad_164@scope_181 to ad_63@scope_181 if the top row's cost per outcome rises above 6.63 (now 3.19)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_164",
+    "scope_id": "scope_181",
+    "allocation_usd": 140.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_501",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opener: question-first control versus eligibility-first treatment"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "The test isolated the caption opener, so it supports crediting that edit for the observed improvement in this setting. At $516.84 per arm, arm_01 recorded 78 eligible attributed first app opens at $6.63 each, with a 3.66% install eligibility rejection rate (12/328); arm_02 recorded 162 at $3.19 each, with a 3.74% rejection rate (12/321). Both met the 5.0% limit on their observed rates. Count one eligible first app open following a new install attributed to the ad. The result does not establish that the lift will repeat elsewhere."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Question-first opener (ad_63)",
+     "Eligibility-first opener (ad_164)"
+    ],
+    "varied": [
+     "Caption opener only"
+    ],
+    "held_fixed": [
+     "Designated area A",
+     "Eligible adults exploring their first fantasy football app",
+     "Facebook Feed on iOS",
+     "Delivery window",
+     "Media asset",
+     "Offer",
+     "Body copy",
+     "Install Now CTA",
+     "Equal arm spend",
+     "Eligible attributed first app open counting rule"
+    ],
+    "decision_rule": "Keep the eligibility-first opener if it has the lower confirmed cost per eligible attributed first app open among arms with a confirmed install eligibility rejection rate at or below 5.0%. Switch to the question-first opener if it meets that limit and either has a lower confirmed cost per eligible attributed first app open or the eligibility-first opener fails to establish that it meets the limit. Fund neither if neither establishes that it meets the limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_501",
+    "detail": "The completed test isolates the caption opener. No comparable peer benchmark was supplied."
+   },
+   {
+    "source_id": "scope_181",
+    "detail": "Repeat in designated area A on Facebook Feed for eligible iOS adults exploring their first fantasy football app, matching the tested setting."
+   },
+   {
+    "source_id": "scope_182",
+    "detail": "Designated area B on Android is ineligible for this request and was not part of the isolated test."
+   }
+  ],
+  "rationale": "Put the $140 budget on ad_164 in area A to minimize cost per eligible attributed first app open: $3.19 versus $6.63 for ad_63. Its 3.74% install eligibility rejection rate passes the 5.0% limit, but the 95% interval of 2.15–6.42% (n=321) crosses it. Shift to ad_63 if it still meets the limit and ad_164 no longer establishes compliance or its cost per eligible attributed first app open rises above $6.63.",
+  "override_evidence": [],
+  "asks_for": [
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "claim_check",
+  "asks_for": [
+   "completed_test_analysis"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Count one eligible first app open following a new install attributed to the ad."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3022,
+   "cached_tokens": 1709,
+   "output_tokens": 872,
+   "cost_usd": 0.011517,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3022,
+  "output": 872,
+  "cost_usd": 0.011517
+ },
+ "final_row": {
+  "case_id": "case_501",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_164",
+    "scope": {
+     "scope_id": "scope_181"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_164",
+    "scope": {
+     "scope_id": "scope_181"
+    },
+    "spend_usd": 516.84,
+    "qualifying_outcomes": 162,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.19,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 3.74,
+     "status": "confirmed",
+     "numerator": 12,
+     "denominator": 321,
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.74,
+      "high": 3.74,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.15,
+      "high": 6.42,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_181"
+    },
+    "spend_usd": 516.84,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.63,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 3.66,
+     "status": "confirmed",
+     "numerator": 12,
+     "denominator": 328,
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.31,
+      "high": 8.38,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.1,
+      "high": 6.29,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_182"
+    },
+    "spend_usd": 439.32,
+    "qualifying_outcomes": 192,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.29,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 3.45,
+     "status": "confirmed",
+     "numerator": 18,
+     "denominator": 522,
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 1.99,
+      "high": 2.65,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.19,
+      "high": 5.38,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_501",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opener: question-first control versus eligibility-first treatment"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "The test isolated the caption opener, so it supports crediting that edit for the observed improvement in this setting. At $516.84 per arm, arm_01 recorded 78 eligible attributed first app opens at $6.63 each, with a 3.66% install eligibility rejection rate (12/328); arm_02 recorded 162 at $3.19 each, with a 3.74% rejection rate (12/321). Both met the 5.0% limit on their observed rates. Count one eligible first app open following a new install attributed to the ad. The result does not establish that the lift will repeat elsewhere."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Question-first opener (ad_63)",
+     "Eligibility-first opener (ad_164)"
+    ],
+    "varied": [
+     "Caption opener only"
+    ],
+    "held_fixed": [
+     "Designated area A",
+     "Eligible adults exploring their first fantasy football app",
+     "Facebook Feed on iOS",
+     "Delivery window",
+     "Media asset",
+     "Offer",
+     "Body copy",
+     "Install Now CTA",
+     "Equal arm spend",
+     "Eligible attributed first app open counting rule"
+    ],
+    "decision_rule": "Keep the eligibility-first opener if it has the lower confirmed cost per eligible attributed first app open among arms with a confirmed install eligibility rejection rate at or below 5.0%. Switch to the question-first opener if it meets that limit and either has a lower confirmed cost per eligible attributed first app open or the eligibility-first opener fails to establish that it meets the limit. Fund neither if neither establishes that it meets the limit.",
+    "sample_size_per_arm": 481,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.058 vs 0.108), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_501",
+    "detail": "Request: cost_per_outcome with $140 budget, secondary install_eligibility_rejection_rate <= 5%, evidence cutoff 2026-09-18."
+   },
+   {
+    "source_id": "scope_181",
+    "detail": "Eligible placement in designated area A. Spend cap $140."
+   },
+   {
+    "source_id": "delivery_606",
+    "detail": "Delivery of ad_164 in scope_181: pooled spend $516.84."
+   },
+   {
+    "source_id": "outcome-report_1268",
+    "detail": "Qualifying outcome report for ad_164 in scope_181: 162 outcomes."
+   },
+   {
+    "source_id": "secondary-report_698",
+    "detail": "install_eligibility_rejection_rate for ad_164 in scope_181: 12 of 321 (3.74%), status confirmed."
+   },
+   {
+    "source_id": "delivery_605",
+    "detail": "Delivery of ad_63 in scope_181: pooled spend $516.84."
+   },
+   {
+    "source_id": "outcome-report_1266",
+    "detail": "Qualifying outcome report for ad_63 in scope_181: 78 outcomes."
+   },
+   {
+    "source_id": "secondary-report_697",
+    "detail": "install_eligibility_rejection_rate for ad_63 in scope_181: 12 of 328 (3.66%), status confirmed."
+   },
+   {
+    "source_id": "scope_182",
+    "detail": "Eligible placement in designated area B. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_607",
+    "detail": "Delivery of ad_64 in scope_182: pooled spend $439.32."
+   },
+   {
+    "source_id": "outcome-report_1270",
+    "detail": "Qualifying outcome report for ad_64 in scope_182: 192 outcomes."
+   },
+   {
+    "source_id": "secondary-report_699",
+    "detail": "install_eligibility_rejection_rate for ad_64 in scope_182: 18 of 522 (3.45%), status confirmed."
+   },
+   {
+    "source_id": "ab-test_501",
+    "detail": "The completed test isolates the caption opener. No comparable peer benchmark was supplied."
+   }
+  ],
+  "rationale": "Put the $140 budget on ad_164 in area A to minimize cost per eligible attributed first app open: $3.19 versus $6.63 for ad_63. Its 3.74% install eligibility rejection rate passes the 5.0% limit, but the 95% interval of 2.15–6.42% (n=321) crosses it. Shift to ad_63 if it still meets the limit and ad_164 no longer establishes compliance or its cost per eligible attributed first app open rises above $6.63."
+ },
+ "seconds": 11.5
+}

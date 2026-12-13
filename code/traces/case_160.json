@@ -1,0 +1,420 @@
+{
+ "case_id": "case_160",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1654,
+ "pack_sections": [
+  "peers"
+ ],
+ "model_view_tokens": 1012,
+ "evidence_ids": [
+  "ad_20",
+  "ad_21",
+  "ad_23",
+  "case_160",
+  "delivery_2047",
+  "delivery_2048",
+  "delivery_2049",
+  "delivery_726",
+  "delivery_727",
+  "outcome-report_1054",
+  "outcome-report_1056",
+  "outcome-report_4301",
+  "outcome-report_4303",
+  "outcome-report_4305",
+  "scope_1144",
+  "scope_1145",
+  "scope_263",
+  "scope_264",
+  "secondary-report_2104",
+  "secondary-report_2105",
+  "secondary-report_2106",
+  "secondary-report_588",
+  "secondary-report_589"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_21",
+   "scope_id": "scope_1144",
+   "allocation_usd": 135.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_21@scope_1144",
+   "margin_pp": 4.0,
+   "text": "ad_21@scope_1144 stays funded while rejected_eligible_area_claim_rate stays <= 8.0% (now 4.0%, margin 4.0 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_21@scope_1144",
+   "runner_up": "ad_23@scope_1144",
+   "current": 8.11,
+   "threshold": 11.35,
+   "text": "funding shifts from ad_21@scope_1144 to ad_23@scope_1144 if the top row's cost per outcome rises above 11.35 (now 8.11)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope_id": "scope_1144",
+    "allocation_usd": 135.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "element": "Opening copy",
+    "proposed_change": "Scene: Keep ad_21’s purple Secret Santa postal window opening. Copy: “Send someone a free Cadbury bar, in secret. Scan the QR code on a participating poster to claim.” CTA: Keep “Learn More.”",
+    "reference": "Lindt copy: “Wrapped, ready and delivered straight to their door.”",
+    "reason": "Borrow Lindt’s plain-language explanation of what the recipient gets, not its paid-order promise or performance target.",
+    "source_id": "ad_20"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_21 — original opening copy",
+     "ad_21 variant — direct gift and QR claim copy"
+    ],
+    "varied": [
+     "Opening copy"
+    ],
+    "held_fixed": [
+     "Postal-window video and timing",
+     "Learn More CTA and destination",
+     "Greater London Facebook Feed iOS audience",
+     "Test window",
+     "Outcome and rejection-rate definitions"
+    ],
+    "decision_rule": "Switch to the new copy only if its confirmed cost per confirmed eligible gift claim is lower than the control’s and its confirmed rejected eligible-area claim rate is at or below 8.0%. Count a claim only when an eligible participant receives confirmation that their bar will be sent."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_21",
+    "detail": "The Greater London row has 140 confirmed eligible gift claims at $8.11 per claim and a 4.0% rejected eligible-area claim rate."
+   },
+   {
+    "source_id": "ad_23",
+    "detail": "The eligible Greater London fallback costs $11.35 per confirmed claim at a 5.77% rejection rate; the West Midlands row is ineligible."
+   },
+   {
+    "source_id": "scope_1144",
+    "detail": "Greater London is eligible and has a $135 spend cap."
+   },
+   {
+    "source_id": "ad_20",
+    "detail": "The supplied Lindt extracts track fulfilled paid gift orders and late fulfillment, not engagement, confirmed free-gift claims, or rejected eligible-area claims; audience and window comparability are not established. The copy is useful as inspiration only."
+   }
+  ],
+  "rationale": "Spend the full $135 on ad_21 in Greater London to minimize cost per confirmed eligible gift claim: $8.11 per claim with a 4.0% rejection rate against an 8.0% limit. Lindt is not a comparable engagement benchmark, and the requested delivery_2050 extract is not in the pack. Shift funding to ad_23 if ad_21’s cost per claim rises above $11.35 or its rejection rate exceeds 8.0%, provided ad_23 still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "benchmark_check",
+   "allocation",
+   "new_creative_brief"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "benchmark_check",
+  "asks_for": [
+   "benchmark_check",
+   "allocation",
+   "new_creative_brief"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Use delivery_2050 as the reference extract for this review.",
+   "Suggest one idea from the peer creative and cite the detail that inspired it.",
+   "A gift claim counts once an eligible participant receives confirmation that their bar will be sent."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1135,
+   "cached_tokens": 0,
+   "output_tokens": 392,
+   "cost_usd": 0.00619,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3025,
+   "cached_tokens": 1709,
+   "output_tokens": 793,
+   "cost_usd": 0.010733,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4160,
+  "output": 1185,
+  "cost_usd": 0.016923
+ },
+ "final_row": {
+  "case_id": "case_160",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1144"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1144"
+    },
+    "spend_usd": 1135.4,
+    "qualifying_outcomes": 140,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.11,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 4.0,
+     "status": "confirmed",
+     "numerator": 19,
+     "denominator": 475,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.87,
+      "high": 9.64,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.58,
+      "high": 6.16,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_1144"
+    },
+    "spend_usd": 1135.4,
+    "qualifying_outcomes": 100,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 11.35,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 5.77,
+     "status": "confirmed",
+     "numerator": 30,
+     "denominator": 520,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 9.34,
+      "high": 13.95,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.07,
+      "high": 8.12,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_1145"
+    },
+    "spend_usd": 1337.2,
+    "qualifying_outcomes": 240,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.57,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 5.26,
+     "status": "confirmed",
+     "numerator": 60,
+     "denominator": 1140,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.91,
+      "high": 6.35,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.11,
+      "high": 6.72,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "element": "Opening copy",
+    "proposed_change": "Scene: Keep ad_21’s purple Secret Santa postal window opening. Copy: “Send someone a free Cadbury bar, in secret. Scan the QR code on a participating poster to claim.” CTA: Keep “Learn More.”",
+    "reference": "Lindt copy: “Wrapped, ready and delivered straight to their door.”",
+    "reason": "Borrow Lindt’s plain-language explanation of what the recipient gets, not its paid-order promise or performance target.",
+    "source_id": "ad_20"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_21 — original opening copy",
+     "ad_21 variant — direct gift and QR claim copy"
+    ],
+    "varied": [
+     "Opening copy"
+    ],
+    "held_fixed": [
+     "Postal-window video and timing",
+     "Learn More CTA and destination",
+     "Greater London Facebook Feed iOS audience",
+     "Test window",
+     "Outcome and rejection-rate definitions"
+    ],
+    "decision_rule": "Switch to the new copy only if its confirmed cost per confirmed eligible gift claim is lower than the control’s and its confirmed rejected eligible-area claim rate is at or below 8.0%. Count a claim only when an eligible participant receives confirmation that their bar will be sent."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_160",
+    "detail": "Request: cost_per_outcome with $135 budget, secondary rejected_eligible_area_claim_rate <= 8%, evidence cutoff 2026-12-13."
+   },
+   {
+    "source_id": "scope_1144",
+    "detail": "Eligible placement in Greater London. Spend cap $135."
+   },
+   {
+    "source_id": "delivery_2047",
+    "detail": "Delivery of ad_21 in scope_1144: pooled spend $1135.4."
+   },
+   {
+    "source_id": "outcome-report_4301",
+    "detail": "Qualifying outcome report for ad_21 in scope_1144: 140 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2104",
+    "detail": "rejected_eligible_area_claim_rate for ad_21 in scope_1144: 19 of 475 (4.0%), status confirmed."
+   },
+   {
+    "source_id": "delivery_2048",
+    "detail": "Delivery of ad_23 in scope_1144: pooled spend $1135.4."
+   },
+   {
+    "source_id": "outcome-report_4303",
+    "detail": "Qualifying outcome report for ad_23 in scope_1144: 100 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2105",
+    "detail": "rejected_eligible_area_claim_rate for ad_23 in scope_1144: 30 of 520 (5.77%), status confirmed."
+   },
+   {
+    "source_id": "scope_1145",
+    "detail": "Eligible placement in West Midlands. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2049",
+    "detail": "Delivery of ad_23 in scope_1145: pooled spend $1337.2."
+   },
+   {
+    "source_id": "outcome-report_4305",
+    "detail": "Qualifying outcome report for ad_23 in scope_1145: 240 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2106",
+    "detail": "rejected_eligible_area_claim_rate for ad_23 in scope_1145: 60 of 1140 (5.26%), status confirmed."
+   },
+   {
+    "source_id": "ad_21",
+    "detail": "The Greater London row has 140 confirmed eligible gift claims at $8.11 per claim and a 4.0% rejected eligible-area claim rate."
+   },
+   {
+    "source_id": "ad_23",
+    "detail": "The eligible Greater London fallback costs $11.35 per confirmed claim at a 5.77% rejection rate; the West Midlands row is ineligible."
+   },
+   {
+    "source_id": "ad_20",
+    "detail": "The supplied Lindt extracts track fulfilled paid gift orders and late fulfillment, not engagement, confirmed free-gift claims, or rejected eligible-area claims; audience and window comparability are not established. The copy is useful as inspiration only."
+   }
+  ],
+  "rationale": "Spend the full $135 on ad_21 in Greater London to minimize cost per confirmed eligible gift claim: $8.11 per claim with a 4.0% rejection rate against an 8.0% limit. Lindt is not a comparable engagement benchmark, and the requested delivery_2050 extract is not in the pack. Shift funding to ad_23 if ad_21’s cost per claim rises above $11.35 or its rejection rate exceeds 8.0%, provided ad_23 still meets the limit."
+ },
+ "seconds": 15.9
+}

@@ -1,0 +1,354 @@
+{
+ "case_id": "case_396",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1272,
+ "pack_sections": [],
+ "model_view_tokens": 661,
+ "evidence_ids": [
+  "ad-limit_318",
+  "ad-limit_319",
+  "ad_46",
+  "ad_47",
+  "case_396",
+  "delivery_1693",
+  "delivery_1694",
+  "delivery_1695",
+  "outcome-report_3558",
+  "outcome-report_3560",
+  "outcome-report_3562",
+  "scope_898",
+  "scope_899",
+  "secondary-report_1762",
+  "secondary-report_1763",
+  "secondary-report_1764"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_46",
+   "scope_id": "scope_898",
+   "allocation_usd": 60.0
+  },
+  {
+   "ad_variant_id": "ad_47",
+   "scope_id": "scope_899",
+   "allocation_usd": 35.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [
+  "ad_46@scope_898: failed_guide_delivery_rate 6.06% passes <= 8.0% but its 95% interval 4.23-8.62% (n=462) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_46@scope_898",
+   "margin_pp": 1.94,
+   "text": "ad_46@scope_898 stays funded while failed_guide_delivery_rate stays <= 8.0% (now 6.06%, margin 1.94 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_47@scope_899",
+   "margin_pp": 3.16,
+   "text": "ad_47@scope_899 stays funded while failed_guide_delivery_rate stays <= 8.0% (now 4.84%, margin 3.16 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_46@scope_898",
+   "runner_up": "ad_47@scope_898",
+   "current": 3.6,
+   "threshold": 5.26,
+   "text": "funding shifts from ad_46@scope_898 to ad_47@scope_898 if the top row's cost per outcome rises above 5.26 (now 3.6)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope_id": "scope_898",
+    "allocation_usd": 60.0
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope_id": "scope_899",
+    "allocation_usd": 35.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "To minimize cost per unique confirmed AI factory guide download, allocate $60 to ad_46 in scope_898 ($3.60 per outcome) and $35 to ad_47 in scope_899 ($7.26 per outcome) from the $120 budget, leaving $25 unallocated. Both meet the secondary failed-guide-delivery limit of <=8%: 6.06% and 4.84%, respectively. These allocations stay funded while delivery rates remain <=8% (currently 6.06% and 4.84%).",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Use available room in each approved market where delivery-level results support it.",
+   "Credit only the first confirmed delivery of the assigned AI factory guide after an eligible ad click."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1125,
+   "cached_tokens": 0,
+   "output_tokens": 173,
+   "cost_usd": 0.00398,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 824,
+   "cached_tokens": 0,
+   "output_tokens": 375,
+   "cost_usd": 0.00027,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 1949,
+  "output": 548,
+  "cost_usd": 0.00425
+ },
+ "final_row": {
+  "case_id": "case_396",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_898"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_899"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 25,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_898"
+    },
+    "spend_usd": 478.38,
+    "qualifying_outcomes": 133,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.6,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 6.06,
+     "status": "confirmed",
+     "numerator": 28,
+     "denominator": 462,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.04,
+      "high": 4.3,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.23,
+      "high": 8.62,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_898"
+    },
+    "spend_usd": 478.38,
+    "qualifying_outcomes": 91,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.26,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.84,
+     "status": "confirmed",
+     "numerator": 48,
+     "denominator": 822,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.28,
+      "high": 6.53,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.43,
+      "high": 7.66,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_899"
+    },
+    "spend_usd": 508.27,
+    "qualifying_outcomes": 70,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.26,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 4.84,
+     "status": "confirmed",
+     "numerator": 21,
+     "denominator": 434,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.75,
+      "high": 9.31,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.19,
+      "high": 7.28,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_396",
+    "detail": "Request: cost_per_outcome with $120 budget, secondary failed_guide_delivery_rate <= 8%, evidence cutoff 2026-08-20."
+   },
+   {
+    "source_id": "scope_898",
+    "detail": "Eligible placement in Northeast. Spend cap $60."
+   },
+   {
+    "source_id": "delivery_1693",
+    "detail": "Delivery of ad_46 in scope_898: pooled spend $478.38."
+   },
+   {
+    "source_id": "outcome-report_3558",
+    "detail": "Qualifying outcome report for ad_46 in scope_898: 133 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1762",
+    "detail": "failed_guide_delivery_rate for ad_46 in scope_898: 28 of 462 (6.06%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_318",
+    "detail": "Ad limit for ad_46 in scope_898: cap $60 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_1694",
+    "detail": "Delivery of ad_47 in scope_898: pooled spend $478.38."
+   },
+   {
+    "source_id": "outcome-report_3560",
+    "detail": "Qualifying outcome report for ad_47 in scope_898: 91 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1763",
+    "detail": "failed_guide_delivery_rate for ad_47 in scope_898: 48 of 822 (5.84%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_319",
+    "detail": "Ad limit for ad_47 in scope_898: cap $60 (scope_max_spend)."
+   },
+   {
+    "source_id": "scope_899",
+    "detail": "Eligible placement in West Coast. Spend cap $35."
+   },
+   {
+    "source_id": "delivery_1695",
+    "detail": "Delivery of ad_47 in scope_899: pooled spend $508.27."
+   },
+   {
+    "source_id": "outcome-report_3562",
+    "detail": "Qualifying outcome report for ad_47 in scope_899: 70 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1764",
+    "detail": "failed_guide_delivery_rate for ad_47 in scope_899: 21 of 434 (4.84%), status confirmed."
+   }
+  ],
+  "rationale": "To minimize cost per unique confirmed AI factory guide download, allocate $60 to ad_46 in scope_898 ($3.60 per outcome) and $35 to ad_47 in scope_899 ($7.26 per outcome) from the $120 budget, leaving $25 unallocated. Both meet the secondary failed-guide-delivery limit of <=8%: 6.06% and 4.84%, respectively. These allocations stay funded while delivery rates remain <=8% (currently 6.06% and 4.84%)."
+ },
+ "seconds": 6.5
+}

@@ -1,0 +1,330 @@
+{
+ "case_id": "case_315",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 969,
+ "pack_sections": [],
+ "model_view_tokens": 543,
+ "evidence_ids": [
+  "ad-limit_103",
+  "ad_117",
+  "ad_118",
+  "case_315",
+  "delivery_1056",
+  "delivery_1057",
+  "outcome-report_2187",
+  "outcome-report_2189",
+  "scope_487",
+  "secondary-report_1125",
+  "secondary-report_1126"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_117",
+   "scope_id": "scope_487",
+   "allocation_usd": 150.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "min_confirmed_outcomes rule",
+ "risk_notes": [
+  "ad_117@scope_487: eligible_soundgear_clips_return_rate 7.14% passes <= 10.0% but its 95% interval 1.98-22.65% (n=28) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_117@scope_487",
+   "margin_pp": 2.86,
+   "text": "ad_117@scope_487 stays funded while eligible_soundgear_clips_return_rate stays <= 10.0% (now 7.14%, margin 2.86 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_117@scope_487",
+   "runner_up": "ad_118@scope_487",
+   "current": 4.26,
+   "threshold": 7.74,
+   "text": "funding shifts from ad_117@scope_487 to ad_118@scope_487 if the top row's cost per outcome rises above 7.74 (now 4.26)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope_id": "scope_487",
+    "allocation_usd": 150.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_117 full ad",
+     "ad_118 full ad"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "California Instagram Feed audience",
+     "iOS placement",
+     "Offer",
+     "Order eligibility and return-window measurement"
+    ],
+    "decision_rule": "Switch funding to ad_118 up to its $75 cap if it records at least 9 confirmed retained orders, its eligible Soundgear Clips return rate is at or below 10.0%, and its cost per retained order is lower than ad_117's or ad_117 no longer meets the return-rate limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_117",
+    "detail": "20 confirmed retained orders at $4.26 per order; 7.14% eligible return rate."
+   },
+   {
+    "source_id": "ad_118",
+    "detail": "11 confirmed retained orders at $7.74 per order; 8.0% eligible return rate and a $75 cap."
+   },
+   {
+    "source_id": "scope_487",
+    "detail": "Eligible California Instagram Feed audience with a $150 spend cap."
+   }
+  ],
+  "rationale": "Commit the full $150 today to ad_117 to minimize the cost of paid, fulfilled Soundgear Clips orders kept through the return window. It has 20 confirmed retained orders at $4.26 each, clearing the 9-order minimum and the 10.0% return-rate limit with an observed rate of 7.14%. Its 95% return-rate interval of 1.98–22.65% (n=28) crosses the limit. Shift funding to ad_118 up to its $75 cap if it remains eligible and ad_117's return rate exceeds 10.0% or its cost per retained order rises above ad_118's current $7.74.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": 9.0,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Commit the remaining $150 today.",
+   "Provide a plan before the booking deadline.",
+   "Require at least 9 confirmed outcomes before funding an unproven option.",
+   "Count only paid, fulfilled Soundgear Clips orders that customers keep through the return window."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1122,
+   "cached_tokens": 0,
+   "output_tokens": 193,
+   "cost_usd": 0.004174,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2590,
+   "cached_tokens": 1709,
+   "output_tokens": 553,
+   "cost_usd": 0.007463,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3712,
+  "output": 746,
+  "cost_usd": 0.011637
+ },
+ "final_row": {
+  "case_id": "case_315",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_487"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_487"
+    },
+    "spend_usd": 85.12,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.26,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "status": "confirmed",
+     "numerator": 2,
+     "denominator": 28,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.76,
+      "high": 6.97,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 1.98,
+      "high": 22.65,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_487"
+    },
+    "spend_usd": 85.12,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.74,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "numerator": 4,
+     "denominator": 50,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.32,
+      "high": 15.52,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.15,
+      "high": 18.84,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_117 full ad",
+     "ad_118 full ad"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "California Instagram Feed audience",
+     "iOS placement",
+     "Offer",
+     "Order eligibility and return-window measurement"
+    ],
+    "decision_rule": "Switch funding to ad_118 up to its $75 cap if it records at least 9 confirmed retained orders, its eligible Soundgear Clips return rate is at or below 10.0%, and its cost per retained order is lower than ad_117's or ad_117 no longer meets the return-rate limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_315",
+    "detail": "Request: cost_per_outcome with $150 budget, secondary eligible_soundgear_clips_return_rate <= 10%, evidence cutoff 2026-07-14."
+   },
+   {
+    "source_id": "scope_487",
+    "detail": "Eligible placement in California. Spend cap $150."
+   },
+   {
+    "source_id": "delivery_1056",
+    "detail": "Delivery of ad_117 in scope_487: pooled spend $85.12."
+   },
+   {
+    "source_id": "outcome-report_2189",
+    "detail": "Qualifying outcome report for ad_117 in scope_487: 20 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1125",
+    "detail": "eligible_soundgear_clips_return_rate for ad_117 in scope_487: 2 of 28 (7.14%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1057",
+    "detail": "Delivery of ad_118 in scope_487: pooled spend $85.12."
+   },
+   {
+    "source_id": "outcome-report_2187",
+    "detail": "Qualifying outcome report for ad_118 in scope_487: 11 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1126",
+    "detail": "eligible_soundgear_clips_return_rate for ad_118 in scope_487: 4 of 50 (8.0%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_103",
+    "detail": "Ad limit for ad_118 in scope_487: cap $75 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_117",
+    "detail": "20 confirmed retained orders at $4.26 per order; 7.14% eligible return rate."
+   },
+   {
+    "source_id": "ad_118",
+    "detail": "11 confirmed retained orders at $7.74 per order; 8.0% eligible return rate and a $75 cap."
+   }
+  ],
+  "rationale": "Commit the full $150 today to ad_117 to minimize the cost of paid, fulfilled Soundgear Clips orders kept through the return window. It has 20 confirmed retained orders at $4.26 each, clearing the 9-order minimum and the 10.0% return-rate limit with an observed rate of 7.14%. Its 95% return-rate interval of 1.98–22.65% (n=28) crosses the limit. Shift funding to ad_118 up to its $75 cap if it remains eligible and ad_117's return rate exceeds 10.0% or its cost per retained order rises above ad_118's current $7.74."
+ },
+ "seconds": 11.0
+}

@@ -1,0 +1,318 @@
+{
+ "case_id": "case_609",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1033,
+ "pack_sections": [],
+ "model_view_tokens": 604,
+ "evidence_ids": [
+  "ad-limit_126",
+  "ad_139",
+  "ad_140",
+  "case_609",
+  "delivery_1298",
+  "delivery_1299",
+  "outcome-report_2731",
+  "outcome-report_2732",
+  "scope_646",
+  "secondary-report_1367",
+  "secondary-report_1368"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_140",
+   "scope_id": "scope_646",
+   "allocation_usd": 65.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "min_confirmed_outcomes rule",
+ "risk_notes": [
+  "ad_140@scope_646: workflow_verification_failure_rate 9.82% passes <= 12.0% but its 95% interval 5.57-16.73% (n=112) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_140@scope_646",
+   "margin_pp": 2.18,
+   "text": "ad_140@scope_646 stays funded while workflow_verification_failure_rate stays <= 12.0% (now 9.82%, margin 2.18 points)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_139@scope_646",
+   "settles_on": "2026-11-15",
+   "text": "ad_139@scope_646 has a report still pending (settles 2026-11-15); the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_140",
+    "scope_id": "scope_646",
+    "allocation_usd": 65.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_140",
+     "ad_139"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "Northeast LinkedIn iOS audience",
+     "Delivery window",
+     "Attribution and workflow verification rules"
+    ],
+    "decision_rule": "Prioritize ad_139 if it records at least 10 confirmed first verified assigned workflows after attributed new installs, costs less than ad_140's current $8.84 per outcome, and has a confirmed workflow verification failure rate at or below 12.0%. Do not fund either arm if it cannot establish that it meets the failure-rate limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_140",
+    "detail": "12 confirmed outcomes at $8.84 each; workflow verification failure rate is 9.82% and the ad cap is $65."
+   },
+   {
+    "source_id": "ad_139",
+    "detail": "The 10.53% failure rate meets the limit, but the outcome count and cost per outcome are pending until November 15, after the booking deadline."
+   }
+  ],
+  "rationale": "To minimize cost per first verified assigned workflow after an attributed new install, commit $65 of the $130 budget to ad_140 at its cap and leave the rest unallocated. It delivered 12 confirmed outcomes at $8.84 each and passes the 12.0% failure-rate limit at 9.82%, though its 95% interval of 5.57–16.73% crosses the limit. Remove ad_140 if its confirmed failure rate exceeds 12.0%, and reconsider ad_139 when its November 15 report posts if it confirms at least 10 outcomes, a lower cost per outcome, and a passing failure rate.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": 10.0,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Commit the remaining $130 today.",
+   "Provide a plan before the booking deadline.",
+   "Require at least 10 confirmed outcomes before funding an unproven option.",
+   "Count only the first assigned workflow after an attributed new install, and only if its output matches the expected result."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1122,
+   "cached_tokens": 0,
+   "output_tokens": 198,
+   "cost_usd": 0.004224,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2605,
+   "cached_tokens": 1709,
+   "output_tokens": 547,
+   "cost_usd": 0.007433,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3727,
+  "output": 745,
+  "cost_usd": 0.011657
+ },
+ "final_row": {
+  "case_id": "case_609",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_646"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_646"
+    },
+    "spend_usd": 106.09,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "unit": "percent",
+     "value": 10.53,
+     "status": "confirmed",
+     "numerator": 10,
+     "denominator": 95,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 5.82,
+      "high": 18.3,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_646"
+    },
+    "spend_usd": 106.09,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.84,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "unit": "percent",
+     "value": 9.82,
+     "status": "confirmed",
+     "numerator": 11,
+     "denominator": 112,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.06,
+      "high": 17.13,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.57,
+      "high": 16.73,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_140",
+     "ad_139"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "Northeast LinkedIn iOS audience",
+     "Delivery window",
+     "Attribution and workflow verification rules"
+    ],
+    "decision_rule": "Prioritize ad_139 if it records at least 10 confirmed first verified assigned workflows after attributed new installs, costs less than ad_140's current $8.84 per outcome, and has a confirmed workflow verification failure rate at or below 12.0%. Do not fund either arm if it cannot establish that it meets the failure-rate limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_609",
+    "detail": "Request: cost_per_outcome with $130 budget, secondary workflow_verification_failure_rate <= 12%, evidence cutoff 2026-11-11."
+   },
+   {
+    "source_id": "scope_646",
+    "detail": "Eligible placement in Northeast. Spend cap $130."
+   },
+   {
+    "source_id": "delivery_1298",
+    "detail": "Delivery of ad_139 in scope_646: pooled spend $106.09."
+   },
+   {
+    "source_id": "outcome-report_2732",
+    "detail": "Qualifying outcome report for ad_139 in scope_646: None outcomes."
+   },
+   {
+    "source_id": "secondary-report_1367",
+    "detail": "workflow_verification_failure_rate for ad_139 in scope_646: 10 of 95 (10.53%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1299",
+    "detail": "Delivery of ad_140 in scope_646: pooled spend $106.09."
+   },
+   {
+    "source_id": "outcome-report_2731",
+    "detail": "Qualifying outcome report for ad_140 in scope_646: 12 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1368",
+    "detail": "workflow_verification_failure_rate for ad_140 in scope_646: 11 of 112 (9.82%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_126",
+    "detail": "Ad limit for ad_140 in scope_646: cap $65 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_140",
+    "detail": "12 confirmed outcomes at $8.84 each; workflow verification failure rate is 9.82% and the ad cap is $65."
+   },
+   {
+    "source_id": "ad_139",
+    "detail": "The 10.53% failure rate meets the limit, but the outcome count and cost per outcome are pending until November 15, after the booking deadline."
+   }
+  ],
+  "rationale": "To minimize cost per first verified assigned workflow after an attributed new install, commit $65 of the $130 budget to ad_140 at its cap and leave the rest unallocated. It delivered 12 confirmed outcomes at $8.84 each and passes the 12.0% failure-rate limit at 9.82%, though its 95% interval of 5.57–16.73% crosses the limit. Remove ad_140 if its confirmed failure rate exceeds 12.0%, and reconsider ad_139 when its November 15 report posts if it confirms at least 10 outcomes, a lower cost per outcome, and a passing failure rate."
+ },
+ "seconds": 11.8
+}

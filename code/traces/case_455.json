@@ -1,0 +1,511 @@
+{
+ "case_id": "case_455",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1973,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 989,
+ "evidence_ids": [
+  "ab-test_455",
+  "ad-limit_921",
+  "ad-limit_922",
+  "ad_216",
+  "ad_217",
+  "ad_90",
+  "arm_01",
+  "arm_02",
+  "case_455",
+  "delivery_2265",
+  "delivery_2266",
+  "delivery_2267",
+  "outcome-report_4763",
+  "outcome-report_5268",
+  "outcome-report_5269",
+  "scope_1301",
+  "scope_1302",
+  "secondary-report_2290",
+  "secondary-report_2291",
+  "secondary-report_2292"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_216",
+   "scope_id": "scope_1301",
+   "allocation_usd": 120.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_216@scope_1301: first_order_delivery_failure_rate 7.46% passes <= 10.0% but its 95% interval 5.41-10.2% (n=469) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_216@scope_1301",
+   "margin_pp": 2.54,
+   "text": "ad_216@scope_1301 stays funded while first_order_delivery_failure_rate stays <= 10.0% (now 7.46%, margin 2.54 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_216@scope_1301",
+   "runner_up": "ad_217@scope_1301",
+   "current": 5.47,
+   "threshold": 7.38,
+   "text": "funding shifts from ad_216@scope_1301 to ad_217@scope_1301 if the top row's cost per outcome rises above 7.38 (now 5.47)"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_216"
+   },
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_217"
+   },
+   "error": null
+  }
+ ],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_216",
+    "scope_id": "scope_1301",
+    "allocation_usd": 120.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_216",
+    "element": "Caption formatting",
+    "proposed_change": "For the follow-up test only, insert a line break after “New to Flipkart?” without changing any wording. Roll out the current caption unchanged today.",
+    "reference": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+    "reason": "Test whether separating the opener makes the offer and PIN-code cue easier to scan in the feed without changing the approved message.",
+    "source_id": "ad_216"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_455",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Delivered caption language: English in arm_01 and Telugu in arm_02"
+    ],
+    "held_fixed": [
+     "Product image and NIKE on-image text",
+     "Shop Now CTA",
+     "Eligible randomized audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer",
+     "Destination"
+    ],
+    "finding": "Arm arm_01 (ad_216, English) recorded 93 confirmed first app orders at $5.47 per order and a 7.46% first-order delivery failure rate (35 of 469), meeting the 10.0% limit. Arm arm_02 (ad_217, Telugu) recorded 69 confirmed first app orders at $7.38 per order and a 7.81% failure rate (35 of 448), also meeting the limit. The delivered change was caption language, not imagery or CTA; the observed costs favor the English caption for this Hyderabad placement."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: current ad_216 English caption",
+     "Challenger: same caption with a line break after “New to Flipkart?”"
+    ],
+    "varied": [
+     "Line break after the opening question"
+    ],
+    "held_fixed": [
+     "Exact approved English wording, including the first-order offer and PIN-code delivery cue",
+     "Product image",
+     "Eligible Hyderabad audience",
+     "Facebook Feed placement on iOS",
+     "Offer",
+     "App destination",
+     "Shop Now CTA",
+     "Qualifying-order definition and deduplication"
+    ],
+    "decision_rule": "Switch to the line-break challenger only if it has a lower confirmed cost per first paid, delivered, campaign-eligible app order than the concurrent control and a confirmed first-order delivery failure rate of 10.0% or less. Count each qualifying first app order once."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_1301",
+    "detail": "Current eligible handoff: Hyderabad Facebook Feed on iOS, en-IN, with a $120 spend cap."
+   },
+   {
+    "source_id": "ad_216",
+    "detail": "Delivered caption says “Check the first-order offer in the app and shop styles that can be delivered to your PIN code.” The image shows NIKE, and the configured CTA is Shop Now."
+   },
+   {
+    "source_id": "ad_217",
+    "detail": "The served counterpart uses a Telugu caption with the same product image and Shop Now CTA."
+   },
+   {
+    "source_id": "ab-test_455",
+    "detail": "The completed randomized comparison isolates caption language; both arms met the delivery-failure limit."
+   }
+  ],
+  "rationale": "Release the $120 budget to ad_216 in Hyderabad Facebook Feed on iOS: at $5.47 per order, it has the lowest eligible cost, counting each first app order once only if paid, delivered, and campaign-eligible. Its 7.46% first-order delivery failure rate meets the 10.0% limit, though the 95% interval of 5.41–10.2% crosses it. Revisit funding if ad_216 exceeds the failure limit, and shift to ad_217 if ad_216’s cost rises above $7.38 and ad_217 still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": 2,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Hyderabad"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Check the actual delivered message and the current placement handoff before releasing the budget.",
+   "Credit each first app order only once, and only if it is paid, delivered, and eligible for the campaign.",
+   "Support the go-live decision with a specific timestamp, image detail, or line of copy.",
+   "Report both completed arms and what actually changed.",
+   "Propose one follow-up A/B test on the rollout-ready creative within the approved language."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3107,
+   "cached_tokens": 1709,
+   "output_tokens": 173,
+   "cost_usd": 0.004697,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3380,
+   "cached_tokens": 3104,
+   "output_tokens": 1138,
+   "cost_usd": 0.012242,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 6487,
+  "output": 1311,
+  "cost_usd": 0.016939
+ },
+ "final_row": {
+  "case_id": "case_455",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_216",
+    "scope": {
+     "scope_id": "scope_1301"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_216",
+    "scope": {
+     "scope_id": "scope_1301"
+    },
+    "spend_usd": 509.04,
+    "qualifying_outcomes": 93,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.47,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 7.46,
+     "status": "confirmed",
+     "numerator": 35,
+     "denominator": 469,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.47,
+      "high": 6.78,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.41,
+      "high": 10.2,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_217",
+    "scope": {
+     "scope_id": "scope_1301"
+    },
+    "spend_usd": 509.04,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.38,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 7.81,
+     "status": "confirmed",
+     "numerator": 35,
+     "denominator": 448,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.83,
+      "high": 9.48,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.67,
+      "high": 10.67,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_90",
+    "scope": {
+     "scope_id": "scope_1302"
+    },
+    "spend_usd": 446.16,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.38,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 7.37,
+     "status": "confirmed",
+     "numerator": 42,
+     "denominator": 570,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.85,
+      "high": 4.04,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.5,
+      "high": 9.81,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_216",
+    "element": "Caption formatting",
+    "proposed_change": "For the follow-up test only, insert a line break after “New to Flipkart?” without changing any wording. Roll out the current caption unchanged today.",
+    "reference": "New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.",
+    "reason": "Test whether separating the opener makes the offer and PIN-code cue easier to scan in the feed without changing the approved message.",
+    "source_id": "ad_216"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_455",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Delivered caption language: English in arm_01 and Telugu in arm_02"
+    ],
+    "held_fixed": [
+     "Product image and NIKE on-image text",
+     "Shop Now CTA",
+     "Eligible randomized audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer",
+     "Destination"
+    ],
+    "finding": "Arm arm_01 (ad_216, English) recorded 93 confirmed first app orders at $5.47 per order and a 7.46% first-order delivery failure rate (35 of 469), meeting the 10.0% limit. Arm arm_02 (ad_217, Telugu) recorded 69 confirmed first app orders at $7.38 per order and a 7.81% failure rate (35 of 448), also meeting the limit. The delivered change was caption language, not imagery or CTA; the observed costs favor the English caption for this Hyderabad placement."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: current ad_216 English caption",
+     "Challenger: same caption with a line break after “New to Flipkart?”"
+    ],
+    "varied": [
+     "Line break after the opening question"
+    ],
+    "held_fixed": [
+     "Exact approved English wording, including the first-order offer and PIN-code delivery cue",
+     "Product image",
+     "Eligible Hyderabad audience",
+     "Facebook Feed placement on iOS",
+     "Offer",
+     "App destination",
+     "Shop Now CTA",
+     "Qualifying-order definition and deduplication"
+    ],
+    "decision_rule": "Switch to the line-break challenger only if it has a lower confirmed cost per first paid, delivered, campaign-eligible app order than the concurrent control and a confirmed first-order delivery failure rate of 10.0% or less. Count each qualifying first app order once.",
+    "sample_size_per_arm": 2406,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.049 vs 0.033), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_455",
+    "detail": "Request: cost_per_outcome with $120 budget, secondary first_order_delivery_failure_rate <= 10%, evidence cutoff 2026-11-19."
+   },
+   {
+    "source_id": "scope_1301",
+    "detail": "Eligible placement in Hyderabad. Spend cap $120."
+   },
+   {
+    "source_id": "delivery_2265",
+    "detail": "Delivery of ad_216 in scope_1301: pooled spend $509.04."
+   },
+   {
+    "source_id": "outcome-report_5268",
+    "detail": "Qualifying outcome report for ad_216 in scope_1301: 93 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2290",
+    "detail": "first_order_delivery_failure_rate for ad_216 in scope_1301: 35 of 469 (7.46%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_921",
+    "detail": "Ad limit for ad_216 in scope_1301: cap $120 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_2266",
+    "detail": "Delivery of ad_217 in scope_1301: pooled spend $509.04."
+   },
+   {
+    "source_id": "outcome-report_5269",
+    "detail": "Qualifying outcome report for ad_217 in scope_1301: 69 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2291",
+    "detail": "first_order_delivery_failure_rate for ad_217 in scope_1301: 35 of 448 (7.81%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_922",
+    "detail": "Ad limit for ad_217 in scope_1301: cap $120 (scope_max_spend)."
+   },
+   {
+    "source_id": "scope_1302",
+    "detail": "Eligible placement in Pune. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2267",
+    "detail": "Delivery of ad_90 in scope_1302: pooled spend $446.16."
+   },
+   {
+    "source_id": "outcome-report_4763",
+    "detail": "Qualifying outcome report for ad_90 in scope_1302: 132 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2292",
+    "detail": "first_order_delivery_failure_rate for ad_90 in scope_1302: 42 of 570 (7.37%), status confirmed."
+   },
+   {
+    "source_id": "ad_216",
+    "detail": "Delivered caption says “Check the first-order offer in the app and shop styles that can be delivered to your PIN code.” The image shows NIKE, and the configured CTA is Shop Now."
+   },
+   {
+    "source_id": "ad_217",
+    "detail": "The served counterpart uses a Telugu caption with the same product image and Shop Now CTA."
+   },
+   {
+    "source_id": "ab-test_455",
+    "detail": "The completed randomized comparison isolates caption language; both arms met the delivery-failure limit."
+   }
+  ],
+  "rationale": "Release the $120 budget to ad_216 in Hyderabad Facebook Feed on iOS: at $5.47 per order, it has the lowest eligible cost, counting each first app order once only if paid, delivered, and campaign-eligible. Its 7.46% first-order delivery failure rate meets the 10.0% limit, though the 95% interval of 5.41–10.2% crosses it. Revisit funding if ad_216 exceeds the failure limit, and shift to ad_217 if ad_216’s cost rises above $7.38 and ad_217 still meets the limit."
+ },
+ "seconds": 17.3
+}

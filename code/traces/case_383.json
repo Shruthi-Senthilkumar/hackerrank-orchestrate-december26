@@ -1,0 +1,389 @@
+{
+ "case_id": "case_383",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1141,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 705,
+ "evidence_ids": [
+  "ad-limit_558",
+  "ad-limit_559",
+  "ad_85",
+  "ad_86",
+  "case_383",
+  "delivery_2422",
+  "delivery_2423",
+  "outcome-report_5080",
+  "outcome-report_5082",
+  "scope_1417",
+  "scope_1418",
+  "secondary-report_2433",
+  "secondary-report_2434"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_85",
+   "scope_id": "scope_1417",
+   "allocation_usd": 70.0
+  },
+  {
+   "ad_variant_id": "ad_86",
+   "scope_id": "scope_1418",
+   "allocation_usd": 50.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_86@scope_1418: first_order_delivery_failure_rate 7.79% passes <= 10.0% but its 95% interval 5.93-10.18% (n=616) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_85@scope_1417",
+   "margin_pp": 2.03,
+   "text": "ad_85@scope_1417 stays funded while first_order_delivery_failure_rate stays <= 10.0% (now 7.97%, margin 2.03 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_86@scope_1418",
+   "margin_pp": 2.21,
+   "text": "ad_86@scope_1418 stays funded while first_order_delivery_failure_rate stays <= 10.0% (now 7.79%, margin 2.21 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_85@scope_1417",
+   "runner_up": "ad_86@scope_1418",
+   "current": 2.12,
+   "threshold": 2.72,
+   "text": "funding shifts from ad_85@scope_1417 to ad_86@scope_1418 if the top row's cost per outcome rises above 2.72 (now 2.12)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope_id": "scope_1417",
+    "allocation_usd": 70.0
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope_id": "scope_1418",
+    "allocation_usd": 50.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_86",
+    "element": "Offer eligibility in the ad copy",
+    "proposed_change": "In the follow-up test only, add: “The first-order offer is available only in eligible PIN codes.”",
+    "reference": "“Check delivery to your PIN code and review the first-order offer in the Flipkart app.”",
+    "reason": "The current copy prompts a delivery check but does not explicitly say the offer is restricted by PIN code.",
+    "source_id": "ad_86"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_86 control: current copy",
+     "ad_86 treatment: current copy plus explicit PIN-code eligibility"
+    ],
+    "varied": [
+     "Presence of an explicit statement that the first-order offer is limited to eligible PIN codes"
+    ],
+    "held_fixed": [
+     "Product image",
+     "Shop Now CTA",
+     "Offer and app destination",
+     "Pune Facebook Feed Android audience",
+     "Delivery window and settings",
+     "Attribution and PIN-code measurement rules"
+    ],
+    "decision_rule": "After approval, randomly split the same audience and measure the share of clicks with a known PIN code that is ineligible for the offer, tracking unknown PIN codes separately. Replace the current copy only if the treatment lowers that mismatch rate and lowers confirmed cost per first paid, delivered, eligible app order after an attributed click versus control, while keeping the confirmed first-order delivery failure rate at or below 10.0%."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_85",
+    "detail": "Hyderabad rollout evidence: $2.12 per confirmed outcome and a 7.97% first-order delivery failure rate."
+   },
+   {
+    "source_id": "ad_86",
+    "detail": "Pune rollout evidence: $2.72 per confirmed outcome and a 7.79% first-order delivery failure rate. No completed A/B test is supplied; the rollout rows compare full ads in different markets and on different operating systems, so they do not isolate the effect of PIN-code wording."
+   }
+  ],
+  "rationale": "Commit the full $120 under the current shared cap to minimize cost per first paid, delivered, eligible app order after an attributed click: $70 to ad_85 at $2.12 per order and $50 to ad_86 at $2.72. Both pass the 10.0% first-order delivery failure limit at 7.97% and 7.79%, respectively, though ad_86’s 95% interval (5.93–10.18%) crosses the limit. The follow-up test awaits approval and is not funded in this rollout. Stop funding either row if its failure rate no longer meets the limit, and prioritize ad_86 within its cap if ad_85’s cost per order rises above $2.72 and both still qualify.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [
+   "ad_85",
+   "ad_86"
+  ],
+  "constraints": [
+   "$120 in budget remains for next week's rollout.",
+   "The current $120 cap applies to ad_85 and ad_86 together and was published and effective on 2026-11-16.",
+   "A first app order counts only after an attributed ad click and only if the order is paid, delivered, and eligible.",
+   "The test is awaiting approval.",
+   "Recommend a comparison only if it addresses whether stating PIN-code eligibility reduces mismatched clicks."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1205,
+   "cached_tokens": 0,
+   "output_tokens": 331,
+   "cost_usd": 0.00572,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2837,
+   "cached_tokens": 1709,
+   "output_tokens": 928,
+   "cost_usd": 0.011707,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4042,
+  "output": 1259,
+  "cost_usd": 0.017427
+ },
+ "final_row": {
+  "case_id": "case_383",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1417"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1418"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1417"
+    },
+    "spend_usd": 456.88,
+    "qualifying_outcomes": 216,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.12,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 7.97,
+     "status": "confirmed",
+     "numerator": 80,
+     "denominator": 1004,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 1.85,
+      "high": 2.43,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.45,
+      "high": 9.81,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1418"
+    },
+    "spend_usd": 456.88,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.72,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 7.79,
+     "status": "confirmed",
+     "numerator": 48,
+     "denominator": 616,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.34,
+      "high": 3.18,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.93,
+      "high": 10.18,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_86",
+    "element": "Offer eligibility in the ad copy",
+    "proposed_change": "In the follow-up test only, add: “The first-order offer is available only in eligible PIN codes.”",
+    "reference": "“Check delivery to your PIN code and review the first-order offer in the Flipkart app.”",
+    "reason": "The current copy prompts a delivery check but does not explicitly say the offer is restricted by PIN code.",
+    "source_id": "ad_86"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_86 control: current copy",
+     "ad_86 treatment: current copy plus explicit PIN-code eligibility"
+    ],
+    "varied": [
+     "Presence of an explicit statement that the first-order offer is limited to eligible PIN codes"
+    ],
+    "held_fixed": [
+     "Product image",
+     "Shop Now CTA",
+     "Offer and app destination",
+     "Pune Facebook Feed Android audience",
+     "Delivery window and settings",
+     "Attribution and PIN-code measurement rules"
+    ],
+    "decision_rule": "After approval, randomly split the same audience and measure the share of clicks with a known PIN code that is ineligible for the offer, tracking unknown PIN codes separately. Replace the current copy only if the treatment lowers that mismatch rate and lowers confirmed cost per first paid, delivered, eligible app order after an attributed click versus control, while keeping the confirmed first-order delivery failure rate at or below 10.0%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_383",
+    "detail": "Request: cost_per_outcome with $120 budget, secondary first_order_delivery_failure_rate <= 10%, evidence cutoff 2026-11-17."
+   },
+   {
+    "source_id": "scope_1417",
+    "detail": "Eligible placement in Hyderabad. Spend cap $120."
+   },
+   {
+    "source_id": "delivery_2422",
+    "detail": "Delivery of ad_85 in scope_1417: pooled spend $456.88."
+   },
+   {
+    "source_id": "outcome-report_5080",
+    "detail": "Qualifying outcome report for ad_85 in scope_1417: 216 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2433",
+    "detail": "first_order_delivery_failure_rate for ad_85 in scope_1417: 80 of 1004 (7.97%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_558",
+    "detail": "Ad limit for ad_85 in scope_1417: cap $70 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "scope_1418",
+    "detail": "Eligible placement in Pune. Spend cap $120."
+   },
+   {
+    "source_id": "delivery_2423",
+    "detail": "Delivery of ad_86 in scope_1418: pooled spend $456.88."
+   },
+   {
+    "source_id": "outcome-report_5082",
+    "detail": "Qualifying outcome report for ad_86 in scope_1418: 168 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2434",
+    "detail": "first_order_delivery_failure_rate for ad_86 in scope_1418: 48 of 616 (7.79%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_559",
+    "detail": "Ad limit for ad_86 in scope_1418: cap $50 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_85",
+    "detail": "Hyderabad rollout evidence: $2.12 per confirmed outcome and a 7.97% first-order delivery failure rate."
+   },
+   {
+    "source_id": "ad_86",
+    "detail": "Pune rollout evidence: $2.72 per confirmed outcome and a 7.79% first-order delivery failure rate. No completed A/B test is supplied; the rollout rows compare full ads in different markets and on different operating systems, so they do not isolate the effect of PIN-code wording."
+   }
+  ],
+  "rationale": "Commit the full $120 under the current shared cap to minimize cost per first paid, delivered, eligible app order after an attributed click: $70 to ad_85 at $2.12 per order and $50 to ad_86 at $2.72. Both pass the 10.0% first-order delivery failure limit at 7.97% and 7.79%, respectively, though ad_86’s 95% interval (5.93–10.18%) crosses the limit. The follow-up test awaits approval and is not funded in this rollout. Stop funding either row if its failure rate no longer meets the limit, and prioritize ad_86 within its cap if ad_85’s cost per order rises above $2.72 and both still qualify."
+ },
+ "seconds": 16.4
+}

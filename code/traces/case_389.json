@@ -1,0 +1,322 @@
+{
+ "case_id": "case_389",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1346,
+ "pack_sections": [],
+ "model_view_tokens": 763,
+ "evidence_ids": [
+  "ad_54",
+  "ad_55",
+  "case_389",
+  "delivery_1116",
+  "delivery_1117",
+  "delivery_1118",
+  "outcome-report_2326",
+  "outcome-report_2327",
+  "outcome-report_2329",
+  "scope_527",
+  "scope_528",
+  "secondary-report_2509",
+  "secondary-report_2510"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_54",
+   "scope_id": "scope_527",
+   "allocation_usd": 130.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [
+  "ad_54@scope_527: target_company_share_of_booked_demos 75.0% passes >= 75.0% but its 95% interval 64.52-83.19% (n=80) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_54@scope_527",
+   "margin_pp": 0.0,
+   "text": "ad_54@scope_527 stays funded while target_company_share_of_booked_demos stays >= 75.0% (now 75.0%, margin 0.0 points)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_55@scope_527",
+   "secondary_pct": 72.0,
+   "limit_pct": 75.0,
+   "text": "ad_55@scope_527 has a better cost_per_outcome (3.29) but its target_company_share_of_booked_demos 72.0% misses >= 75.0%; it would win if that reached 75.0% or better"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_54@scope_528",
+   "settles_on": null,
+   "text": "ad_54@scope_528 has a report still pending; the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope_id": "scope_527",
+    "allocation_usd": 130.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "The goal is to minimize cost per attended qualified token-spend demo; the full $130 budget is allocated to ad_54/scope_527 at $4.17 per outcome. The secondary limit is target-company share of booked demos of at least 75%; ad_54 is at 75.0%, though its 95% interval crosses the limit. The plan would change if ad_54 falls below 75.0% or ad_55 reaches at least 75.0%, since ad_55 costs less at $3.29 per outcome.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Northeast Ramp"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Select the ad with the lowest cost per attended qualifying demo.",
+   "Count each eligible company once, only after attendance.",
+   "The audited share of qualifying bookings must be at least 75%.",
+   "The audit numerator is bookings from companies with at least two supported AI providers and an attending budget owner identified at booking.",
+   "The audit denominator is all audited demo bookings, including bookings from people who later did not attend."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1153,
+   "cached_tokens": 0,
+   "output_tokens": 230,
+   "cost_usd": 0.004606,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 843,
+   "cached_tokens": 0,
+   "output_tokens": 379,
+   "cost_usd": 0.000274,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 1996,
+  "output": 609,
+  "cost_usd": 0.00488
+ },
+ "final_row": {
+  "case_id": "case_389",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_527"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_527"
+    },
+    "spend_usd": 187.77,
+    "qualifying_outcomes": 45,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.17,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "target_company_share_of_booked_demos",
+     "unit": "percent",
+     "value": 75.0,
+     "status": "confirmed",
+     "numerator": 60,
+     "denominator": 80,
+     "operator": ">=",
+     "limit": 75.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.12,
+      "high": 5.72,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 64.52,
+      "high": 83.19,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_528"
+    },
+    "spend_usd": 187.77,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.09,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "target_company_share_of_booked_demos",
+     "unit": "percent",
+     "value": null,
+     "status": "unavailable",
+     "numerator": null,
+     "denominator": null,
+     "operator": ">=",
+     "limit": 75.0,
+     "meets_limit": null
+    },
+    "interval": {
+     "primary": {
+      "low": 1.7,
+      "high": 2.59,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_527"
+    },
+    "spend_usd": 187.77,
+    "qualifying_outcomes": 57,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.29,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "target_company_share_of_booked_demos",
+     "unit": "percent",
+     "value": 72.0,
+     "status": "confirmed",
+     "numerator": 72,
+     "denominator": 100,
+     "operator": ">=",
+     "limit": 75.0,
+     "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 2.54,
+      "high": 4.35,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 62.51,
+      "high": 79.86,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_389",
+    "detail": "Request: cost_per_outcome with $130 budget, secondary target_company_share_of_booked_demos >= 75%, evidence cutoff 2026-01-15."
+   },
+   {
+    "source_id": "scope_527",
+    "detail": "Eligible placement in Northeast. Spend cap $130."
+   },
+   {
+    "source_id": "delivery_1116",
+    "detail": "Delivery of ad_54 in scope_527: pooled spend $187.77."
+   },
+   {
+    "source_id": "outcome-report_2327",
+    "detail": "Qualifying outcome report for ad_54 in scope_527: 45 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2509",
+    "detail": "target_company_share_of_booked_demos for ad_54 in scope_527: 60 of 80 (75.0%), status confirmed."
+   },
+   {
+    "source_id": "scope_528",
+    "detail": "Eligible placement in Singapore. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1118",
+    "detail": "Delivery of ad_54 in scope_528: pooled spend $187.77."
+   },
+   {
+    "source_id": "outcome-report_2329",
+    "detail": "Qualifying outcome report for ad_54 in scope_528: 90 outcomes."
+   },
+   {
+    "source_id": "delivery_1117",
+    "detail": "Delivery of ad_55 in scope_527: pooled spend $187.77."
+   },
+   {
+    "source_id": "outcome-report_2326",
+    "detail": "Qualifying outcome report for ad_55 in scope_527: 57 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2510",
+    "detail": "target_company_share_of_booked_demos for ad_55 in scope_527: 72 of 100 (72.0%), status confirmed."
+   }
+  ],
+  "rationale": "The goal is to minimize cost per attended qualified token-spend demo; the full $130 budget is allocated to ad_54/scope_527 at $4.17 per outcome. The secondary limit is target-company share of booked demos of at least 75%; ad_54 is at 75.0%, though its 95% interval crosses the limit. The plan would change if ad_54 falls below 75.0% or ad_55 reaches at least 75.0%, since ad_55 costs less at $3.29 per outcome."
+ },
+ "seconds": 7.7
+}

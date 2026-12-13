@@ -1,0 +1,324 @@
+{
+ "case_id": "case_545",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 964,
+ "pack_sections": [],
+ "model_view_tokens": 558,
+ "evidence_ids": [
+  "ad-limit_119",
+  "ad_97",
+  "ad_98",
+  "case_545",
+  "delivery_1240",
+  "delivery_1241",
+  "outcome-report_2600",
+  "outcome-report_2601",
+  "scope_608",
+  "secondary-report_1309",
+  "secondary-report_1310"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_98",
+   "scope_id": "scope_608",
+   "allocation_usd": 65.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "min_confirmed_outcomes rule",
+ "risk_notes": [
+  "ad_98@scope_608: seven_day_uninstall_rate 7.95% passes <= 10.0% but its 95% interval 3.91-15.52% (n=88) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_98@scope_608",
+   "margin_pp": 2.05,
+   "text": "ad_98@scope_608 stays funded while seven_day_uninstall_rate stays <= 10.0% (now 7.95%, margin 2.05 points)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_97@scope_608",
+   "settles_on": "2026-10-19",
+   "text": "ad_97@scope_608 has a report still pending (settles 2026-10-19); the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope_id": "scope_608",
+    "allocation_usd": 65.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_98",
+     "ad_97"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "Colorado iOS audience",
+     "Google Display placement",
+     "Attribution and reporting windows",
+     "Fulfilled first paid app order after an ad-attributed new install"
+    ],
+    "decision_rule": "For a future booking, rank ad_97 ahead of ad_98 if ad_97 has at least 9 confirmed fulfilled first app orders, a confirmed cost per fulfilled first app order below $10.79, and a confirmed seven-day uninstall rate at or below 10.0%."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_98",
+    "detail": "11 confirmed fulfilled first app orders at $10.79 each; seven-day uninstall rate of 7.95%; $65 spend cap."
+   },
+   {
+    "source_id": "ad_97",
+    "detail": "Seven-day uninstall rate is 7.25%, but the order report is pending until 2026-10-19, after the booking deadline."
+   },
+   {
+    "source_id": "scope_608",
+    "detail": "Eligible Colorado Google Display scope for early-access subscribers on iOS with no prior PUMA app purchase."
+   }
+  ],
+  "rationale": "To minimize cost per fulfilled first app order, commit $65 of the $130 budget to ad_98 at its cap and leave the rest unallocated. It has 11 confirmed orders at $10.79 each and passes the 10.0% seven-day uninstall limit at 7.95%, although its 95% interval of 3.91–15.52% crosses the limit. Keep ad_98 funded while it meets the limit, and revisit the split once ad_97’s pending report posts on 2026-10-19, after the booking deadline.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": 9.0,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Commit the remaining $130 today.",
+   "Provide a plan before the booking deadline.",
+   "Require at least 9 confirmed outcomes before funding an unproven option.",
+   "Count only the first paid app order after an ad-attributed new install, and only once the order is fulfilled."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2581,
+   "cached_tokens": 1709,
+   "output_tokens": 564,
+   "cost_usd": 0.007555,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2581,
+  "output": 564,
+  "cost_usd": 0.007555
+ },
+ "final_row": {
+  "case_id": "case_545",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_608"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_608"
+    },
+    "spend_usd": 118.68,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.25,
+     "status": "confirmed",
+     "numerator": 5,
+     "denominator": 69,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 3.13,
+      "high": 15.87,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_608"
+    },
+    "spend_usd": 118.68,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 10.79,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.95,
+     "status": "confirmed",
+     "numerator": 7,
+     "denominator": 88,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.03,
+      "high": 21.64,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.91,
+      "high": 15.52,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_98",
+     "ad_97"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "Colorado iOS audience",
+     "Google Display placement",
+     "Attribution and reporting windows",
+     "Fulfilled first paid app order after an ad-attributed new install"
+    ],
+    "decision_rule": "For a future booking, rank ad_97 ahead of ad_98 if ad_97 has at least 9 confirmed fulfilled first app orders, a confirmed cost per fulfilled first app order below $10.79, and a confirmed seven-day uninstall rate at or below 10.0%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_545",
+    "detail": "Request: cost_per_outcome with $130 budget, secondary seven_day_uninstall_rate <= 10%, evidence cutoff 2026-10-14."
+   },
+   {
+    "source_id": "scope_608",
+    "detail": "Eligible placement in Colorado. Spend cap $130."
+   },
+   {
+    "source_id": "delivery_1240",
+    "detail": "Delivery of ad_97 in scope_608: pooled spend $118.68."
+   },
+   {
+    "source_id": "outcome-report_2601",
+    "detail": "Qualifying outcome report for ad_97 in scope_608: None outcomes."
+   },
+   {
+    "source_id": "secondary-report_1309",
+    "detail": "seven_day_uninstall_rate for ad_97 in scope_608: 5 of 69 (7.25%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1241",
+    "detail": "Delivery of ad_98 in scope_608: pooled spend $118.68."
+   },
+   {
+    "source_id": "outcome-report_2600",
+    "detail": "Qualifying outcome report for ad_98 in scope_608: 11 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1310",
+    "detail": "seven_day_uninstall_rate for ad_98 in scope_608: 7 of 88 (7.95%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_119",
+    "detail": "Ad limit for ad_98 in scope_608: cap $65 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_98",
+    "detail": "11 confirmed fulfilled first app orders at $10.79 each; seven-day uninstall rate of 7.95%; $65 spend cap."
+   },
+   {
+    "source_id": "ad_97",
+    "detail": "Seven-day uninstall rate is 7.25%, but the order report is pending until 2026-10-19, after the booking deadline."
+   }
+  ],
+  "rationale": "To minimize cost per fulfilled first app order, commit $65 of the $130 budget to ad_98 at its cap and leave the rest unallocated. It has 11 confirmed orders at $10.79 each and passes the 10.0% seven-day uninstall limit at 7.95%, although its 95% interval of 3.91–15.52% crosses the limit. Keep ad_98 funded while it meets the limit, and revisit the split once ad_97’s pending report posts on 2026-10-19, after the booking deadline."
+ },
+ "seconds": 7.7
+}

@@ -1,0 +1,382 @@
+{
+ "case_id": "case_519",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1661,
+ "pack_sections": [],
+ "model_view_tokens": 832,
+ "evidence_ids": [
+  "ad_24",
+  "ad_25",
+  "case_519",
+  "delivery_1814",
+  "delivery_1815",
+  "delivery_1816",
+  "delivery_1817",
+  "outcome-report_3811",
+  "outcome-report_3813",
+  "outcome-report_3815",
+  "outcome-report_3817",
+  "scope_984",
+  "scope_985",
+  "scope_986",
+  "scope_987",
+  "secondary-report_1883",
+  "secondary-report_1884",
+  "secondary-report_1885",
+  "secondary-report_1886"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_24",
+   "scope_id": "scope_984",
+   "allocation_usd": 140.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [
+  "ad_24@scope_984: failed_guide_delivery_rate 6.35% passes <= 8.0% but its 95% interval 3.67-10.77% (n=189) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_24@scope_984",
+   "margin_pp": 1.65,
+   "text": "ad_24@scope_984 stays funded while failed_guide_delivery_rate stays <= 8.0% (now 6.35%, margin 1.65 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_24@scope_984",
+   "runner_up": "ad_25@scope_986",
+   "current": 2.73,
+   "threshold": 3.49,
+   "text": "funding shifts from ad_24@scope_984 to ad_25@scope_986 if the top row's cost per outcome rises above 3.49 (now 2.73)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope_id": "scope_984",
+    "allocation_usd": 140.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "Client goal: maximize unique intended PDF downloads within a $140 budget while keeping failed guide delivery rate ≤ 8%. Budget: $140 allocated to ad_24@scope_984 (cost $2.73 per download) and ad_25@scope_986 (cost $3.49 per download). Secondary limit: failed guide delivery rate 6.35% for ad_24@scope_984, margin 1.65 points. CHANGE: If cost per outcome for ad_24@scope_984 rises above $3.49, shift funding to ad_25@scope_986.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Credit one download per eligible person when delivery of the guide advertised to them is confirmed."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "lite",
+   "provider": "groq",
+   "model": "openai/gpt-oss-20b",
+   "input_tokens": 921,
+   "cached_tokens": 512,
+   "output_tokens": 152,
+   "cost_usd": 0.0,
+   "fallback_used": true,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 921,
+  "output": 152,
+  "cost_usd": 0
+ },
+ "final_row": {
+  "case_id": "case_519",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_984"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_984"
+    },
+    "spend_usd": 376.56,
+    "qualifying_outcomes": 138,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.73,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 6.35,
+     "status": "confirmed",
+     "numerator": 12,
+     "denominator": 189,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.31,
+      "high": 3.25,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.67,
+      "high": 10.77,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_985"
+    },
+    "spend_usd": 376.56,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.18,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.56,
+     "status": "confirmed",
+     "numerator": 19,
+     "denominator": 342,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.4,
+      "high": 5.2,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.59,
+      "high": 8.51,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_986"
+    },
+    "spend_usd": 376.56,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.49,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.77,
+     "status": "confirmed",
+     "numerator": 18,
+     "denominator": 312,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.89,
+      "high": 4.25,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.68,
+      "high": 8.93,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_987"
+    },
+    "spend_usd": 376.56,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.99,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.0,
+     "status": "confirmed",
+     "numerator": 15,
+     "denominator": 300,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.51,
+      "high": 3.59,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.05,
+      "high": 8.08,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_519",
+    "detail": "Request: cost_per_outcome with $140 budget, secondary failed_guide_delivery_rate <= 8%, evidence cutoff 2026-02-21."
+   },
+   {
+    "source_id": "scope_984",
+    "detail": "Eligible placement in United States. Spend cap $140."
+   },
+   {
+    "source_id": "delivery_1814",
+    "detail": "Delivery of ad_24 in scope_984: pooled spend $376.56."
+   },
+   {
+    "source_id": "outcome-report_3811",
+    "detail": "Qualifying outcome report for ad_24 in scope_984: 138 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1883",
+    "detail": "failed_guide_delivery_rate for ad_24 in scope_984: 12 of 189 (6.35%), status confirmed."
+   },
+   {
+    "source_id": "scope_985",
+    "detail": "Eligible placement in United States. Spend cap $0."
+   },
+   {
+    "source_id": "delivery_1815",
+    "detail": "Delivery of ad_24 in scope_985: pooled spend $376.56."
+   },
+   {
+    "source_id": "outcome-report_3813",
+    "detail": "Qualifying outcome report for ad_24 in scope_985: 90 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1884",
+    "detail": "failed_guide_delivery_rate for ad_24 in scope_985: 19 of 342 (5.56%), status confirmed."
+   },
+   {
+    "source_id": "scope_986",
+    "detail": "Eligible placement in Canada. Spend cap $140."
+   },
+   {
+    "source_id": "delivery_1816",
+    "detail": "Delivery of ad_25 in scope_986: pooled spend $376.56."
+   },
+   {
+    "source_id": "outcome-report_3815",
+    "detail": "Qualifying outcome report for ad_25 in scope_986: 108 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1885",
+    "detail": "failed_guide_delivery_rate for ad_25 in scope_986: 18 of 312 (5.77%), status confirmed."
+   },
+   {
+    "source_id": "scope_987",
+    "detail": "Eligible placement in Canada. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1817",
+    "detail": "Delivery of ad_25 in scope_987: pooled spend $376.56."
+   },
+   {
+    "source_id": "outcome-report_3817",
+    "detail": "Qualifying outcome report for ad_25 in scope_987: 126 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1886",
+    "detail": "failed_guide_delivery_rate for ad_25 in scope_987: 15 of 300 (5.0%), status confirmed."
+   }
+  ],
+  "rationale": "Client goal: maximize unique intended PDF downloads within a $140 budget while keeping failed guide delivery rate ≤ 8%. Budget: $140 allocated to ad_24@scope_984 (cost $2.73 per download) and ad_25@scope_986 (cost $3.49 per download). Secondary limit: failed guide delivery rate 6.35% for ad_24@scope_984, margin 1.65 points. CHANGE: If cost per outcome for ad_24@scope_984 rises above $3.49, shift funding to ad_25@scope_986."
+ },
+ "seconds": 5.1
+}

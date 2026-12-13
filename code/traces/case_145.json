@@ -1,0 +1,350 @@
+{
+ "case_id": "case_145",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1312,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 752,
+ "evidence_ids": [
+  "ad-limit_749",
+  "ad-limit_751",
+  "ad_92",
+  "ad_93",
+  "case_145",
+  "delivery_906",
+  "delivery_907",
+  "delivery_908",
+  "outcome-report_1843",
+  "outcome-report_1844",
+  "outcome-report_1846",
+  "scope_389",
+  "scope_390",
+  "secondary-report_975",
+  "secondary-report_976",
+  "secondary-report_977"
+ ],
+ "suggested_allocations": [],
+ "path": "full",
+ "lite_reason": "an unsettled row could outrank a funded row",
+ "risk_notes": [],
+ "flip_thresholds": [],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_92 California reservation",
+     "ad_93 California reservation"
+    ],
+    "varied": [
+     "Full ad"
+    ],
+    "held_fixed": [
+     "California scope",
+     "Full-budget reservation price",
+     "Per-order incentive",
+     "Qualifying order definition",
+     "Settled return-window measurement"
+    ],
+    "decision_rule": "Obtain the signed contribution per qualifying order and the computed whole-order projection for each arm. Switch from no spend to the single reservation with the highest verified positive net value after the $2 per-order incentive and reservation price, provided its settled eligible Air Monarch IV return rate is at or below 10.0%."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_389",
+    "detail": "California is the eligible market and has a $125 spend cap."
+   },
+   {
+    "source_id": "ad_92",
+    "detail": "California history shows 221 qualifying retained orders on $1,480.87 in spend and a settled return rate of 7.14%; net value is unavailable."
+   },
+   {
+    "source_id": "ad_93",
+    "detail": "California history shows 289 qualifying retained orders on $1,480.87 in spend and a settled return rate of 7.0%; net value is unavailable."
+   }
+  ],
+  "rationale": "Leave the $125 California budget unallocated: neither full-budget reservation has a verified positive net value. Both ads pass the 10.0% settled return-rate limit, and ad_93 produced more qualifying retained orders at the same historical spend. The pack lacks signed per-order contributions and computed whole-order projections, so the $2 per-order incentive cannot be factored into a verified net-value comparison. Fund only the highest-net-value reservation if the completed comparison shows positive net value and the settled return rate still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "net_value",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "California"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Count only eligible paid and fulfilled Air Monarch IV orders that were kept through the return window.",
+   "Treat the reservations as full-budget alternatives and select at most one.",
+   "Leave the budget unallocated if neither reservation offers positive net value.",
+   "For each reservation, multiply its price by historical outcomes per historical ad dollar and round down to project whole qualifying outcomes.",
+   "Subtract the per-order incentive from the signed contribution per qualifying order, then subtract the reservation price from total contribution."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1202,
+   "cached_tokens": 0,
+   "output_tokens": 346,
+   "cost_usd": 0.005864,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2636,
+   "cached_tokens": 1709,
+   "output_tokens": 550,
+   "cost_usd": 0.007525,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3838,
+  "output": 896,
+  "cost_usd": 0.013389
+ },
+ "final_row": {
+  "case_id": "case_145",
+  "allocations_json": [],
+  "unallocated_budget_usd": 125,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_389"
+    },
+    "spend_usd": 1480.87,
+    "qualifying_outcomes": 221,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "status": "confirmed",
+     "numerator": 102,
+     "denominator": 1428,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 5.92,
+      "high": 8.6,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_390"
+    },
+    "spend_usd": 1480.87,
+    "qualifying_outcomes": 476,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 7.63,
+     "status": "confirmed",
+     "numerator": 170,
+     "denominator": 2227,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 6.6,
+      "high": 8.81,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_389"
+    },
+    "spend_usd": 1480.87,
+    "qualifying_outcomes": 289,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 7.0,
+     "status": "confirmed",
+     "numerator": 119,
+     "denominator": 1700,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 5.88,
+      "high": 8.31,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_92 California reservation",
+     "ad_93 California reservation"
+    ],
+    "varied": [
+     "Full ad"
+    ],
+    "held_fixed": [
+     "California scope",
+     "Full-budget reservation price",
+     "Per-order incentive",
+     "Qualifying order definition",
+     "Settled return-window measurement"
+    ],
+    "decision_rule": "Obtain the signed contribution per qualifying order and the computed whole-order projection for each arm. Switch from no spend to the single reservation with the highest verified positive net value after the $2 per-order incentive and reservation price, provided its settled eligible Air Monarch IV return rate is at or below 10.0%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_145",
+    "detail": "Request: net_value with $125 budget, secondary eligible_air_monarch_iv_return_rate <= 10%, evidence cutoff 2026-09-25."
+   },
+   {
+    "source_id": "scope_389",
+    "detail": "Eligible placement in California. Spend cap $125."
+   },
+   {
+    "source_id": "delivery_906",
+    "detail": "Delivery of ad_92 in scope_389: pooled spend $1480.87."
+   },
+   {
+    "source_id": "outcome-report_1844",
+    "detail": "Qualifying outcome report for ad_92 in scope_389: 221 outcomes."
+   },
+   {
+    "source_id": "secondary-report_975",
+    "detail": "eligible_air_monarch_iv_return_rate for ad_92 in scope_389: 102 of 1428 (7.14%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_749",
+    "detail": "Ad limit for ad_92 in scope_389: cap $125 (scope_max_spend)."
+   },
+   {
+    "source_id": "scope_390",
+    "detail": "Eligible placement in São Paulo. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_908",
+    "detail": "Delivery of ad_92 in scope_390: pooled spend $1480.87."
+   },
+   {
+    "source_id": "outcome-report_1846",
+    "detail": "Qualifying outcome report for ad_92 in scope_390: 476 outcomes."
+   },
+   {
+    "source_id": "secondary-report_977",
+    "detail": "eligible_air_monarch_iv_return_rate for ad_92 in scope_390: 170 of 2227 (7.63%), status confirmed."
+   },
+   {
+    "source_id": "delivery_907",
+    "detail": "Delivery of ad_93 in scope_389: pooled spend $1480.87."
+   },
+   {
+    "source_id": "outcome-report_1843",
+    "detail": "Qualifying outcome report for ad_93 in scope_389: 289 outcomes."
+   },
+   {
+    "source_id": "secondary-report_976",
+    "detail": "eligible_air_monarch_iv_return_rate for ad_93 in scope_389: 119 of 1700 (7.0%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_751",
+    "detail": "Ad limit for ad_93 in scope_389: cap $125 (scope_max_spend)."
+   },
+   {
+    "source_id": "ad_92",
+    "detail": "California history shows 221 qualifying retained orders on $1,480.87 in spend and a settled return rate of 7.14%; net value is unavailable."
+   },
+   {
+    "source_id": "ad_93",
+    "detail": "California history shows 289 qualifying retained orders on $1,480.87 in spend and a settled return rate of 7.0%; net value is unavailable."
+   }
+  ],
+  "rationale": "Leave the $125 California budget unallocated: neither full-budget reservation has a verified positive net value. Both ads pass the 10.0% settled return-rate limit, and ad_93 produced more qualifying retained orders at the same historical spend. The pack lacks signed per-order contributions and computed whole-order projections, so the $2 per-order incentive cannot be factored into a verified net-value comparison. Fund only the highest-net-value reservation if the completed comparison shows positive net value and the settled return rate still meets the limit."
+ },
+ "seconds": 12.4
+}

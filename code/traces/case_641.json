@@ -1,0 +1,455 @@
+{
+ "case_id": "case_641",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [
+  "ad 'Telugu version' not valid"
+ ],
+ "pack_tokens": 1917,
+ "pack_sections": [],
+ "model_view_tokens": 920,
+ "evidence_ids": [
+  "ab-test_641",
+  "ad_190",
+  "ad_85",
+  "ad_86",
+  "arm_01",
+  "arm_02",
+  "case_641",
+  "delivery_2479",
+  "delivery_2480",
+  "delivery_2481",
+  "outcome-report_5194",
+  "outcome-report_5196",
+  "outcome-report_5198",
+  "scope_1460",
+  "scope_1461",
+  "secondary-report_2490",
+  "secondary-report_2491",
+  "secondary-report_2492"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_190",
+   "scope_id": "scope_1460",
+   "allocation_usd": 120.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_190@scope_1460: first_order_delivery_failure_rate 8.85% passes <= 10.0% but its 95% interval 7.17-10.88% (n=904) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_190@scope_1460",
+   "margin_pp": 1.15,
+   "text": "ad_190@scope_1460 stays funded while first_order_delivery_failure_rate stays <= 10.0% (now 8.85%, margin 1.15 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_190@scope_1460",
+   "runner_up": "ad_85@scope_1460",
+   "current": 3.23,
+   "threshold": 6.46,
+   "text": "funding shifts from ad_190@scope_1460 to ad_85@scope_1460 if the top row's cost per outcome rises above 6.46 (now 3.23)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_190",
+    "scope_id": "scope_1460",
+    "allocation_usd": 120.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_641",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption language",
+     "CTA listed in the ad records: Shop Now versus Learn More"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Destination",
+     "Total arm spend"
+    ],
+    "finding": "At $723.84 per arm, the English control (arm_01) recorded 112 confirmed first orders at $6.46 each and a 9.09% first-order delivery failure rate (72/792). The Telugu treatment (arm_02) recorded 224 at $3.23 each and an 8.85% failure rate (80/904). Both met the 10.0% limit. The Telugu version performed better, but the ad records list different CTAs despite the test's isolation flag. Credit the win to the Telugu version as run, not to translation alone, unless delivery records confirm the CTA was identical."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "English caption with Learn More",
+     "Telugu caption with Learn More"
+    ],
+    "varied": [
+     "Caption language"
+    ],
+    "held_fixed": [
+     "CTA",
+     "Hyderabad audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Destination",
+     "Total arm spend",
+     "Attributed-click and confirmed first-order criteria"
+    ],
+    "decision_rule": "Switch to English if its confirmed first-order delivery failure rate is at or below 10.0% and it has a lower cost per confirmed first order than Telugu, or if Telugu cannot establish that it meets the 10.0% limit. Fund neither arm if neither establishes that it meets the limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_1460",
+    "detail": "Eligible Hyderabad scope with a $120 spend cap."
+   },
+   {
+    "source_id": "ab-test_641",
+    "detail": "Equal-spend comparison: the Telugu arm had a lower cost per confirmed first order, and both arms passed the delivery-failure limit."
+   },
+   {
+    "source_id": "ad_190",
+    "detail": "Telugu caption; the ad record lists Learn More."
+   },
+   {
+    "source_id": "ad_85",
+    "detail": "English caption; the ad record lists Shop Now."
+   }
+  ],
+  "rationale": "Put the full $120 into the Telugu ad in Hyderabad: it has the lowest eligible cost per first app order that followed an attributed click and was paid, delivered, and eligible ($3.23). Its 8.85% first-order delivery failure rate passes the 10.0% limit, but the 95% interval of 7.17–10.88% crosses it. Shift funding to the English ad if the Telugu ad's cost per confirmed first order rises above $6.46 or it no longer meets the delivery-failure limit, provided the English ad still qualifies.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "diagnosis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "diagnosis"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Hyderabad"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "A first app order counts only after an attributed ad click and only if it is paid, delivered, and eligible."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1117,
+   "cached_tokens": 1114,
+   "output_tokens": 364,
+   "cost_usd": 0.003757,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3009,
+   "cached_tokens": 1709,
+   "output_tokens": 850,
+   "cost_usd": 0.011271,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4126,
+  "output": 1214,
+  "cost_usd": 0.015028
+ },
+ "final_row": {
+  "case_id": "case_641",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_190",
+    "scope": {
+     "scope_id": "scope_1460"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_190",
+    "scope": {
+     "scope_id": "scope_1460"
+    },
+    "spend_usd": 723.84,
+    "qualifying_outcomes": 224,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.23,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 8.85,
+     "status": "confirmed",
+     "numerator": 80,
+     "denominator": 904,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.83,
+      "high": 3.7,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.17,
+      "high": 10.88,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1460"
+    },
+    "spend_usd": 723.84,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.46,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 9.09,
+     "status": "confirmed",
+     "numerator": 72,
+     "denominator": 792,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.37,
+      "high": 7.85,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.28,
+      "high": 11.3,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1461"
+    },
+    "spend_usd": 615.2,
+    "qualifying_outcomes": 264,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.33,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 9.28,
+     "status": "confirmed",
+     "numerator": 72,
+     "denominator": 776,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.07,
+      "high": 2.64,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.43,
+      "high": 11.53,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_641",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption language",
+     "CTA listed in the ad records: Shop Now versus Learn More"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Destination",
+     "Total arm spend"
+    ],
+    "finding": "At $723.84 per arm, the English control (arm_01) recorded 112 confirmed first orders at $6.46 each and a 9.09% first-order delivery failure rate (72/792). The Telugu treatment (arm_02) recorded 224 at $3.23 each and an 8.85% failure rate (80/904). Both met the 10.0% limit. The Telugu version performed better, but the ad records list different CTAs despite the test's isolation flag. Credit the win to the Telugu version as run, not to translation alone, unless delivery records confirm the CTA was identical."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "English caption with Learn More",
+     "Telugu caption with Learn More"
+    ],
+    "varied": [
+     "Caption language"
+    ],
+    "held_fixed": [
+     "CTA",
+     "Hyderabad audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Destination",
+     "Total arm spend",
+     "Attributed-click and confirmed first-order criteria"
+    ],
+    "decision_rule": "Switch to English if its confirmed first-order delivery failure rate is at or below 10.0% and it has a lower cost per confirmed first order than Telugu, or if Telugu cannot establish that it meets the 10.0% limit. Fund neither arm if neither establishes that it meets the limit.",
+    "sample_size_per_arm": 1006,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.035 vs 0.062), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_641",
+    "detail": "Request: cost_per_outcome with $120 budget, secondary first_order_delivery_failure_rate <= 10%, evidence cutoff 2026-11-20."
+   },
+   {
+    "source_id": "scope_1460",
+    "detail": "Eligible placement in Hyderabad. Spend cap $120."
+   },
+   {
+    "source_id": "delivery_2480",
+    "detail": "Delivery of ad_190 in scope_1460: pooled spend $723.84."
+   },
+   {
+    "source_id": "outcome-report_5196",
+    "detail": "Qualifying outcome report for ad_190 in scope_1460: 224 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2491",
+    "detail": "first_order_delivery_failure_rate for ad_190 in scope_1460: 80 of 904 (8.85%), status confirmed."
+   },
+   {
+    "source_id": "delivery_2479",
+    "detail": "Delivery of ad_85 in scope_1460: pooled spend $723.84."
+   },
+   {
+    "source_id": "outcome-report_5194",
+    "detail": "Qualifying outcome report for ad_85 in scope_1460: 112 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2490",
+    "detail": "first_order_delivery_failure_rate for ad_85 in scope_1460: 72 of 792 (9.09%), status confirmed."
+   },
+   {
+    "source_id": "scope_1461",
+    "detail": "Eligible placement in Pune. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2481",
+    "detail": "Delivery of ad_86 in scope_1461: pooled spend $615.2."
+   },
+   {
+    "source_id": "outcome-report_5198",
+    "detail": "Qualifying outcome report for ad_86 in scope_1461: 264 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2492",
+    "detail": "first_order_delivery_failure_rate for ad_86 in scope_1461: 72 of 776 (9.28%), status confirmed."
+   },
+   {
+    "source_id": "ab-test_641",
+    "detail": "Equal-spend comparison: the Telugu arm had a lower cost per confirmed first order, and both arms passed the delivery-failure limit."
+   },
+   {
+    "source_id": "ad_190",
+    "detail": "Telugu caption; the ad record lists Learn More."
+   },
+   {
+    "source_id": "ad_85",
+    "detail": "English caption; the ad record lists Shop Now."
+   }
+  ],
+  "rationale": "Put the full $120 into the Telugu ad in Hyderabad: it has the lowest eligible cost per first app order that followed an attributed click and was paid, delivered, and eligible ($3.23). Its 8.85% first-order delivery failure rate passes the 10.0% limit, but the 95% interval of 7.17–10.88% crosses it. Shift funding to the English ad if the Telugu ad's cost per confirmed first order rises above $6.46 or it no longer meets the delivery-failure limit, provided the English ad still qualifies."
+ },
+ "seconds": 16.2
+}

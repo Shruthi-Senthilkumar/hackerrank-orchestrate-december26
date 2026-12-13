@@ -1,0 +1,391 @@
+{
+ "case_id": "case_333",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1163,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 731,
+ "evidence_ids": [
+  "ad-limit_550",
+  "ad-limit_551",
+  "ad_71",
+  "ad_72",
+  "case_333",
+  "delivery_2418",
+  "delivery_2419",
+  "outcome-report_5072",
+  "outcome-report_5074",
+  "scope_1413",
+  "scope_1414",
+  "secondary-report_2429",
+  "secondary-report_2430"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_72",
+   "scope_id": "scope_1413",
+   "allocation_usd": 85.0
+  },
+  {
+   "ad_variant_id": "ad_71",
+   "scope_id": "scope_1414",
+   "allocation_usd": 65.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_72@scope_1413: invalid_campaign_code_rate 8.0% passes <= 10.0% but its 95% interval 5.66-11.19% (n=375) crosses the limit",
+  "ad_71@scope_1414: invalid_campaign_code_rate 9.09% passes <= 10.0% but its 95% interval 5.59-14.46% (n=165) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_72@scope_1413",
+   "margin_pp": 2.0,
+   "text": "ad_72@scope_1413 stays funded while invalid_campaign_code_rate stays <= 10.0% (now 8.0%, margin 2.0 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_71@scope_1414",
+   "margin_pp": 0.91,
+   "text": "ad_71@scope_1414 stays funded while invalid_campaign_code_rate stays <= 10.0% (now 9.09%, margin 0.91 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_72@scope_1413",
+   "runner_up": "ad_71@scope_1414",
+   "current": 5.21,
+   "threshold": 6.78,
+   "text": "funding shifts from ad_72@scope_1413 to ad_71@scope_1414 if the top row's cost per outcome rises above 6.78 (now 5.21)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope_id": "scope_1413",
+    "allocation_usd": 85.0
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope_id": "scope_1414",
+    "allocation_usd": 50.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_71",
+    "element": "Opening copy",
+    "proposed_change": "For the follow-up test only, verify the exact name of the participating Nashik parlour and test putting it before “Panchvati, Nashik.” Use the same verified name in both arms so the test isolates copy order.",
+    "reference": "“In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.”",
+    "reason": "This tests whether shoppers make fewer location errors when they see the correct parlour name first.",
+    "source_id": "ad_71"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: Panchvati, Nashik first; verified parlour name second",
+     "Challenger: verified parlour name first; Panchvati, Nashik second"
+    ],
+    "varied": [
+     "Order of the verified parlour name and neighbourhood in the opening copy"
+    ],
+    "held_fixed": [
+     "Nashik audience, placement and test window",
+     "Parlour name, neighbourhood, image, offer and Learn more CTA",
+     "Campaign-code rules and receipt verification: count one eligible paid in-store purchase per code"
+    ],
+    "finding": "Awaiting approval; do not run the test or change the rollout creative yet. Track wrong-parlour errors separately from other invalid-code cases.",
+    "decision_rule": "Switch the Nashik creative to name-first only if it reduces the wrong-parlour error rate, lowers cost per receipt-verified eligible in-store purchase versus the neighbourhood-first control, and keeps the confirmed invalid campaign code rate at or below 10.0%."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_72",
+    "detail": "Parbhani recorded $5.21 per verified eligible in-store purchase and an 8.0% invalid campaign code rate, meeting the 10.0% limit."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "Nashik recorded $6.78 per verified eligible in-store purchase and a 9.09% invalid campaign code rate, also meeting the limit. The two rows cover different markets and devices, and the pack contains no completed A/B test record, so these results do not establish a copy-order effect."
+   }
+  ],
+  "rationale": "Commit $135 of the $150 budget under the current shared cap to minimize cost per receipt-verified eligible in-store purchase, funding ad_72 first at $5.21 versus ad_71 at $6.78. Both observed invalid campaign code rates pass the 10.0% limit (8.0% and 9.09%), but both 95% intervals cross it. Stop funding either row if its rate exceeds 10.0% or can no longer be confirmed, and prioritize ad_71 if it still qualifies and ad_72’s cost rises above $6.78.",
+  "override_reason": "The $135 shared cap effective 2026-05-18 supersedes the $158 cap effective 2026-05-12. Keep the lower-cost ad_72 at its $85 row cap and reduce ad_71 to $50, leaving the rest of the budget unallocated.",
+  "override_evidence": [
+   "ad_72",
+   "ad_71"
+  ],
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [
+   "ad_72",
+   "ad_71"
+  ],
+  "constraints": [
+   "$150 remains for next week's rollout allocation.",
+   "ad_72 and ad_71 share a single cap. The prior cap was $158, published and effective on 2026-05-12. The current cap is $135, published and effective on 2026-05-18.",
+   "Count one eligible paid in-store parlour purchase per campaign code, verified by the store receipt.",
+   "The test is awaiting approval. Recommend a comparison only if it addresses whether showing the correct parlour name first reduces location errors."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "override_accepted: The $135 shared cap effective 2026-05-18 supersedes the $158 cap effective 2026-05-12. Keep the lower-cost ad_72 at its $85 row cap and reduce ad_71 to $50, lea (cites ['ad_72', 'ad_71'])"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1201,
+   "cached_tokens": 0,
+   "output_tokens": 402,
+   "cost_usd": 0.006422,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2938,
+   "cached_tokens": 1709,
+   "output_tokens": 1112,
+   "cost_usd": 0.013749,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4139,
+  "output": 1514,
+  "cost_usd": 0.020171
+ },
+ "final_row": {
+  "case_id": "case_333",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1413"
+    },
+    "allocation_usd": 85
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1414"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 15,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1414"
+    },
+    "spend_usd": 677.65,
+    "qualifying_outcomes": 100,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.78,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 9.09,
+     "status": "confirmed",
+     "numerator": 15,
+     "denominator": 165,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.57,
+      "high": 8.33,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.59,
+      "high": 14.46,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1413"
+    },
+    "spend_usd": 677.65,
+    "qualifying_outcomes": 130,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.21,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "numerator": 30,
+     "denominator": 375,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.39,
+      "high": 6.24,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.66,
+      "high": 11.19,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "element": "Opening copy",
+    "proposed_change": "For the follow-up test only, verify the exact name of the participating Nashik parlour and test putting it before “Panchvati, Nashik.” Use the same verified name in both arms so the test isolates copy order.",
+    "reference": "“In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.”",
+    "reason": "This tests whether shoppers make fewer location errors when they see the correct parlour name first.",
+    "source_id": "ad_71"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: Panchvati, Nashik first; verified parlour name second",
+     "Challenger: verified parlour name first; Panchvati, Nashik second"
+    ],
+    "varied": [
+     "Order of the verified parlour name and neighbourhood in the opening copy"
+    ],
+    "held_fixed": [
+     "Nashik audience, placement and test window",
+     "Parlour name, neighbourhood, image, offer and Learn more CTA",
+     "Campaign-code rules and receipt verification: count one eligible paid in-store purchase per code"
+    ],
+    "finding": "Awaiting approval; do not run the test or change the rollout creative yet. Track wrong-parlour errors separately from other invalid-code cases.",
+    "decision_rule": "Switch the Nashik creative to name-first only if it reduces the wrong-parlour error rate, lowers cost per receipt-verified eligible in-store purchase versus the neighbourhood-first control, and keeps the confirmed invalid campaign code rate at or below 10.0%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_333",
+    "detail": "Request: cost_per_outcome with $150 budget, secondary invalid_campaign_code_rate <= 10%, evidence cutoff 2026-05-19."
+   },
+   {
+    "source_id": "scope_1414",
+    "detail": "Eligible placement in Nashik. Spend cap $150."
+   },
+   {
+    "source_id": "delivery_2419",
+    "detail": "Delivery of ad_71 in scope_1414: pooled spend $677.65."
+   },
+   {
+    "source_id": "outcome-report_5074",
+    "detail": "Qualifying outcome report for ad_71 in scope_1414: 100 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2430",
+    "detail": "invalid_campaign_code_rate for ad_71 in scope_1414: 15 of 165 (9.09%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_551",
+    "detail": "Ad limit for ad_71 in scope_1414: cap $65 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "scope_1413",
+    "detail": "Eligible placement in Parbhani. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2418",
+    "detail": "Delivery of ad_72 in scope_1413: pooled spend $677.65."
+   },
+   {
+    "source_id": "outcome-report_5072",
+    "detail": "Qualifying outcome report for ad_72 in scope_1413: 130 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2429",
+    "detail": "invalid_campaign_code_rate for ad_72 in scope_1413: 30 of 375 (8.0%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_550",
+    "detail": "Ad limit for ad_72 in scope_1413: cap $85 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_72",
+    "detail": "Parbhani recorded $5.21 per verified eligible in-store purchase and an 8.0% invalid campaign code rate, meeting the 10.0% limit."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "Nashik recorded $6.78 per verified eligible in-store purchase and a 9.09% invalid campaign code rate, also meeting the limit. The two rows cover different markets and devices, and the pack contains no completed A/B test record, so these results do not establish a copy-order effect."
+   }
+  ],
+  "rationale": "Commit $135 of the $150 budget under the current shared cap to minimize cost per receipt-verified eligible in-store purchase, funding ad_72 first at $5.21 versus ad_71 at $6.78. Both observed invalid campaign code rates pass the 10.0% limit (8.0% and 9.09%), but both 95% intervals cross it. Stop funding either row if its rate exceeds 10.0% or can no longer be confirmed, and prioritize ad_71 if it still qualifies and ad_72’s cost rises above $6.78."
+ },
+ "seconds": 19.7
+}

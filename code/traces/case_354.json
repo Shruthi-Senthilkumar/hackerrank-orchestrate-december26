@@ -1,0 +1,448 @@
+{
+ "case_id": "case_354",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1524,
+ "pack_sections": [
+  "peers"
+ ],
+ "model_view_tokens": 788,
+ "evidence_ids": [
+  "ad_54",
+  "ad_55",
+  "case_354",
+  "delivery_2196",
+  "delivery_2197",
+  "delivery_2198",
+  "delivery_2199",
+  "outcome-report_4614",
+  "outcome-report_4616",
+  "outcome-report_4618",
+  "scope_1251",
+  "scope_1252",
+  "scope_1253",
+  "secondary-report_2230",
+  "secondary-report_2231",
+  "secondary-report_2232"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_54",
+   "scope_id": "scope_1252",
+   "allocation_usd": 130.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_54@scope_1252: qualified_demo_no_show_rate 18.42% passes <= 20.0% but its 95% interval 13.06-25.34% (n=152) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_54@scope_1252",
+   "margin_pp": 1.58,
+   "text": "ad_54@scope_1252 stays funded while qualified_demo_no_show_rate stays <= 20.0% (now 18.42%, margin 1.58 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_54@scope_1252",
+   "runner_up": "ad_55@scope_1252",
+   "current": 4.93,
+   "threshold": 6.16,
+   "text": "funding shifts from ad_54@scope_1252 to ad_55@scope_1252 if the top row's cost per outcome rises above 6.16 (now 4.93)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_54@scope_1251",
+   "settles_on": null,
+   "text": "ad_54@scope_1251 has a report still pending; the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "error": null
+  }
+ ],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope_id": "scope_1252",
+    "allocation_usd": 130.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_54",
+     "ad_55"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "scope_1252 audience and placement",
+     "Reporting window and attribution rules",
+     "One attended qualified Token Spend Management demo per qualifying company"
+    ],
+    "decision_rule": "Switch funding to ad_55 if its confirmed qualified demo no-show rate is at or below 20.0% and it either has a lower confirmed cost per attended qualified demo than ad_54 or ad_54 no longer establishes that it meets the no-show limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_54",
+    "detail": "In scope_1252, 80 confirmed attended qualified demos at $4.93 each, with an 18.42% qualified demo no-show rate."
+   },
+   {
+    "source_id": "ad_55",
+    "detail": "In scope_1252, 64 confirmed attended qualified demos at $6.16 each, with a 15.69% qualified demo no-show rate."
+   },
+   {
+    "source_id": "scope_1252",
+    "detail": "The eligible Northeast scope has a $130 spend cap."
+   },
+   {
+    "source_id": "scope_1251",
+    "detail": "The ad_54 report is pending, and the scope is currently ineligible."
+   }
+  ],
+  "rationale": "The delivery_2199 review returned no peer benchmark data, so the past result is not usable for comparison. To minimize cost per attended qualified Token Spend Management demo, counting one per qualifying company, put the full $130 on ad_54 in scope_1252 at $4.93 per demo. Its 18.42% no-show rate meets the 20.0% limit, but the 95% interval of 13.06–25.34% crosses it. Switch to ad_55 if it still meets the limit and ad_54 no longer does or its cost rises above ad_55’s current $6.16, and reassess when the pending scope_1251 report posts.",
+  "override_evidence": [],
+  "asks_for": [
+   "benchmark_check",
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "benchmark_check",
+  "asks_for": [
+   "benchmark_check",
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Use delivery_2199 as the reference extract for this review.",
+   "Count one attended Token Spend Management demo per qualifying company."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1114,
+   "cached_tokens": 0,
+   "output_tokens": 233,
+   "cost_usd": 0.004558,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2799,
+   "cached_tokens": 1709,
+   "output_tokens": 59,
+   "cost_usd": 0.002941,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2867,
+   "cached_tokens": 2796,
+   "output_tokens": 650,
+   "cost_usd": 0.006922,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 6780,
+  "output": 942,
+  "cost_usd": 0.014421
+ },
+ "final_row": {
+  "case_id": "case_354",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1252"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1251"
+    },
+    "spend_usd": 372.48,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "unavailable",
+     "numerator": null,
+     "denominator": null,
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": null
+    },
+    "interval": {
+     "primary": null,
+     "secondary": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1252"
+    },
+    "spend_usd": 394.4,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.93,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 18.42,
+     "status": "confirmed",
+     "numerator": 28,
+     "denominator": 152,
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.96,
+      "high": 6.22,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 13.06,
+      "high": 25.34,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_1252"
+    },
+    "spend_usd": 394.4,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.16,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 15.69,
+     "status": "confirmed",
+     "numerator": 32,
+     "denominator": 204,
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.83,
+      "high": 8.0,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 11.34,
+      "high": 21.31,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_1253"
+    },
+    "spend_usd": 464.52,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.87,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 17.89,
+     "status": "confirmed",
+     "numerator": 34,
+     "denominator": 190,
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.24,
+      "high": 4.67,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 13.1,
+      "high": 23.96,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_54",
+     "ad_55"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "scope_1252 audience and placement",
+     "Reporting window and attribution rules",
+     "One attended qualified Token Spend Management demo per qualifying company"
+    ],
+    "decision_rule": "Switch funding to ad_55 if its confirmed qualified demo no-show rate is at or below 20.0% and it either has a lower confirmed cost per attended qualified demo than ad_54 or ad_54 no longer establishes that it meets the no-show limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_354",
+    "detail": "Request: cost_per_outcome with $130 budget, secondary qualified_demo_no_show_rate <= 20%, evidence cutoff 2026-01-17."
+   },
+   {
+    "source_id": "scope_1251",
+    "detail": "Eligible placement in Northeast. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2199",
+    "detail": "Delivery of ad_54 in scope_1251: pooled spend $372.48."
+   },
+   {
+    "source_id": "scope_1252",
+    "detail": "Eligible placement in Northeast. Spend cap $130."
+   },
+   {
+    "source_id": "delivery_2196",
+    "detail": "Delivery of ad_54 in scope_1252: pooled spend $394.4."
+   },
+   {
+    "source_id": "outcome-report_4614",
+    "detail": "Qualifying outcome report for ad_54 in scope_1252: 80 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2230",
+    "detail": "qualified_demo_no_show_rate for ad_54 in scope_1252: 28 of 152 (18.42%), status confirmed."
+   },
+   {
+    "source_id": "delivery_2197",
+    "detail": "Delivery of ad_55 in scope_1252: pooled spend $394.4."
+   },
+   {
+    "source_id": "outcome-report_4616",
+    "detail": "Qualifying outcome report for ad_55 in scope_1252: 64 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2231",
+    "detail": "qualified_demo_no_show_rate for ad_55 in scope_1252: 32 of 204 (15.69%), status confirmed."
+   },
+   {
+    "source_id": "scope_1253",
+    "detail": "Eligible placement in West Coast. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2198",
+    "detail": "Delivery of ad_55 in scope_1253: pooled spend $464.52."
+   },
+   {
+    "source_id": "outcome-report_4618",
+    "detail": "Qualifying outcome report for ad_55 in scope_1253: 120 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2232",
+    "detail": "qualified_demo_no_show_rate for ad_55 in scope_1253: 34 of 190 (17.89%), status confirmed."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "In scope_1252, 80 confirmed attended qualified demos at $4.93 each, with an 18.42% qualified demo no-show rate."
+   },
+   {
+    "source_id": "ad_55",
+    "detail": "In scope_1252, 64 confirmed attended qualified demos at $6.16 each, with a 15.69% qualified demo no-show rate."
+   }
+  ],
+  "rationale": "The delivery_2199 review returned no peer benchmark data, so the past result is not usable for comparison. To minimize cost per attended qualified Token Spend Management demo, counting one per qualifying company, put the full $130 on ad_54 in scope_1252 at $4.93 per demo. Its 18.42% no-show rate meets the 20.0% limit, but the 95% interval of 13.06–25.34% crosses it. Switch to ad_55 if it still meets the limit and ad_54 no longer does or its cost rises above ad_55’s current $6.16, and reassess when the pending scope_1251 report posts."
+ },
+ "seconds": 14.9
+}

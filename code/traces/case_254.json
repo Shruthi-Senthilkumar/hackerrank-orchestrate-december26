@@ -1,0 +1,322 @@
+{
+ "case_id": "case_254",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 979,
+ "pack_sections": [],
+ "model_view_tokens": 566,
+ "evidence_ids": [
+  "ad-limit_97",
+  "ad_127",
+  "ad_128",
+  "case_254",
+  "delivery_1005",
+  "delivery_1006",
+  "outcome-report_2069",
+  "outcome-report_2070",
+  "scope_454",
+  "secondary-report_1074",
+  "secondary-report_1075"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_128",
+   "scope_id": "scope_454",
+   "allocation_usd": 80.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "min_confirmed_outcomes rule",
+ "risk_notes": [
+  "ad_128@scope_454: featured_bar_substitution_rate 8.11% passes <= 10.0% but its 95% interval 3.77-16.58% (n=74) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_128@scope_454",
+   "margin_pp": 1.89,
+   "text": "ad_128@scope_454 stays funded while featured_bar_substitution_rate stays <= 10.0% (now 8.11%, margin 1.89 points)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_127@scope_454",
+   "settles_on": "2026-05-10",
+   "text": "ad_127@scope_454 has a report still pending (settles 2026-05-10); the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_128",
+    "scope_id": "scope_454",
+    "allocation_usd": 80.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_128",
+     "ad_127"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "scope_454 audience and placement",
+     "Reporting window and attribution rules",
+     "Retained-order definition"
+    ],
+    "decision_rule": "Reassess after the pending report posts; do not fund ad_127 before it has at least 11 confirmed retained orders. Prioritize it in the next eligible allocation only if its cost per confirmed retained order beats ad_128’s $6.29 and its confirmed featured-bar substitution rate is at or below 10.0%."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_128",
+    "detail": "13 confirmed retained orders at $6.29 each; 8.11% featured-bar substitution rate and an $80 cap in scope_454."
+   },
+   {
+    "source_id": "ad_127",
+    "detail": "The confirmed substitution rate is 7.27%, but the retained-order report is pending until 2026-05-10, after the 2026-05-09 booking deadline."
+   },
+   {
+    "source_id": "scope_454",
+    "detail": "Eligible Northeast Instagram Feed audience."
+   }
+  ],
+  "rationale": "Commit $80 of the $160 budget to ad_128 before the deadline and leave the rest unallocated: it has 13 confirmed paid, fulfilled orders that retained a featured Creme Bar after returns and substitutions, at $6.29 each. Its 8.11% substitution rate passes the 10.0% limit, though the 95% interval of 3.77%–16.58% crosses it (n=74). Keep ad_128 funded while it passes the limit, and revisit the allocation when ad_127’s report posts on May 10, after the booking deadline.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": 11.0,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Commit no more than the remaining $160 today.",
+   "Provide a plan before the booking deadline.",
+   "Require at least 11 confirmed outcomes before funding an unproven option.",
+   "Count only paid and fulfilled orders that retain a featured Creme Bar after returns and substitutions."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2595,
+   "cached_tokens": 1709,
+   "output_tokens": 524,
+   "cost_usd": 0.007183,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2595,
+  "output": 524,
+  "cost_usd": 0.007183
+ },
+ "final_row": {
+  "case_id": "case_254",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_454"
+    },
+    "allocation_usd": 80
+   }
+  ],
+  "unallocated_budget_usd": 80,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_454"
+    },
+    "spend_usd": 81.74,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 7.27,
+     "status": "confirmed",
+     "numerator": 4,
+     "denominator": 55,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 2.86,
+      "high": 17.26,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_454"
+    },
+    "spend_usd": 81.74,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.29,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 8.11,
+     "status": "confirmed",
+     "numerator": 6,
+     "denominator": 74,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.68,
+      "high": 11.82,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.77,
+      "high": 16.58,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_128",
+     "ad_127"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "scope_454 audience and placement",
+     "Reporting window and attribution rules",
+     "Retained-order definition"
+    ],
+    "decision_rule": "Reassess after the pending report posts; do not fund ad_127 before it has at least 11 confirmed retained orders. Prioritize it in the next eligible allocation only if its cost per confirmed retained order beats ad_128’s $6.29 and its confirmed featured-bar substitution rate is at or below 10.0%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_254",
+    "detail": "Request: cost_per_outcome with $160 budget, secondary featured_bar_substitution_rate <= 10%, evidence cutoff 2026-05-05."
+   },
+   {
+    "source_id": "scope_454",
+    "detail": "Eligible placement in Northeast. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1005",
+    "detail": "Delivery of ad_127 in scope_454: pooled spend $81.74."
+   },
+   {
+    "source_id": "outcome-report_2070",
+    "detail": "Qualifying outcome report for ad_127 in scope_454: None outcomes."
+   },
+   {
+    "source_id": "secondary-report_1074",
+    "detail": "featured_bar_substitution_rate for ad_127 in scope_454: 4 of 55 (7.27%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1006",
+    "detail": "Delivery of ad_128 in scope_454: pooled spend $81.74."
+   },
+   {
+    "source_id": "outcome-report_2069",
+    "detail": "Qualifying outcome report for ad_128 in scope_454: 13 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1075",
+    "detail": "featured_bar_substitution_rate for ad_128 in scope_454: 6 of 74 (8.11%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_97",
+    "detail": "Ad limit for ad_128 in scope_454: cap $80 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_128",
+    "detail": "13 confirmed retained orders at $6.29 each; 8.11% featured-bar substitution rate and an $80 cap in scope_454."
+   },
+   {
+    "source_id": "ad_127",
+    "detail": "The confirmed substitution rate is 7.27%, but the retained-order report is pending until 2026-05-10, after the 2026-05-09 booking deadline."
+   }
+  ],
+  "rationale": "Commit $80 of the $160 budget to ad_128 before the deadline and leave the rest unallocated: it has 13 confirmed paid, fulfilled orders that retained a featured Creme Bar after returns and substitutions, at $6.29 each. Its 8.11% substitution rate passes the 10.0% limit, though the 95% interval of 3.77%–16.58% crosses it (n=74). Keep ad_128 funded while it passes the limit, and revisit the allocation when ad_127’s report posts on May 10, after the booking deadline."
+ },
+ "seconds": 7.3
+}

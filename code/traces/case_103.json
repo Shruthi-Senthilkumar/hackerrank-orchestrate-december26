@@ -1,0 +1,458 @@
+{
+ "case_id": "case_103",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1437,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 834,
+ "evidence_ids": [
+  "ad-limit_644",
+  "ad-limit_647",
+  "ad_161",
+  "ad_54",
+  "ad_55",
+  "case_103",
+  "delivery_2008",
+  "delivery_2009",
+  "delivery_2010",
+  "outcome-report_4219",
+  "outcome-report_4221",
+  "outcome-report_4223",
+  "scope_1115",
+  "scope_1116",
+  "secondary-report_2071",
+  "secondary-report_2072",
+  "secondary-report_2073"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_54",
+   "scope_id": "scope_1115",
+   "allocation_usd": 130.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_54@scope_1115: qualified_demo_no_show_rate 17.74% passes <= 20.0% but its 95% interval 10.21-29.04% (n=62) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_54@scope_1115",
+   "margin_pp": 2.26,
+   "text": "ad_54@scope_1115 stays funded while qualified_demo_no_show_rate stays <= 20.0% (now 17.74%, margin 2.26 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_54@scope_1115",
+   "runner_up": "ad_55@scope_1115",
+   "current": 13.15,
+   "threshold": 13.15,
+   "text": "funding shifts from ad_54@scope_1115 to ad_55@scope_1115 if the top row's cost per outcome rises above 13.15 (now 13.15)"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_55"
+   },
+   "error": null
+  }
+ ],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope_id": "scope_1115",
+    "allocation_usd": 130.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "Artwork qualifier",
+    "proposed_change": "Keep “See spend by team, project or key where available.” unchanged.",
+    "reference": "On-image line: “See spend by team, project or key where available.”",
+    "reason": "The line explains the ownership benefit while preserving the qualifier “where available.” The supplied evidence shows the artwork but does not verify its sign-off.",
+    "source_id": "ad_54"
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "element": "LinkedIn CTA",
+    "proposed_change": "Keep “Learn More” as the control and test “Request a demo” as the only edit. Verify current sign-off on the exact artwork and CTA pairing before launch.",
+    "reference": "Platform CTA: “Learn More,” separate from the image artwork.",
+    "reason": "The more explicit CTA sets an expectation of a demo. A CTA-only test can show whether that improves cost per attended demo without raising no-shows above the limit; the supplied evidence does not verify CTA sign-off.",
+    "source_id": "ad_54"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_54 control — Learn More",
+     "ad_54 variant — Request a demo"
+    ],
+    "varied": [
+     "LinkedIn CTA label"
+    ],
+    "held_fixed": [
+     "Artwork, including the on-image qualifier",
+     "Primary ad copy",
+     "Northeast audience and LinkedIn feed placement",
+     "Landing page, delivery settings and test window",
+     "Outcome counting: one attended qualified Token Spend Management demo per qualifying company"
+    ],
+    "decision_rule": "Switch to “Request a demo” if it delivers a lower confirmed cost per attended qualified Token Spend Management demo than “Learn More” and its confirmed qualified_demo_no_show_rate is at or below 20.0%. Pending or unavailable results do not qualify."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_1115",
+    "detail": "Eligible Northeast LinkedIn feed scope with a $130 spend cap."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "24 confirmed outcomes at $13.15 each; 17.74% qualified-demo no-show rate. The creative record shows the exact artwork qualifier and the separate “Learn More” CTA, but no approval record."
+   },
+   {
+    "source_id": "ad_55",
+    "detail": "Northeast fallback at $13.15 per confirmed outcome and 16.98% qualified-demo no-shows, with a $108 cap. Its artwork and copy also differ from ad_54, so the supplied results do not isolate its CTA."
+   }
+  ],
+  "rationale": "Reserve the $130 Northeast slot for ad_54 to minimize cost per attended qualified Token Spend Management demo, counted once per qualifying company; it delivered 24 at $13.15 each. Its 17.74% no-show rate passes the 20.0% limit, but the 95% interval of 10.21–29.04% crosses it. Verify sign-off on both the exact artwork and the “Learn More” CTA before launch. Keep ad_54 funded while its confirmed no-show rate stays at or below 20.0% and its cost stays at or below $13.15; shift to ad_55 within its cap if ad_54’s cost rises above $13.15 and ad_55 still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "creative_edit",
+  "asks_for": [
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Northeast Ramp"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Reserve the Northeast Ramp follow-up before the review closes.",
+   "Check the current sign-off against both the artwork and the CTA.",
+   "Count an attended Token Spend Management demo once per qualifying company."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1117,
+   "cached_tokens": 0,
+   "output_tokens": 344,
+   "cost_usd": 0.005674,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2839,
+   "cached_tokens": 1709,
+   "output_tokens": 120,
+   "cost_usd": 0.003631,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3244,
+   "cached_tokens": 2836,
+   "output_tokens": 928,
+   "cost_usd": 0.01038,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 7200,
+  "output": 1392,
+  "cost_usd": 0.019685
+ },
+ "final_row": {
+  "case_id": "case_103",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1115"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_161",
+    "scope": {
+     "scope_id": "scope_1116"
+    },
+    "spend_usd": 340.74,
+    "qualifying_outcomes": 42,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.11,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 17.35,
+     "status": "confirmed",
+     "numerator": 17,
+     "denominator": 98,
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.0,
+      "high": 11.26,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 11.12,
+      "high": 26.04,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1115"
+    },
+    "spend_usd": 315.6,
+    "qualifying_outcomes": 24,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 13.15,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 17.74,
+     "status": "confirmed",
+     "numerator": 11,
+     "denominator": 62,
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 8.84,
+      "high": 20.53,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 10.21,
+      "high": 29.04,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_1115"
+    },
+    "spend_usd": 315.6,
+    "qualifying_outcomes": 24,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 13.15,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 16.98,
+     "status": "confirmed",
+     "numerator": 18,
+     "denominator": 106,
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 8.84,
+      "high": 20.53,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 11.02,
+      "high": 25.25,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "Artwork qualifier",
+    "proposed_change": "Keep “See spend by team, project or key where available.” unchanged.",
+    "reference": "On-image line: “See spend by team, project or key where available.”",
+    "reason": "The line explains the ownership benefit while preserving the qualifier “where available.” The supplied evidence shows the artwork but does not verify its sign-off.",
+    "source_id": "ad_54"
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "element": "LinkedIn CTA",
+    "proposed_change": "Keep “Learn More” as the control and test “Request a demo” as the only edit. Verify current sign-off on the exact artwork and CTA pairing before launch.",
+    "reference": "Platform CTA: “Learn More,” separate from the image artwork.",
+    "reason": "The more explicit CTA sets an expectation of a demo. A CTA-only test can show whether that improves cost per attended demo without raising no-shows above the limit; the supplied evidence does not verify CTA sign-off.",
+    "source_id": "ad_54"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_54 control — Learn More",
+     "ad_54 variant — Request a demo"
+    ],
+    "varied": [
+     "LinkedIn CTA label"
+    ],
+    "held_fixed": [
+     "Artwork, including the on-image qualifier",
+     "Primary ad copy",
+     "Northeast audience and LinkedIn feed placement",
+     "Landing page, delivery settings and test window",
+     "Outcome counting: one attended qualified Token Spend Management demo per qualifying company"
+    ],
+    "decision_rule": "Switch to “Request a demo” if it delivers a lower confirmed cost per attended qualified Token Spend Management demo than “Learn More” and its confirmed qualified_demo_no_show_rate is at or below 20.0%. Pending or unavailable results do not qualify."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_103",
+    "detail": "Request: cost_per_outcome with $130 budget, secondary qualified_demo_no_show_rate <= 20%, evidence cutoff 2026-01-15."
+   },
+   {
+    "source_id": "scope_1116",
+    "detail": "Eligible placement in West Coast. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2010",
+    "detail": "Delivery of ad_161 in scope_1116: pooled spend $340.74."
+   },
+   {
+    "source_id": "outcome-report_4223",
+    "detail": "Qualifying outcome report for ad_161 in scope_1116: 42 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2073",
+    "detail": "qualified_demo_no_show_rate for ad_161 in scope_1116: 17 of 98 (17.35%), status confirmed."
+   },
+   {
+    "source_id": "scope_1115",
+    "detail": "Eligible placement in Northeast. Spend cap $130."
+   },
+   {
+    "source_id": "delivery_2008",
+    "detail": "Delivery of ad_54 in scope_1115: pooled spend $315.6."
+   },
+   {
+    "source_id": "outcome-report_4219",
+    "detail": "Qualifying outcome report for ad_54 in scope_1115: 24 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2071",
+    "detail": "qualified_demo_no_show_rate for ad_54 in scope_1115: 11 of 62 (17.74%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_647",
+    "detail": "Ad limit for ad_54 in scope_1115: cap $130 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_2009",
+    "detail": "Delivery of ad_55 in scope_1115: pooled spend $315.6."
+   },
+   {
+    "source_id": "outcome-report_4221",
+    "detail": "Qualifying outcome report for ad_55 in scope_1115: 24 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2072",
+    "detail": "qualified_demo_no_show_rate for ad_55 in scope_1115: 18 of 106 (16.98%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_644",
+    "detail": "Ad limit for ad_55 in scope_1115: cap $108 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "24 confirmed outcomes at $13.15 each; 17.74% qualified-demo no-show rate. The creative record shows the exact artwork qualifier and the separate “Learn More” CTA, but no approval record."
+   },
+   {
+    "source_id": "ad_55",
+    "detail": "Northeast fallback at $13.15 per confirmed outcome and 16.98% qualified-demo no-shows, with a $108 cap. Its artwork and copy also differ from ad_54, so the supplied results do not isolate its CTA."
+   }
+  ],
+  "rationale": "Reserve the $130 Northeast slot for ad_54 to minimize cost per attended qualified Token Spend Management demo, counted once per qualifying company; it delivered 24 at $13.15 each. Its 17.74% no-show rate passes the 20.0% limit, but the 95% interval of 10.21–29.04% crosses it. Verify sign-off on both the exact artwork and the “Learn More” CTA before launch. Keep ad_54 funded while its confirmed no-show rate stays at or below 20.0% and its cost stays at or below $13.15; shift to ad_55 within its cap if ad_54’s cost rises above $13.15 and ad_55 still meets the limit."
+ },
+ "seconds": 19.2
+}

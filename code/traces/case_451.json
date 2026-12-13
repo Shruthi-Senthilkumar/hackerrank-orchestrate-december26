@@ -1,0 +1,387 @@
+{
+ "case_id": "case_451",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1349,
+ "pack_sections": [],
+ "model_view_tokens": 788,
+ "evidence_ids": [
+  "ad_50",
+  "ad_51",
+  "ad_53",
+  "case_451",
+  "delivery_2256",
+  "delivery_2257",
+  "delivery_2258",
+  "outcome-report_4741",
+  "outcome-report_4743",
+  "outcome-report_4745",
+  "scope_1294",
+  "scope_1295",
+  "secondary-report_2281",
+  "secondary-report_2282",
+  "secondary-report_2283"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_50",
+   "scope_id": "scope_1294",
+   "allocation_usd": 125.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_50@scope_1294: late_gift_delivery_rate 5.77% passes <= 8.0% but its 95% interval 3.91-8.44% (n=416) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_50@scope_1294",
+   "margin_pp": 2.23,
+   "text": "ad_50@scope_1294 stays funded while late_gift_delivery_rate stays <= 8.0% (now 5.77%, margin 2.23 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_50@scope_1294",
+   "runner_up": "ad_51@scope_1294",
+   "current": 2.182,
+   "threshold": 2.182,
+   "text": "funding shifts from ad_50@scope_1294 to ad_51@scope_1294 if the top row's net value per dollar falls below 2.182 (now 2.182)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope_id": "scope_1294",
+    "allocation_usd": 125.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_50",
+    "element": "Gift-focused copy and delivery callout",
+    "proposed_change": "Ship the existing ad unchanged. Keep the Cozy Cottage playset visible in the opening shot, retain the gift-shopping copy and its reminder to check delivery, and keep the “Shop now” CTA. Test an added callout: “Shopping for a gift? Check your estimated delivery date before ordering.” Do not promise arrival by a specific date unless it can be verified for the shopper.",
+    "reference": "00:00 opening product shot; “Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.”",
+    "reason": "The existing gift-focused copy satisfies placement review. Test whether a more prominent delivery reminder helps last-minute shoppers without assuming it improves delivery performance.",
+    "source_id": "ad_50"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_50 control: existing gift-focused creative",
+     "ad_50 variant: same creative with an estimated-delivery callout"
+    ],
+    "varied": [
+     "Presence of the estimated-delivery callout"
+    ],
+    "held_fixed": [
+     "Opening product shot, existing copy and CTA",
+     "Northeast audience, Instagram Feed placement and iPadOS",
+     "Spend per arm, run window and measurement rules"
+    ],
+    "decision_rule": "Switch to the callout only if it produces higher confirmed net value than the control at equal spend and its confirmed late gift delivery rate is at or below 8.0%. Count only paid, fulfilled orders for eligible playsets kept through the return window."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_50",
+    "detail": "The gift-focused Cozy Cottage copy qualifies for placement review; the Northeast row has $1,568.88 in confirmed net value, 88 qualifying orders and a 5.77% late gift delivery rate."
+   },
+   {
+    "source_id": "scope_1294",
+    "detail": "The eligible Northeast placement has a $125 spend cap."
+   },
+   {
+    "source_id": "ad_51",
+    "detail": "The Northeast Country Home row has $1,568.88 in confirmed net value and a 4.92% late gift delivery rate, but its current copy is story-focused rather than gift-focused."
+   }
+  ],
+  "rationale": "Commit the $125 budget to ad_50 in the eligible Northeast placement to maximize net value from paid, fulfilled eligible playset orders kept through the return window. Its gift-focused copy qualifies for placement, and its 5.77% late gift delivery rate passes the 8.0% limit, though the 95% interval of 3.91–8.44% crosses that limit. Stop funding ad_50 if its confirmed late gift delivery rate exceeds 8.0%, and consider shifting to ad_51 if ad_50’s net value per dollar drops below 2.182 and ad_51 has placement-approved creative and still passes the delivery limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Placement approval requires the shipped creative to use Cozy Cottage unboxing or gift-focused copy.",
+   "Count only paid, fulfilled orders for eligible playsets that customers keep through the return window."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1123,
+   "cached_tokens": 0,
+   "output_tokens": 297,
+   "cost_usd": 0.005216,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2816,
+   "cached_tokens": 1709,
+   "output_tokens": 835,
+   "cost_usd": 0.010735,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3939,
+  "output": 1132,
+  "cost_usd": 0.015951
+ },
+ "final_row": {
+  "case_id": "case_451",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1294"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1294"
+    },
+    "spend_usd": 719.12,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 1568.88,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 5.77,
+     "status": "confirmed",
+     "numerator": 24,
+     "denominator": 416,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 3.91,
+      "high": 8.44,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1294"
+    },
+    "spend_usd": 719.12,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 1568.88,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 4.92,
+     "status": "confirmed",
+     "numerator": 24,
+     "denominator": 488,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 3.33,
+      "high": 7.21,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_53",
+    "scope": {
+     "scope_id": "scope_1295"
+    },
+    "spend_usd": 794.32,
+    "qualifying_outcomes": 136,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 2741.68,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 6.09,
+     "status": "confirmed",
+     "numerator": 49,
+     "denominator": 805,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 4.63,
+      "high": 7.96,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "element": "Gift-focused copy and delivery callout",
+    "proposed_change": "Ship the existing ad unchanged. Keep the Cozy Cottage playset visible in the opening shot, retain the gift-shopping copy and its reminder to check delivery, and keep the “Shop now” CTA. Test an added callout: “Shopping for a gift? Check your estimated delivery date before ordering.” Do not promise arrival by a specific date unless it can be verified for the shopper.",
+    "reference": "00:00 opening product shot; “Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.”",
+    "reason": "The existing gift-focused copy satisfies placement review. Test whether a more prominent delivery reminder helps last-minute shoppers without assuming it improves delivery performance.",
+    "source_id": "ad_50"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_50 control: existing gift-focused creative",
+     "ad_50 variant: same creative with an estimated-delivery callout"
+    ],
+    "varied": [
+     "Presence of the estimated-delivery callout"
+    ],
+    "held_fixed": [
+     "Opening product shot, existing copy and CTA",
+     "Northeast audience, Instagram Feed placement and iPadOS",
+     "Spend per arm, run window and measurement rules"
+    ],
+    "decision_rule": "Switch to the callout only if it produces higher confirmed net value than the control at equal spend and its confirmed late gift delivery rate is at or below 8.0%. Count only paid, fulfilled orders for eligible playsets kept through the return window."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_451",
+    "detail": "Request: net_value with $125 budget, secondary late_gift_delivery_rate <= 8%, evidence cutoff 2026-12-18."
+   },
+   {
+    "source_id": "scope_1294",
+    "detail": "Eligible placement in Northeast. Spend cap $125."
+   },
+   {
+    "source_id": "delivery_2256",
+    "detail": "Delivery of ad_50 in scope_1294: pooled spend $719.12."
+   },
+   {
+    "source_id": "outcome-report_4741",
+    "detail": "Qualifying outcome report for ad_50 in scope_1294: 88 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2281",
+    "detail": "late_gift_delivery_rate for ad_50 in scope_1294: 24 of 416 (5.77%), status confirmed."
+   },
+   {
+    "source_id": "delivery_2257",
+    "detail": "Delivery of ad_51 in scope_1294: pooled spend $719.12."
+   },
+   {
+    "source_id": "outcome-report_4743",
+    "detail": "Qualifying outcome report for ad_51 in scope_1294: 88 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2282",
+    "detail": "late_gift_delivery_rate for ad_51 in scope_1294: 24 of 488 (4.92%), status confirmed."
+   },
+   {
+    "source_id": "scope_1295",
+    "detail": "Eligible placement in Midwest. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2258",
+    "detail": "Delivery of ad_53 in scope_1295: pooled spend $794.32."
+   },
+   {
+    "source_id": "outcome-report_4745",
+    "detail": "Qualifying outcome report for ad_53 in scope_1295: 136 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2283",
+    "detail": "late_gift_delivery_rate for ad_53 in scope_1295: 49 of 805 (6.09%), status confirmed."
+   },
+   {
+    "source_id": "ad_50",
+    "detail": "The gift-focused Cozy Cottage copy qualifies for placement review; the Northeast row has $1,568.88 in confirmed net value, 88 qualifying orders and a 5.77% late gift delivery rate."
+   },
+   {
+    "source_id": "ad_51",
+    "detail": "The Northeast Country Home row has $1,568.88 in confirmed net value and a 4.92% late gift delivery rate, but its current copy is story-focused rather than gift-focused."
+   }
+  ],
+  "rationale": "Commit the $125 budget to ad_50 in the eligible Northeast placement to maximize net value from paid, fulfilled eligible playset orders kept through the return window. Its gift-focused copy qualifies for placement, and its 5.77% late gift delivery rate passes the 8.0% limit, though the 95% interval of 3.91–8.44% crosses that limit. Stop funding ad_50 if its confirmed late gift delivery rate exceeds 8.0%, and consider shifting to ad_51 if ad_50’s net value per dollar drops below 2.182 and ad_51 has placement-approved creative and still passes the delivery limit."
+ },
+ "seconds": 15.1
+}

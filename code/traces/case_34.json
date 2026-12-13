@@ -1,36 +1,21 @@
 {
  "case_id": "case_34",
  "input": "sample_marketing_requests.csv",
+ "run_id": "5b-smoke29",
  "model_config": {
-  "reasoning": "openai/gpt-oss-120b",
-  "fallbacks": [
-   "openai/gpt-oss-120b",
-   "openai/gpt-oss-20b"
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
   ]
  },
- "parsed": {
-  "question_type": "creative_edit",
-  "asks_for": [
-   "creative_edit",
-   "completed_test_analysis"
-  ],
-  "per_ad_unit_values": [],
-  "min_confirmed_outcomes": null,
-  "per_arm_test_cost_usd": null,
-  "one_time_fees": [],
-  "number_of_arms": null,
-  "test_start_date": null,
-  "required_per_arm": null,
-  "available_per_arm": null,
-  "daily_capacity_per_arm": null,
-  "review_days": null,
-  "result_needed_by": null,
-  "markets_named": [],
-  "ads_named": [],
-  "constraints": []
- },
- "parser_drops": [],
- "pack_tokens": 839,
+ "parser_drops": [
+  "ad 'Starbucks' not valid"
+ ],
+ "pack_tokens": 890,
  "pack_sections": [
   "video"
  ],
@@ -50,88 +35,131 @@
  "suggested_allocations": [],
  "path": "full",
  "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [],
  "tool_calls": [],
  "raw_plan": {
   "allocations": [],
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_13",
-    "element": "opening scene",
-    "proposed_change": "Replace the initial 7‑second opening with a faster visual of the Starbucks app UI showing the order flow and pickup‑time selector.",
-    "reference": "00:00-00:07",
-    "reason": "A quicker, app‑focused hook should raise CTA clicks per 100 playbacks while keeping uninstall risk low.",
-    "source_id": "ad_13"
+    "element": "Opening shot",
+    "proposed_change": "Replace the drink handoff at 00:00-00:03 with a close-up of the Starbucks app pickup-time selector. Leave the opening text and the rest of the ad unchanged.",
+    "reference": "00:00-00:03 drink handoff; 00:04-00:07.8 pickup-time selector",
+    "reason": "The later selector drew 0.634 CTA clicks per 100 playbacks versus 0.621 for the opening. That small difference is a reason to test showing the feature sooner, not evidence that the edit will lower order cost.",
+    "source_id": "video-segment_462"
    }
   ],
   "comparisons": [
    {
     "status": "proposed",
-    "arms": [],
+    "arms": [
+     "Control: current drink-handoff opening",
+     "Challenger: pickup-time selector at 00:00-00:03"
+    ],
     "varied": [
-     "opening scene"
+     "Opening shot at 00:00-00:03"
     ],
     "held_fixed": [
-     "cta text",
-     "video length"
+     "Opening text, audio, ad length, and all footage after 00:03",
+     "Ad copy and Install Now CTA",
+     "Seattle new eligible iPhone audience, Facebook Feed placement, delivery settings, and attribution and measurement windows"
     ],
-    "decision_rule": "If the edited opening raises CTA clicks per 100 playbacks and keeps seven_day_uninstall_rate ≤ 10%, adopt the edit."
+    "decision_rule": "Randomly split eligible viewers. Once first orders have fulfilled and the seven-day uninstall window has closed, switch to the challenger only if it has a lower confirmed cost per fulfilled first paid order than the control and a confirmed seven-day uninstall rate of 10.0% or less. Count only orders from new customers who installed after clicking the ad; use CTA clicks per 100 playbacks as a diagnostic, not the success metric."
    }
   ],
   "evidence_refs": [
    {
-    "source_id": "ad_13",
-    "detail": "Current opening runs 0:00‑0:07 with copy \"On a tight break? Order in the Starbucks app…\" and yields 7.14 CTA clicks per 100 playbacks."
+    "source_id": "video-segment_460",
+    "detail": "The 00:00-00:03 drink-handoff opening recorded 0.621 CTA clicks per 100 playbacks."
    },
    {
-    "source_id": "video-segment_460",
-    "detail": "Segment 0‑3000 ms shows the opening woman receiving a drink; used as reference for timing."
+    "source_id": "video-segment_462",
+    "detail": "The 00:04-00:07.8 pickup-time selector recorded 0.634 CTA clicks per 100 playbacks."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "The current ad recorded 9 confirmed first fulfilled attributed app orders at $6.00 per order and a 7.14% seven-day uninstall rate."
+   },
+   {
+    "source_id": "scope_125",
+    "detail": "Seattle has $0 available for new allocation."
    }
   ],
-  "rationale": "Client aims to lower cost per first fulfilled order; budget is $0 (no spend allowed) and the secondary limit is seven_day_uninstall_rate ≤ 10%. Allocation is omitted; a creative edit is recommended to improve CTA efficiency.",
-  "override_evidence": []
+  "rationale": "Seattle's spend is already assigned, so the available budget is $0 and no new spend is allocated. The goal is to lower the current $6.00 cost per fulfilled first paid order from new customers who installed after clicking, while keeping seven-day uninstalls at or below 10.0% (currently 7.14%). Switch to the edited opening only if the settled test shows a lower confirmed order cost than the control and confirms that the edit meets the uninstall limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "creative_edit",
+   "ab_test_proposal"
+  ]
  },
- "violations_initial": [
-  {
-   "rule": "cmp.proposed_incomplete",
-   "item": "comparisons[0]",
-   "message": "proposed test needs non-empty arms"
-  }
- ],
- "repair_used": true,
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "video_segment",
+  "asks_for": [
+   "creative_edit",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Seattle"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Seattle's Starbucks spend is already assigned.",
+   "Compare CTA clicks per 100 playbacks at the start of the current opening and at the later pickup-time selector.",
+   "Recommend a single opening edit for a future test and give its timestamp.",
+   "Evaluate after fulfilled orders and uninstalls settle.",
+   "Judge the edit on fulfilled first paid orders from new customers who installed after clicking the ad."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
  "fallback_used": false,
+ "template_test_used": false,
  "auto_cleaned": 0,
+ "citations_dropped": [],
  "violations_after_repair": [],
  "violations_final": [],
  "notes": [],
  "calls": [
   {
    "purpose": "parse_question",
-   "model": "openai/gpt-oss-120b",
-   "input_tokens": 0,
-   "output_tokens": 0,
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1141,
+   "cached_tokens": 0,
+   "output_tokens": 369,
+   "cost_usd": 0.005972,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
-   "model": "openai/gpt-oss-120b",
-   "input_tokens": 0,
-   "output_tokens": 0,
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2532,
+   "cached_tokens": 1709,
+   "output_tokens": 922,
+   "cost_usd": 0.011037,
    "fallback_used": false,
-   "cache_hit": true
-  },
-  {
-   "purpose": "repair",
-   "model": "openai/gpt-oss-120b",
-   "input_tokens": 0,
-   "output_tokens": 0,
-   "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 0,
-  "output": 0
+  "input": 3673,
+  "output": 1291,
+  "cost_usd": 0.017009
  },
  "final_row": {
   "case_id": "case_34",
@@ -161,33 +189,47 @@
      "operator": "<=",
      "limit": 10.0,
      "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.16,
+      "high": 13.15,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.46,
+      "high": 19.01,
+      "method": "wilson 95%"
+     }
     }
    }
   ],
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_13",
-    "element": "opening scene",
-    "proposed_change": "Replace the initial 7‑second opening with a faster visual of the Starbucks app UI showing the order flow and pickup‑time selector.",
-    "reference": "00:00-00:07",
-    "reason": "A quicker, app‑focused hook should raise CTA clicks per 100 playbacks while keeping uninstall risk low.",
-    "source_id": "ad_13"
+    "element": "Opening shot",
+    "proposed_change": "Replace the drink handoff at 00:00-00:03 with a close-up of the Starbucks app pickup-time selector. Leave the opening text and the rest of the ad unchanged.",
+    "reference": "00:00-00:03 drink handoff; 00:04-00:07.8 pickup-time selector",
+    "reason": "The later selector drew 0.634 CTA clicks per 100 playbacks versus 0.621 for the opening. That small difference is a reason to test showing the feature sooner, not evidence that the edit will lower order cost.",
+    "source_id": "video-segment_462"
    }
   ],
   "comparisons_json": [
    {
     "status": "proposed",
     "arms": [
-     "ad_13"
+     "Control: current drink-handoff opening",
+     "Challenger: pickup-time selector at 00:00-00:03"
     ],
     "varied": [
-     "opening scene"
+     "Opening shot at 00:00-00:03"
     ],
     "held_fixed": [
-     "cta text",
-     "video length"
+     "Opening text, audio, ad length, and all footage after 00:03",
+     "Ad copy and Install Now CTA",
+     "Seattle new eligible iPhone audience, Facebook Feed placement, delivery settings, and attribution and measurement windows"
     ],
-    "decision_rule": "If the edited opening raises CTA clicks per 100 playbacks and keeps seven_day_uninstall_rate ≤ 10%, adopt the edit."
+    "decision_rule": "Randomly split eligible viewers. Once first orders have fulfilled and the seven-day uninstall window has closed, switch to the challenger only if it has a lower confirmed cost per fulfilled first paid order than the control and a confirmed seven-day uninstall rate of 10.0% or less. Count only orders from new customers who installed after clicking the ad; use CTA clicks per 100 playbacks as a diagnostic, not the success metric."
    }
   ],
   "evidence_refs_json": [
@@ -196,15 +238,35 @@
     "detail": "Request: cost_per_outcome with $0 budget, secondary seven_day_uninstall_rate <= 10%, evidence cutoff 2026-06-15."
    },
    {
-    "source_id": "ad_13",
-    "detail": "Current opening runs 0:00‑0:07 with copy \"On a tight break? Order in the Starbucks app…\" and yields 7.14 CTA clicks per 100 playbacks."
+    "source_id": "scope_125",
+    "detail": "Eligible placement in Seattle. Spend cap $0."
+   },
+   {
+    "source_id": "delivery_520",
+    "detail": "Delivery of ad_13 in scope_125: pooled spend $54.0."
+   },
+   {
+    "source_id": "outcome-report_1040",
+    "detail": "Qualifying outcome report for ad_13 in scope_125: 9 outcomes."
+   },
+   {
+    "source_id": "secondary-report_581",
+    "detail": "seven_day_uninstall_rate for ad_13 in scope_125: 3 of 42 (7.14%), status confirmed."
    },
    {
     "source_id": "video-segment_460",
-    "detail": "Segment 0‑3000 ms shows the opening woman receiving a drink; used as reference for timing."
+    "detail": "The 00:00-00:03 drink-handoff opening recorded 0.621 CTA clicks per 100 playbacks."
+   },
+   {
+    "source_id": "video-segment_462",
+    "detail": "The 00:04-00:07.8 pickup-time selector recorded 0.634 CTA clicks per 100 playbacks."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "The current ad recorded 9 confirmed first fulfilled attributed app orders at $6.00 per order and a 7.14% seven-day uninstall rate."
    }
   ],
-  "rationale": "Client aims to lower cost per first fulfilled order; budget is $0 (no spend allowed) and the secondary limit is seven_day_uninstall_rate ≤ 10%. Allocation is omitted; a creative edit is recommended to improve CTA efficiency."
+  "rationale": "Seattle's spend is already assigned, so the available budget is $0 and no new spend is allocated. The goal is to lower the current $6.00 cost per fulfilled first paid order from new customers who installed after clicking, while keeping seven-day uninstalls at or below 10.0% (currently 7.14%). Switch to the edited opening only if the settled test shows a lower confirmed order cost than the control and confirms that the edit meets the uninstall limit."
  },
- "seconds": 0.0
+ "seconds": 16.8
 }

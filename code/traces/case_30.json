@@ -1,38 +1,19 @@
 {
  "case_id": "case_30",
  "input": "sample_marketing_requests.csv",
+ "run_id": "5b-smoke8",
  "model_config": {
-  "reasoning": "openai/gpt-oss-120b",
-  "fallbacks": [
-   "openai/gpt-oss-120b",
-   "openai/gpt-oss-20b"
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
   ]
  },
- "parsed": {
-  "question_type": "test_followup",
-  "asks_for": [
-   "creative_edit"
-  ],
-  "per_ad_unit_values": [],
-  "min_confirmed_outcomes": null,
-  "per_arm_test_cost_usd": null,
-  "one_time_fees": [],
-  "number_of_arms": null,
-  "test_start_date": null,
-  "required_per_arm": null,
-  "available_per_arm": null,
-  "daily_capacity_per_arm": null,
-  "review_days": null,
-  "result_needed_by": null,
-  "markets_named": [
-   "Northeast",
-   "West Coast"
-  ],
-  "ads_named": [],
-  "constraints": []
- },
  "parser_drops": [],
- "pack_tokens": 3270,
+ "pack_tokens": 4055,
  "pack_sections": [],
  "model_view_tokens": 1250,
  "evidence_ids": [
@@ -108,6 +89,51 @@
  ],
  "path": "full",
  "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_135@scope_71: starter_review_test_failure_rate 5.88% passes <= 16.0% but its 95% interval 1.05-26.98% (n=17) crosses the limit",
+  "ad_137@scope_27: starter_review_test_failure_rate 6.67% passes <= 16.0% but its 95% interval 1.19-29.82% (n=15) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_135@scope_71",
+   "margin_pp": 10.12,
+   "text": "ad_135@scope_71 stays funded while starter_review_test_failure_rate stays <= 16.0% (now 5.88%, margin 10.12 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_137@scope_27",
+   "margin_pp": 9.33,
+   "text": "ad_137@scope_27 stays funded while starter_review_test_failure_rate stays <= 16.0% (now 6.67%, margin 9.33 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_135@scope_71",
+   "runner_up": "ad_137@scope_27",
+   "current": 3.62,
+   "threshold": 3.93,
+   "text": "funding shifts from ad_135@scope_71 to ad_137@scope_27 if the top row's cost per outcome rises above 3.93 (now 3.62)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_136@scope_71",
+   "secondary_pct": 19.05,
+   "limit_pct": 16.0,
+   "text": "ad_136@scope_71 has a better cost_per_outcome (3.12) but its starter_review_test_failure_rate 19.05% misses <= 16.0%; it would win if that reached 16.0% or better"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_136@scope_27",
+   "settles_on": "2026-10-22",
+   "text": "ad_136@scope_27 has a report still pending (settles 2026-10-22); the plan could change once it posts"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_138@scope_71",
+   "settles_on": "2026-10-22",
+   "text": "ad_138@scope_71 has a report still pending (settles 2026-10-22); the plan could change once it posts"
+  }
+ ],
  "tool_calls": [],
  "raw_plan": {
   "allocations": [
@@ -124,88 +150,131 @@
   ],
   "creative_recommendations": [
    {
-    "ad_variant_id": "ad_135",
-    "element": "cta",
-    "proposed_change": "Change CTA from 'Open the starter exercise' to 'Start the starter exercise'",
-    "reference": "00:25",
-    "reason": "Shorter CTA improves click‑through",
-    "source_id": "ad_135"
+    "ad_variant_id": "ad_137",
+    "element": "Closing copy",
+    "proposed_change": "Replace the closing line with: “Run the starter tests after the agent makes the assigned change, and submit your review only after the tests pass.”",
+    "reference": "“Review demos, not diffs.”",
+    "reason": "The replacement tells developers exactly when to run the tests and makes a passing result a prerequisite for submitting the review.",
+    "source_id": "ad_137"
    }
   ],
   "comparisons": [
    {
     "status": "proposed",
-    "arms": [],
-    "varied": [],
-    "held_fixed": [],
-    "decision_rule": "If starter_review_test_failure_rate <= 16% and sec_pct <= 10% then switch to new CTA"
+    "arms": [
+     "Control: ad_137 with “Review demos, not diffs.”",
+     "Variant: ad_137 with “Run the starter tests after the agent makes the assigned change, and submit your review only after the tests pass.”"
+    ],
+    "varied": [
+     "Closing copy only"
+    ],
+    "held_fixed": [
+     "Northeast audience eligibility and Facebook Feed placement",
+     "Video, all other copy, and Sign Up CTA",
+     "Starter repository, assigned exercise, and review verification window"
+    ],
+    "decision_rule": "Switch Northeast copy only if the variant has a lower cost per confirmed qualifying review than the concurrent control and a confirmed starter review test failure rate of 16.0% or less. Count at most one review per eligible developer, and count it only after the assigned change passes the starter tests and the developer submits the review."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ad_135",
-    "detail": "row ad_135 scope_71 meets limit"
+    "detail": "West Coast cost per confirmed review is $3.62 and starter review test failure is 5.88%; the ad uses an exercise-specific CTA, “Open the starter exercise.”"
    },
    {
     "source_id": "ad_137",
-    "detail": "row ad_137 scope_27 meets limit"
+    "detail": "Northeast cost per confirmed review is $3.93 and starter review test failure is 6.67%; the ad pairs “Review demos, not diffs” with a “Sign Up” CTA."
+   },
+   {
+    "source_id": "scope_71",
+    "detail": "The eligible West Coast scope is capped at $71."
+   },
+   {
+    "source_id": "scope_27",
+    "detail": "The eligible Northeast scope is capped at $81."
+   },
+   {
+    "source_id": "ad_136",
+    "detail": "The West Coast row costs $3.12 per confirmed review but fails the limit at 19.05%."
    }
   ],
-  "rationale": "Goal: cost_per_outcome with $188 budget, secondary limit 16% failure. Allocated best rows within caps.",
-  "override_evidence": []
+  "rationale": "To minimize cost per confirmed qualifying review within the $188 budget, book ad_135 on the West Coast for $71 and ad_137 in the Northeast for $81 before the window closes. Their starter review test failure rates of 5.88% and 6.67% meet the 16.0% limit, but both 95% intervals cross it. No completed A/B test was supplied, so the market results support booking the ads, not crediting a single creative element. The West Coast booking would switch to ad_136 at its $3.12 cost per confirmed review if its failure rate fell to 16.0% or less.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
+  ]
  },
- "violations_initial": [
-  {
-   "rule": "cmp.proposed_incomplete",
-   "item": "comparisons[0]",
-   "message": "proposed test needs non-empty arms"
-  },
-  {
-   "rule": "cmp.proposed_incomplete",
-   "item": "comparisons[0]",
-   "message": "proposed test needs non-empty varied"
-  },
-  {
-   "rule": "cmp.proposed_incomplete",
-   "item": "comparisons[0]",
-   "message": "proposed test needs non-empty held_fixed"
-  }
- ],
- "repair_used": true,
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Northeast",
+   "West Coast"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Book Northeast and West Coast before the current review window ends.",
+   "Select a contrasting pair of ads that clear at the market level.",
+   "Write one testable sentence telling developers when to run the starter tests.",
+   "Specify the qualifying review result that would justify switching the copy.",
+   "Credit only one review per eligible developer, and only once the assigned change passes the tests and the developer submits the review."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
  "fallback_used": false,
+ "template_test_used": false,
  "auto_cleaned": 0,
+ "citations_dropped": [],
  "violations_after_repair": [],
  "violations_final": [],
  "notes": [],
  "calls": [
   {
    "purpose": "parse_question",
-   "model": "openai/gpt-oss-120b",
-   "input_tokens": 0,
-   "output_tokens": 0,
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1136,
+   "cached_tokens": 0,
+   "output_tokens": 372,
+   "cost_usd": 0.005992,
    "fallback_used": false,
-   "cache_hit": true
-  },
-  {
-   "purpose": "plan",
-   "model": "openai/gpt-oss-20b",
-   "input_tokens": 3195,
-   "output_tokens": 474,
-   "fallback_used": true,
    "cache_hit": false
   },
   {
-   "purpose": "repair",
-   "model": "openai/gpt-oss-20b",
-   "input_tokens": 1163,
-   "output_tokens": 314,
-   "fallback_used": true,
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3668,
+   "cached_tokens": 1709,
+   "output_tokens": 943,
+   "cost_usd": 0.013519,
+   "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4358,
-  "output": 788
+  "input": 4804,
+  "output": 1315,
+  "cost_usd": 0.019511
  },
  "final_row": {
   "case_id": "case_30",
@@ -250,6 +319,18 @@
      "operator": "<=",
      "limit": 16.0,
      "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 1.44,
+      "high": 3.24,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.66,
+      "high": 18.28,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -275,6 +356,18 @@
      "operator": "<=",
      "limit": 16.0,
      "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 1.36,
+      "high": 2.96,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 10.04,
+      "high": 35.89,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -300,6 +393,18 @@
      "operator": "<=",
      "limit": 16.0,
      "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 2.42,
+      "high": 6.67,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.67,
+      "high": 40.0,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -325,6 +430,18 @@
      "operator": "<=",
      "limit": 16.0,
      "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.23,
+      "high": 6.35,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 1.05,
+      "high": 26.98,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -350,6 +467,18 @@
      "operator": "<=",
      "limit": 16.0,
      "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.34,
+      "high": 5.77,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.81,
+      "high": 21.8,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -375,6 +504,18 @@
      "operator": "<=",
      "limit": 16.0,
      "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.4,
+      "high": 6.06,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.85,
+      "high": 22.67,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -400,6 +541,14 @@
      "operator": "<=",
      "limit": 16.0,
      "meets_limit": null
+    },
+    "interval": {
+     "primary": {
+      "low": 4.01,
+      "high": 14.41,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": null
     }
    },
    {
@@ -425,6 +574,18 @@
      "operator": "<=",
      "limit": 16.0,
      "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 1.95,
+      "high": 5.35,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.67,
+      "high": 40.0,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -450,6 +611,18 @@
      "operator": "<=",
      "limit": 16.0,
      "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 1.27,
+      "high": 2.73,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 9.75,
+      "high": 35.03,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -475,6 +648,18 @@
      "operator": "<=",
      "limit": 16.0,
      "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.38,
+      "high": 5.63,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.74,
+      "high": 20.24,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -500,6 +685,18 @@
      "operator": "<=",
      "limit": 16.0,
      "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.34,
+      "high": 7.19,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 1.19,
+      "high": 29.82,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -525,6 +722,18 @@
      "operator": "<=",
      "limit": 16.0,
      "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.04,
+      "high": 11.7,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 1.62,
+      "high": 37.74,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -550,6 +759,18 @@
      "operator": "<=",
      "limit": 16.0,
      "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 1.75,
+      "high": 4.55,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.89,
+      "high": 23.61,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -575,6 +796,18 @@
      "operator": "<=",
      "limit": 16.0,
      "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 1.71,
+      "high": 3.97,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.71,
+      "high": 19.54,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -600,6 +833,18 @@
      "operator": "<=",
      "limit": 16.0,
      "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.36,
+      "high": 15.39,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 1.99,
+      "high": 43.5,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -625,33 +870,43 @@
      "operator": "<=",
      "limit": 16.0,
      "meets_limit": null
+    },
+    "interval": {
+     "primary": {
+      "low": 3.91,
+      "high": 14.04,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": null
     }
    }
   ],
   "creative_recommendations_json": [
    {
-    "ad_variant_id": "ad_135",
-    "element": "cta",
-    "proposed_change": "Change CTA from 'Open the starter exercise' to 'Start the starter exercise'",
-    "reference": "00:25",
-    "reason": "Shorter CTA improves click‑through",
-    "source_id": "ad_135"
+    "ad_variant_id": "ad_137",
+    "element": "Closing copy",
+    "proposed_change": "Replace the closing line with: “Run the starter tests after the agent makes the assigned change, and submit your review only after the tests pass.”",
+    "reference": "“Review demos, not diffs.”",
+    "reason": "The replacement tells developers exactly when to run the tests and makes a passing result a prerequisite for submitting the review.",
+    "source_id": "ad_137"
    }
   ],
   "comparisons_json": [
    {
     "status": "proposed",
     "arms": [
-     "ad_135",
-     "ad_137"
+     "Control: ad_137 with “Review demos, not diffs.”",
+     "Variant: ad_137 with “Run the starter tests after the agent makes the assigned change, and submit your review only after the tests pass.”"
     ],
     "varied": [
-     "cta"
+     "Closing copy only"
     ],
     "held_fixed": [
-     "text"
+     "Northeast audience eligibility and Facebook Feed placement",
+     "Video, all other copy, and Sign Up CTA",
+     "Starter repository, assigned exercise, and review verification window"
     ],
-    "decision_rule": "If starter_review_test_failure_rate <= 16% and sec_pct <= 10% then switch to new CTA"
+    "decision_rule": "Switch Northeast copy only if the variant has a lower cost per confirmed qualifying review than the concurrent control and a confirmed starter review test failure rate of 16.0% or less. Count at most one review per eligible developer, and count it only after the assigned change passes the starter tests and the developer submits the review."
    }
   ],
   "evidence_refs_json": [
@@ -660,8 +915,60 @@
     "detail": "Request: cost_per_outcome with $188 budget, secondary starter_review_test_failure_rate <= 16%, evidence cutoff 2026-10-21."
    },
    {
+    "source_id": "scope_03",
+    "detail": "Eligible placement in Singapore. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_498",
+    "detail": "Delivery of ad_135 in scope_03: pooled spend $55.0."
+   },
+   {
+    "source_id": "outcome-report_996",
+    "detail": "Qualifying outcome report for ad_135 in scope_03: 26 outcomes."
+   },
+   {
+    "source_id": "secondary-report_557",
+    "detail": "starter_review_test_failure_rate for ad_135 in scope_03: 1 of 27 (3.7%), status confirmed."
+   },
+   {
+    "source_id": "scope_116",
+    "detail": "Eligible placement in Munich. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_489",
+    "detail": "Delivery of ad_135 in scope_116: pooled spend $55.0."
+   },
+   {
+    "source_id": "outcome-report_978",
+    "detail": "Qualifying outcome report for ad_135 in scope_116: 28 outcomes."
+   },
+   {
+    "source_id": "secondary-report_547",
+    "detail": "starter_review_test_failure_rate for ad_135 in scope_116: 7 of 35 (20.0%), status confirmed."
+   },
+   {
+    "source_id": "scope_27",
+    "detail": "Eligible placement in Northeast. Spend cap $81."
+   },
+   {
+    "source_id": "delivery_485",
+    "detail": "Delivery of ad_135 in scope_27: pooled spend $66.0."
+   },
+   {
+    "source_id": "outcome-report_970",
+    "detail": "Qualifying outcome report for ad_135 in scope_27: 17 outcomes."
+   },
+   {
+    "source_id": "secondary-report_542",
+    "detail": "starter_review_test_failure_rate for ad_135 in scope_27: 4 of 21 (19.05%), status confirmed."
+   },
+   {
     "source_id": "scope_71",
     "detail": "Eligible placement in West Coast. Spend cap $71."
+   },
+   {
+    "source_id": "delivery_494",
+    "detail": "Delivery of ad_135 in scope_71: pooled spend $58.0."
    },
    {
     "source_id": "outcome-report_988",
@@ -672,8 +979,80 @@
     "detail": "starter_review_test_failure_rate for ad_135 in scope_71: 1 of 17 (5.88%), status confirmed."
    },
    {
-    "source_id": "scope_27",
-    "detail": "Eligible placement in Northeast. Spend cap $81."
+    "source_id": "delivery_499",
+    "detail": "Delivery of ad_136 in scope_03: pooled spend $75.0."
+   },
+   {
+    "source_id": "outcome-report_998",
+    "detail": "Qualifying outcome report for ad_136 in scope_03: 21 outcomes."
+   },
+   {
+    "source_id": "secondary-report_558",
+    "detail": "starter_review_test_failure_rate for ad_136 in scope_03: 1 of 22 (4.55%), status confirmed."
+   },
+   {
+    "source_id": "delivery_492",
+    "detail": "Delivery of ad_136 in scope_116: pooled spend $74.0."
+   },
+   {
+    "source_id": "outcome-report_984",
+    "detail": "Qualifying outcome report for ad_136 in scope_116: 20 outcomes."
+   },
+   {
+    "source_id": "secondary-report_550",
+    "detail": "starter_review_test_failure_rate for ad_136 in scope_116: 1 of 21 (4.76%), status confirmed."
+   },
+   {
+    "source_id": "delivery_487",
+    "detail": "Delivery of ad_136 in scope_27: pooled spend $79.0."
+   },
+   {
+    "source_id": "outcome-report_974",
+    "detail": "Qualifying outcome report for ad_136 in scope_27: 11 outcomes."
+   },
+   {
+    "source_id": "secondary-report_544",
+    "detail": "starter_review_test_failure_rate for ad_136 in scope_27: None of None (None%), status pending."
+   },
+   {
+    "source_id": "delivery_493",
+    "detail": "Delivery of ad_136 in scope_71: pooled spend $53.0."
+   },
+   {
+    "source_id": "outcome-report_986",
+    "detail": "Qualifying outcome report for ad_136 in scope_71: 17 outcomes."
+   },
+   {
+    "source_id": "secondary-report_551",
+    "detail": "starter_review_test_failure_rate for ad_136 in scope_71: 4 of 21 (19.05%), status confirmed."
+   },
+   {
+    "source_id": "delivery_497",
+    "detail": "Delivery of ad_137 in scope_03: pooled spend $53.0."
+   },
+   {
+    "source_id": "outcome-report_994",
+    "detail": "Qualifying outcome report for ad_137 in scope_03: 29 outcomes."
+   },
+   {
+    "source_id": "secondary-report_556",
+    "detail": "starter_review_test_failure_rate for ad_137 in scope_03: 7 of 36 (19.44%), status confirmed."
+   },
+   {
+    "source_id": "delivery_491",
+    "detail": "Delivery of ad_137 in scope_116: pooled spend $82.0."
+   },
+   {
+    "source_id": "outcome-report_982",
+    "detail": "Qualifying outcome report for ad_137 in scope_116: 23 outcomes."
+   },
+   {
+    "source_id": "secondary-report_549",
+    "detail": "starter_review_test_failure_rate for ad_137 in scope_116: 1 of 24 (4.17%), status confirmed."
+   },
+   {
+    "source_id": "delivery_486",
+    "detail": "Delivery of ad_137 in scope_27: pooled spend $55.0."
    },
    {
     "source_id": "outcome-report_972",
@@ -684,15 +1063,79 @@
     "detail": "starter_review_test_failure_rate for ad_137 in scope_27: 1 of 15 (6.67%), status confirmed."
    },
    {
+    "source_id": "delivery_496",
+    "detail": "Delivery of ad_137 in scope_71: pooled spend $56.0."
+   },
+   {
+    "source_id": "outcome-report_992",
+    "detail": "Qualifying outcome report for ad_137 in scope_71: 10 outcomes."
+   },
+   {
+    "source_id": "secondary-report_555",
+    "detail": "starter_review_test_failure_rate for ad_137 in scope_71: 1 of 11 (9.09%), status confirmed."
+   },
+   {
+    "source_id": "delivery_500",
+    "detail": "Delivery of ad_138 in scope_03: pooled spend $52.0."
+   },
+   {
+    "source_id": "outcome-report_1000",
+    "detail": "Qualifying outcome report for ad_138 in scope_03: 19 outcomes."
+   },
+   {
+    "source_id": "secondary-report_559",
+    "detail": "starter_review_test_failure_rate for ad_138 in scope_03: 1 of 20 (5.0%), status confirmed."
+   },
+   {
+    "source_id": "delivery_490",
+    "detail": "Delivery of ad_138 in scope_116: pooled spend $61.0."
+   },
+   {
+    "source_id": "outcome-report_980",
+    "detail": "Qualifying outcome report for ad_138 in scope_116: 24 outcomes."
+   },
+   {
+    "source_id": "secondary-report_548",
+    "detail": "starter_review_test_failure_rate for ad_138 in scope_116: 1 of 25 (4.0%), status confirmed."
+   },
+   {
+    "source_id": "delivery_488",
+    "detail": "Delivery of ad_138 in scope_27: pooled spend $53.0."
+   },
+   {
+    "source_id": "outcome-report_976",
+    "detail": "Qualifying outcome report for ad_138 in scope_27: 8 outcomes."
+   },
+   {
+    "source_id": "secondary-report_546",
+    "detail": "starter_review_test_failure_rate for ad_138 in scope_27: 1 of 9 (11.11%), status confirmed."
+   },
+   {
+    "source_id": "delivery_495",
+    "detail": "Delivery of ad_138 in scope_71: pooled spend $77.0."
+   },
+   {
+    "source_id": "outcome-report_990",
+    "detail": "Qualifying outcome report for ad_138 in scope_71: 11 outcomes."
+   },
+   {
+    "source_id": "secondary-report_553",
+    "detail": "starter_review_test_failure_rate for ad_138 in scope_71: None of None (None%), status pending."
+   },
+   {
     "source_id": "ad_135",
-    "detail": "row ad_135 scope_71 meets limit"
+    "detail": "West Coast cost per confirmed review is $3.62 and starter review test failure is 5.88%; the ad uses an exercise-specific CTA, “Open the starter exercise.”"
    },
    {
     "source_id": "ad_137",
-    "detail": "row ad_137 scope_27 meets limit"
+    "detail": "Northeast cost per confirmed review is $3.93 and starter review test failure is 6.67%; the ad pairs “Review demos, not diffs” with a “Sign Up” CTA."
+   },
+   {
+    "source_id": "ad_136",
+    "detail": "The West Coast row costs $3.12 per confirmed review but fails the limit at 19.05%."
    }
   ],
-  "rationale": "Goal: cost_per_outcome with $188 budget, secondary limit 16% failure. Allocated best rows within caps."
+  "rationale": "To minimize cost per confirmed qualifying review within the $188 budget, book ad_135 on the West Coast for $71 and ad_137 in the Northeast for $81 before the window closes. Their starter review test failure rates of 5.88% and 6.67% meet the 16.0% limit, but both 95% intervals cross it. No completed A/B test was supplied, so the market results support booking the ads, not crediting a single creative element. The West Coast booking would switch to ad_136 at its $3.12 cost per confirmed review if its failure rate fell to 16.0% or less."
  },
- "seconds": 63.4
+ "seconds": 17.8
 }

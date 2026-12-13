@@ -1,0 +1,445 @@
+{
+ "case_id": "case_318",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1924,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 940,
+ "evidence_ids": [
+  "ab-test_318",
+  "ad_154",
+  "ad_37",
+  "ad_38",
+  "arm_01",
+  "arm_02",
+  "case_318",
+  "delivery_567",
+  "delivery_568",
+  "delivery_569",
+  "outcome-report_1190",
+  "outcome-report_1192",
+  "outcome-report_1194",
+  "scope_156",
+  "scope_157",
+  "secondary-report_658",
+  "secondary-report_659",
+  "secondary-report_660"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_154",
+   "scope_id": "scope_156",
+   "allocation_usd": 155.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_154@scope_156: invalid_estimate_rate 6.9% passes <= 8.0% but its 95% interval 5.24-9.03% (n=696) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_154@scope_156",
+   "margin_pp": 1.1,
+   "text": "ad_154@scope_156 stays funded while invalid_estimate_rate stays <= 8.0% (now 6.9%, margin 1.1 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_154@scope_156",
+   "runner_up": "ad_37@scope_156",
+   "current": 3.83,
+   "threshold": 8.71,
+   "text": "funding shifts from ad_154@scope_156 to ad_37@scope_156 if the top row's cost per outcome rises above 8.71 (now 3.83)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_154",
+    "scope_id": "scope_156",
+    "allocation_usd": 155.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_318",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening caption: arm_02 added “Check whether your Android model qualifies before starting an estimate.”"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "The completed California test isolated the added eligibility line. Control arm_01 recorded 66 confirmed first completed eligible estimates at $8.71 each and a 7.02% invalid estimate rate (32 of 456); treatment arm_02 recorded 150 at $3.83 each and a 6.9% invalid estimate rate (48 of 696). Both met the 8.0% limit on observed rates. The test supports crediting the line for the lower cost in this placement and audience, not assuming the same lift elsewhere."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_37: original caption",
+     "ad_154: caption with the eligibility opening line"
+    ],
+    "varied": [
+     "Presence of the opening eligibility line"
+    ],
+    "held_fixed": [
+     "California iOS audience eligibility",
+     "Google Display placement",
+     "Delivery window",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Arm spend",
+     "Counting only the first completed estimate for a supported device and condition"
+    ],
+    "decision_rule": "Repeat in the eligible California Google Display iOS scope. Switch to ad_37 if it confirms an invalid estimate rate at or below 8.0% and either has a lower confirmed cost per first completed eligible trade-in estimate than ad_154 or ad_154 no longer establishes that it meets the 8.0% limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_318",
+    "detail": "Completed single-element test of the added opening eligibility line."
+   },
+   {
+    "source_id": "scope_156",
+    "detail": "Eligible California Google Display iOS scope for current funding and a direct repeat."
+   },
+   {
+    "source_id": "scope_157",
+    "detail": "New York Android is ineligible for this allocation; its separate ad result does not replicate the isolated edit."
+   },
+   {
+    "source_id": "ad_154",
+    "detail": "Lowest confirmed cost per outcome among eligible ads meeting the limit; its invalid-rate interval crosses the limit."
+   }
+  ],
+  "rationale": "Keep the suggested $155 allocation to ad_154 to minimize cost per first completed estimate for a supported device and condition. Its $3.83 cost per outcome and 6.9% invalid estimate rate support funding under the 8.0% limit, but the 95% interval of 5.24%–9.03% crosses that limit. Switch to ad_37 if ad_154’s cost rises above $8.71 or its invalid estimate rate exceeds 8.0%, provided ad_37 still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "claim_check",
+  "asks_for": [
+   "completed_test_analysis"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Count only the first completed trade-in estimate for a supported device and condition."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1105,
+   "cached_tokens": 0,
+   "output_tokens": 236,
+   "cost_usd": 0.00457,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2946,
+   "cached_tokens": 1709,
+   "output_tokens": 786,
+   "cost_usd": 0.010505,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4051,
+  "output": 1022,
+  "cost_usd": 0.015075
+ },
+ "final_row": {
+  "case_id": "case_318",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_154",
+    "scope": {
+     "scope_id": "scope_156"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_154",
+    "scope": {
+     "scope_id": "scope_156"
+    },
+    "spend_usd": 574.98,
+    "qualifying_outcomes": 150,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.83,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 6.9,
+     "status": "confirmed",
+     "numerator": 48,
+     "denominator": 696,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.27,
+      "high": 4.53,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.24,
+      "high": 9.03,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_156"
+    },
+    "spend_usd": 574.98,
+    "qualifying_outcomes": 66,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.71,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 7.02,
+     "status": "confirmed",
+     "numerator": 32,
+     "denominator": 456,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.85,
+      "high": 11.26,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.01,
+      "high": 9.74,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_157"
+    },
+    "spend_usd": 488.7,
+    "qualifying_outcomes": 180,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.71,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 6.9,
+     "status": "confirmed",
+     "numerator": 36,
+     "denominator": 522,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.35,
+      "high": 3.16,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.02,
+      "high": 9.4,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_318",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening caption: arm_02 added “Check whether your Android model qualifies before starting an estimate.”"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "The completed California test isolated the added eligibility line. Control arm_01 recorded 66 confirmed first completed eligible estimates at $8.71 each and a 7.02% invalid estimate rate (32 of 456); treatment arm_02 recorded 150 at $3.83 each and a 6.9% invalid estimate rate (48 of 696). Both met the 8.0% limit on observed rates. The test supports crediting the line for the lower cost in this placement and audience, not assuming the same lift elsewhere."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_37: original caption",
+     "ad_154: caption with the eligibility opening line"
+    ],
+    "varied": [
+     "Presence of the opening eligibility line"
+    ],
+    "held_fixed": [
+     "California iOS audience eligibility",
+     "Google Display placement",
+     "Delivery window",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Arm spend",
+     "Counting only the first completed estimate for a supported device and condition"
+    ],
+    "decision_rule": "Repeat in the eligible California Google Display iOS scope. Switch to ad_37 if it confirms an invalid estimate rate at or below 8.0% and either has a lower confirmed cost per first completed eligible trade-in estimate than ad_154 or ad_154 no longer establishes that it meets the 8.0% limit.",
+    "sample_size_per_arm": 824,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.054 vs 0.089), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_318",
+    "detail": "Request: cost_per_outcome with $155 budget, secondary invalid_estimate_rate <= 8%, evidence cutoff 2026-11-07."
+   },
+   {
+    "source_id": "scope_156",
+    "detail": "Eligible placement in California. Spend cap $155."
+   },
+   {
+    "source_id": "delivery_568",
+    "detail": "Delivery of ad_154 in scope_156: pooled spend $574.98."
+   },
+   {
+    "source_id": "outcome-report_1192",
+    "detail": "Qualifying outcome report for ad_154 in scope_156: 150 outcomes."
+   },
+   {
+    "source_id": "secondary-report_659",
+    "detail": "invalid_estimate_rate for ad_154 in scope_156: 48 of 696 (6.9%), status confirmed."
+   },
+   {
+    "source_id": "delivery_567",
+    "detail": "Delivery of ad_37 in scope_156: pooled spend $574.98."
+   },
+   {
+    "source_id": "outcome-report_1190",
+    "detail": "Qualifying outcome report for ad_37 in scope_156: 66 outcomes."
+   },
+   {
+    "source_id": "secondary-report_658",
+    "detail": "invalid_estimate_rate for ad_37 in scope_156: 32 of 456 (7.02%), status confirmed."
+   },
+   {
+    "source_id": "scope_157",
+    "detail": "Eligible placement in New York. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_569",
+    "detail": "Delivery of ad_38 in scope_157: pooled spend $488.7."
+   },
+   {
+    "source_id": "outcome-report_1194",
+    "detail": "Qualifying outcome report for ad_38 in scope_157: 180 outcomes."
+   },
+   {
+    "source_id": "secondary-report_660",
+    "detail": "invalid_estimate_rate for ad_38 in scope_157: 36 of 522 (6.9%), status confirmed."
+   },
+   {
+    "source_id": "ab-test_318",
+    "detail": "Completed single-element test of the added opening eligibility line."
+   },
+   {
+    "source_id": "ad_154",
+    "detail": "Lowest confirmed cost per outcome among eligible ads meeting the limit; its invalid-rate interval crosses the limit."
+   }
+  ],
+  "rationale": "Keep the suggested $155 allocation to ad_154 to minimize cost per first completed estimate for a supported device and condition. Its $3.83 cost per outcome and 6.9% invalid estimate rate support funding under the 8.0% limit, but the 95% interval of 5.24%–9.03% crosses that limit. Switch to ad_37 if ad_154’s cost rises above $8.71 or its invalid estimate rate exceeds 8.0%, provided ad_37 still meets the limit."
+ },
+ "seconds": 14.3
+}

@@ -1,0 +1,505 @@
+{
+ "case_id": "case_86",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 2152,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 1182,
+ "evidence_ids": [
+  "ab-test_86",
+  "ad-limit_867",
+  "ad-limit_868",
+  "ad_130",
+  "ad_208",
+  "ad_209",
+  "arm_01",
+  "arm_02",
+  "case_86",
+  "delivery_1995",
+  "delivery_1996",
+  "delivery_1997",
+  "outcome-report_4196",
+  "outcome-report_5250",
+  "outcome-report_5251",
+  "scope_1106",
+  "scope_1107",
+  "secondary-report_2059",
+  "secondary-report_2060",
+  "secondary-report_2061",
+  "video-segment_603",
+  "video-segment_604",
+  "video-segment_605",
+  "video-segment_606",
+  "video-segment_607",
+  "video-segment_608"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_208",
+   "scope_id": "scope_1106",
+   "allocation_usd": 160.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_208@scope_1106",
+   "margin_pp": 3.48,
+   "text": "ad_208@scope_1106 stays funded while featured_bar_substitution_rate stays <= 10.0% (now 6.52%, margin 3.48 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_208@scope_1106",
+   "runner_up": "ad_209@scope_1106",
+   "current": 7.84,
+   "threshold": 10.55,
+   "text": "funding shifts from ad_208@scope_1106 to ad_209@scope_1106 if the top row's cost per outcome rises above 10.55 (now 7.84)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_208",
+    "scope_id": "scope_1106",
+    "allocation_usd": 160.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_208",
+    "element": "Availability copy",
+    "proposed_change": "Run the current creative unchanged today. For the follow-up only, test this replacement line: “See which featured HERSHEY’S Creme Bars are in stock near you at a participating retailer.” Keep the subway opening and “Shop Now” CTA unchanged.",
+    "reference": "Current copy: “Check which featured HERSHEY’S Creme Bars are available at a participating retailer.”",
+    "reason": "The edit tests whether a more direct local-stock message lowers the cost per retained featured-bar order without changing the opening cue or promising that a bar is in stock.",
+    "source_id": "ad_208"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_86",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening presentation: arm_01 (ad_209) opens on a hand holding Salted Caramel, then shows Affogato and subway dancers; arm_02 (ad_208) opens on a woman in glasses biting an Affogato bar on the subway."
+    ],
+    "held_fixed": [
+     "Eligible randomized audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer",
+     "Destination",
+     "Ad copy",
+     "Shop Now CTA"
+    ],
+    "finding": "Arm_01 recorded 75 confirmed retained orders at $10.55 per order and a 7.41% featured-bar substitution rate (32/432). Arm_02 recorded 101 at $7.84 per order and a 6.52% substitution rate (24/368). Both met the 10.0% limit; arm_02 supports rollout on lower cost per retained order. The test isolates the opening presentation as a whole, not the flavor or bite shot alone."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_208 with current availability copy",
+     "Challenger: ad_208 with local-stock copy"
+    ],
+    "varied": [
+     "Availability copy line only"
+    ],
+    "held_fixed": [
+     "Approved subway bite opening and all video footage",
+     "Eligible randomized Northeast audience",
+     "YouTube in-feed placement",
+     "Offer",
+     "Destination",
+     "Shop Now CTA",
+     "Delivery dates",
+     "Qualifying basket definition"
+    ],
+    "decision_rule": "Switch to the challenger only if its confirmed cost per retained featured-bar order is lower than the concurrent control’s and its confirmed featured-bar substitution rate is at or below 10.0%. Count only paid, fulfilled baskets that still contain an eligible featured Creme Bar after returns and substitutions."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_1106",
+    "detail": "Eligible Northeast YouTube in-feed placement with a $160 spend cap."
+   },
+   {
+    "source_id": "video-segment_606",
+    "detail": "At 00:00-00:01, the delivered ad_208 opening matches the subway cue: a woman in glasses bites into the bar, identified as Affogato in the ad catalog."
+   },
+   {
+    "source_id": "video-segment_603",
+    "detail": "At 00:00-00:01, ad_209 opens on a manicured hand holding a Salted Caramel Creme Bar."
+   },
+   {
+    "source_id": "video-segment_604",
+    "detail": "The hand switches to an Affogato bar after the Salted Caramel shot."
+   },
+   {
+    "source_id": "video-segment_605",
+    "detail": "The ad_209 opening sequence continues with three women dancing in the subway car."
+   },
+   {
+    "source_id": "ab-test_86",
+    "detail": "Both completed arms met the substitution limit; the ad_208 opening presentation delivered the lower confirmed cost per retained order."
+   }
+  ],
+  "rationale": "Put the full $160 Northeast budget behind ad_208 today to minimize cost per retained featured-bar order. Its delivered 00:00-00:01 subway bite matches the approved opening, and it delivered orders at $7.84 each with 6.52% substitution against the 10.0% limit. Keep ad_208 while it meets the limit and remains the lower-cost option; shift to ad_209 if ad_208’s cost rises above $10.55 and ad_209 still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "creative_edit",
+   "completed_test_analysis",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "creative_edit",
+   "completed_test_analysis",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Northeast"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Use one Hershey’s Creme Bar creative for the next placement.",
+   "Match the delivered opening to the approved context.",
+   "Count a paid fulfilled basket only while it retains an eligible featured Creme Bar after returns and substitutions.",
+   "Decide what can go live today and cite the specific timestamp, image detail, or line of copy.",
+   "Report both completed arms and what actually changed."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1194,
+   "cached_tokens": 0,
+   "output_tokens": 455,
+   "cost_usd": 0.006938,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3266,
+   "cached_tokens": 1709,
+   "output_tokens": 1147,
+   "cost_usd": 0.014755,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4460,
+  "output": 1602,
+  "cost_usd": 0.021693
+ },
+ "final_row": {
+  "case_id": "case_86",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_208",
+    "scope": {
+     "scope_id": "scope_1106"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_130",
+    "scope": {
+     "scope_id": "scope_1107"
+    },
+    "spend_usd": 835.44,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.97,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 7.19,
+     "status": "confirmed",
+     "numerator": 80,
+     "denominator": 1112,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.28,
+      "high": 5.82,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.82,
+      "high": 8.86,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_208",
+    "scope": {
+     "scope_id": "scope_1106"
+    },
+    "spend_usd": 791.44,
+    "qualifying_outcomes": 101,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.84,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 6.52,
+     "status": "confirmed",
+     "numerator": 24,
+     "denominator": 368,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.45,
+      "high": 9.62,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.42,
+      "high": 9.52,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_209",
+    "scope": {
+     "scope_id": "scope_1106"
+    },
+    "spend_usd": 791.44,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 10.55,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 7.41,
+     "status": "confirmed",
+     "numerator": 32,
+     "denominator": 432,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 8.42,
+      "high": 13.42,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.3,
+      "high": 10.27,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_208",
+    "element": "Availability copy",
+    "proposed_change": "Run the current creative unchanged today. For the follow-up only, test this replacement line: “See which featured HERSHEY’S Creme Bars are in stock near you at a participating retailer.” Keep the subway opening and “Shop Now” CTA unchanged.",
+    "reference": "Current copy: “Check which featured HERSHEY’S Creme Bars are available at a participating retailer.”",
+    "reason": "The edit tests whether a more direct local-stock message lowers the cost per retained featured-bar order without changing the opening cue or promising that a bar is in stock.",
+    "source_id": "ad_208"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_86",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening presentation: arm_01 (ad_209) opens on a hand holding Salted Caramel, then shows Affogato and subway dancers; arm_02 (ad_208) opens on a woman in glasses biting an Affogato bar on the subway."
+    ],
+    "held_fixed": [
+     "Eligible randomized audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer",
+     "Destination",
+     "Ad copy",
+     "Shop Now CTA"
+    ],
+    "finding": "Arm_01 recorded 75 confirmed retained orders at $10.55 per order and a 7.41% featured-bar substitution rate (32/432). Arm_02 recorded 101 at $7.84 per order and a 6.52% substitution rate (24/368). Both met the 10.0% limit; arm_02 supports rollout on lower cost per retained order. The test isolates the opening presentation as a whole, not the flavor or bite shot alone."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_208 with current availability copy",
+     "Challenger: ad_208 with local-stock copy"
+    ],
+    "varied": [
+     "Availability copy line only"
+    ],
+    "held_fixed": [
+     "Approved subway bite opening and all video footage",
+     "Eligible randomized Northeast audience",
+     "YouTube in-feed placement",
+     "Offer",
+     "Destination",
+     "Shop Now CTA",
+     "Delivery dates",
+     "Qualifying basket definition"
+    ],
+    "decision_rule": "Switch to the challenger only if its confirmed cost per retained featured-bar order is lower than the concurrent control’s and its confirmed featured-bar substitution rate is at or below 10.0%. Count only paid, fulfilled baskets that still contain an eligible featured Creme Bar after returns and substitutions.",
+    "sample_size_per_arm": 988,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.036 vs 0.064), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_86",
+    "detail": "Request: cost_per_outcome with $160 budget, secondary featured_bar_substitution_rate <= 10%, evidence cutoff 2026-05-07."
+   },
+   {
+    "source_id": "scope_1107",
+    "detail": "Eligible placement in Midwest. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1997",
+    "detail": "Delivery of ad_130 in scope_1107: pooled spend $835.44."
+   },
+   {
+    "source_id": "outcome-report_4196",
+    "detail": "Qualifying outcome report for ad_130 in scope_1107: 168 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2061",
+    "detail": "featured_bar_substitution_rate for ad_130 in scope_1107: 80 of 1112 (7.19%), status confirmed."
+   },
+   {
+    "source_id": "scope_1106",
+    "detail": "Eligible placement in Northeast. Spend cap $160."
+   },
+   {
+    "source_id": "delivery_1995",
+    "detail": "Delivery of ad_208 in scope_1106: pooled spend $791.44."
+   },
+   {
+    "source_id": "outcome-report_5250",
+    "detail": "Qualifying outcome report for ad_208 in scope_1106: 101 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2059",
+    "detail": "featured_bar_substitution_rate for ad_208 in scope_1106: 24 of 368 (6.52%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_867",
+    "detail": "Ad limit for ad_208 in scope_1106: cap $160 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_1996",
+    "detail": "Delivery of ad_209 in scope_1106: pooled spend $791.44."
+   },
+   {
+    "source_id": "outcome-report_5251",
+    "detail": "Qualifying outcome report for ad_209 in scope_1106: 75 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2060",
+    "detail": "featured_bar_substitution_rate for ad_209 in scope_1106: 32 of 432 (7.41%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_868",
+    "detail": "Ad limit for ad_209 in scope_1106: cap $160 (scope_max_spend)."
+   },
+   {
+    "source_id": "video-segment_606",
+    "detail": "At 00:00-00:01, the delivered ad_208 opening matches the subway cue: a woman in glasses bites into the bar, identified as Affogato in the ad catalog."
+   },
+   {
+    "source_id": "video-segment_603",
+    "detail": "At 00:00-00:01, ad_209 opens on a manicured hand holding a Salted Caramel Creme Bar."
+   },
+   {
+    "source_id": "video-segment_604",
+    "detail": "The hand switches to an Affogato bar after the Salted Caramel shot."
+   },
+   {
+    "source_id": "video-segment_605",
+    "detail": "The ad_209 opening sequence continues with three women dancing in the subway car."
+   },
+   {
+    "source_id": "ab-test_86",
+    "detail": "Both completed arms met the substitution limit; the ad_208 opening presentation delivered the lower confirmed cost per retained order."
+   }
+  ],
+  "rationale": "Put the full $160 Northeast budget behind ad_208 today to minimize cost per retained featured-bar order. Its delivered 00:00-00:01 subway bite matches the approved opening, and it delivered orders at $7.84 each with 6.52% substitution against the 10.0% limit. Keep ad_208 while it meets the limit and remains the lower-cost option; shift to ad_209 if ad_208’s cost rises above $10.55 and ad_209 still meets the limit."
+ },
+ "seconds": 20.2
+}

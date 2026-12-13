@@ -1,0 +1,326 @@
+{
+ "case_id": "case_87",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 976,
+ "pack_sections": [],
+ "model_view_tokens": 522,
+ "evidence_ids": [
+  "ad-limit_77",
+  "ad_12",
+  "ad_13",
+  "case_87",
+  "delivery_861",
+  "delivery_862",
+  "outcome-report_1737",
+  "outcome-report_1738",
+  "scope_360",
+  "secondary-report_930",
+  "secondary-report_931"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_12",
+   "scope_id": "scope_360",
+   "allocation_usd": 65.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "min_confirmed_outcomes rule",
+ "risk_notes": [
+  "ad_12@scope_360: seven_day_uninstall_rate 7.84% passes <= 10.0% but its 95% interval 4.03-14.72% (n=102) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_12@scope_360",
+   "margin_pp": 2.16,
+   "text": "ad_12@scope_360 stays funded while seven_day_uninstall_rate stays <= 10.0% (now 7.84%, margin 2.16 points)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_13@scope_360",
+   "settles_on": "2026-06-05",
+   "text": "ad_13@scope_360 has a report still pending (settles 2026-06-05); the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope_id": "scope_360",
+    "allocation_usd": 65.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_12",
+     "ad_13"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "Seattle iPhone audience",
+     "Facebook feed placement",
+     "Delivery window",
+     "First fulfilled order attribution rules",
+     "Seven-day uninstall measurement"
+    ],
+    "decision_rule": "Prioritize ad_13 for future spend if it has at least 11 confirmed first fulfilled attributed app orders, its cost per confirmed first fulfilled order is below ad_12's $5.99, and its seven-day uninstall rate is at or below 10.0%. Do not fund either arm if it cannot establish that it meets the uninstall limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_12",
+    "detail": "13 confirmed first fulfilled orders at $5.99 each; seven-day uninstall rate was 7.84%; spend is capped at $65."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "Seven-day uninstall rate was 7.38%, but the first fulfilled order report is pending until June 5, after the June 4 booking deadline."
+   },
+   {
+    "source_id": "scope_360",
+    "detail": "Eligible Seattle Facebook feed audience on iOS."
+   }
+  ],
+  "rationale": "Commit $65 of the $130 today to ad_12 at its cap and leave the rest unallocated: it delivered 13 confirmed first fulfilled orders at $5.99 each. Its seven-day uninstall rate of 7.84% meets the 10.0% limit, but the 95% interval of 4.03–14.72% crosses that limit. Revisit the plan if ad_12 exceeds 10.0% or if ad_13’s June 5 report confirms at least 11 qualifying orders at a lower cost while meeting the uninstall limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": 11.0,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "The remaining budget is $130, and the request is to commit it today.",
+   "Provide a plan before the booking deadline.",
+   "Require at least 11 confirmed outcomes before funding an unproven option.",
+   "Count one first paid app order per new customer after an ad-attributed install, and only once a participating store fulfills it."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1124,
+   "cached_tokens": 0,
+   "output_tokens": 210,
+   "cost_usd": 0.004348,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2566,
+   "cached_tokens": 1709,
+   "output_tokens": 501,
+   "cost_usd": 0.006895,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3690,
+  "output": 711,
+  "cost_usd": 0.011243
+ },
+ "final_row": {
+  "case_id": "case_87",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_360"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_360"
+    },
+    "spend_usd": 77.87,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.99,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.84,
+     "status": "confirmed",
+     "numerator": 8,
+     "denominator": 102,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.5,
+      "high": 11.26,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.03,
+      "high": 14.72,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_360"
+    },
+    "spend_usd": 77.87,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.38,
+     "status": "confirmed",
+     "numerator": 9,
+     "denominator": 122,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 3.93,
+      "high": 13.43,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_12",
+     "ad_13"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "Seattle iPhone audience",
+     "Facebook feed placement",
+     "Delivery window",
+     "First fulfilled order attribution rules",
+     "Seven-day uninstall measurement"
+    ],
+    "decision_rule": "Prioritize ad_13 for future spend if it has at least 11 confirmed first fulfilled attributed app orders, its cost per confirmed first fulfilled order is below ad_12's $5.99, and its seven-day uninstall rate is at or below 10.0%. Do not fund either arm if it cannot establish that it meets the uninstall limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_87",
+    "detail": "Request: cost_per_outcome with $130 budget, secondary seven_day_uninstall_rate <= 10%, evidence cutoff 2026-06-02."
+   },
+   {
+    "source_id": "scope_360",
+    "detail": "Eligible placement in Seattle. Spend cap $130."
+   },
+   {
+    "source_id": "delivery_862",
+    "detail": "Delivery of ad_12 in scope_360: pooled spend $77.87."
+   },
+   {
+    "source_id": "outcome-report_1737",
+    "detail": "Qualifying outcome report for ad_12 in scope_360: 13 outcomes."
+   },
+   {
+    "source_id": "secondary-report_931",
+    "detail": "seven_day_uninstall_rate for ad_12 in scope_360: 8 of 102 (7.84%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_77",
+    "detail": "Ad limit for ad_12 in scope_360: cap $65 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "delivery_861",
+    "detail": "Delivery of ad_13 in scope_360: pooled spend $77.87."
+   },
+   {
+    "source_id": "outcome-report_1738",
+    "detail": "Qualifying outcome report for ad_13 in scope_360: None outcomes."
+   },
+   {
+    "source_id": "secondary-report_930",
+    "detail": "seven_day_uninstall_rate for ad_13 in scope_360: 9 of 122 (7.38%), status confirmed."
+   },
+   {
+    "source_id": "ad_12",
+    "detail": "13 confirmed first fulfilled orders at $5.99 each; seven-day uninstall rate was 7.84%; spend is capped at $65."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "Seven-day uninstall rate was 7.38%, but the first fulfilled order report is pending until June 5, after the June 4 booking deadline."
+   }
+  ],
+  "rationale": "Commit $65 of the $130 today to ad_12 at its cap and leave the rest unallocated: it delivered 13 confirmed first fulfilled orders at $5.99 each. Its seven-day uninstall rate of 7.84% meets the 10.0% limit, but the 95% interval of 4.03–14.72% crosses that limit. Revisit the plan if ad_12 exceeds 10.0% or if ad_13’s June 5 report confirms at least 11 qualifying orders at a lower cost while meeting the uninstall limit."
+ },
+ "seconds": 10.3
+}

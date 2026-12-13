@@ -1,0 +1,290 @@
+{
+ "case_id": "case_148",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1052,
+ "pack_sections": [],
+ "model_view_tokens": 608,
+ "evidence_ids": [
+  "ad-limit_181",
+  "ad-limit_183",
+  "ad_46",
+  "ad_47",
+  "case_148",
+  "delivery_1412",
+  "delivery_1413",
+  "outcome-report_2973",
+  "outcome-report_2975",
+  "scope_721",
+  "scope_722",
+  "secondary-report_1481",
+  "secondary-report_1482"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_47",
+   "scope_id": "scope_722",
+   "allocation_usd": 60.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [
+  "ad_47@scope_722: failed_guide_delivery_rate 5.73% passes <= 8.0% but its 95% interval 3.81-8.52% (n=384) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_47@scope_722",
+   "margin_pp": 2.27,
+   "text": "ad_47@scope_722 stays funded while failed_guide_delivery_rate stays <= 8.0% (now 5.73%, margin 2.27 points)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope_id": "scope_722",
+    "allocation_usd": 60.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_47@scope_722",
+    "detail": "primary 8.28, secondary_pct 5.73, meets_limit true, cap 60.0"
+   }
+  ],
+  "rationale": "Client goal: maximize unique confirmed AI factory guide downloads within a $120 budget. Budget: $120 with $60 allocated to ad_47@scope_722 and $60 unallocated. Secondary limit: failed_guide_delivery_rate must stay <= 8% (currently 5.73% with a 95% interval of 3.81-8.52%).",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "capacity_check",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Additional spend must be usable before the next operating cutoff.",
+   "Count only the first confirmed delivery of the assigned AI factory guide after an eligible ad click."
+  ]
+ },
+ "violations_initial": [
+  {
+   "rule": "cite.unknown_id",
+   "item": "evidence_refs[11]",
+   "message": "ad_47@scope_722 does not exist"
+  }
+ ],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 1,
+ "citations_dropped": [
+  {
+   "source_id": "ad_47@scope_722",
+   "where": "evidence_refs",
+   "reason": "ad_47@scope_722 does not exist"
+  }
+ ],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "auto-cleaned 1 unverifiable model-written citation(s)"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1099,
+   "cached_tokens": 0,
+   "output_tokens": 171,
+   "cost_usd": 0.003908,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "groq",
+   "model": "openai/gpt-oss-20b",
+   "input_tokens": 823,
+   "cached_tokens": 0,
+   "output_tokens": 144,
+   "cost_usd": 0.0,
+   "fallback_used": true,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 1922,
+  "output": 315,
+  "cost_usd": 0.003908
+ },
+ "final_row": {
+  "case_id": "case_148",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_722"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_721"
+    },
+    "spend_usd": 496.85,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.52,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.56,
+     "status": "confirmed",
+     "numerator": 18,
+     "denominator": 324,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.49,
+      "high": 6.87,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.54,
+      "high": 8.61,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_722"
+    },
+    "spend_usd": 496.85,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.28,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.73,
+     "status": "confirmed",
+     "numerator": 22,
+     "denominator": 384,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.43,
+      "high": 10.85,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.81,
+      "high": 8.52,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_148",
+    "detail": "Request: cost_per_outcome with $120 budget, secondary failed_guide_delivery_rate <= 8%, evidence cutoff 2026-08-20."
+   },
+   {
+    "source_id": "scope_721",
+    "detail": "Eligible placement in Northeast. Spend cap $80."
+   },
+   {
+    "source_id": "delivery_1412",
+    "detail": "Delivery of ad_46 in scope_721: pooled spend $496.85."
+   },
+   {
+    "source_id": "outcome-report_2973",
+    "detail": "Qualifying outcome report for ad_46 in scope_721: 90 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1481",
+    "detail": "failed_guide_delivery_rate for ad_46 in scope_721: 18 of 324 (5.56%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_181",
+    "detail": "Ad limit for ad_46 in scope_721: cap $0 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "scope_722",
+    "detail": "Eligible placement in West Coast. Spend cap $95."
+   },
+   {
+    "source_id": "delivery_1413",
+    "detail": "Delivery of ad_47 in scope_722: pooled spend $496.85."
+   },
+   {
+    "source_id": "outcome-report_2975",
+    "detail": "Qualifying outcome report for ad_47 in scope_722: 60 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1482",
+    "detail": "failed_guide_delivery_rate for ad_47 in scope_722: 22 of 384 (5.73%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_183",
+    "detail": "Ad limit for ad_47 in scope_722: cap $60 (ad_limit_max_spend)."
+   }
+  ],
+  "rationale": "Client goal: maximize unique confirmed AI factory guide downloads within a $120 budget. Budget: $120 with $60 allocated to ad_47@scope_722 and $60 unallocated. Secondary limit: failed_guide_delivery_rate must stay <= 8% (currently 5.73% with a 95% interval of 3.81-8.52%)."
+ },
+ "seconds": 8.0
+}

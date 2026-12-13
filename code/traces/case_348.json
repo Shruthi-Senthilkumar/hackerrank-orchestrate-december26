@@ -1,0 +1,328 @@
+{
+ "case_id": "case_348",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 987,
+ "pack_sections": [],
+ "model_view_tokens": 564,
+ "evidence_ids": [
+  "ad-limit_105",
+  "ad_33",
+  "ad_34",
+  "case_348",
+  "delivery_1084",
+  "delivery_1085",
+  "outcome-report_2252",
+  "outcome-report_2254",
+  "scope_506",
+  "secondary-report_1153",
+  "secondary-report_1154"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_33",
+   "scope_id": "scope_506",
+   "allocation_usd": 150.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "min_confirmed_outcomes rule",
+ "risk_notes": [
+  "ad_33@scope_506: eligible_case_return_rate 7.41% passes <= 10.0% but its 95% interval 3.8-13.94% (n=108) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_33@scope_506",
+   "margin_pp": 2.59,
+   "text": "ad_33@scope_506 stays funded while eligible_case_return_rate stays <= 10.0% (now 7.41%, margin 2.59 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_33@scope_506",
+   "runner_up": "ad_34@scope_506",
+   "current": 6.16,
+   "threshold": 10.43,
+   "text": "funding shifts from ad_33@scope_506 to ad_34@scope_506 if the top row's cost per outcome rises above 10.43 (now 6.16)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope_id": "scope_506",
+    "allocation_usd": 150.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_33",
+     "ad_34"
+    ],
+    "varied": [
+     "Full ad variant"
+    ],
+    "held_fixed": [
+     "Mumbai Instagram Feed audience and delivery settings",
+     "Ad copy",
+     "Order eligibility and return-window measurement"
+    ],
+    "decision_rule": "Shift funding to ad_34 within its cap if it has at least 11 confirmed retained eligible orders and an eligible case return rate at or below 10.0%, and either ad_33 no longer meets that return-rate limit or ad_34 delivers a lower cost per retained eligible order."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_33",
+    "detail": "22 confirmed retained eligible orders at $6.16 per order; eligible case return rate 7.41%."
+   },
+   {
+    "source_id": "ad_34",
+    "detail": "13 confirmed retained eligible orders at $10.43 per order; eligible case return rate 8.0% and a $75 spend cap."
+   },
+   {
+    "source_id": "scope_506",
+    "detail": "Eligible Mumbai Instagram Feed audience."
+   }
+  ],
+  "rationale": "Commit the remaining $150 today to ad_33 to minimize the cost of paid, fulfilled Stack Leatherette orders kept after the return window. Its 22 confirmed orders at $6.16 each clear the 11-order minimum, and its 7.41% return rate passes the 10.0% limit. The 95% interval of 3.8%–13.94% (n=108) crosses that limit. Reallocate to ad_34 within its cap if ad_33 no longer passes the return-rate limit or its cost per retained order rises above ad_34’s current $10.43, provided ad_34 still qualifies.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": 11.0,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Commit the remaining $150 today.",
+   "Provide a plan before the booking deadline.",
+   "Require at least 11 confirmed outcomes before funding an unproven option.",
+   "Count only eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2577,
+   "cached_tokens": 1709,
+   "output_tokens": 589,
+   "cost_usd": 0.007797,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2577,
+  "output": 589,
+  "cost_usd": 0.007797
+ },
+ "final_row": {
+  "case_id": "case_348",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_506"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_506"
+    },
+    "spend_usd": 135.61,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.16,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 7.41,
+     "status": "confirmed",
+     "numerator": 8,
+     "denominator": 108,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.07,
+      "high": 9.84,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.8,
+      "high": 13.94,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_506"
+    },
+    "spend_usd": 135.61,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 10.43,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "numerator": 8,
+     "denominator": 100,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.1,
+      "high": 19.61,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.11,
+      "high": 15.0,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_33",
+     "ad_34"
+    ],
+    "varied": [
+     "Full ad variant"
+    ],
+    "held_fixed": [
+     "Mumbai Instagram Feed audience and delivery settings",
+     "Ad copy",
+     "Order eligibility and return-window measurement"
+    ],
+    "decision_rule": "Shift funding to ad_34 within its cap if it has at least 11 confirmed retained eligible orders and an eligible case return rate at or below 10.0%, and either ad_33 no longer meets that return-rate limit or ad_34 delivers a lower cost per retained eligible order."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_348",
+    "detail": "Request: cost_per_outcome with $150 budget, secondary eligible_case_return_rate <= 10%, evidence cutoff 2026-05-13."
+   },
+   {
+    "source_id": "scope_506",
+    "detail": "Eligible placement in Mumbai. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1084",
+    "detail": "Delivery of ad_33 in scope_506: pooled spend $135.61."
+   },
+   {
+    "source_id": "outcome-report_2254",
+    "detail": "Qualifying outcome report for ad_33 in scope_506: 22 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1153",
+    "detail": "eligible_case_return_rate for ad_33 in scope_506: 8 of 108 (7.41%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1085",
+    "detail": "Delivery of ad_34 in scope_506: pooled spend $135.61."
+   },
+   {
+    "source_id": "outcome-report_2252",
+    "detail": "Qualifying outcome report for ad_34 in scope_506: 13 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1154",
+    "detail": "eligible_case_return_rate for ad_34 in scope_506: 8 of 100 (8.0%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_105",
+    "detail": "Ad limit for ad_34 in scope_506: cap $75 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_33",
+    "detail": "22 confirmed retained eligible orders at $6.16 per order; eligible case return rate 7.41%."
+   },
+   {
+    "source_id": "ad_34",
+    "detail": "13 confirmed retained eligible orders at $10.43 per order; eligible case return rate 8.0% and a $75 spend cap."
+   }
+  ],
+  "rationale": "Commit the remaining $150 today to ad_33 to minimize the cost of paid, fulfilled Stack Leatherette orders kept after the return window. Its 22 confirmed orders at $6.16 each clear the 11-order minimum, and its 7.41% return rate passes the 10.0% limit. The 95% interval of 3.8%–13.94% (n=108) crosses that limit. Reallocate to ad_34 within its cap if ad_33 no longer passes the return-rate limit or its cost per retained order rises above ad_34’s current $10.43, provided ad_34 still qualifies."
+ },
+ "seconds": 7.8
+}

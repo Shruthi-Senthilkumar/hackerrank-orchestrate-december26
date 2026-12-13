@@ -1,0 +1,495 @@
+{
+ "case_id": "case_228",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 2235,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 1252,
+ "evidence_ids": [
+  "ab-test_228",
+  "ad-limit_813",
+  "ad-limit_814",
+  "ad_116",
+  "ad_198",
+  "ad_199",
+  "arm_01",
+  "arm_02",
+  "case_228",
+  "delivery_2090",
+  "delivery_2091",
+  "delivery_2092",
+  "outcome-report_4395",
+  "outcome-report_5232",
+  "outcome-report_5233",
+  "scope_1174",
+  "scope_1175",
+  "secondary-report_2140",
+  "secondary-report_2141",
+  "secondary-report_2142",
+  "video-segment_271",
+  "video-segment_272",
+  "video-segment_543",
+  "video-segment_544",
+  "video-segment_545",
+  "video-segment_546",
+  "video-segment_547",
+  "video-segment_548"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_199",
+   "scope_id": "scope_1174",
+   "allocation_usd": 145.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_199@scope_1174",
+   "margin_pp": 3.55,
+   "text": "ad_199@scope_1174 stays funded while post_publish_verification_failure_rate stays <= 10.0% (now 6.45%, margin 3.55 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_199@scope_1174",
+   "runner_up": "ad_198@scope_1174",
+   "current": 15.13,
+   "threshold": 20.56,
+   "text": "funding shifts from ad_199@scope_1174 to ad_198@scope_1174 if the top row's cost per outcome rises above 20.56 (now 15.13)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_199",
+    "scope_id": "scope_1174",
+    "allocation_usd": 145.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_199",
+    "element": "Primary ad copy",
+    "proposed_change": "Run ad_199 unchanged today. In the follow-up challenger only, replace the primary copy with: “Build the assigned starter workflow. Once it works, publish your project and verify the published URL.” Keep the approved on-video cue and CTA unchanged.",
+    "reference": "“Build the assigned starter workflow, check that it works, and verify the URL after you publish.”",
+    "reason": "The rollout data support the current creative. The challenger tests whether spelling out the order of the handoff lowers cost per verified first publication without increasing verification failures beyond the limit.",
+    "source_id": "ad_199"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_228",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Delivered excerpt from the shared master"
+    ],
+    "held_fixed": [
+     "Eligible randomized audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer",
+     "Destination"
+    ],
+    "finding": "arm_01 (ad_198) ran the generated-workflow and dashboard excerpt at 00:06.300–00:11.500. It recorded 39 verified first publications at $20.56 each and a 7.35% post-publish verification failure rate (45/612), meeting the limit. arm_02 (ad_199) ran the opening group-chat-to-prompt excerpt at 00:00–00:05.200. It recorded 53 verified first publications at $15.13 each and a 6.45% failure rate (36/558), also meeting the limit. The test favors the opening excerpt as delivered; it does not isolate any individual frame or line within that excerpt."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_199 with current primary copy",
+     "Challenger: ad_199 with the step-by-step handoff copy"
+    ],
+    "varied": [
+     "Primary ad copy only: make the work-check, publish, and URL-verification sequence explicit"
+    ],
+    "held_fixed": [
+     "Approved on-video cue and delivered excerpt",
+     "Randomized eligible Northeast audience",
+     "Placement",
+     "Offer",
+     "Destination",
+     "CTA",
+     "Outcome definition and verification window"
+    ],
+    "decision_rule": "Switch to the challenger only if its confirmed cost per verified first published working project is lower than the control's and its confirmed post-publish verification failure rate is at or below 10.0%. Count only the first qualifying publication after the assigned starter workflow works and the published URL is verified."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_1174",
+    "detail": "Eligible Northeast scope with a $145 spend cap."
+   },
+   {
+    "source_id": "ab-test_228",
+    "detail": "Completed randomized comparison; both arms met the verification failure limit, and arm_02 had the lower cost per verified first publication."
+   },
+   {
+    "source_id": "video-segment_547",
+    "detail": "At 00:01.663–00:03.691, the ad_199 playback shows the group chat transitioning into the prompt input."
+   },
+   {
+    "source_id": "video-segment_545",
+    "detail": "At 00:09.991–00:11.500, the ad_198 playback shows a headline change while the team shift dashboard remains visible."
+   },
+   {
+    "source_id": "ad_199",
+    "detail": "The current primary copy supplies the workflow, publication, and URL-verification handoff used as the follow-up control."
+   }
+  ],
+  "rationale": "Put the full $145 Northeast budget behind ad_199 today to minimize cost per verified first publication. Its cost is $15.13, and its 6.45% post-publish verification failure rate is below the 10.0% limit. Stop funding ad_199 if its failure rate no longer meets the limit, or shift to ad_198 if ad_199's cost rises above $20.56 and ad_198 still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "ab_test_proposal",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "ab_test_proposal",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Northeast"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Reserve one workspace creative.",
+   "Base the rollout decision on the portion that actually ran and the current handoff.",
+   "Credit only the first qualifying project publication after the assigned starter workflow works and the published URL is verified.",
+   "Decide what can go live today and cite a specific timestamp, image detail, or line of copy.",
+   "Report both completed arms and what actually changed."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3296,
+   "cached_tokens": 1709,
+   "output_tokens": 1195,
+   "cost_usd": 0.015295,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3296,
+  "output": 1195,
+  "cost_usd": 0.015295
+ },
+ "final_row": {
+  "case_id": "case_228",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_199",
+    "scope": {
+     "scope_id": "scope_1174"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_116",
+    "scope": {
+     "scope_id": "scope_1175"
+    },
+    "spend_usd": 541.75,
+    "qualifying_outcomes": 85,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.37,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 7.25,
+     "status": "confirmed",
+     "numerator": 50,
+     "denominator": 690,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.15,
+      "high": 7.98,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.54,
+      "high": 9.43,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_198",
+    "scope": {
+     "scope_id": "scope_1174"
+    },
+    "spend_usd": 801.9,
+    "qualifying_outcomes": 39,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 20.56,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 7.35,
+     "status": "confirmed",
+     "numerator": 45,
+     "denominator": 612,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 15.04,
+      "high": 28.92,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.54,
+      "high": 9.7,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_199",
+    "scope": {
+     "scope_id": "scope_1174"
+    },
+    "spend_usd": 801.9,
+    "qualifying_outcomes": 53,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 15.13,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 6.45,
+     "status": "confirmed",
+     "numerator": 36,
+     "denominator": 558,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 11.57,
+      "high": 20.2,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.7,
+      "high": 8.8,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_199",
+    "element": "Primary ad copy",
+    "proposed_change": "Run ad_199 unchanged today. In the follow-up challenger only, replace the primary copy with: “Build the assigned starter workflow. Once it works, publish your project and verify the published URL.” Keep the approved on-video cue and CTA unchanged.",
+    "reference": "“Build the assigned starter workflow, check that it works, and verify the URL after you publish.”",
+    "reason": "The rollout data support the current creative. The challenger tests whether spelling out the order of the handoff lowers cost per verified first publication without increasing verification failures beyond the limit.",
+    "source_id": "ad_199"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_228",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Delivered excerpt from the shared master"
+    ],
+    "held_fixed": [
+     "Eligible randomized audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer",
+     "Destination"
+    ],
+    "finding": "arm_01 (ad_198) ran the generated-workflow and dashboard excerpt at 00:06.300–00:11.500. It recorded 39 verified first publications at $20.56 each and a 7.35% post-publish verification failure rate (45/612), meeting the limit. arm_02 (ad_199) ran the opening group-chat-to-prompt excerpt at 00:00–00:05.200. It recorded 53 verified first publications at $15.13 each and a 6.45% failure rate (36/558), also meeting the limit. The test favors the opening excerpt as delivered; it does not isolate any individual frame or line within that excerpt."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_199 with current primary copy",
+     "Challenger: ad_199 with the step-by-step handoff copy"
+    ],
+    "varied": [
+     "Primary ad copy only: make the work-check, publish, and URL-verification sequence explicit"
+    ],
+    "held_fixed": [
+     "Approved on-video cue and delivered excerpt",
+     "Randomized eligible Northeast audience",
+     "Placement",
+     "Offer",
+     "Destination",
+     "CTA",
+     "Outcome definition and verification window"
+    ],
+    "decision_rule": "Switch to the challenger only if its confirmed cost per verified first published working project is lower than the control's and its confirmed post-publish verification failure rate is at or below 10.0%. Count only the first qualifying publication after the assigned starter workflow works and the published URL is verified.",
+    "sample_size_per_arm": 840,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.017 vs 0.040), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_228",
+    "detail": "Request: cost_per_outcome with $145 budget, secondary post_publish_verification_failure_rate <= 10%, evidence cutoff 2026-02-06."
+   },
+   {
+    "source_id": "scope_1175",
+    "detail": "Eligible placement in West Coast. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2092",
+    "detail": "Delivery of ad_116 in scope_1175: pooled spend $541.75."
+   },
+   {
+    "source_id": "outcome-report_4395",
+    "detail": "Qualifying outcome report for ad_116 in scope_1175: 85 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2142",
+    "detail": "post_publish_verification_failure_rate for ad_116 in scope_1175: 50 of 690 (7.25%), status confirmed."
+   },
+   {
+    "source_id": "scope_1174",
+    "detail": "Eligible placement in Northeast. Spend cap $145."
+   },
+   {
+    "source_id": "delivery_2091",
+    "detail": "Delivery of ad_198 in scope_1174: pooled spend $801.9."
+   },
+   {
+    "source_id": "outcome-report_5233",
+    "detail": "Qualifying outcome report for ad_198 in scope_1174: 39 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2141",
+    "detail": "post_publish_verification_failure_rate for ad_198 in scope_1174: 45 of 612 (7.35%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_814",
+    "detail": "Ad limit for ad_198 in scope_1174: cap $145 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_2090",
+    "detail": "Delivery of ad_199 in scope_1174: pooled spend $801.9."
+   },
+   {
+    "source_id": "outcome-report_5232",
+    "detail": "Qualifying outcome report for ad_199 in scope_1174: 53 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2140",
+    "detail": "post_publish_verification_failure_rate for ad_199 in scope_1174: 36 of 558 (6.45%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_813",
+    "detail": "Ad limit for ad_199 in scope_1174: cap $145 (scope_max_spend)."
+   },
+   {
+    "source_id": "ab-test_228",
+    "detail": "Completed randomized comparison; both arms met the verification failure limit, and arm_02 had the lower cost per verified first publication."
+   },
+   {
+    "source_id": "video-segment_547",
+    "detail": "At 00:01.663–00:03.691, the ad_199 playback shows the group chat transitioning into the prompt input."
+   },
+   {
+    "source_id": "video-segment_545",
+    "detail": "At 00:09.991–00:11.500, the ad_198 playback shows a headline change while the team shift dashboard remains visible."
+   },
+   {
+    "source_id": "ad_199",
+    "detail": "The current primary copy supplies the workflow, publication, and URL-verification handoff used as the follow-up control."
+   }
+  ],
+  "rationale": "Put the full $145 Northeast budget behind ad_199 today to minimize cost per verified first publication. Its cost is $15.13, and its 6.45% post-publish verification failure rate is below the 10.0% limit. Stop funding ad_199 if its failure rate no longer meets the limit, or shift to ad_198 if ad_199's cost rises above $20.56 and ad_198 still meets the limit."
+ },
+ "seconds": 14.8
+}

@@ -1,0 +1,290 @@
+{
+ "case_id": "case_398",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1067,
+ "pack_sections": [],
+ "model_view_tokens": 615,
+ "evidence_ids": [
+  "ad-limit_321",
+  "ad-limit_323",
+  "ad_135",
+  "ad_136",
+  "case_398",
+  "delivery_1696",
+  "delivery_1697",
+  "outcome-report_3565",
+  "outcome-report_3567",
+  "scope_900",
+  "scope_901",
+  "secondary-report_1765",
+  "secondary-report_1766"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_135",
+   "scope_id": "scope_900",
+   "allocation_usd": 125.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [
+  "ad_135@scope_900: first_exercise_test_failure_rate 9.72% passes <= 12.0% but its 95% interval 7.43-12.62% (n=504) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_135@scope_900",
+   "margin_pp": 2.28,
+   "text": "ad_135@scope_900 stays funded while first_exercise_test_failure_rate stays <= 12.0% (now 9.72%, margin 2.28 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_135@scope_900",
+   "runner_up": "ad_136@scope_901",
+   "current": 4.06,
+   "threshold": 5.59,
+   "text": "funding shifts from ad_135@scope_900 to ad_136@scope_901 if the top row's cost per outcome rises above 5.59 (now 4.06)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope_id": "scope_900",
+    "allocation_usd": 125.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "The goal is to minimize cost per first submitted review of a passing agent change with a $125 budget, subject to a first-exercise test failure rate of ≤12%; ad_135/scope_900 receives all $125 at a cost per outcome of 4.06 and a failure rate of 9.72% (2.28 points below the limit, though its 95% interval crosses the limit). The plan shifts funding to ad_136/scope_901 if ad_135’s cost per outcome rises above 5.59.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "capacity_check",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Consider only additional spend that can be used before the next operating cutoff.",
+   "Credit one review per eligible developer only after the assigned change passes the tests and the developer submits the review."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "parse_question/reask",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 766,
+   "cached_tokens": 0,
+   "output_tokens": 320,
+   "cost_usd": 0.000237,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 766,
+  "output": 320,
+  "cost_usd": 0.000237
+ },
+ "final_row": {
+  "case_id": "case_398",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_900"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_900"
+    },
+    "spend_usd": 446.95,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.06,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 9.72,
+     "status": "confirmed",
+     "numerator": 49,
+     "denominator": 504,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.37,
+      "high": 4.94,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.43,
+      "high": 12.62,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_901"
+    },
+    "spend_usd": 446.95,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.59,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 10.34,
+     "status": "confirmed",
+     "numerator": 39,
+     "denominator": 377,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.49,
+      "high": 7.05,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.66,
+      "high": 13.83,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_398",
+    "detail": "Request: cost_per_outcome with $125 budget, secondary first_exercise_test_failure_rate <= 12%, evidence cutoff 2026-10-07."
+   },
+   {
+    "source_id": "scope_900",
+    "detail": "Eligible placement in Northeast. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1696",
+    "detail": "Delivery of ad_135 in scope_900: pooled spend $446.95."
+   },
+   {
+    "source_id": "outcome-report_3565",
+    "detail": "Qualifying outcome report for ad_135 in scope_900: 110 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1765",
+    "detail": "first_exercise_test_failure_rate for ad_135 in scope_900: 49 of 504 (9.72%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_321",
+    "detail": "Ad limit for ad_135 in scope_900: cap $125 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "scope_901",
+    "detail": "Eligible placement in West Coast. Spend cap $75."
+   },
+   {
+    "source_id": "delivery_1697",
+    "detail": "Delivery of ad_136 in scope_901: pooled spend $446.95."
+   },
+   {
+    "source_id": "outcome-report_3567",
+    "detail": "Qualifying outcome report for ad_136 in scope_901: 80 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1766",
+    "detail": "first_exercise_test_failure_rate for ad_136 in scope_901: 39 of 377 (10.34%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_323",
+    "detail": "Ad limit for ad_136 in scope_901: cap $62 (ad_limit_max_spend)."
+   }
+  ],
+  "rationale": "The goal is to minimize cost per first submitted review of a passing agent change with a $125 budget, subject to a first-exercise test failure rate of ≤12%; ad_135/scope_900 receives all $125 at a cost per outcome of 4.06 and a failure rate of 9.72% (2.28 points below the limit, though its 95% interval crosses the limit). The plan shifts funding to ad_136/scope_901 if ad_135’s cost per outcome rises above 5.59."
+ },
+ "seconds": 2.9
+}

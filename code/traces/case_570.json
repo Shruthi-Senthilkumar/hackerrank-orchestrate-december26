@@ -1,0 +1,421 @@
+{
+ "case_id": "case_570",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [
+  "ad 'ad_12' not valid"
+ ],
+ "pack_tokens": 1469,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 819,
+ "evidence_ids": [
+  "ad-limit_632",
+  "ad-limit_635",
+  "ad_12",
+  "ad_13",
+  "ad_146",
+  "case_570",
+  "delivery_2312",
+  "delivery_2313",
+  "delivery_2314",
+  "outcome-report_4857",
+  "outcome-report_4859",
+  "outcome-report_4861",
+  "scope_1335",
+  "scope_1336",
+  "secondary-report_2329",
+  "secondary-report_2330",
+  "secondary-report_2331",
+  "video-segment_460",
+  "video-segment_461",
+  "video-segment_462",
+  "video-segment_499"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_12",
+   "scope_id": "scope_1335",
+   "allocation_usd": 130.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_12@scope_1335",
+   "margin_pp": 3.48,
+   "text": "ad_12@scope_1335 stays funded while seven_day_uninstall_rate stays <= 10.0% (now 6.52%, margin 3.48 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_12@scope_1335",
+   "runner_up": "ad_13@scope_1335",
+   "current": 7.04,
+   "threshold": 7.04,
+   "text": "funding shifts from ad_12@scope_1335 to ad_13@scope_1335 if the top row's cost per outcome rises above 7.04 (now 7.04)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope_id": "scope_1335",
+    "allocation_usd": 130.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_12",
+    "element": "Opening line of the primary copy",
+    "proposed_change": "Keep “On a tight break?” for the current placement. In a later test, replace only that line with “Short on time?” and keep the rest of the copy and the “Install Now” CTA unchanged.",
+    "reference": "“On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.”",
+    "reason": "This tests the opening wording on the existing asset without commissioning a new one.",
+    "source_id": "ad_12"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_12 control: “On a tight break?”",
+     "ad_12 copy variant: “Short on time?”"
+    ],
+    "varied": [
+     "Opening line of the primary copy"
+    ],
+    "held_fixed": [
+     "Existing asset",
+     "Remaining primary copy",
+     "Install Now CTA",
+     "Seattle Facebook Feed placement and eligible iPhone audience",
+     "Attribution and measurement window"
+    ],
+    "decision_rule": "Switch to the revised line only if it complies with the signed placement note, lowers the confirmed cost per first fulfilled paid app order versus the control (counting one per attributed new install), and has a confirmed seven-day uninstall rate of 10.0% or less."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_12",
+    "detail": "The current pickup copy offers a choice of pickup time; Seattle recorded $7.04 per confirmed outcome and a 6.52% seven-day uninstall rate."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "This version has the same primary copy and CTA, with $7.04 per confirmed outcome and a 7.84% seven-day uninstall rate; its video evidence does not establish compliance with the signed note."
+   },
+   {
+    "source_id": "scope_1335",
+    "detail": "Seattle is eligible for up to $130 in Facebook Feed spend."
+   }
+  ],
+  "rationale": "Recommend the $130 Seattle budget for the existing ad_12 to minimize cost per first fulfilled paid app order, counted once per attributed new install: $7.04 per outcome with a 6.52% seven-day uninstall rate against the 10.0% limit. The signed note is not in the evidence, so neither version can be certified for release. Verify the note before launch; if both versions comply, shift to ad_13 if ad_12 rises above $7.04 per outcome or no longer meets the uninstall limit, provided ad_13 still meets it.",
+  "override_evidence": [],
+  "asks_for": [
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "creative_edit",
+  "asks_for": [
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Seattle"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Use a current version for the pickup placement without commissioning a new asset.",
+   "Prioritize compliance with the signed placement note over the amount of creative evidence.",
+   "Suggest one wording change for a possible later test of the placement.",
+   "Count one first fulfilled paid app order per attributed new install."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1170,
+   "cached_tokens": 0,
+   "output_tokens": 365,
+   "cost_usd": 0.00599,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2854,
+   "cached_tokens": 1709,
+   "output_tokens": 859,
+   "cost_usd": 0.011051,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4024,
+  "output": 1224,
+  "cost_usd": 0.017041
+ },
+ "final_row": {
+  "case_id": "case_570",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1335"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1335"
+    },
+    "spend_usd": 732.08,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.04,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 6.52,
+     "status": "confirmed",
+     "numerator": 21,
+     "denominator": 322,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.81,
+      "high": 8.62,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.3,
+      "high": 9.76,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1335"
+    },
+    "spend_usd": 732.08,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.04,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.84,
+     "status": "confirmed",
+     "numerator": 24,
+     "denominator": 306,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.81,
+      "high": 8.62,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.33,
+      "high": 11.4,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_146",
+    "scope": {
+     "scope_id": "scope_1336"
+    },
+    "spend_usd": 827.84,
+    "qualifying_outcomes": 152,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.45,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.33,
+     "status": "confirmed",
+     "numerator": 44,
+     "denominator": 600,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.65,
+      "high": 6.43,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.51,
+      "high": 9.7,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "element": "Opening line of the primary copy",
+    "proposed_change": "Keep “On a tight break?” for the current placement. In a later test, replace only that line with “Short on time?” and keep the rest of the copy and the “Install Now” CTA unchanged.",
+    "reference": "“On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.”",
+    "reason": "This tests the opening wording on the existing asset without commissioning a new one.",
+    "source_id": "ad_12"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_12 control: “On a tight break?”",
+     "ad_12 copy variant: “Short on time?”"
+    ],
+    "varied": [
+     "Opening line of the primary copy"
+    ],
+    "held_fixed": [
+     "Existing asset",
+     "Remaining primary copy",
+     "Install Now CTA",
+     "Seattle Facebook Feed placement and eligible iPhone audience",
+     "Attribution and measurement window"
+    ],
+    "decision_rule": "Switch to the revised line only if it complies with the signed placement note, lowers the confirmed cost per first fulfilled paid app order versus the control (counting one per attributed new install), and has a confirmed seven-day uninstall rate of 10.0% or less."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_570",
+    "detail": "Request: cost_per_outcome with $130 budget, secondary seven_day_uninstall_rate <= 10%, evidence cutoff 2026-06-04."
+   },
+   {
+    "source_id": "scope_1335",
+    "detail": "Eligible placement in Seattle. Spend cap $130."
+   },
+   {
+    "source_id": "delivery_2313",
+    "detail": "Delivery of ad_12 in scope_1335: pooled spend $732.08."
+   },
+   {
+    "source_id": "outcome-report_4859",
+    "detail": "Qualifying outcome report for ad_12 in scope_1335: 104 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2330",
+    "detail": "seven_day_uninstall_rate for ad_12 in scope_1335: 21 of 322 (6.52%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_632",
+    "detail": "Ad limit for ad_12 in scope_1335: cap $130 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_2312",
+    "detail": "Delivery of ad_13 in scope_1335: pooled spend $732.08."
+   },
+   {
+    "source_id": "outcome-report_4857",
+    "detail": "Qualifying outcome report for ad_13 in scope_1335: 104 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2329",
+    "detail": "seven_day_uninstall_rate for ad_13 in scope_1335: 24 of 306 (7.84%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_635",
+    "detail": "Ad limit for ad_13 in scope_1335: cap $130 (scope_max_spend)."
+   },
+   {
+    "source_id": "scope_1336",
+    "detail": "Eligible placement in Boston. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2314",
+    "detail": "Delivery of ad_146 in scope_1336: pooled spend $827.84."
+   },
+   {
+    "source_id": "outcome-report_4861",
+    "detail": "Qualifying outcome report for ad_146 in scope_1336: 152 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2331",
+    "detail": "seven_day_uninstall_rate for ad_146 in scope_1336: 44 of 600 (7.33%), status confirmed."
+   },
+   {
+    "source_id": "ad_12",
+    "detail": "The current pickup copy offers a choice of pickup time; Seattle recorded $7.04 per confirmed outcome and a 6.52% seven-day uninstall rate."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "This version has the same primary copy and CTA, with $7.04 per confirmed outcome and a 7.84% seven-day uninstall rate; its video evidence does not establish compliance with the signed note."
+   }
+  ],
+  "rationale": "Recommend the $130 Seattle budget for the existing ad_12 to minimize cost per first fulfilled paid app order, counted once per attributed new install: $7.04 per outcome with a 6.52% seven-day uninstall rate against the 10.0% limit. The signed note is not in the evidence, so neither version can be certified for release. Verify the note before launch; if both versions comply, shift to ad_13 if ad_12 rises above $7.04 per outcome or no longer meets the uninstall limit, provided ad_13 still meets it."
+ },
+ "seconds": 17.0
+}

@@ -1,0 +1,322 @@
+{
+ "case_id": "case_380",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1347,
+ "pack_sections": [],
+ "model_view_tokens": 718,
+ "evidence_ids": [
+  "ad_21",
+  "ad_23",
+  "case_380",
+  "delivery_1107",
+  "delivery_1108",
+  "delivery_1109",
+  "outcome-report_2305",
+  "outcome-report_2306",
+  "outcome-report_2308",
+  "scope_521",
+  "scope_522",
+  "secondary-report_2513",
+  "secondary-report_2514"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_21",
+   "scope_id": "scope_521",
+   "allocation_usd": 135.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [
+  "ad_21@scope_521: approved_poster_share_of_qr_entries 88.33% passes >= 85.0% but its 95% interval 81.37-92.92% (n=120) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_21@scope_521",
+   "margin_pp": 3.33,
+   "text": "ad_21@scope_521 stays funded while approved_poster_share_of_qr_entries stays >= 85.0% (now 88.33%, margin 3.33 points)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_23@scope_521",
+   "secondary_pct": 81.67,
+   "limit_pct": 85.0,
+   "text": "ad_23@scope_521 has a better cost_per_outcome (6.41) but its approved_poster_share_of_qr_entries 81.67% misses >= 85.0%; it would win if that reached 85.0% or better"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_21@scope_522",
+   "settles_on": null,
+   "text": "ad_21@scope_522 has a report still pending; the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope_id": "scope_521",
+    "allocation_usd": 135.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "The goal is to minimize cost per confirmed eligible gift claim, and the full $135 budget is allocated to ad_21/scope_521 at $9.62 per outcome. Its approved-poster share is 88.33%, above the ≥85% secondary limit, though the 95% interval crosses that threshold. The plan changes if ad_21 falls below 85% or ad_23 reaches at least 85%, at which point ad_23’s lower $6.41 cost per outcome would qualify.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "London",
+   "Greater London"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Use the current source audit.",
+   "Count an eligible gift claim only once it is confirmed for dispatch.",
+   "At least 85% of all audited QR sessions attributed to the ad must have started at signed Greater London campaign posters. Include sessions that never submitted a claim in the denominator.",
+   "Choose the eligible cut with the lowest cost per confirmed eligible gift claim, or leave the budget open if neither qualifies."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1157,
+   "cached_tokens": 0,
+   "output_tokens": 228,
+   "cost_usd": 0.004594,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 844,
+   "cached_tokens": 0,
+   "output_tokens": 353,
+   "cost_usd": 0.000261,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2001,
+  "output": 581,
+  "cost_usd": 0.004855
+ },
+ "final_row": {
+  "case_id": "case_380",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_521"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_521"
+    },
+    "spend_usd": 538.79,
+    "qualifying_outcomes": 56,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.62,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "approved_poster_share_of_qr_entries",
+     "unit": "percent",
+     "value": 88.33,
+     "status": "confirmed",
+     "numerator": 106,
+     "denominator": 120,
+     "operator": ">=",
+     "limit": 85.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 7.41,
+      "high": 12.74,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 81.37,
+      "high": 92.92,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_522"
+    },
+    "spend_usd": 538.79,
+    "qualifying_outcomes": 161,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.35,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "approved_poster_share_of_qr_entries",
+     "unit": "percent",
+     "value": null,
+     "status": "unavailable",
+     "numerator": null,
+     "denominator": null,
+     "operator": ">=",
+     "limit": 85.0,
+     "meets_limit": null
+    },
+    "interval": {
+     "primary": {
+      "low": 2.87,
+      "high": 3.93,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_521"
+    },
+    "spend_usd": 538.79,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.41,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "approved_poster_share_of_qr_entries",
+     "unit": "percent",
+     "value": 81.67,
+     "status": "confirmed",
+     "numerator": 98,
+     "denominator": 120,
+     "operator": ">=",
+     "limit": 85.0,
+     "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 5.18,
+      "high": 8.04,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 73.8,
+      "high": 87.57,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_380",
+    "detail": "Request: cost_per_outcome with $135 budget, secondary approved_poster_share_of_qr_entries >= 85%, evidence cutoff 2026-12-11."
+   },
+   {
+    "source_id": "scope_521",
+    "detail": "Eligible placement in Greater London. Spend cap $135."
+   },
+   {
+    "source_id": "delivery_1107",
+    "detail": "Delivery of ad_21 in scope_521: pooled spend $538.79."
+   },
+   {
+    "source_id": "outcome-report_2306",
+    "detail": "Qualifying outcome report for ad_21 in scope_521: 56 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2513",
+    "detail": "approved_poster_share_of_qr_entries for ad_21 in scope_521: 106 of 120 (88.33%), status confirmed."
+   },
+   {
+    "source_id": "scope_522",
+    "detail": "Eligible placement in Dublin. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1109",
+    "detail": "Delivery of ad_21 in scope_522: pooled spend $538.79."
+   },
+   {
+    "source_id": "outcome-report_2308",
+    "detail": "Qualifying outcome report for ad_21 in scope_522: 161 outcomes."
+   },
+   {
+    "source_id": "delivery_1108",
+    "detail": "Delivery of ad_23 in scope_521: pooled spend $538.79."
+   },
+   {
+    "source_id": "outcome-report_2305",
+    "detail": "Qualifying outcome report for ad_23 in scope_521: 84 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2514",
+    "detail": "approved_poster_share_of_qr_entries for ad_23 in scope_521: 98 of 120 (81.67%), status confirmed."
+   }
+  ],
+  "rationale": "The goal is to minimize cost per confirmed eligible gift claim, and the full $135 budget is allocated to ad_21/scope_521 at $9.62 per outcome. Its approved-poster share is 88.33%, above the ≥85% secondary limit, though the 95% interval crosses that threshold. The plan changes if ad_21 falls below 85% or ad_23 reaches at least 85%, at which point ad_23’s lower $6.41 cost per outcome would qualify."
+ },
+ "seconds": 7.4
+}

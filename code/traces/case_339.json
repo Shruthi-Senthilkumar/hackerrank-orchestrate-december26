@@ -1,0 +1,336 @@
+{
+ "case_id": "case_339",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1214,
+ "pack_sections": [],
+ "model_view_tokens": 653,
+ "evidence_ids": [
+  "ad_50",
+  "ad_51",
+  "case_339",
+  "delivery_1072",
+  "delivery_1073",
+  "delivery_1074",
+  "outcome-report_2223",
+  "outcome-report_2225",
+  "outcome-report_2228",
+  "scope_498",
+  "scope_499",
+  "secondary-report_1141",
+  "secondary-report_1142",
+  "secondary-report_1143"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_50",
+   "scope_id": "scope_498",
+   "allocation_usd": 125.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_50@scope_498",
+   "margin_pp": 2.66,
+   "text": "ad_50@scope_498 stays funded while late_gift_delivery_rate stays <= 8.0% (now 5.34%, margin 2.66 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_50@scope_498",
+   "runner_up": "ad_51@scope_498",
+   "current": 6.411,
+   "threshold": 4.701,
+   "text": "funding shifts from ad_50@scope_498 to ad_51@scope_498 if the top row's net value per dollar falls below 4.701 (now 6.411)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope_id": "scope_498",
+    "allocation_usd": 125.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_50",
+    "detail": "In the Northeast, Cozy Cottage recorded 390 confirmed retained eligible orders, $8,771.85 in net value, and a 5.34% late gift delivery rate."
+   },
+   {
+    "source_id": "ad_51",
+    "detail": "In the Northeast, Country Home recorded 300 confirmed retained eligible orders, $6,431.85 in net value, and a 5.33% late gift delivery rate."
+   },
+   {
+    "source_id": "scope_498",
+    "detail": "The Northeast is eligible and has a $125 spend cap."
+   },
+   {
+    "source_id": "scope_499",
+    "detail": "Toronto is ineligible despite meeting the delivery limit."
+   }
+  ],
+  "rationale": "To maximize net value, put the full $125 into Northeast Cozy Cottage: it led eligible ads with $8,771.85 in net value and met the 8.0% late gift delivery limit at 5.34%. Carts and placed orders count earlier steps; the final result counts only paid, fulfilled orders for eligible playsets that customers keep through the return window, and the report does not quantify the drop at each step. Revisit funding if Cozy Cottage exceeds the 8.0% delivery limit, or shift to Northeast Country Home if Cozy Cottage's net value per dollar falls below 4.701 from 6.411 and Country Home still meets the delivery limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "diagnosis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation",
+   "diagnosis"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Budget: $125",
+   "Count only paid, fulfilled orders for eligible playsets that customers keep through the return window."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2622,
+   "cached_tokens": 1709,
+   "output_tokens": 427,
+   "cost_usd": 0.006267,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2622,
+  "output": 427,
+  "cost_usd": 0.006267
+ },
+ "final_row": {
+  "case_id": "case_339",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_498"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_498"
+    },
+    "spend_usd": 1368.15,
+    "qualifying_outcomes": 390,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 8771.85,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 5.34,
+     "status": "confirmed",
+     "numerator": 91,
+     "denominator": 1703,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 4.37,
+      "high": 6.52,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_499"
+    },
+    "spend_usd": 1368.15,
+    "qualifying_outcomes": 465,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 10721.85,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 5.49,
+     "status": "confirmed",
+     "numerator": 70,
+     "denominator": 1274,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 4.37,
+      "high": 6.88,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_498"
+    },
+    "spend_usd": 1368.15,
+    "qualifying_outcomes": 300,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 6431.85,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 5.33,
+     "status": "confirmed",
+     "numerator": 60,
+     "denominator": 1125,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 4.17,
+      "high": 6.8,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_339",
+    "detail": "Request: net_value with $125 budget, secondary late_gift_delivery_rate <= 8%, evidence cutoff 2026-12-18."
+   },
+   {
+    "source_id": "scope_498",
+    "detail": "Eligible placement in Northeast. Spend cap $125."
+   },
+   {
+    "source_id": "delivery_1072",
+    "detail": "Delivery of ad_50 in scope_498: pooled spend $1368.15."
+   },
+   {
+    "source_id": "outcome-report_2223",
+    "detail": "Qualifying outcome report for ad_50 in scope_498: 390 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1141",
+    "detail": "late_gift_delivery_rate for ad_50 in scope_498: 91 of 1703 (5.34%), status confirmed."
+   },
+   {
+    "source_id": "scope_499",
+    "detail": "Eligible placement in Toronto. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1074",
+    "detail": "Delivery of ad_50 in scope_499: pooled spend $1368.15."
+   },
+   {
+    "source_id": "outcome-report_2228",
+    "detail": "Qualifying outcome report for ad_50 in scope_499: 465 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1143",
+    "detail": "late_gift_delivery_rate for ad_50 in scope_499: 70 of 1274 (5.49%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1073",
+    "detail": "Delivery of ad_51 in scope_498: pooled spend $1368.15."
+   },
+   {
+    "source_id": "outcome-report_2225",
+    "detail": "Qualifying outcome report for ad_51 in scope_498: 300 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1142",
+    "detail": "late_gift_delivery_rate for ad_51 in scope_498: 60 of 1125 (5.33%), status confirmed."
+   },
+   {
+    "source_id": "ad_50",
+    "detail": "In the Northeast, Cozy Cottage recorded 390 confirmed retained eligible orders, $8,771.85 in net value, and a 5.34% late gift delivery rate."
+   },
+   {
+    "source_id": "ad_51",
+    "detail": "In the Northeast, Country Home recorded 300 confirmed retained eligible orders, $6,431.85 in net value, and a 5.33% late gift delivery rate."
+   }
+  ],
+  "rationale": "To maximize net value, put the full $125 into Northeast Cozy Cottage: it led eligible ads with $8,771.85 in net value and met the 8.0% late gift delivery limit at 5.34%. Carts and placed orders count earlier steps; the final result counts only paid, fulfilled orders for eligible playsets that customers keep through the return window, and the report does not quantify the drop at each step. Revisit funding if Cozy Cottage exceeds the 8.0% delivery limit, or shift to Northeast Country Home if Cozy Cottage's net value per dollar falls below 4.701 from 6.411 and Country Home still meets the delivery limit."
+ },
+ "seconds": 6.4
+}

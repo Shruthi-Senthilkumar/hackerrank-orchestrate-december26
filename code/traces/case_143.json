@@ -1,0 +1,389 @@
+{
+ "case_id": "case_143",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1170,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 722,
+ "evidence_ids": [
+  "ad-limit_498",
+  "ad-limit_499",
+  "ad_113",
+  "ad_114",
+  "case_143",
+  "delivery_2381",
+  "delivery_2382",
+  "outcome-report_4998",
+  "outcome-report_5000",
+  "scope_1385",
+  "scope_1386",
+  "secondary-report_2392",
+  "secondary-report_2393"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_113",
+   "scope_id": "scope_1385",
+   "allocation_usd": 82.0
+  },
+  {
+   "ad_variant_id": "ad_114",
+   "scope_id": "scope_1386",
+   "allocation_usd": 63.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_113@scope_1385: post_publish_verification_failure_rate 7.69% passes <= 10.0% but its 95% interval 5.56-10.56% (n=442) crosses the limit",
+  "ad_114@scope_1386: post_publish_verification_failure_rate 7.45% passes <= 10.0% but its 95% interval 5.4-10.18% (n=470) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_113@scope_1385",
+   "margin_pp": 2.31,
+   "text": "ad_113@scope_1385 stays funded while post_publish_verification_failure_rate stays <= 10.0% (now 7.69%, margin 2.31 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_114@scope_1386",
+   "margin_pp": 2.55,
+   "text": "ad_114@scope_1386 stays funded while post_publish_verification_failure_rate stays <= 10.0% (now 7.45%, margin 2.55 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_113@scope_1385",
+   "runner_up": "ad_114@scope_1386",
+   "current": 6.08,
+   "threshold": 9.4,
+   "text": "funding shifts from ad_113@scope_1385 to ad_114@scope_1386 if the top row's cost per outcome rises above 9.4 (now 6.08)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope_id": "scope_1385",
+    "allocation_usd": 82.0
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope_id": "scope_1386",
+    "allocation_usd": 63.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_114",
+    "element": "Timing of the workflow-check prompt",
+    "proposed_change": "After approval, test showing “Check the starter workflow before you publish.” at the product introduction versus immediately before the CTA, without changing the wording.",
+    "reference": "Copy line: “Check the starter workflow before you publish.” Product introduction at 00:05; CTA at 00:12.",
+    "reason": "A timing-only edit tests whether the reminder works better when builders first see the product or when they are about to act.",
+    "source_id": "ad_114"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_114 early check: prompt at the 00:05 product introduction",
+     "ad_114 late check: identical prompt immediately before the 00:12 CTA"
+    ],
+    "varied": [
+     "When the workflow-check prompt appears"
+    ],
+    "held_fixed": [
+     "Prompt wording, styling, and duration",
+     "All other creative, including the hook, product demonstration, and CTA",
+     "Starter brief, West Coast audience, placement, and reporting window",
+     "Outcome counting: one first published project per builder, only after its URL and prescribed workflow are verified"
+    ],
+    "decision_rule": "After approval and once verification is complete, use the timing with the lower confirmed cost per verified first published working project among arms with a confirmed post-publish verification failure rate at or below 10.0%. If neither arm establishes that it meets the limit, do not switch."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_113",
+    "detail": "Northeast rollout: $6.08 per verified first published working project and a 7.69% post-publish verification failure rate; meets the limit."
+   },
+   {
+    "source_id": "ad_114",
+    "detail": "West Coast rollout: $9.40 per verified first published working project and a 7.45% post-publish verification failure rate; meets the limit. The two rollout rows cover different audiences and devices, so they do not establish which prompt timing works better."
+   }
+  ],
+  "rationale": "Commit the full $145 shared cap to minimize cost per verified first published working project: $82 to ad_113 and $63 to ad_114. Both observed failure rates meet the 10.0% limit (7.69% and 7.45%, respectively), but both 95% intervals cross it. No completed A/B test is included in the evidence, and the timing test awaits approval. Stop funding either row if its failure rate exceeds 10.0%, and prioritize ad_114 if ad_113’s cost per verified project rises above $9.40 and ad_114 still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit",
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [
+   "ad_113",
+   "ad_114"
+  ],
+  "constraints": [
+   "$145 remains in the client's budget.",
+   "The current $145 cap applies to ad_113 and ad_114 together and was published and effective on 2026-02-03.",
+   "The test is awaiting approval.",
+   "Recommend a comparison only if it addresses when the workflow check should appear in the ad.",
+   "Count one first published project per builder, only after verifying its URL and prescribed workflow."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1199,
+   "cached_tokens": 0,
+   "output_tokens": 376,
+   "cost_usd": 0.006158,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2907,
+   "cached_tokens": 1709,
+   "output_tokens": 855,
+   "cost_usd": 0.011117,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4106,
+  "output": 1231,
+  "cost_usd": 0.017275
+ },
+ "final_row": {
+  "case_id": "case_143",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1385"
+    },
+    "allocation_usd": 82
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1386"
+    },
+    "allocation_usd": 63
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1385"
+    },
+    "spend_usd": 516.95,
+    "qualifying_outcomes": 85,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.08,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 7.69,
+     "status": "confirmed",
+     "numerator": 34,
+     "denominator": 442,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.92,
+      "high": 7.61,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.56,
+      "high": 10.56,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1386"
+    },
+    "spend_usd": 516.95,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.4,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 7.45,
+     "status": "confirmed",
+     "numerator": 35,
+     "denominator": 470,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 7.22,
+      "high": 12.48,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.4,
+      "high": 10.18,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_114",
+    "element": "Timing of the workflow-check prompt",
+    "proposed_change": "After approval, test showing “Check the starter workflow before you publish.” at the product introduction versus immediately before the CTA, without changing the wording.",
+    "reference": "Copy line: “Check the starter workflow before you publish.” Product introduction at 00:05; CTA at 00:12.",
+    "reason": "A timing-only edit tests whether the reminder works better when builders first see the product or when they are about to act.",
+    "source_id": "ad_114"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_114 early check: prompt at the 00:05 product introduction",
+     "ad_114 late check: identical prompt immediately before the 00:12 CTA"
+    ],
+    "varied": [
+     "When the workflow-check prompt appears"
+    ],
+    "held_fixed": [
+     "Prompt wording, styling, and duration",
+     "All other creative, including the hook, product demonstration, and CTA",
+     "Starter brief, West Coast audience, placement, and reporting window",
+     "Outcome counting: one first published project per builder, only after its URL and prescribed workflow are verified"
+    ],
+    "decision_rule": "After approval and once verification is complete, use the timing with the lower confirmed cost per verified first published working project among arms with a confirmed post-publish verification failure rate at or below 10.0%. If neither arm establishes that it meets the limit, do not switch."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_143",
+    "detail": "Request: cost_per_outcome with $145 budget, secondary post_publish_verification_failure_rate <= 10%, evidence cutoff 2026-02-04."
+   },
+   {
+    "source_id": "scope_1385",
+    "detail": "Eligible placement in Northeast. Spend cap $110."
+   },
+   {
+    "source_id": "delivery_2381",
+    "detail": "Delivery of ad_113 in scope_1385: pooled spend $516.95."
+   },
+   {
+    "source_id": "outcome-report_4998",
+    "detail": "Qualifying outcome report for ad_113 in scope_1385: 85 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2392",
+    "detail": "post_publish_verification_failure_rate for ad_113 in scope_1385: 34 of 442 (7.69%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_498",
+    "detail": "Ad limit for ad_113 in scope_1385: cap $82 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "scope_1386",
+    "detail": "Eligible placement in West Coast. Spend cap $90."
+   },
+   {
+    "source_id": "delivery_2382",
+    "detail": "Delivery of ad_114 in scope_1386: pooled spend $516.95."
+   },
+   {
+    "source_id": "outcome-report_5000",
+    "detail": "Qualifying outcome report for ad_114 in scope_1386: 55 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2393",
+    "detail": "post_publish_verification_failure_rate for ad_114 in scope_1386: 35 of 470 (7.45%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_499",
+    "detail": "Ad limit for ad_114 in scope_1386: cap $63 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_113",
+    "detail": "Northeast rollout: $6.08 per verified first published working project and a 7.69% post-publish verification failure rate; meets the limit."
+   },
+   {
+    "source_id": "ad_114",
+    "detail": "West Coast rollout: $9.40 per verified first published working project and a 7.45% post-publish verification failure rate; meets the limit. The two rollout rows cover different audiences and devices, so they do not establish which prompt timing works better."
+   }
+  ],
+  "rationale": "Commit the full $145 shared cap to minimize cost per verified first published working project: $82 to ad_113 and $63 to ad_114. Both observed failure rates meet the 10.0% limit (7.69% and 7.45%, respectively), but both 95% intervals cross it. No completed A/B test is included in the evidence, and the timing test awaits approval. Stop funding either row if its failure rate exceeds 10.0%, and prioritize ad_114 if ad_113’s cost per verified project rises above $9.40 and ad_114 still meets the limit."
+ },
+ "seconds": 16.5
+}

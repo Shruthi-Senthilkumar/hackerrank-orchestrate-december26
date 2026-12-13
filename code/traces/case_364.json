@@ -1,0 +1,436 @@
+{
+ "case_id": "case_364",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1462,
+ "pack_sections": [
+  "peers"
+ ],
+ "model_view_tokens": 760,
+ "evidence_ids": [
+  "ad_123",
+  "ad_124",
+  "case_364",
+  "delivery_2204",
+  "delivery_2205",
+  "delivery_2206",
+  "delivery_2207",
+  "outcome-report_4631",
+  "outcome-report_4633",
+  "outcome-report_4635",
+  "scope_1257",
+  "scope_1258",
+  "scope_1259",
+  "secondary-report_2236",
+  "secondary-report_2237",
+  "secondary-report_2238"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_123",
+   "scope_id": "scope_1258",
+   "allocation_usd": 155.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_123@scope_1258",
+   "margin_pp": 3.45,
+   "text": "ad_123@scope_1258 stays funded while coastal_collection_return_rate stays <= 8.0% (now 4.55%, margin 3.45 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_123@scope_1258",
+   "runner_up": "ad_124@scope_1258",
+   "current": 8.729,
+   "threshold": 6.681,
+   "text": "funding shifts from ad_123@scope_1258 to ad_124@scope_1258 if the top row's net value per dollar falls below 6.681 (now 8.729)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_123@scope_1257",
+   "settles_on": null,
+   "text": "ad_123@scope_1257 has a report still pending; the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "error": null
+  }
+ ],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope_id": "scope_1258",
+    "allocation_usd": 155.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_123 (current choice)",
+     "ad_124 (challenger)"
+    ],
+    "varied": [
+     "Full ad"
+    ],
+    "held_fixed": [
+     "scope_1258 audience and placement",
+     "Spend per arm",
+     "Reporting window and returns follow-up",
+     "Eligible order definition and attribution"
+    ],
+    "decision_rule": "Switch to ad_124 if its confirmed net contribution per dollar from paid, fulfilled featured Coastal Collection orders after returns exceeds ad_123's and its Coastal Collection return rate is at or below 8.0%. Do not fund either arm if its return rate exceeds 8.0% or is unconfirmed."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_123",
+    "detail": "In delivery_2207, the eligible New York row recorded 266 retained eligible orders, $10,023.72 in net contribution, and a 4.55% return rate."
+   },
+   {
+    "source_id": "ad_124",
+    "detail": "In the same eligible scope, the challenger recorded 210 retained eligible orders, $7,671.72 in net contribution, and a 6.35% return rate."
+   },
+   {
+    "source_id": "scope_1258",
+    "detail": "Eligible New York scope with a $155 spend cap."
+   },
+   {
+    "source_id": "scope_1257",
+    "detail": "Currently ineligible, with the ad_123 report still pending."
+   }
+  ],
+  "rationale": "Using delivery_2207, put the full $155 into ad_123 in scope_1258 to maximize net contribution from paid, fulfilled featured Coastal Collection orders after returns. It leads eligible rows at $8.729 in net contribution per dollar and meets the 8.0% return-rate limit at 4.55%. The past report is not a usable benchmark: no peer data verified a matching order definition, return metric, audience, and reporting window. Revisit if ad_123's return rate exceeds 8.0% or its net contribution per dollar drops below ad_124's current $6.681, or if scope_1257 becomes eligible and its pending report supports funding.",
+  "override_evidence": [],
+  "asks_for": [
+   "benchmark_check",
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "benchmark_check",
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Use delivery_2207 as the reference extract.",
+   "Count only paid, fulfilled orders for a featured Coastal Collection product, after accounting for returns."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1121,
+   "cached_tokens": 0,
+   "output_tokens": 308,
+   "cost_usd": 0.005322,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2726,
+   "cached_tokens": 1709,
+   "output_tokens": 59,
+   "cost_usd": 0.002795,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2794,
+   "cached_tokens": 2723,
+   "output_tokens": 701,
+   "cost_usd": 0.007424,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 6641,
+  "output": 1068,
+  "cost_usd": 0.015541
+ },
+ "final_row": {
+  "case_id": "case_364",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1258"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1257"
+    },
+    "spend_usd": 1084.44,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "unavailable",
+     "numerator": null,
+     "denominator": null,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": null
+    },
+    "interval": {
+     "primary": null,
+     "secondary": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1258"
+    },
+    "spend_usd": 1148.28,
+    "qualifying_outcomes": 266,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 10023.72,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 4.55,
+     "status": "confirmed",
+     "numerator": 25,
+     "denominator": 550,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 3.1,
+      "high": 6.62,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1258"
+    },
+    "spend_usd": 1148.28,
+    "qualifying_outcomes": 210,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 7671.72,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 6.35,
+     "status": "confirmed",
+     "numerator": 40,
+     "denominator": 630,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 4.7,
+      "high": 8.53,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1259"
+    },
+    "spend_usd": 1352.4,
+    "qualifying_outcomes": 406,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 15699.6,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 5.61,
+     "status": "confirmed",
+     "numerator": 54,
+     "denominator": 963,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 4.32,
+      "high": 7.24,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_123 (current choice)",
+     "ad_124 (challenger)"
+    ],
+    "varied": [
+     "Full ad"
+    ],
+    "held_fixed": [
+     "scope_1258 audience and placement",
+     "Spend per arm",
+     "Reporting window and returns follow-up",
+     "Eligible order definition and attribution"
+    ],
+    "decision_rule": "Switch to ad_124 if its confirmed net contribution per dollar from paid, fulfilled featured Coastal Collection orders after returns exceeds ad_123's and its Coastal Collection return rate is at or below 8.0%. Do not fund either arm if its return rate exceeds 8.0% or is unconfirmed."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_364",
+    "detail": "Request: net_value with $155 budget, secondary coastal_collection_return_rate <= 8%, evidence cutoff 2026-06-21."
+   },
+   {
+    "source_id": "scope_1257",
+    "detail": "Eligible placement in New York. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2207",
+    "detail": "Delivery of ad_123 in scope_1257: pooled spend $1084.44."
+   },
+   {
+    "source_id": "scope_1258",
+    "detail": "Eligible placement in New York. Spend cap $155."
+   },
+   {
+    "source_id": "delivery_2204",
+    "detail": "Delivery of ad_123 in scope_1258: pooled spend $1148.28."
+   },
+   {
+    "source_id": "outcome-report_4631",
+    "detail": "Qualifying outcome report for ad_123 in scope_1258: 266 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2236",
+    "detail": "coastal_collection_return_rate for ad_123 in scope_1258: 25 of 550 (4.55%), status confirmed."
+   },
+   {
+    "source_id": "delivery_2205",
+    "detail": "Delivery of ad_124 in scope_1258: pooled spend $1148.28."
+   },
+   {
+    "source_id": "outcome-report_4633",
+    "detail": "Qualifying outcome report for ad_124 in scope_1258: 210 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2237",
+    "detail": "coastal_collection_return_rate for ad_124 in scope_1258: 40 of 630 (6.35%), status confirmed."
+   },
+   {
+    "source_id": "scope_1259",
+    "detail": "Eligible placement in Massachusetts. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2206",
+    "detail": "Delivery of ad_124 in scope_1259: pooled spend $1352.4."
+   },
+   {
+    "source_id": "outcome-report_4635",
+    "detail": "Qualifying outcome report for ad_124 in scope_1259: 406 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2238",
+    "detail": "coastal_collection_return_rate for ad_124 in scope_1259: 54 of 963 (5.61%), status confirmed."
+   },
+   {
+    "source_id": "ad_123",
+    "detail": "In delivery_2207, the eligible New York row recorded 266 retained eligible orders, $10,023.72 in net contribution, and a 4.55% return rate."
+   },
+   {
+    "source_id": "ad_124",
+    "detail": "In the same eligible scope, the challenger recorded 210 retained eligible orders, $7,671.72 in net contribution, and a 6.35% return rate."
+   }
+  ],
+  "rationale": "Using delivery_2207, put the full $155 into ad_123 in scope_1258 to maximize net contribution from paid, fulfilled featured Coastal Collection orders after returns. It leads eligible rows at $8.729 in net contribution per dollar and meets the 8.0% return-rate limit at 4.55%. The past report is not a usable benchmark: no peer data verified a matching order definition, return metric, audience, and reporting window. Revisit if ad_123's return rate exceeds 8.0% or its net contribution per dollar drops below ad_124's current $6.681, or if scope_1257 becomes eligible and its pending report supports funding."
+ },
+ "seconds": 16.0
+}

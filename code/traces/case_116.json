@@ -1,0 +1,327 @@
+{
+ "case_id": "case_116",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1298,
+ "pack_sections": [],
+ "model_view_tokens": 700,
+ "evidence_ids": [
+  "ad_71",
+  "ad_72",
+  "case_116",
+  "delivery_882",
+  "delivery_883",
+  "delivery_884",
+  "outcome-report_1785",
+  "outcome-report_1787",
+  "outcome-report_1789",
+  "scope_373",
+  "scope_374",
+  "scope_375",
+  "secondary-report_951",
+  "secondary-report_952",
+  "secondary-report_953"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_72",
+   "scope_id": "scope_373",
+   "allocation_usd": 150.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [
+  "ad_72@scope_373: invalid_campaign_code_rate 10.0% passes <= 10.0% but its 95% interval 7.85-12.66% (n=600) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_72@scope_373",
+   "margin_pp": 0.0,
+   "text": "ad_72@scope_373 stays funded while invalid_campaign_code_rate stays <= 10.0% (now 10.0%, margin 0.0 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_72@scope_373",
+   "runner_up": "ad_71@scope_374",
+   "current": 6.52,
+   "threshold": 9.78,
+   "text": "funding shifts from ad_72@scope_373 to ad_71@scope_374 if the top row's cost per outcome rises above 9.78 (now 6.52)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope_id": "scope_373",
+    "allocation_usd": 150.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "For verified eligible in-store purchases, the $150 budget is optimized for cost per outcome, with invalid campaign-code rate capped at 10%. The full $150 goes to ad_72 in scope_373 at $6.52 per outcome; its code rate is 10.0%, exactly at the limit. Funding shifts to ad_71 in scope_374 if the top row’s cost per outcome rises above $9.78 (currently $6.52), and remains funded only while its code rate stays at or below 10.0%.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Next spend: $150.",
+   "Invalid campaign-code rate must not exceed 10%.",
+   "Count one eligible paid in-store parlour purchase per campaign code, verified by the store receipt."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 790,
+   "cached_tokens": 0,
+   "output_tokens": 344,
+   "cost_usd": 0.000251,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 790,
+  "output": 344,
+  "cost_usd": 0.000251
+ },
+ "final_row": {
+  "case_id": "case_116",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_373"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_374"
+    },
+    "spend_usd": 586.98,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.78,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "numerator": 48,
+     "denominator": 600,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 7.6,
+      "high": 12.82,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.09,
+      "high": 10.45,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_373"
+    },
+    "spend_usd": 586.98,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.52,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 10.0,
+     "status": "confirmed",
+     "numerator": 60,
+     "denominator": 600,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.31,
+      "high": 8.11,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.85,
+      "high": 12.66,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_375"
+    },
+    "spend_usd": 733.68,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.82,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 9.0,
+     "status": "confirmed",
+     "numerator": 45,
+     "denominator": 500,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.89,
+      "high": 6.99,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.79,
+      "high": 11.83,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_116",
+    "detail": "Request: cost_per_outcome with $150 budget, secondary invalid_campaign_code_rate <= 10%, evidence cutoff 2026-05-23."
+   },
+   {
+    "source_id": "scope_374",
+    "detail": "Eligible placement in Nashik. Spend cap $150."
+   },
+   {
+    "source_id": "delivery_883",
+    "detail": "Delivery of ad_71 in scope_374: pooled spend $586.98."
+   },
+   {
+    "source_id": "outcome-report_1787",
+    "detail": "Qualifying outcome report for ad_71 in scope_374: 60 outcomes."
+   },
+   {
+    "source_id": "secondary-report_952",
+    "detail": "invalid_campaign_code_rate for ad_71 in scope_374: 48 of 600 (8.0%), status confirmed."
+   },
+   {
+    "source_id": "scope_373",
+    "detail": "Eligible placement in Parbhani. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_882",
+    "detail": "Delivery of ad_72 in scope_373: pooled spend $586.98."
+   },
+   {
+    "source_id": "outcome-report_1785",
+    "detail": "Qualifying outcome report for ad_72 in scope_373: 90 outcomes."
+   },
+   {
+    "source_id": "secondary-report_951",
+    "detail": "invalid_campaign_code_rate for ad_72 in scope_373: 60 of 600 (10.0%), status confirmed."
+   },
+   {
+    "source_id": "scope_375",
+    "detail": "Eligible placement in Nashik. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_884",
+    "detail": "Delivery of ad_72 in scope_375: pooled spend $733.68."
+   },
+   {
+    "source_id": "outcome-report_1789",
+    "detail": "Qualifying outcome report for ad_72 in scope_375: 126 outcomes."
+   },
+   {
+    "source_id": "secondary-report_953",
+    "detail": "invalid_campaign_code_rate for ad_72 in scope_375: 45 of 500 (9.0%), status confirmed."
+   }
+  ],
+  "rationale": "For verified eligible in-store purchases, the $150 budget is optimized for cost per outcome, with invalid campaign-code rate capped at 10%. The full $150 goes to ad_72 in scope_373 at $6.52 per outcome; its code rate is 10.0%, exactly at the limit. Funding shifts to ad_71 in scope_374 if the top row’s cost per outcome rises above $9.78 (currently $6.52), and remains funded only while its code rate stays at or below 10.0%."
+ },
+ "seconds": 3.1
+}

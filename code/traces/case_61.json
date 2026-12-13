@@ -1,0 +1,408 @@
+{
+ "case_id": "case_61",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1413,
+ "pack_sections": [],
+ "model_view_tokens": 817,
+ "evidence_ids": [
+  "ad_164",
+  "ad_63",
+  "ad_64",
+  "case_61",
+  "delivery_1968",
+  "delivery_1969",
+  "delivery_1970",
+  "outcome-report_4136",
+  "outcome-report_4138",
+  "outcome-report_4140",
+  "scope_1087",
+  "scope_1088",
+  "secondary-report_2035",
+  "secondary-report_2036",
+  "secondary-report_2037"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_63",
+   "scope_id": "scope_1087",
+   "allocation_usd": 140.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_63@scope_1087",
+   "margin_pp": 3.33,
+   "text": "ad_63@scope_1087 stays funded while install_eligibility_rejection_rate stays <= 5.0% (now 1.67%, margin 3.33 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_63@scope_1087",
+   "runner_up": "ad_64@scope_1087",
+   "current": 8.14,
+   "threshold": 8.14,
+   "text": "funding shifts from ad_63@scope_1087 to ad_64@scope_1087 if the top row's cost per outcome rises above 8.14 (now 8.14)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope_id": "scope_1087",
+    "allocation_usd": 140.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_64",
+    "element": "First-session body copy",
+    "proposed_change": "Ship the existing ad with its first-session message, NFL branding, and visible “Install Now” CTA intact. For the follow-up test, change only the body copy to: “New to the DraftKings fantasy app? Eligible adults can tap Install Now, then open the app for their first session.”",
+    "reference": "“New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.” The image shows NFL branding and the “Install Now” CTA is visible.",
+    "reason": "The existing ad meets the placement requirement. The edit makes the install-then-open sequence explicit without changing the football creative or CTA.",
+    "source_id": "ad_64"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_64 with existing first-session copy",
+     "Variant: ad_64 with plain-language install-then-open copy"
+    ],
+    "varied": [
+     "First-session body copy only"
+    ],
+    "held_fixed": [
+     "NFL-branded image and visible Install Now CTA",
+     "scope_1087 audience, Facebook feed placement, and iOS",
+     "Run window and attribution rules",
+     "One eligible first app open following a new install attributed to the ad"
+    ],
+    "decision_rule": "Switch to the edit only if its confirmed cost per eligible attributed first app open is lower than the concurrent control's and its confirmed install eligibility rejection rate is at or below 5.0%. Otherwise keep the control only while it meets the same rejection limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_64",
+    "detail": "The NFL-branded first-session explainer has a visible Install Now CTA, 78 confirmed eligible attributed first app opens, a cost of $8.14 per open, and a 2.27% install eligibility rejection rate."
+   },
+   {
+    "source_id": "ad_63",
+    "detail": "The Battle Royale explainer also has 78 confirmed eligible attributed first app opens at $8.14 per open and a 1.67% rejection rate, but it does not explain the first app session. These are reported ad results, not a completed A/B test; no completed test record was supplied."
+   },
+   {
+    "source_id": "scope_1087",
+    "detail": "This Facebook feed iOS scope is eligible and has a $140 spend cap."
+   }
+  ],
+  "rationale": "Put the $140 budget into ad_64 to minimize cost per eligible attributed first app open within the placement requirement: it costs $8.14 per open and its 2.27% rejection rate is below the 5.0% limit. Switch to the plainer copy only if it lowers confirmed cost per eligible attributed first app open versus the control and meets the 5.0% rejection limit; pause funding if the shipped ad no longer meets that limit.",
+  "override_reason": "The suggested ad_63 explains Battle Royale rather than the first app session required for placement approval. Ad_64 is the supported football-season first-session explainer and meets the rejection limit in the eligible scope.",
+  "override_evidence": [
+   "ad_63",
+   "ad_64",
+   "scope_1087"
+  ],
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Placement approval requires the shipped creative to use the football-season first-app-session explainer.",
+   "Count one eligible first app open following a new install attributed to the ad."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "override_accepted: The suggested ad_63 explains Battle Royale rather than the first app session required for placement approval. Ad_64 is the supported football-season first-sessi (cites ['ad_63', 'ad_64', 'scope_1087'])"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1123,
+   "cached_tokens": 0,
+   "output_tokens": 297,
+   "cost_usd": 0.005216,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2771,
+   "cached_tokens": 1709,
+   "output_tokens": 976,
+   "cost_usd": 0.012055,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3894,
+  "output": 1273,
+  "cost_usd": 0.017271
+ },
+ "final_row": {
+  "case_id": "case_61",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1087"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_164",
+    "scope": {
+     "scope_id": "scope_1088"
+    },
+    "spend_usd": 773.58,
+    "qualifying_outcomes": 114,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.79,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 2.24,
+     "status": "confirmed",
+     "numerator": 18,
+     "denominator": 804,
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.65,
+      "high": 8.23,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 1.42,
+      "high": 3.51,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1087"
+    },
+    "spend_usd": 635.16,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.14,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 1.67,
+     "status": "confirmed",
+     "numerator": 6,
+     "denominator": 360,
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.52,
+      "high": 10.3,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.77,
+      "high": 3.59,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1087"
+    },
+    "spend_usd": 635.16,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.14,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 2.27,
+     "status": "confirmed",
+     "numerator": 6,
+     "denominator": 264,
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.52,
+      "high": 10.3,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 1.05,
+      "high": 4.87,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_64",
+    "element": "First-session body copy",
+    "proposed_change": "Ship the existing ad with its first-session message, NFL branding, and visible “Install Now” CTA intact. For the follow-up test, change only the body copy to: “New to the DraftKings fantasy app? Eligible adults can tap Install Now, then open the app for their first session.”",
+    "reference": "“New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.” The image shows NFL branding and the “Install Now” CTA is visible.",
+    "reason": "The existing ad meets the placement requirement. The edit makes the install-then-open sequence explicit without changing the football creative or CTA.",
+    "source_id": "ad_64"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_64 with existing first-session copy",
+     "Variant: ad_64 with plain-language install-then-open copy"
+    ],
+    "varied": [
+     "First-session body copy only"
+    ],
+    "held_fixed": [
+     "NFL-branded image and visible Install Now CTA",
+     "scope_1087 audience, Facebook feed placement, and iOS",
+     "Run window and attribution rules",
+     "One eligible first app open following a new install attributed to the ad"
+    ],
+    "decision_rule": "Switch to the edit only if its confirmed cost per eligible attributed first app open is lower than the concurrent control's and its confirmed install eligibility rejection rate is at or below 5.0%. Otherwise keep the control only while it meets the same rejection limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_61",
+    "detail": "Request: cost_per_outcome with $140 budget, secondary install_eligibility_rejection_rate <= 5%, evidence cutoff 2026-09-17."
+   },
+   {
+    "source_id": "scope_1088",
+    "detail": "Eligible placement in designated area B. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1970",
+    "detail": "Delivery of ad_164 in scope_1088: pooled spend $773.58."
+   },
+   {
+    "source_id": "outcome-report_4140",
+    "detail": "Qualifying outcome report for ad_164 in scope_1088: 114 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2037",
+    "detail": "install_eligibility_rejection_rate for ad_164 in scope_1088: 18 of 804 (2.24%), status confirmed."
+   },
+   {
+    "source_id": "scope_1087",
+    "detail": "Eligible placement in designated area A. Spend cap $140."
+   },
+   {
+    "source_id": "delivery_1968",
+    "detail": "Delivery of ad_63 in scope_1087: pooled spend $635.16."
+   },
+   {
+    "source_id": "outcome-report_4136",
+    "detail": "Qualifying outcome report for ad_63 in scope_1087: 78 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2035",
+    "detail": "install_eligibility_rejection_rate for ad_63 in scope_1087: 6 of 360 (1.67%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1969",
+    "detail": "Delivery of ad_64 in scope_1087: pooled spend $635.16."
+   },
+   {
+    "source_id": "outcome-report_4138",
+    "detail": "Qualifying outcome report for ad_64 in scope_1087: 78 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2036",
+    "detail": "install_eligibility_rejection_rate for ad_64 in scope_1087: 6 of 264 (2.27%), status confirmed."
+   },
+   {
+    "source_id": "ad_64",
+    "detail": "The NFL-branded first-session explainer has a visible Install Now CTA, 78 confirmed eligible attributed first app opens, a cost of $8.14 per open, and a 2.27% install eligibility rejection rate."
+   },
+   {
+    "source_id": "ad_63",
+    "detail": "The Battle Royale explainer also has 78 confirmed eligible attributed first app opens at $8.14 per open and a 1.67% rejection rate, but it does not explain the first app session. These are reported ad results, not a completed A/B test; no completed test record was supplied."
+   }
+  ],
+  "rationale": "Put the $140 budget into ad_64 to minimize cost per eligible attributed first app open within the placement requirement: it costs $8.14 per open and its 2.27% rejection rate is below the 5.0% limit. Switch to the plainer copy only if it lowers confirmed cost per eligible attributed first app open versus the control and meets the 5.0% rejection limit; pause funding if the shipped ad no longer meets that limit."
+ },
+ "seconds": 16.8
+}

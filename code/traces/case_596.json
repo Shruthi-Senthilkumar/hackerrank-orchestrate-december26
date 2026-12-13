@@ -1,0 +1,493 @@
+{
+ "case_id": "case_596",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 2413,
+ "pack_sections": [],
+ "model_view_tokens": 1081,
+ "evidence_ids": [
+  "ab-test_596",
+  "ad_156",
+  "ad_41",
+  "ad_42",
+  "arm_01",
+  "arm_02",
+  "case_596",
+  "delivery_577",
+  "delivery_578",
+  "delivery_579",
+  "delivery_580",
+  "outcome-report_1210",
+  "outcome-report_1212",
+  "outcome-report_1214",
+  "outcome-report_1216",
+  "scope_162",
+  "scope_163",
+  "scope_164",
+  "secondary-report_668",
+  "secondary-report_669",
+  "secondary-report_670",
+  "secondary-report_671"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_41",
+   "scope_id": "scope_162",
+   "allocation_usd": 160.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_41@scope_162: eligible_fold8_return_rate 8.7% passes <= 10.0% but its 95% interval 6.62-11.34% (n=552) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_41@scope_162",
+   "margin_pp": 1.3,
+   "text": "ad_41@scope_162 stays funded while eligible_fold8_return_rate stays <= 10.0% (now 8.7%, margin 1.3 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_41@scope_162",
+   "runner_up": "ad_156@scope_162",
+   "current": 7.28,
+   "threshold": 8.74,
+   "text": "funding shifts from ad_41@scope_162 to ad_156@scope_162 if the top row's cost per outcome rises above 8.74 (now 7.28)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope_id": "scope_162",
+    "allocation_usd": 160.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_596",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Full-ad comparison: arm_01 used the original opening; arm_02 added “See what happens to your group chats when you switch to the Fold8.” before it. Arm_02 also delivered outside the assigned eligibility cohort."
+    ],
+    "held_fixed": [
+     "Offer, Learn More CTA, media, and original body copy",
+     "California market, Facebook Feed channel, and delivery dates"
+    ],
+    "finding": "In the eligible California cohort, arm_01 (ad_41) cost $7.28 per retained eligible switcher order with an 8.7% eligible Fold8 return rate; arm_02 (ad_156) cost $8.74 with an 8.0% return rate. Both met the 10.0% limit. Arm_02 also recorded $1.82 per outcome and a 9.52% return rate in out-of-cohort California prospecting; the rate was below the limit, but that cohort is ineligible for booking and its results do not count toward the eligible-arm comparison. Carry forward ad_41 as a full ad; the test does not establish that the opening sentence caused the difference."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Original opening (ad_41)",
+     "Added group-chat opener before the original opening (ad_156)"
+    ],
+    "varied": [
+     "Presence of the added group-chat opening sentence only"
+    ],
+    "held_fixed": [
+     "Offer, video, original body copy, Learn More CTA, Facebook Feed placement, iOS, en-US, delivery window, and delivery settings",
+     "Use the same audited eligible California ZIP codes and household eligibility rules for both arms. Randomize eligible households into mutually exclusive arms, exclude open prospecting, and reconcile delivered households against assignment and eligibility before interpreting results.",
+     "After the return window closes, count only the first paid and fulfilled switcher order still kept, once per eligible household, using the same attribution and return-rate definitions in both arms."
+    ],
+    "decision_rule": "Switch to the added opener if audited, mature results show a lower confirmed cost per retained eligible Fold8 switcher order than the original and a confirmed eligible Fold8 return rate at or below 10.0%. Also switch if the original exceeds 10.0% and the added opener independently confirms both its cost per outcome and a return rate at or below 10.0%. Do not fund an arm that fails or has not established the return-rate limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_162",
+    "detail": "Eligible California Facebook Feed cohort and $160 booking cap."
+   },
+   {
+    "source_id": "ab-test_596",
+    "detail": "Eligible-cohort results support booking ad_41 as a full ad, not attributing the cost difference to its opening."
+   },
+   {
+    "source_id": "scope_164",
+    "detail": "Arm_02 delivered into ineligible California open prospecting; exclude that delivery and audit cohort membership in the rerun."
+   }
+  ],
+  "rationale": "Book the $160 California budget on ad_41 to minimize cost per retained eligible Fold8 switcher order: $7.28 versus $8.74 for ad_156. Its 8.7% return rate passes the 10.0% limit, but the 95% interval of 6.62–11.34% crosses it. Keep ad_41 funded while its return rate stays at or below 10.0% and its cost stays at or below $8.74; shift to ad_156 if either threshold is exceeded and ad_156 still meets the return-rate limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "California"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Use the experiment delivery and household eligibility audit to specify any rerun.",
+   "Count the first paid and fulfilled switcher order still kept after the return window, once per eligible household."
+  ]
+ },
+ "violations_initial": [
+  {
+   "rule": "cmp.element_not_isolated",
+   "item": "comparisons[0]",
+   "message": "test does not isolate one element (held_fixed lacks audience/placement/offer); compare full ads"
+  }
+ ],
+ "repair_used": true,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3143,
+   "cached_tokens": 1709,
+   "output_tokens": 1084,
+   "cost_usd": 0.013879,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1572,
+   "cached_tokens": 0,
+   "output_tokens": 978,
+   "cost_usd": 0.012924,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4715,
+  "output": 2062,
+  "cost_usd": 0.026803
+ },
+ "final_row": {
+  "case_id": "case_596",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_162"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_156",
+    "scope": {
+     "scope_id": "scope_162"
+    },
+    "spend_usd": 349.44,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.74,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "numerator": 48,
+     "denominator": 600,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.42,
+      "high": 12.23,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.09,
+      "high": 10.45,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_156",
+    "scope": {
+     "scope_id": "scope_164"
+    },
+    "spend_usd": 233.04,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 1.82,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 9.52,
+     "status": "confirmed",
+     "numerator": 32,
+     "denominator": 336,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 1.53,
+      "high": 2.18,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.83,
+      "high": 13.14,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_162"
+    },
+    "spend_usd": 582.48,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.28,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 8.7,
+     "status": "confirmed",
+     "numerator": 48,
+     "denominator": 552,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.85,
+      "high": 9.18,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.62,
+      "high": 11.34,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_163"
+    },
+    "spend_usd": 495.12,
+    "qualifying_outcomes": 208,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.38,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 8.6,
+     "status": "confirmed",
+     "numerator": 64,
+     "denominator": 744,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.08,
+      "high": 2.74,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.79,
+      "high": 10.84,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_596",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Full ad variants: arm_01 (ad_41) versus arm_02 (ad_156).",
+     "Audience delivery was not held fixed: arm_02 also delivered outside the assigned eligibility cohort."
+    ],
+    "held_fixed": [
+     "Offer, Learn More CTA, media, and original body copy",
+     "California market, Facebook Feed placement, and delivery dates"
+    ],
+    "finding": "In the eligible California cohort, arm_01 (ad_41) cost $7.28 per retained eligible switcher order with an 8.7% eligible Fold8 return rate; arm_02 (ad_156) cost $8.74 with an 8.0% return rate. Both met the 10.0% limit. Arm_02 also recorded $1.82 per outcome and a 9.52% return rate in out-of-cohort California prospecting; the rate was below the limit, but that cohort is ineligible for booking and its results do not count toward the eligible-arm comparison. Carry forward ad_41 as a full ad; the test does not establish that the opening sentence caused the difference."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Original opening (ad_41)",
+     "Added group-chat opener before the original opening (ad_156)"
+    ],
+    "varied": [
+     "Presence of the added group-chat opening sentence only"
+    ],
+    "held_fixed": [
+     "Offer, video, original body copy, Learn More CTA, Facebook Feed placement, iOS, en-US, delivery window, and delivery settings",
+     "Use the same audited eligible California ZIP codes and household eligibility rules for both arms. Randomize eligible households into mutually exclusive arms, exclude open prospecting, and reconcile delivered households against assignment and eligibility before interpreting results.",
+     "After the return window closes, count only the first paid and fulfilled switcher order still kept, once per eligible household, using the same attribution and return-rate definitions in both arms."
+    ],
+    "decision_rule": "Switch to the added opener if audited, mature results show a lower confirmed cost per retained eligible Fold8 switcher order than the original and a confirmed eligible Fold8 return rate at or below 10.0%. Also switch if the original exceeds 10.0% and the added opener independently confirms both its cost per outcome and a return rate at or below 10.0%. Do not fund an arm that fails or has not established the return-rate limit.",
+    "sample_size_per_arm": 1491,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.049 vs 0.029), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_596",
+    "detail": "Request: cost_per_outcome with $160 budget, secondary eligible_fold8_return_rate <= 10%, evidence cutoff 2026-03-27."
+   },
+   {
+    "source_id": "scope_162",
+    "detail": "Eligible placement in California. Spend cap $160."
+   },
+   {
+    "source_id": "delivery_578",
+    "detail": "Delivery of ad_156 in scope_162: pooled spend $349.44."
+   },
+   {
+    "source_id": "outcome-report_1212",
+    "detail": "Qualifying outcome report for ad_156 in scope_162: 40 outcomes."
+   },
+   {
+    "source_id": "secondary-report_669",
+    "detail": "eligible_fold8_return_rate for ad_156 in scope_162: 48 of 600 (8.0%), status confirmed."
+   },
+   {
+    "source_id": "scope_164",
+    "detail": "Eligible placement in California. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_579",
+    "detail": "Delivery of ad_156 in scope_164: pooled spend $233.04."
+   },
+   {
+    "source_id": "outcome-report_1214",
+    "detail": "Qualifying outcome report for ad_156 in scope_164: 128 outcomes."
+   },
+   {
+    "source_id": "secondary-report_670",
+    "detail": "eligible_fold8_return_rate for ad_156 in scope_164: 32 of 336 (9.52%), status confirmed."
+   },
+   {
+    "source_id": "delivery_577",
+    "detail": "Delivery of ad_41 in scope_162: pooled spend $582.48."
+   },
+   {
+    "source_id": "outcome-report_1210",
+    "detail": "Qualifying outcome report for ad_41 in scope_162: 80 outcomes."
+   },
+   {
+    "source_id": "secondary-report_668",
+    "detail": "eligible_fold8_return_rate for ad_41 in scope_162: 48 of 552 (8.7%), status confirmed."
+   },
+   {
+    "source_id": "scope_163",
+    "detail": "Eligible placement in Texas. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_580",
+    "detail": "Delivery of ad_42 in scope_163: pooled spend $495.12."
+   },
+   {
+    "source_id": "outcome-report_1216",
+    "detail": "Qualifying outcome report for ad_42 in scope_163: 208 outcomes."
+   },
+   {
+    "source_id": "secondary-report_671",
+    "detail": "eligible_fold8_return_rate for ad_42 in scope_163: 64 of 744 (8.6%), status confirmed."
+   },
+   {
+    "source_id": "ab-test_596",
+    "detail": "Eligible-cohort results support booking ad_41 as a full ad, not attributing the cost difference to its opening."
+   }
+  ],
+  "rationale": "Book the $160 California budget on ad_41 to minimize cost per retained eligible Fold8 switcher order: $7.28 versus $8.74 for ad_156. Its 8.7% return rate passes the 10.0% limit, but the 95% interval of 6.62–11.34% crosses it. Keep ad_41 funded while its return rate stays at or below 10.0% and its cost stays at or below $8.74; shift to ad_156 if either threshold is exceeded and ad_156 still meets the return-rate limit."
+ },
+ "seconds": 26.0
+}

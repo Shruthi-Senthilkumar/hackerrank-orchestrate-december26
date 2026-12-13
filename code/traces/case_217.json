@@ -1,0 +1,448 @@
+{
+ "case_id": "case_217",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1491,
+ "pack_sections": [
+  "peers"
+ ],
+ "model_view_tokens": 741,
+ "evidence_ids": [
+  "ad_131",
+  "ad_132",
+  "case_217",
+  "delivery_2086",
+  "delivery_2087",
+  "delivery_2088",
+  "delivery_2089",
+  "outcome-report_4383",
+  "outcome-report_4385",
+  "outcome-report_4387",
+  "scope_1171",
+  "scope_1172",
+  "scope_1173",
+  "secondary-report_2137",
+  "secondary-report_2138",
+  "secondary-report_2139"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_131",
+   "scope_id": "scope_1172",
+   "allocation_usd": 120.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_131@scope_1172: first_sandbox_publish_failure_rate 8.33% passes <= 10.0% but its 95% interval 5.19-13.11% (n=192) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_131@scope_1172",
+   "margin_pp": 1.67,
+   "text": "ad_131@scope_1172 stays funded while first_sandbox_publish_failure_rate stays <= 10.0% (now 8.33%, margin 1.67 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_131@scope_1172",
+   "runner_up": "ad_132@scope_1172",
+   "current": 7.18,
+   "threshold": 9.23,
+   "text": "funding shifts from ad_131@scope_1172 to ad_132@scope_1172 if the top row's cost per outcome rises above 9.23 (now 7.18)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_131@scope_1171",
+   "settles_on": null,
+   "text": "ad_131@scope_1171 has a report still pending; the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "error": null
+  }
+ ],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope_id": "scope_1172",
+    "allocation_usd": 120.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_131",
+     "ad_132"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "scope_1172 audience and Facebook Feed placement",
+     "Reporting window and verification criteria",
+     "One verified first sandbox campaign published per eligible organization"
+    ],
+    "decision_rule": "Switch to ad_132 if it confirms a first sandbox publish failure rate of 10.0% or less and either delivers a lower cost per verified first sandbox campaign published than ad_131 or ad_131 fails to establish that it meets the failure-rate limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_131",
+    "detail": "In scope_1172, 72 verified outcomes at $7.18 each and an 8.33% first sandbox publish failure rate."
+   },
+   {
+    "source_id": "ad_132",
+    "detail": "In scope_1172, 56 verified outcomes at $9.23 each and a 7.69% first sandbox publish failure rate."
+   },
+   {
+    "source_id": "scope_1172",
+    "detail": "Eligible Texas scope with a $120 spend cap."
+   },
+   {
+    "source_id": "scope_1171",
+    "detail": "Currently ineligible, with the ad_131 report still pending."
+   }
+  ],
+  "rationale": "Using delivery_2089, put the full $120 into ad_131 in scope_1172 to minimize cost per verified first sandbox campaign published ($7.18), counting each eligible organization once. Its 8.33% first sandbox publish failure rate meets the 10.0% limit, but the 95% interval (5.19–13.11%, n=192) crosses it. The past report is not a usable benchmark: no peer evidence was returned to verify the same outcome, failure metric, and comparable audience and reporting window. Shift to ad_132 if it still meets the limit and ad_131 exceeds the failure limit or rises above ad_132’s $9.23 per outcome; revisit scope_1171 if its pending report posts and eligibility changes.",
+  "override_evidence": [],
+  "asks_for": [
+   "benchmark_check",
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "benchmark_check",
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Use delivery_2089 as the reference extract for this review.",
+   "Count each eligible organization once when its first campaign is verified as published in the sandbox."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1122,
+   "cached_tokens": 0,
+   "output_tokens": 175,
+   "cost_usd": 0.003994,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2785,
+   "cached_tokens": 1709,
+   "output_tokens": 77,
+   "cost_usd": 0.003093,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2853,
+   "cached_tokens": 2782,
+   "output_tokens": 655,
+   "cost_usd": 0.00697,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 6760,
+  "output": 907,
+  "cost_usd": 0.014057
+ },
+ "final_row": {
+  "case_id": "case_217",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1172"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1171"
+    },
+    "spend_usd": 488.16,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "unavailable",
+     "numerator": null,
+     "denominator": null,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": null
+    },
+    "interval": {
+     "primary": null,
+     "secondary": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1172"
+    },
+    "spend_usd": 516.88,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.18,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 8.33,
+     "status": "confirmed",
+     "numerator": 16,
+     "denominator": 192,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.7,
+      "high": 9.18,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.19,
+      "high": 13.11,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1172"
+    },
+    "spend_usd": 516.88,
+    "qualifying_outcomes": 56,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.23,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 7.69,
+     "status": "confirmed",
+     "numerator": 16,
+     "denominator": 208,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 7.11,
+      "high": 12.22,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.79,
+      "high": 12.13,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1173"
+    },
+    "spend_usd": 608.76,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.44,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "numerator": 32,
+     "denominator": 400,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.52,
+      "high": 6.6,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.72,
+      "high": 11.08,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_131",
+     "ad_132"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "scope_1172 audience and Facebook Feed placement",
+     "Reporting window and verification criteria",
+     "One verified first sandbox campaign published per eligible organization"
+    ],
+    "decision_rule": "Switch to ad_132 if it confirms a first sandbox publish failure rate of 10.0% or less and either delivers a lower cost per verified first sandbox campaign published than ad_131 or ad_131 fails to establish that it meets the failure-rate limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_217",
+    "detail": "Request: cost_per_outcome with $120 budget, secondary first_sandbox_publish_failure_rate <= 10%, evidence cutoff 2026-08-29."
+   },
+   {
+    "source_id": "scope_1171",
+    "detail": "Eligible placement in Texas. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2089",
+    "detail": "Delivery of ad_131 in scope_1171: pooled spend $488.16."
+   },
+   {
+    "source_id": "scope_1172",
+    "detail": "Eligible placement in Texas. Spend cap $120."
+   },
+   {
+    "source_id": "delivery_2086",
+    "detail": "Delivery of ad_131 in scope_1172: pooled spend $516.88."
+   },
+   {
+    "source_id": "outcome-report_4383",
+    "detail": "Qualifying outcome report for ad_131 in scope_1172: 72 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2137",
+    "detail": "first_sandbox_publish_failure_rate for ad_131 in scope_1172: 16 of 192 (8.33%), status confirmed."
+   },
+   {
+    "source_id": "delivery_2087",
+    "detail": "Delivery of ad_132 in scope_1172: pooled spend $516.88."
+   },
+   {
+    "source_id": "outcome-report_4385",
+    "detail": "Qualifying outcome report for ad_132 in scope_1172: 56 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2138",
+    "detail": "first_sandbox_publish_failure_rate for ad_132 in scope_1172: 16 of 208 (7.69%), status confirmed."
+   },
+   {
+    "source_id": "scope_1173",
+    "detail": "Eligible placement in New York. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2088",
+    "detail": "Delivery of ad_132 in scope_1173: pooled spend $608.76."
+   },
+   {
+    "source_id": "outcome-report_4387",
+    "detail": "Qualifying outcome report for ad_132 in scope_1173: 112 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2139",
+    "detail": "first_sandbox_publish_failure_rate for ad_132 in scope_1173: 32 of 400 (8.0%), status confirmed."
+   },
+   {
+    "source_id": "ad_131",
+    "detail": "In scope_1172, 72 verified outcomes at $7.18 each and an 8.33% first sandbox publish failure rate."
+   },
+   {
+    "source_id": "ad_132",
+    "detail": "In scope_1172, 56 verified outcomes at $9.23 each and a 7.69% first sandbox publish failure rate."
+   }
+  ],
+  "rationale": "Using delivery_2089, put the full $120 into ad_131 in scope_1172 to minimize cost per verified first sandbox campaign published ($7.18), counting each eligible organization once. Its 8.33% first sandbox publish failure rate meets the 10.0% limit, but the 95% interval (5.19–13.11%, n=192) crosses it. The past report is not a usable benchmark: no peer evidence was returned to verify the same outcome, failure metric, and comparable audience and reporting window. Shift to ad_132 if it still meets the limit and ad_131 exceeds the failure limit or rises above ad_132’s $9.23 per outcome; revisit scope_1171 if its pending report posts and eligibility changes."
+ },
+ "seconds": 13.9
+}

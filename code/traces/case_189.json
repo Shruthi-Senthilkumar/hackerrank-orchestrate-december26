@@ -1,0 +1,382 @@
+{
+ "case_id": "case_189",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1376,
+ "pack_sections": [],
+ "model_view_tokens": 775,
+ "evidence_ids": [
+  "ad_139",
+  "ad_140",
+  "case_189",
+  "delivery_946",
+  "delivery_947",
+  "delivery_948",
+  "outcome-report_1933",
+  "outcome-report_1934",
+  "outcome-report_1936",
+  "scope_415",
+  "scope_416",
+  "secondary-report_2516",
+  "secondary-report_2517"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_139",
+   "scope_id": "scope_415",
+   "allocation_usd": 130.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "an unsettled row could outrank a funded row",
+ "risk_notes": [
+  "ad_139@scope_415: correct_practice_org_share_of_workflow_starts 83.33% passes >= 82.0% but its 95% interval 71.97-90.69% (n=60) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_139@scope_415",
+   "margin_pp": 1.33,
+   "text": "ad_139@scope_415 stays funded while correct_practice_org_share_of_workflow_starts stays >= 82.0% (now 83.33%, margin 1.33 points)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_139@scope_416",
+   "settles_on": null,
+   "text": "ad_139@scope_416 has a report still pending; the plan could change once it posts"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_140@scope_415",
+   "settles_on": "2026-11-18",
+   "text": "ad_140@scope_415 has a report still pending (settles 2026-11-18); the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope_id": "scope_415",
+    "allocation_usd": 130.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_139 (Northeast control)",
+     "ad_140 (Northeast challenger)"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "Northeast maintainer audience",
+     "YouTube in-feed placement",
+     "iOS",
+     "Attribution and audit windows",
+     "Workflow verification and audit rules"
+    ],
+    "decision_rule": "Switch to ad_140 if it delivers a lower cost per verified first completion than ad_139 and its confirmed audited correct-practice-organization share of first workflow starts is at least 82%, counting starts that never reach verification."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_139",
+    "detail": "In the Northeast, cost per verified first completion is $6.66 and 50 of 60 audited starts were in the assigned practice organization (83.33%)."
+   },
+   {
+    "source_id": "ad_140",
+    "detail": "Northeast cost per verified first completion is lower at $5.18, but the audit is pending and is scheduled to settle on 2026-11-18, after the booking deadline."
+   },
+   {
+    "source_id": "scope_415",
+    "detail": "Eligible Northeast scope with a $130 spend cap."
+   },
+   {
+    "source_id": "scope_416",
+    "detail": "Warsaw is outside the requested market and ineligible."
+   }
+  ],
+  "rationale": "Commit the full $130 Northeast budget to ad_139 at $6.66 per verified first completion; it is the only eligible row with a confirmed audit at or above 82%. Its audited rate is 83.33%, but the 95% interval of 71.97–90.69% (n=60) crosses the threshold. Revisit the allocation if ad_139 falls below 82% or ad_140’s audit confirms at least 82% while it retains a lower cost per verified first completion.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Northeast"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Fund the Northeast workflow with the lowest cost per verified first completion.",
+   "Check the practice-organization audit before booking.",
+   "Use the latest published audit snapshot even if reconciliation is pending.",
+   "Count a new install’s first verified assigned workflow only if its output matches the expected result.",
+   "The audited rate must be at least 82%."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1181,
+   "cached_tokens": 0,
+   "output_tokens": 312,
+   "cost_usd": 0.005482,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2790,
+   "cached_tokens": 1709,
+   "output_tokens": 606,
+   "cost_usd": 0.008393,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3971,
+  "output": 918,
+  "cost_usd": 0.013875
+ },
+ "final_row": {
+  "case_id": "case_189",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_415"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_415"
+    },
+    "spend_usd": 559.38,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.66,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "correct_practice_org_share_of_workflow_starts",
+     "unit": "percent",
+     "value": 83.33,
+     "status": "confirmed",
+     "numerator": 50,
+     "denominator": 60,
+     "operator": ">=",
+     "limit": 82.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.38,
+      "high": 8.35,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 71.97,
+      "high": 90.69,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_416"
+    },
+    "spend_usd": 559.38,
+    "qualifying_outcomes": 174,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.21,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "correct_practice_org_share_of_workflow_starts",
+     "unit": "percent",
+     "value": null,
+     "status": "unavailable",
+     "numerator": null,
+     "denominator": null,
+     "operator": ">=",
+     "limit": 82.0,
+     "meets_limit": null
+    },
+    "interval": {
+     "primary": {
+      "low": 2.77,
+      "high": 3.75,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_415"
+    },
+    "spend_usd": 559.38,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.18,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "correct_practice_org_share_of_workflow_starts",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "numerator": null,
+     "denominator": null,
+     "operator": ">=",
+     "limit": 82.0,
+     "meets_limit": null
+    },
+    "interval": {
+     "primary": {
+      "low": 4.29,
+      "high": 6.31,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_139 (Northeast control)",
+     "ad_140 (Northeast challenger)"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "Northeast maintainer audience",
+     "YouTube in-feed placement",
+     "iOS",
+     "Attribution and audit windows",
+     "Workflow verification and audit rules"
+    ],
+    "decision_rule": "Switch to ad_140 if it delivers a lower cost per verified first completion than ad_139 and its confirmed audited correct-practice-organization share of first workflow starts is at least 82%, counting starts that never reach verification."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_189",
+    "detail": "Request: cost_per_outcome with $130 budget, secondary correct_practice_org_share_of_workflow_starts >= 82%, evidence cutoff 2026-11-13."
+   },
+   {
+    "source_id": "scope_415",
+    "detail": "Eligible placement in Northeast. Spend cap $130."
+   },
+   {
+    "source_id": "delivery_946",
+    "detail": "Delivery of ad_139 in scope_415: pooled spend $559.38."
+   },
+   {
+    "source_id": "outcome-report_1934",
+    "detail": "Qualifying outcome report for ad_139 in scope_415: 84 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2516",
+    "detail": "correct_practice_org_share_of_workflow_starts for ad_139 in scope_415: 50 of 60 (83.33%), status confirmed."
+   },
+   {
+    "source_id": "scope_416",
+    "detail": "Eligible placement in Warsaw. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_948",
+    "detail": "Delivery of ad_139 in scope_416: pooled spend $559.38."
+   },
+   {
+    "source_id": "outcome-report_1936",
+    "detail": "Qualifying outcome report for ad_139 in scope_416: 174 outcomes."
+   },
+   {
+    "source_id": "delivery_947",
+    "detail": "Delivery of ad_140 in scope_415: pooled spend $559.38."
+   },
+   {
+    "source_id": "outcome-report_1933",
+    "detail": "Qualifying outcome report for ad_140 in scope_415: 108 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2517",
+    "detail": "correct_practice_org_share_of_workflow_starts for ad_140 in scope_415: None of None (None%), status pending."
+   },
+   {
+    "source_id": "ad_139",
+    "detail": "In the Northeast, cost per verified first completion is $6.66 and 50 of 60 audited starts were in the assigned practice organization (83.33%)."
+   },
+   {
+    "source_id": "ad_140",
+    "detail": "Northeast cost per verified first completion is lower at $5.18, but the audit is pending and is scheduled to settle on 2026-11-18, after the booking deadline."
+   }
+  ],
+  "rationale": "Commit the full $130 Northeast budget to ad_139 at $6.66 per verified first completion; it is the only eligible row with a confirmed audit at or above 82%. Its audited rate is 83.33%, but the 95% interval of 71.97–90.69% (n=60) crosses the threshold. Revisit the allocation if ad_139 falls below 82% or ad_140’s audit confirms at least 82% while it retains a lower cost per verified first completion."
+ },
+ "seconds": 12.7
+}

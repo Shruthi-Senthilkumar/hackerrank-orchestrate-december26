@@ -1,0 +1,419 @@
+{
+ "case_id": "case_157",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1330,
+ "pack_sections": [],
+ "model_view_tokens": 737,
+ "evidence_ids": [
+  "ad_97",
+  "ad_98",
+  "ad_99",
+  "case_157",
+  "delivery_2044",
+  "delivery_2045",
+  "delivery_2046",
+  "outcome-report_4295",
+  "outcome-report_4297",
+  "outcome-report_4299",
+  "scope_1141",
+  "scope_1142",
+  "secondary-report_2101",
+  "secondary-report_2102",
+  "secondary-report_2103"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_97",
+   "scope_id": "scope_1141",
+   "allocation_usd": 130.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_97@scope_1141: seven_day_uninstall_rate 7.41% passes <= 10.0% but its 95% interval 5.03-10.79% (n=324) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_97@scope_1141",
+   "margin_pp": 2.59,
+   "text": "ad_97@scope_1141 stays funded while seven_day_uninstall_rate stays <= 10.0% (now 7.41%, margin 2.59 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_97@scope_1141",
+   "runner_up": "ad_98@scope_1141",
+   "current": 4.5,
+   "threshold": 4.5,
+   "text": "funding shifts from ad_97@scope_1141 to ad_98@scope_1141 if the top row's cost per outcome rises above 4.5 (now 4.5)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope_id": "scope_1141",
+    "allocation_usd": 130.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_98",
+    "element": "First-app-order cue in the opening copy",
+    "proposed_change": "Ship the existing ad unchanged: keep the full browsing and first-app-order line and the existing studio image visible. For the follow-up only, test opening with “Browse the PUMA app for your first app order.” Keep the same image and Install Now CTA.",
+    "reference": "“Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.” The image shows a woman leaning against a white block in a purple-and-white studio setting.",
+    "reason": "The existing copy explicitly connects browsing the app with placing a first app order. Changing only the copy opening tests whether an earlier cue reduces seven-day uninstalls without increasing the cost per fulfilled first app order.",
+    "source_id": "ad_98"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_98 with the existing copy",
+     "Challenger: ad_98 with the browsing and first-app-order cue in the opening line"
+    ],
+    "varied": [
+     "Placement of the browsing and first-app-order cue in the copy"
+    ],
+    "held_fixed": [
+     "Existing ad_98 image",
+     "Install Now CTA",
+     "Colorado iOS Instagram Feed placement and audience",
+     "Attribution and measurement windows",
+     "Count only the first paid app order after an ad-attributed new install, and only once fulfilled"
+    ],
+    "finding": "No completed A/B test results were supplied. The existing ad results do not establish whether moving the cue earlier reduces seven-day uninstalls.",
+    "decision_rule": "Switch to the challenger only if its confirmed cost per fulfilled first app order is no higher than the concurrent control’s and its confirmed seven-day uninstall rate is both lower than the control’s and at or below 10.0%."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_98",
+    "detail": "The existing ad explicitly pairs app browsing with a first app order. Its confirmed cost per fulfilled first app order is $4.50 and its seven-day uninstall rate is 7.02%."
+   },
+   {
+    "source_id": "ad_97",
+    "detail": "The suggested row ties at $4.50 per fulfilled first app order, but its copy leads with early-access drops and its image uses a retro-room setting. Its 7.41% seven-day uninstall estimate passes, but the 95% interval of 5.03%–10.79% crosses the limit (n=324)."
+   },
+   {
+    "source_id": "scope_1141",
+    "detail": "Eligible Colorado iOS Instagram Feed scope with a $130 spend limit."
+   },
+   {
+    "source_id": "scope_1142",
+    "detail": "The Texas scope is ineligible for funding."
+   }
+  ],
+  "rationale": "Commit the $130 budget to ad_98 in Colorado to minimize cost per fulfilled first app order: it costs $4.50 and its 7.02% seven-day uninstall rate is below the 10.0% limit. It fits the placement requirement, while the suggested ad_97 leads with early access and has an uninstall confidence interval that crosses the limit. Revisit funding if ad_98 exceeds 10.0% uninstalls or a placement-approved alternative that passes the limit beats its $4.50 cost per fulfilled first app order.",
+  "override_reason": "The placement requirement overrides the suggested ad_97 allocation: ad_98 pairs explicit first-app-order browsing copy with the corresponding creative and ties ad_97 on cost while meeting the uninstall limit.",
+  "override_evidence": [
+   "ad_97",
+   "ad_98",
+   "scope_1141"
+  ],
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Fund an existing ad that meets placement approval requirements.",
+   "The shipped creative must use first app order browsing wording and visual.",
+   "Count the first paid app order after an ad-attributed new install only once the order is fulfilled."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "override_accepted: The placement requirement overrides the suggested ad_97 allocation: ad_98 pairs explicit first-app-order browsing copy with the corresponding creative and ties  (cites ['ad_97', 'ad_98', 'scope_1141'])"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1129,
+   "cached_tokens": 0,
+   "output_tokens": 258,
+   "cost_usd": 0.004838,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2773,
+   "cached_tokens": 1709,
+   "output_tokens": 1043,
+   "cost_usd": 0.012729,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3902,
+  "output": 1301,
+  "cost_usd": 0.017567
+ },
+ "final_row": {
+  "case_id": "case_157",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1141"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1141"
+    },
+    "spend_usd": 513.18,
+    "qualifying_outcomes": 114,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.5,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.41,
+     "status": "confirmed",
+     "numerator": 24,
+     "denominator": 324,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.75,
+      "high": 5.46,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.03,
+      "high": 10.79,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1141"
+    },
+    "spend_usd": 513.18,
+    "qualifying_outcomes": 114,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.5,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.02,
+     "status": "confirmed",
+     "numerator": 24,
+     "denominator": 342,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.75,
+      "high": 5.46,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.76,
+      "high": 10.23,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_99",
+    "scope": {
+     "scope_id": "scope_1142"
+    },
+    "spend_usd": 625.02,
+    "qualifying_outcomes": 150,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.17,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.25,
+     "status": "confirmed",
+     "numerator": 55,
+     "denominator": 759,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.55,
+      "high": 4.92,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.61,
+      "high": 9.31,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_98",
+    "element": "First-app-order cue in the opening copy",
+    "proposed_change": "Ship the existing ad unchanged: keep the full browsing and first-app-order line and the existing studio image visible. For the follow-up only, test opening with “Browse the PUMA app for your first app order.” Keep the same image and Install Now CTA.",
+    "reference": "“Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.” The image shows a woman leaning against a white block in a purple-and-white studio setting.",
+    "reason": "The existing copy explicitly connects browsing the app with placing a first app order. Changing only the copy opening tests whether an earlier cue reduces seven-day uninstalls without increasing the cost per fulfilled first app order.",
+    "source_id": "ad_98"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_98 with the existing copy",
+     "Challenger: ad_98 with the browsing and first-app-order cue in the opening line"
+    ],
+    "varied": [
+     "Placement of the browsing and first-app-order cue in the copy"
+    ],
+    "held_fixed": [
+     "Existing ad_98 image",
+     "Install Now CTA",
+     "Colorado iOS Instagram Feed placement and audience",
+     "Attribution and measurement windows",
+     "Count only the first paid app order after an ad-attributed new install, and only once fulfilled"
+    ],
+    "finding": "No completed A/B test results were supplied. The existing ad results do not establish whether moving the cue earlier reduces seven-day uninstalls.",
+    "decision_rule": "Switch to the challenger only if its confirmed cost per fulfilled first app order is no higher than the concurrent control’s and its confirmed seven-day uninstall rate is both lower than the control’s and at or below 10.0%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_157",
+    "detail": "Request: cost_per_outcome with $130 budget, secondary seven_day_uninstall_rate <= 10%, evidence cutoff 2026-10-16."
+   },
+   {
+    "source_id": "scope_1141",
+    "detail": "Eligible placement in Colorado. Spend cap $130."
+   },
+   {
+    "source_id": "delivery_2044",
+    "detail": "Delivery of ad_97 in scope_1141: pooled spend $513.18."
+   },
+   {
+    "source_id": "outcome-report_4295",
+    "detail": "Qualifying outcome report for ad_97 in scope_1141: 114 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2101",
+    "detail": "seven_day_uninstall_rate for ad_97 in scope_1141: 24 of 324 (7.41%), status confirmed."
+   },
+   {
+    "source_id": "delivery_2045",
+    "detail": "Delivery of ad_98 in scope_1141: pooled spend $513.18."
+   },
+   {
+    "source_id": "outcome-report_4297",
+    "detail": "Qualifying outcome report for ad_98 in scope_1141: 114 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2102",
+    "detail": "seven_day_uninstall_rate for ad_98 in scope_1141: 24 of 342 (7.02%), status confirmed."
+   },
+   {
+    "source_id": "scope_1142",
+    "detail": "Eligible placement in Texas. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2046",
+    "detail": "Delivery of ad_99 in scope_1142: pooled spend $625.02."
+   },
+   {
+    "source_id": "outcome-report_4299",
+    "detail": "Qualifying outcome report for ad_99 in scope_1142: 150 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2103",
+    "detail": "seven_day_uninstall_rate for ad_99 in scope_1142: 55 of 759 (7.25%), status confirmed."
+   },
+   {
+    "source_id": "ad_98",
+    "detail": "The existing ad explicitly pairs app browsing with a first app order. Its confirmed cost per fulfilled first app order is $4.50 and its seven-day uninstall rate is 7.02%."
+   },
+   {
+    "source_id": "ad_97",
+    "detail": "The suggested row ties at $4.50 per fulfilled first app order, but its copy leads with early-access drops and its image uses a retro-room setting. Its 7.41% seven-day uninstall estimate passes, but the 95% interval of 5.03%–10.79% crosses the limit (n=324)."
+   }
+  ],
+  "rationale": "Commit the $130 budget to ad_98 in Colorado to minimize cost per fulfilled first app order: it costs $4.50 and its 7.02% seven-day uninstall rate is below the 10.0% limit. It fits the placement requirement, while the suggested ad_97 leads with early access and has an uninstall confidence interval that crosses the limit. Revisit funding if ad_98 exceeds 10.0% uninstalls or a placement-approved alternative that passes the limit beats its $4.50 cost per fulfilled first app order."
+ },
+ "seconds": 17.0
+}

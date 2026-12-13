@@ -1,0 +1,479 @@
+{
+ "case_id": "case_295",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1852,
+ "pack_sections": [],
+ "model_view_tokens": 735,
+ "evidence_ids": [
+  "ad_01",
+  "ad_05",
+  "case_295",
+  "delivery_1586",
+  "delivery_1587",
+  "delivery_1588",
+  "delivery_1589",
+  "delivery_1590",
+  "delivery_1591",
+  "outcome-report_3337",
+  "outcome-report_3339",
+  "outcome-report_3341",
+  "outcome-report_3343",
+  "outcome-report_3345",
+  "outcome-report_3347",
+  "scope_828",
+  "scope_829",
+  "scope_830",
+  "secondary-report_1655",
+  "secondary-report_1656",
+  "secondary-report_1657",
+  "secondary-report_1658",
+  "secondary-report_1659",
+  "secondary-report_1660"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_01",
+   "scope_id": "scope_828",
+   "allocation_usd": 120.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_01@scope_828",
+   "margin_pp": 2.76,
+   "text": "ad_01@scope_828 stays funded while kit_eligibility_rejection_rate stays <= 12.0% (now 9.24%, margin 2.76 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_01@scope_828",
+   "runner_up": "ad_05@scope_828",
+   "current": 3.71,
+   "threshold": 7.0,
+   "text": "funding shifts from ad_01@scope_828 to ad_05@scope_828 if the top row's cost per outcome rises above 7.0 (now 3.71)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope_id": "scope_828",
+    "allocation_usd": 120.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "The goal is to minimize cost per confirmed eligible kit request; the full $120 budget goes to ad_01 in scope_828 at $3.71 per outcome. The scope-level breakdown matters, and its kit-eligibility rejection rate is 9.24%, within the ≤12% limit. Funding shifts to ad_05@scope_828 if ad_01@scope_828’s cost per outcome rises above $7.00.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Count each eligible wall-anchoring kit request once, only after fulfillment confirms it."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1102,
+   "cached_tokens": 0,
+   "output_tokens": 156,
+   "cost_usd": 0.003764,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 816,
+   "cached_tokens": 0,
+   "output_tokens": 468,
+   "cost_usd": 0.000316,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 1918,
+  "output": 624,
+  "cost_usd": 0.00408
+ },
+ "final_row": {
+  "case_id": "case_295",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_828"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_828"
+    },
+    "spend_usd": 441.21,
+    "qualifying_outcomes": 119,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.71,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.24,
+     "status": "confirmed",
+     "numerator": 77,
+     "denominator": 833,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.1,
+      "high": 4.48,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.46,
+      "high": 11.4,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_829"
+    },
+    "spend_usd": 441.21,
+    "qualifying_outcomes": 56,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.88,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.88,
+     "status": "confirmed",
+     "numerator": 119,
+     "denominator": 1204,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.07,
+      "high": 10.43,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 8.32,
+      "high": 11.7,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_830"
+    },
+    "spend_usd": 1176.56,
+    "qualifying_outcomes": 140,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.4,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.52,
+     "status": "confirmed",
+     "numerator": 28,
+     "denominator": 294,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 7.12,
+      "high": 9.99,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.67,
+      "high": 13.42,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_828"
+    },
+    "spend_usd": 441.21,
+    "qualifying_outcomes": 63,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.0,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.59,
+     "status": "confirmed",
+     "numerator": 49,
+     "denominator": 511,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.47,
+      "high": 9.11,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.33,
+      "high": 12.45,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_829"
+    },
+    "spend_usd": 441.21,
+    "qualifying_outcomes": 147,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.0,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 10.47,
+     "status": "confirmed",
+     "numerator": 63,
+     "denominator": 602,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.55,
+      "high": 3.55,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 8.27,
+      "high": 13.17,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_830"
+    },
+    "spend_usd": 833.35,
+    "qualifying_outcomes": 203,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.11,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 10.0,
+     "status": "confirmed",
+     "numerator": 35,
+     "denominator": 350,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.58,
+      "high": 4.73,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.28,
+      "high": 13.59,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_295",
+    "detail": "Request: cost_per_outcome with $120 budget, secondary kit_eligibility_rejection_rate <= 12%, evidence cutoff 2026-01-30."
+   },
+   {
+    "source_id": "scope_828",
+    "detail": "Eligible placement in New York City. Spend cap $120."
+   },
+   {
+    "source_id": "delivery_1586",
+    "detail": "Delivery of ad_01 in scope_828: pooled spend $441.21."
+   },
+   {
+    "source_id": "outcome-report_3337",
+    "detail": "Qualifying outcome report for ad_01 in scope_828: 119 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1655",
+    "detail": "kit_eligibility_rejection_rate for ad_01 in scope_828: 77 of 833 (9.24%), status confirmed."
+   },
+   {
+    "source_id": "scope_829",
+    "detail": "Eligible placement in New York City. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1588",
+    "detail": "Delivery of ad_01 in scope_829: pooled spend $441.21."
+   },
+   {
+    "source_id": "outcome-report_3341",
+    "detail": "Qualifying outcome report for ad_01 in scope_829: 56 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1657",
+    "detail": "kit_eligibility_rejection_rate for ad_01 in scope_829: 119 of 1204 (9.88%), status confirmed."
+   },
+   {
+    "source_id": "scope_830",
+    "detail": "Eligible placement in Chicago. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1590",
+    "detail": "Delivery of ad_01 in scope_830: pooled spend $1176.56."
+   },
+   {
+    "source_id": "outcome-report_3345",
+    "detail": "Qualifying outcome report for ad_01 in scope_830: 140 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1659",
+    "detail": "kit_eligibility_rejection_rate for ad_01 in scope_830: 28 of 294 (9.52%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1587",
+    "detail": "Delivery of ad_05 in scope_828: pooled spend $441.21."
+   },
+   {
+    "source_id": "outcome-report_3339",
+    "detail": "Qualifying outcome report for ad_05 in scope_828: 63 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1656",
+    "detail": "kit_eligibility_rejection_rate for ad_05 in scope_828: 49 of 511 (9.59%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1589",
+    "detail": "Delivery of ad_05 in scope_829: pooled spend $441.21."
+   },
+   {
+    "source_id": "outcome-report_3343",
+    "detail": "Qualifying outcome report for ad_05 in scope_829: 147 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1658",
+    "detail": "kit_eligibility_rejection_rate for ad_05 in scope_829: 63 of 602 (10.47%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1591",
+    "detail": "Delivery of ad_05 in scope_830: pooled spend $833.35."
+   },
+   {
+    "source_id": "outcome-report_3347",
+    "detail": "Qualifying outcome report for ad_05 in scope_830: 203 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1660",
+    "detail": "kit_eligibility_rejection_rate for ad_05 in scope_830: 35 of 350 (10.0%), status confirmed."
+   }
+  ],
+  "rationale": "The goal is to minimize cost per confirmed eligible kit request; the full $120 budget goes to ad_01 in scope_828 at $3.71 per outcome. The scope-level breakdown matters, and its kit-eligibility rejection rate is 9.24%, within the ≤12% limit. Funding shifts to ad_05@scope_828 if ad_01@scope_828’s cost per outcome rises above $7.00."
+ },
+ "seconds": 6.6
+}

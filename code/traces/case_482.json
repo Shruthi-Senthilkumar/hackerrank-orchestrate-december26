@@ -1,0 +1,405 @@
+{
+ "case_id": "case_482",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1278,
+ "pack_sections": [],
+ "model_view_tokens": 698,
+ "evidence_ids": [
+  "ad-limit_113",
+  "ad_101",
+  "ad_102",
+  "case_482",
+  "delivery_1187",
+  "delivery_1188",
+  "delivery_1189",
+  "outcome-report_2482",
+  "outcome-report_2484",
+  "outcome-report_2486",
+  "scope_574",
+  "scope_575",
+  "secondary-report_1256",
+  "secondary-report_1257",
+  "secondary-report_1258"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_101",
+   "scope_id": "scope_574",
+   "allocation_usd": 67.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_101@scope_574: paid_pickup_cancellation_rate 5.94% passes <= 8.0% but its 95% interval 3.79-9.19% (n=303) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_101@scope_574",
+   "margin_pp": 2.06,
+   "text": "ad_101@scope_574 stays funded while paid_pickup_cancellation_rate stays <= 8.0% (now 5.94%, margin 2.06 points)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope_id": "scope_574",
+    "allocation_usd": 67.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "On-image headline",
+    "proposed_change": "If the current Los Angeles cohort settles at zero, test replacing “layered, creamy,” with “Pick up a tiramisu tea.” Do not roll out the edit now.",
+    "reference": "On-image copy: “layered, creamy,”",
+    "reason": "The edit makes the pickup action explicit. Test that message rather than assuming the headline caused the launch result.",
+    "source_id": "ad_102"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: current ad_102 with “layered, creamy,”",
+     "Variant: ad_102 with “Pick up a tiramisu tea”"
+    ],
+    "varied": [
+     "On-image headline only"
+    ],
+    "held_fixed": [
+     "Image and layout",
+     "Body copy",
+     "Los Angeles audience and placement",
+     "Pickup offer",
+     "Measurement and settlement window"
+    ],
+    "finding": "Design only: do not authorize the test unless the current Los Angeles cohort is confirmed settled at zero. The reported zero and unavailable cost per order do not establish settlement. No completed A/B test record is supplied.",
+    "decision_rule": "If the current cohort settles at zero and the test runs, switch spend to the edited ad only if it has a lower confirmed cost per fulfilled paid featured tiramisu drink order than the funded ad_101 benchmark of $11.25, beats the unchanged control on that metric if the control has a confirmed cost, and has a confirmed paid pickup cancellation rate of 8.0% or less. Count each qualifying order ID once, after fulfillment."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_101",
+    "detail": "Los Angeles: 48 confirmed qualifying orders at $11.25 per order and a 5.94% paid pickup cancellation rate. This is delivery evidence, not an A/B test result."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "Los Angeles shows zero reported qualifying orders, unavailable cost per order, and 5.56% paid pickup cancellations; settlement is not established. Orange County shows 8 confirmed orders at $28.42 per order and 4.35% cancellations, but is ineligible."
+   },
+   {
+    "source_id": "scope_574",
+    "detail": "Eligible Los Angeles scope; ad_101 is capped at $67."
+   },
+   {
+    "source_id": "scope_575",
+    "detail": "Orange County is ineligible for allocation."
+   }
+  ],
+  "rationale": "To minimize cost per fulfilled paid featured tiramisu drink order, commit $67 of the $135 budget to ad_101 in Los Angeles at $11.25 per order and leave the rest unallocated. Its 5.94% paid pickup cancellation rate passes the 8.0% limit, but the 95% interval of 3.79–9.19% crosses it. Stop funding ad_101 if cancellations exceed 8.0%, and open the ad_102 follow-up only if the current Los Angeles cohort settles at zero.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [
+   "ad_102"
+  ],
+  "constraints": [
+   "A follow-up creative test for ad_102 is conditional on the current cohort having a settled count of zero.",
+   "Count only fulfilled paid orders for featured tiramisu drinks, and count each order ID once."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2719,
+   "cached_tokens": 1709,
+   "output_tokens": 899,
+   "cost_usd": 0.011181,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2719,
+  "output": 899,
+  "cost_usd": 0.011181
+ },
+ "final_row": {
+  "case_id": "case_482",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_574"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_574"
+    },
+    "spend_usd": 540.0,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 11.25,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.94,
+     "status": "confirmed",
+     "numerator": 18,
+     "denominator": 303,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 8.48,
+      "high": 15.26,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.79,
+      "high": 9.19,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_574"
+    },
+    "spend_usd": 454.72,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.56,
+     "status": "confirmed",
+     "numerator": 18,
+     "denominator": 324,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 3.54,
+      "high": 8.61,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_575"
+    },
+    "spend_usd": 227.36,
+    "qualifying_outcomes": 8,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 28.42,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 4.35,
+     "status": "confirmed",
+     "numerator": 12,
+     "denominator": 276,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 14.42,
+      "high": 66.0,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.5,
+      "high": 7.44,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "On-image headline",
+    "proposed_change": "If the current Los Angeles cohort settles at zero, test replacing “layered, creamy,” with “Pick up a tiramisu tea.” Do not roll out the edit now.",
+    "reference": "On-image copy: “layered, creamy,”",
+    "reason": "The edit makes the pickup action explicit. Test that message rather than assuming the headline caused the launch result.",
+    "source_id": "ad_102"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: current ad_102 with “layered, creamy,”",
+     "Variant: ad_102 with “Pick up a tiramisu tea”"
+    ],
+    "varied": [
+     "On-image headline only"
+    ],
+    "held_fixed": [
+     "Image and layout",
+     "Body copy",
+     "Los Angeles audience and placement",
+     "Pickup offer",
+     "Measurement and settlement window"
+    ],
+    "finding": "Design only: do not authorize the test unless the current Los Angeles cohort is confirmed settled at zero. The reported zero and unavailable cost per order do not establish settlement. No completed A/B test record is supplied.",
+    "decision_rule": "If the current cohort settles at zero and the test runs, switch spend to the edited ad only if it has a lower confirmed cost per fulfilled paid featured tiramisu drink order than the funded ad_101 benchmark of $11.25, beats the unchanged control on that metric if the control has a confirmed cost, and has a confirmed paid pickup cancellation rate of 8.0% or less. Count each qualifying order ID once, after fulfillment."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_482",
+    "detail": "Request: cost_per_outcome with $135 budget, secondary paid_pickup_cancellation_rate <= 8%, evidence cutoff 2026-07-22."
+   },
+   {
+    "source_id": "scope_574",
+    "detail": "Eligible placement in Los Angeles. Spend cap $135."
+   },
+   {
+    "source_id": "delivery_1188",
+    "detail": "Delivery of ad_101 in scope_574: pooled spend $540.0."
+   },
+   {
+    "source_id": "outcome-report_2482",
+    "detail": "Qualifying outcome report for ad_101 in scope_574: 48 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1257",
+    "detail": "paid_pickup_cancellation_rate for ad_101 in scope_574: 18 of 303 (5.94%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_113",
+    "detail": "Ad limit for ad_101 in scope_574: cap $67 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "delivery_1187",
+    "detail": "Delivery of ad_102 in scope_574: pooled spend $454.72."
+   },
+   {
+    "source_id": "outcome-report_2484",
+    "detail": "Qualifying outcome report for ad_102 in scope_574: 0 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1256",
+    "detail": "paid_pickup_cancellation_rate for ad_102 in scope_574: 18 of 324 (5.56%), status confirmed."
+   },
+   {
+    "source_id": "scope_575",
+    "detail": "Eligible placement in Orange County. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1189",
+    "detail": "Delivery of ad_102 in scope_575: pooled spend $227.36."
+   },
+   {
+    "source_id": "outcome-report_2486",
+    "detail": "Qualifying outcome report for ad_102 in scope_575: 8 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1258",
+    "detail": "paid_pickup_cancellation_rate for ad_102 in scope_575: 12 of 276 (4.35%), status confirmed."
+   },
+   {
+    "source_id": "ad_101",
+    "detail": "Los Angeles: 48 confirmed qualifying orders at $11.25 per order and a 5.94% paid pickup cancellation rate. This is delivery evidence, not an A/B test result."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "Los Angeles shows zero reported qualifying orders, unavailable cost per order, and 5.56% paid pickup cancellations; settlement is not established. Orange County shows 8 confirmed orders at $28.42 per order and 4.35% cancellations, but is ineligible."
+   }
+  ],
+  "rationale": "To minimize cost per fulfilled paid featured tiramisu drink order, commit $67 of the $135 budget to ad_101 in Los Angeles at $11.25 per order and leave the rest unallocated. Its 5.94% paid pickup cancellation rate passes the 8.0% limit, but the 95% interval of 3.79–9.19% crosses it. Stop funding ad_101 if cancellations exceed 8.0%, and open the ad_102 follow-up only if the current Los Angeles cohort settles at zero."
+ },
+ "seconds": 11.3
+}

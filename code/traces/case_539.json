@@ -1,0 +1,435 @@
+{
+ "case_id": "case_539",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1932,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 940,
+ "evidence_ids": [
+  "ab-test_539",
+  "ad_01",
+  "ad_05",
+  "ad_143",
+  "arm_01",
+  "arm_02",
+  "case_539",
+  "delivery_523",
+  "delivery_524",
+  "delivery_525",
+  "outcome-report_1102",
+  "outcome-report_1104",
+  "outcome-report_1106",
+  "scope_127",
+  "scope_128",
+  "secondary-report_612",
+  "secondary-report_613",
+  "secondary-report_614"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_143",
+   "scope_id": "scope_127",
+   "allocation_usd": 120.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_143@scope_127: kit_eligibility_rejection_rate 11.02% passes <= 12.0% but its 95% interval 8.92-13.54% (n=708) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_143@scope_127",
+   "margin_pp": 0.98,
+   "text": "ad_143@scope_127 stays funded while kit_eligibility_rejection_rate stays <= 12.0% (now 11.02%, margin 0.98 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_143@scope_127",
+   "runner_up": "ad_01@scope_127",
+   "current": 3.67,
+   "threshold": 7.95,
+   "text": "funding shifts from ad_143@scope_127 to ad_01@scope_127 if the top row's cost per outcome rises above 7.95 (now 3.67)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_143",
+    "scope_id": "scope_127",
+    "allocation_usd": 120.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_539",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opener: eligibility-first control versus model-check-first treatment"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "In the completed New York City test, arm_01 recorded 84 confirmed eligible kit requests at $7.95 each and a 10.71% eligibility rejection rate; arm_02 recorded 182 at $3.67 each and an 11.02% rejection rate. Both met the 12.0% limit. The test isolated the caption opener, so it supports crediting the model-check-first opener for the lower observed cost in this setting—not for lowering rejections or for results in other markets."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_01 eligibility-first opener",
+     "ad_143 model-check-first opener"
+    ],
+    "varied": [
+     "Caption opener only"
+    ],
+    "held_fixed": [
+     "New York City iOS Instagram Feed audience and eligibility",
+     "Delivery window",
+     "Media asset",
+     "Offer",
+     "Body copy",
+     "CTA label",
+     "Equal arm spend",
+     "One count per eligible request after fulfillment confirms it"
+    ],
+    "decision_rule": "Repeat in the same eligible New York City scope. Switch to ad_01 if it has a confirmed eligibility rejection rate at or below 12.0% and either ad_143 exceeds 12.0% or ad_01 has a lower confirmed cost per eligible kit request. Fund neither arm if neither establishes that it meets the rejection limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_539",
+    "detail": "The completed test isolated the caption opener and held total arm spend fixed."
+   },
+   {
+    "source_id": "scope_127",
+    "detail": "New York City iOS Instagram Feed is the tested, eligible scope for replication."
+   },
+   {
+    "source_id": "scope_128",
+    "detail": "Chicago Android Instagram Feed is currently ineligible and does not establish that the opener effect transfers."
+   }
+  ],
+  "rationale": "Use the $120 budget on ad_143 in New York City to minimize cost per unique, fulfillment-confirmed eligible kit request ($3.67), subject to the 12.0% eligibility rejection limit. Its observed rejection rate passes at 11.02%, but the 95% interval of 8.92–13.54% (n=708) crosses the limit. No comparable peer benchmark was supplied. Revisit funding if rejection exceeds 12.0%, or switch to ad_01 if ad_143’s cost rises above $7.95 while ad_01 still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "claim_check",
+  "asks_for": [
+   "completed_test_analysis"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Count each eligible wall-anchoring kit request once, only after fulfillment confirms it."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2954,
+   "cached_tokens": 1709,
+   "output_tokens": 798,
+   "cost_usd": 0.010641,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2954,
+  "output": 798,
+  "cost_usd": 0.010641
+ },
+ "final_row": {
+  "case_id": "case_539",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_143",
+    "scope": {
+     "scope_id": "scope_127"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_127"
+    },
+    "spend_usd": 668.01,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.95,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 10.71,
+     "status": "confirmed",
+     "numerator": 63,
+     "denominator": 588,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.42,
+      "high": 9.97,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 8.46,
+      "high": 13.47,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_128"
+    },
+    "spend_usd": 567.84,
+    "qualifying_outcomes": 217,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.62,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 10.83,
+     "status": "confirmed",
+     "numerator": 91,
+     "denominator": 840,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.29,
+      "high": 3.0,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 8.91,
+      "high": 13.12,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_143",
+    "scope": {
+     "scope_id": "scope_127"
+    },
+    "spend_usd": 668.01,
+    "qualifying_outcomes": 182,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.67,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 11.02,
+     "status": "confirmed",
+     "numerator": 78,
+     "denominator": 708,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.17,
+      "high": 4.27,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 8.92,
+      "high": 13.54,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_539",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opener: eligibility-first control versus model-check-first treatment"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "In the completed New York City test, arm_01 recorded 84 confirmed eligible kit requests at $7.95 each and a 10.71% eligibility rejection rate; arm_02 recorded 182 at $3.67 each and an 11.02% rejection rate. Both met the 12.0% limit. The test isolated the caption opener, so it supports crediting the model-check-first opener for the lower observed cost in this setting—not for lowering rejections or for results in other markets."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_01 eligibility-first opener",
+     "ad_143 model-check-first opener"
+    ],
+    "varied": [
+     "Caption opener only"
+    ],
+    "held_fixed": [
+     "New York City iOS Instagram Feed audience and eligibility",
+     "Delivery window",
+     "Media asset",
+     "Offer",
+     "Body copy",
+     "CTA label",
+     "Equal arm spend",
+     "One count per eligible request after fulfillment confirms it"
+    ],
+    "decision_rule": "Repeat in the same eligible New York City scope. Switch to ad_01 if it has a confirmed eligibility rejection rate at or below 12.0% and either ad_143 exceeds 12.0% or ad_01 has a lower confirmed cost per eligible kit request. Fund neither arm if neither establishes that it meets the rejection limit.",
+    "sample_size_per_arm": 513,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.054 vs 0.100), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_539",
+    "detail": "Request: cost_per_outcome with $120 budget, secondary kit_eligibility_rejection_rate <= 12%, evidence cutoff 2026-01-30."
+   },
+   {
+    "source_id": "scope_127",
+    "detail": "Eligible placement in New York City. Spend cap $120."
+   },
+   {
+    "source_id": "delivery_523",
+    "detail": "Delivery of ad_01 in scope_127: pooled spend $668.01."
+   },
+   {
+    "source_id": "outcome-report_1102",
+    "detail": "Qualifying outcome report for ad_01 in scope_127: 84 outcomes."
+   },
+   {
+    "source_id": "secondary-report_612",
+    "detail": "kit_eligibility_rejection_rate for ad_01 in scope_127: 63 of 588 (10.71%), status confirmed."
+   },
+   {
+    "source_id": "scope_128",
+    "detail": "Eligible placement in Chicago. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_525",
+    "detail": "Delivery of ad_05 in scope_128: pooled spend $567.84."
+   },
+   {
+    "source_id": "outcome-report_1106",
+    "detail": "Qualifying outcome report for ad_05 in scope_128: 217 outcomes."
+   },
+   {
+    "source_id": "secondary-report_614",
+    "detail": "kit_eligibility_rejection_rate for ad_05 in scope_128: 91 of 840 (10.83%), status confirmed."
+   },
+   {
+    "source_id": "delivery_524",
+    "detail": "Delivery of ad_143 in scope_127: pooled spend $668.01."
+   },
+   {
+    "source_id": "outcome-report_1104",
+    "detail": "Qualifying outcome report for ad_143 in scope_127: 182 outcomes."
+   },
+   {
+    "source_id": "secondary-report_613",
+    "detail": "kit_eligibility_rejection_rate for ad_143 in scope_127: 78 of 708 (11.02%), status confirmed."
+   },
+   {
+    "source_id": "ab-test_539",
+    "detail": "The completed test isolated the caption opener and held total arm spend fixed."
+   }
+  ],
+  "rationale": "Use the $120 budget on ad_143 in New York City to minimize cost per unique, fulfillment-confirmed eligible kit request ($3.67), subject to the 12.0% eligibility rejection limit. Its observed rejection rate passes at 11.02%, but the 95% interval of 8.92–13.54% (n=708) crosses the limit. No comparable peer benchmark was supplied. Revisit funding if rejection exceeds 12.0%, or switch to ad_01 if ad_143’s cost rises above $7.95 while ad_01 still meets the limit."
+ },
+ "seconds": 10.1
+}

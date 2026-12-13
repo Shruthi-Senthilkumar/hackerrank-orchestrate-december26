@@ -1,0 +1,492 @@
+{
+ "case_id": "case_134",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 2175,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 1142,
+ "evidence_ids": [
+  "ab-test_134",
+  "ad_148",
+  "ad_21",
+  "ad_23",
+  "arm_01",
+  "arm_02",
+  "case_134",
+  "delivery_546",
+  "delivery_547",
+  "delivery_548",
+  "outcome-report_1148",
+  "outcome-report_1150",
+  "outcome-report_1152",
+  "scope_142",
+  "scope_143",
+  "secondary-report_636",
+  "secondary-report_637",
+  "secondary-report_638",
+  "video-segment_463",
+  "video-segment_464",
+  "video-segment_465",
+  "video-segment_466",
+  "video-segment_467",
+  "video-segment_500",
+  "video-segment_501"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_148",
+   "scope_id": "scope_142",
+   "allocation_usd": 135.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_148@scope_142: rejected_eligible_area_claim_rate 6.54% passes <= 8.0% but its 95% interval 4.88-8.73% (n=642) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_148@scope_142",
+   "margin_pp": 1.46,
+   "text": "ad_148@scope_142 stays funded while rejected_eligible_area_claim_rate stays <= 8.0% (now 6.54%, margin 1.46 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_148@scope_142",
+   "runner_up": "ad_21@scope_142",
+   "current": 3.37,
+   "threshold": 7.67,
+   "text": "funding shifts from ad_148@scope_142 to ad_21@scope_142 if the top row's cost per outcome rises above 7.67 (now 3.37)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_148",
+    "scope_id": "scope_142",
+    "allocation_usd": 135.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_21",
+    "element": "Caption opening",
+    "proposed_change": "For the retest, open with “Find a participating Secret Santa poster to start your gift claim.” Keep the CTA identical in both arms.",
+    "reference": "“Find a participating Secret Santa poster to start your gift claim.”",
+    "reason": "The treatment performed better in Greater London, but the listed CTAs differ. A matched CTA would clarify whether the caption opening drove the improvement.",
+    "source_id": "ad_148"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_134",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opening, the element identified in the test report"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Total arm spend"
+    ],
+    "finding": "At $506.16 per arm, arm_01 recorded 66 confirmed eligible gift claims at $7.67 each, with 7.27% rejected (48/660); arm_02 recorded 150 at $3.37 each, with 6.54% rejected (42/642). Both met the 8.0% limit on their observed rates. The test report identifies the caption opening as the isolated edit, but the ad records list different CTAs (“Learn More” and “See Details”), so the better result is established for the treatment as run, not conclusively for the caption alone. A claim counts only after an eligible participant receives confirmation that their bar will be sent."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: question-led caption",
+     "Treatment: poster-first caption"
+    ],
+    "varied": [
+     "Caption opening only"
+    ],
+    "held_fixed": [
+     "CTA button label",
+     "Video",
+     "Remaining caption copy",
+     "Offer",
+     "Claim confirmation flow",
+     "Greater London iOS Facebook Feed audience",
+     "Delivery window",
+     "Arm spend"
+    ],
+    "finding": "Repeat in the eligible Greater London scope. Test the West Midlands separately only if it becomes eligible; the existing West Midlands result is not a replication.",
+    "decision_rule": "Switch to the question-led opening if it has a lower confirmed cost per confirmed eligible gift claim and a confirmed rejected eligible-area claim rate at or below 8.0%, or if it meets that limit and the poster-first arm fails or cannot establish it. Do not fund either arm that fails or cannot establish the limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_134",
+    "detail": "Completed equal-spend Greater London comparison; identifies the caption opening as the isolated edit."
+   },
+   {
+    "source_id": "ad_148",
+    "detail": "Poster-first caption; listed CTA is “See Details.”"
+   },
+   {
+    "source_id": "ad_21",
+    "detail": "Question-led caption; listed CTA is “Learn More.”"
+   },
+   {
+    "source_id": "scope_142",
+    "detail": "Eligible repeat scope: Greater London, iOS, Facebook Feed."
+   },
+   {
+    "source_id": "scope_143",
+    "detail": "The West Midlands Android scope is ineligible, and its result comes from a different ad rather than a repeat of the test. No comparable peer benchmark is supplied."
+   }
+  ],
+  "rationale": "Put the $135 budget on ad_148 in Greater London to minimize cost per confirmed eligible gift claim ($3.37) while keeping the rejected eligible-area claim rate at or below 8.0%. Its observed 6.54% passes, but the 95% interval of 4.88%–8.73% (n=642) crosses the limit. Stop funding ad_148 if its rejection rate exceeds 8.0%, and shift to ad_21 if ad_148’s cost per claim rises above $7.67 and ad_21 still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "claim_check",
+  "asks_for": [
+   "completed_test_analysis"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "A gift claim counts once an eligible participant receives confirmation that their bar will be sent."
+  ]
+ },
+ "violations_initial": [
+  {
+   "rule": "creative.quote_not_found",
+   "item": "creative_recommendations[0]",
+   "message": "quoted text not found in ad copy or on-screen text: Find a participating Secret Santa poster to start your gift "
+  }
+ ],
+ "repair_used": true,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3221,
+   "cached_tokens": 1709,
+   "output_tokens": 1166,
+   "cost_usd": 0.014855,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1576,
+   "cached_tokens": 0,
+   "output_tokens": 933,
+   "cost_usd": 0.012482,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4797,
+  "output": 2099,
+  "cost_usd": 0.027337
+ },
+ "final_row": {
+  "case_id": "case_134",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_148",
+    "scope": {
+     "scope_id": "scope_142"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_148",
+    "scope": {
+     "scope_id": "scope_142"
+    },
+    "spend_usd": 506.16,
+    "qualifying_outcomes": 150,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.37,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 6.54,
+     "status": "confirmed",
+     "numerator": 42,
+     "denominator": 642,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.88,
+      "high": 3.99,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.88,
+      "high": 8.73,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_142"
+    },
+    "spend_usd": 506.16,
+    "qualifying_outcomes": 66,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.67,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 7.27,
+     "status": "confirmed",
+     "numerator": 48,
+     "denominator": 660,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.03,
+      "high": 9.92,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.53,
+      "high": 9.51,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_143"
+    },
+    "spend_usd": 430.2,
+    "qualifying_outcomes": 180,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.39,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 7.23,
+     "status": "confirmed",
+     "numerator": 36,
+     "denominator": 498,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.07,
+      "high": 2.78,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.27,
+      "high": 9.85,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "element": "Caption opening",
+    "proposed_change": "For the retest, use the poster-first caption opening from ad_148. Keep the CTA identical in both arms.",
+    "reason": "The treatment performed better in Greater London, but the listed CTAs differ. A matched CTA would clarify whether the caption opening drove the improvement.",
+    "source_id": "ad_148"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_134",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opening, the element identified in the test report"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Total arm spend"
+    ],
+    "finding": "At $506.16 per arm, arm_01 recorded 66 confirmed eligible gift claims at $7.67 each, with 7.27% rejected (48/660); arm_02 recorded 150 at $3.37 each, with 6.54% rejected (42/642). Both met the 8.0% limit on their observed rates. The test report identifies the caption opening as the isolated edit, but the ad records list different CTAs (“Learn More” and “See Details”), so the better result is established for the treatment as run, not conclusively for the caption alone. A claim counts only after an eligible participant receives confirmation that their bar will be sent."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: question-led caption",
+     "Treatment: poster-first caption"
+    ],
+    "varied": [
+     "Caption opening only"
+    ],
+    "held_fixed": [
+     "CTA button label",
+     "Video",
+     "Remaining caption copy",
+     "Offer",
+     "Claim confirmation flow",
+     "Greater London iOS Facebook Feed audience",
+     "Delivery window",
+     "Arm spend"
+    ],
+    "finding": "Repeat in the eligible Greater London scope. Test the West Midlands separately only if it becomes eligible; the existing West Midlands result is not a replication.",
+    "decision_rule": "Switch to the question-led opening if it has a lower confirmed cost per confirmed eligible gift claim and a confirmed rejected eligible-area claim rate at or below 8.0%, or if it meets that limit and the poster-first arm fails or cannot establish it. Do not fund either arm that fails or cannot establish the limit.",
+    "sample_size_per_arm": 444,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.041 vs 0.086), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_134",
+    "detail": "Request: cost_per_outcome with $135 budget, secondary rejected_eligible_area_claim_rate <= 8%, evidence cutoff 2026-12-12."
+   },
+   {
+    "source_id": "scope_142",
+    "detail": "Eligible placement in Greater London. Spend cap $135."
+   },
+   {
+    "source_id": "delivery_547",
+    "detail": "Delivery of ad_148 in scope_142: pooled spend $506.16."
+   },
+   {
+    "source_id": "outcome-report_1150",
+    "detail": "Qualifying outcome report for ad_148 in scope_142: 150 outcomes."
+   },
+   {
+    "source_id": "secondary-report_637",
+    "detail": "rejected_eligible_area_claim_rate for ad_148 in scope_142: 42 of 642 (6.54%), status confirmed."
+   },
+   {
+    "source_id": "delivery_546",
+    "detail": "Delivery of ad_21 in scope_142: pooled spend $506.16."
+   },
+   {
+    "source_id": "outcome-report_1148",
+    "detail": "Qualifying outcome report for ad_21 in scope_142: 66 outcomes."
+   },
+   {
+    "source_id": "secondary-report_636",
+    "detail": "rejected_eligible_area_claim_rate for ad_21 in scope_142: 48 of 660 (7.27%), status confirmed."
+   },
+   {
+    "source_id": "scope_143",
+    "detail": "Eligible placement in West Midlands. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_548",
+    "detail": "Delivery of ad_23 in scope_143: pooled spend $430.2."
+   },
+   {
+    "source_id": "outcome-report_1152",
+    "detail": "Qualifying outcome report for ad_23 in scope_143: 180 outcomes."
+   },
+   {
+    "source_id": "secondary-report_638",
+    "detail": "rejected_eligible_area_claim_rate for ad_23 in scope_143: 36 of 498 (7.23%), status confirmed."
+   },
+   {
+    "source_id": "ab-test_134",
+    "detail": "Completed equal-spend Greater London comparison; identifies the caption opening as the isolated edit."
+   },
+   {
+    "source_id": "ad_148",
+    "detail": "Poster-first caption; listed CTA is “See Details.”"
+   },
+   {
+    "source_id": "ad_21",
+    "detail": "Question-led caption; listed CTA is “Learn More.”"
+   }
+  ],
+  "rationale": "Put the $135 budget on ad_148 in Greater London to minimize cost per confirmed eligible gift claim ($3.37) while keeping the rejected eligible-area claim rate at or below 8.0%. Its observed 6.54% passes, but the 95% interval of 4.88%–8.73% (n=642) crosses the limit. Stop funding ad_148 if its rejection rate exceeds 8.0%, and shift to ad_21 if ad_148’s cost per claim rises above $7.67 and ad_21 still meets the limit."
+ },
+ "seconds": 25.4
+}

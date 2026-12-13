@@ -1,0 +1,290 @@
+{
+ "case_id": "case_480",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 949,
+ "pack_sections": [],
+ "model_view_tokens": 503,
+ "evidence_ids": [
+  "ad-limit_379",
+  "ad-limit_381",
+  "ad_58",
+  "ad_61",
+  "case_480",
+  "delivery_1773",
+  "delivery_1774",
+  "outcome-report_3726",
+  "outcome-report_3728",
+  "scope_955",
+  "scope_956",
+  "secondary-report_1842",
+  "secondary-report_1843"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_58",
+   "scope_id": "scope_955",
+   "allocation_usd": 135.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [
+  "ad_58@scope_955: two_channel_publication_failure_rate 8.75% passes <= 12.0% but its 95% interval 6.12-12.36% (n=320) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_58@scope_955",
+   "margin_pp": 3.25,
+   "text": "ad_58@scope_955 stays funded while two_channel_publication_failure_rate stays <= 12.0% (now 8.75%, margin 3.25 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_58@scope_955",
+   "runner_up": "ad_61@scope_956",
+   "current": 5.17,
+   "threshold": 7.55,
+   "text": "funding shifts from ad_58@scope_955 to ad_61@scope_956 if the top row's cost per outcome rises above 7.55 (now 5.17)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope_id": "scope_955",
+    "allocation_usd": 135.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "For first confirmed two-channel cross-posts, the $135 budget is fully allocated to ad_58/scope_955 at a cost per outcome of 5.17; its failure rate is 8.75%, within the 12% limit by 3.25 points. Keep it funded while the rate stays at or below 12%; shift to ad_61/scope_956 if its cost per outcome rises above 7.55.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "capacity_check",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Additional spend must be usable before the next operating cutoff.",
+   "A workspace counts once, when its first announcement is confirmed live on both assigned channels."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1098,
+   "cached_tokens": 0,
+   "output_tokens": 332,
+   "cost_usd": 0.005516,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "parse_question/reask",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1181,
+   "cached_tokens": 1095,
+   "output_tokens": 206,
+   "cost_usd": 0.002341,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 760,
+   "cached_tokens": 0,
+   "output_tokens": 306,
+   "cost_usd": 0.000229,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3039,
+  "output": 844,
+  "cost_usd": 0.008086
+ },
+ "final_row": {
+  "case_id": "case_480",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_955"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_955"
+    },
+    "spend_usd": 392.72,
+    "qualifying_outcomes": 76,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.17,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "unit": "percent",
+     "value": 8.75,
+     "status": "confirmed",
+     "numerator": 28,
+     "denominator": 320,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.13,
+      "high": 6.56,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.12,
+      "high": 12.36,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_956"
+    },
+    "spend_usd": 392.72,
+    "qualifying_outcomes": 52,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.55,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "unit": "percent",
+     "value": 9.21,
+     "status": "confirmed",
+     "numerator": 28,
+     "denominator": 304,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.76,
+      "high": 10.11,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.45,
+      "high": 12.99,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_480",
+    "detail": "Request: cost_per_outcome with $135 budget, secondary two_channel_publication_failure_rate <= 12%, evidence cutoff 2026-04-08."
+   },
+   {
+    "source_id": "scope_955",
+    "detail": "Eligible placement in US Eastern. Spend cap $135."
+   },
+   {
+    "source_id": "delivery_1773",
+    "detail": "Delivery of ad_58 in scope_955: pooled spend $392.72."
+   },
+   {
+    "source_id": "outcome-report_3726",
+    "detail": "Qualifying outcome report for ad_58 in scope_955: 76 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1842",
+    "detail": "two_channel_publication_failure_rate for ad_58 in scope_955: 28 of 320 (8.75%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_379",
+    "detail": "Ad limit for ad_58 in scope_955: cap $135 (scope_max_spend)."
+   },
+   {
+    "source_id": "scope_956",
+    "detail": "Eligible placement in US Pacific. Spend cap $135."
+   },
+   {
+    "source_id": "delivery_1774",
+    "detail": "Delivery of ad_61 in scope_956: pooled spend $392.72."
+   },
+   {
+    "source_id": "outcome-report_3728",
+    "detail": "Qualifying outcome report for ad_61 in scope_956: 52 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1843",
+    "detail": "two_channel_publication_failure_rate for ad_61 in scope_956: 28 of 304 (9.21%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_381",
+    "detail": "Ad limit for ad_61 in scope_956: cap $67 (ad_limit_max_spend)."
+   }
+  ],
+  "rationale": "For first confirmed two-channel cross-posts, the $135 budget is fully allocated to ad_58/scope_955 at a cost per outcome of 5.17; its failure rate is 8.75%, within the 12% limit by 3.25 points. Keep it funded while the rate stays at or below 12%; shift to ad_61/scope_956 if its cost per outcome rises above 7.55."
+ },
+ "seconds": 11.3
+}

@@ -1,0 +1,364 @@
+{
+ "case_id": "case_308",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [
+  "ad 'ad_131' not valid",
+  "ad 'ad_132' not valid"
+ ],
+ "pack_tokens": 1343,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 737,
+ "evidence_ids": [
+  "ad-limit_734",
+  "ad-limit_736",
+  "ad_131",
+  "ad_132",
+  "case_308",
+  "delivery_1048",
+  "delivery_1049",
+  "delivery_1050",
+  "outcome-report_2170",
+  "outcome-report_2171",
+  "outcome-report_2173",
+  "scope_482",
+  "scope_483",
+  "secondary-report_1117",
+  "secondary-report_1118",
+  "secondary-report_1119"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_132",
+   "scope_id": "scope_482",
+   "allocation_usd": 55.0
+  },
+  {
+   "ad_variant_id": "ad_131",
+   "scope_id": "scope_482",
+   "allocation_usd": 65.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [
+  "ad_131@scope_482: first_sandbox_publish_failure_rate 7.92% passes <= 10.0% but its 95% interval 4.93-12.48% (n=202) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_132@scope_482",
+   "margin_pp": 2.96,
+   "text": "ad_132@scope_482 stays funded while first_sandbox_publish_failure_rate stays <= 10.0% (now 7.04%, margin 2.96 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_131@scope_482",
+   "margin_pp": 2.08,
+   "text": "ad_131@scope_482 stays funded while first_sandbox_publish_failure_rate stays <= 10.0% (now 7.92%, margin 2.08 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_132@scope_482",
+   "runner_up": "ad_131@scope_482",
+   "current": 98,
+   "threshold": 70,
+   "text": "funding shifts from ad_132@scope_482 to ad_131@scope_482 if the top row's confirmed outcomes fall below 70 (now 98)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope_id": "scope_482",
+    "allocation_usd": 55.0
+   },
+   {
+    "ad_variant_id": "ad_131",
+    "scope_id": "scope_482",
+    "allocation_usd": 65.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "The plan targets the maximum number of verified first sandbox campaign publications with a $120 budget and a first-sandbox-publish failure-rate limit of 10%; it allocates $55 to ad_132 and $65 to ad_131, with current rates of 7.04% and 7.92%, respectively. The plan would change if either funded ad’s failure rate rises above 10%.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Texas"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Maximize verified first sandbox campaign publications from the offered LinkedIn blocks within the $120 budget.",
+   "Credit the first verified sandbox campaign publication once per eligible organization.",
+   "Use the settled historical first sandbox publish failure rate to enforce the ceiling of 10.0%.",
+   "Book at most one complete block at its signed price: $112 for ad_131 or $55 for ad_132. No partial placements; capacity is included.",
+   "For each block, divide its signed price by the historical spend for the same ad, multiply by the qualifying outcomes from that same delivery, and round down to a whole outcome."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1356,
+   "cached_tokens": 0,
+   "output_tokens": 277,
+   "cost_usd": 0.005482,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 829,
+   "cached_tokens": 0,
+   "output_tokens": 256,
+   "cost_usd": 0.000211,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2185,
+  "output": 533,
+  "cost_usd": 0.005693
+ },
+ "final_row": {
+  "case_id": "case_308",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_482"
+    },
+    "allocation_usd": 55
+   },
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_482"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_482"
+    },
+    "spend_usd": 617.33,
+    "qualifying_outcomes": 70,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 70,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 7.92,
+     "status": "confirmed",
+     "numerator": 16,
+     "denominator": 202,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 54.57,
+      "high": 88.44,
+      "method": "poisson"
+     },
+     "secondary": {
+      "low": 4.93,
+      "high": 12.48,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_483"
+    },
+    "spend_usd": 617.33,
+    "qualifying_outcomes": 175,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 175,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "status": "confirmed",
+     "numerator": 24,
+     "denominator": 336,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 150.03,
+      "high": 202.94,
+      "method": "poisson"
+     },
+     "secondary": {
+      "low": 4.85,
+      "high": 10.41,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_482"
+    },
+    "spend_usd": 617.33,
+    "qualifying_outcomes": 98,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 98,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 7.04,
+     "status": "confirmed",
+     "numerator": 30,
+     "denominator": 426,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 79.56,
+      "high": 119.43,
+      "method": "poisson"
+     },
+     "secondary": {
+      "low": 4.98,
+      "high": 9.88,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_308",
+    "detail": "Request: max_confirmed_outcomes with $120 budget, secondary first_sandbox_publish_failure_rate <= 10%, evidence cutoff 2026-08-27."
+   },
+   {
+    "source_id": "scope_482",
+    "detail": "Eligible placement in Texas. Spend cap $120."
+   },
+   {
+    "source_id": "delivery_1048",
+    "detail": "Delivery of ad_131 in scope_482: pooled spend $617.33."
+   },
+   {
+    "source_id": "outcome-report_2171",
+    "detail": "Qualifying outcome report for ad_131 in scope_482: 70 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1117",
+    "detail": "first_sandbox_publish_failure_rate for ad_131 in scope_482: 16 of 202 (7.92%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_734",
+    "detail": "Ad limit for ad_131 in scope_482: cap $112 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "scope_483",
+    "detail": "Eligible placement in Sydney. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1050",
+    "detail": "Delivery of ad_131 in scope_483: pooled spend $617.33."
+   },
+   {
+    "source_id": "outcome-report_2173",
+    "detail": "Qualifying outcome report for ad_131 in scope_483: 175 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1119",
+    "detail": "first_sandbox_publish_failure_rate for ad_131 in scope_483: 24 of 336 (7.14%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1049",
+    "detail": "Delivery of ad_132 in scope_482: pooled spend $617.33."
+   },
+   {
+    "source_id": "outcome-report_2170",
+    "detail": "Qualifying outcome report for ad_132 in scope_482: 98 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1118",
+    "detail": "first_sandbox_publish_failure_rate for ad_132 in scope_482: 30 of 426 (7.04%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_736",
+    "detail": "Ad limit for ad_132 in scope_482: cap $55 (ad_limit_max_spend)."
+   }
+  ],
+  "rationale": "The plan targets the maximum number of verified first sandbox campaign publications with a $120 budget and a first-sandbox-publish failure-rate limit of 10%; it allocates $55 to ad_132 and $65 to ad_131, with current rates of 7.04% and 7.92%, respectively. The plan would change if either funded ad’s failure rate rises above 10%."
+ },
+ "seconds": 7.1
+}

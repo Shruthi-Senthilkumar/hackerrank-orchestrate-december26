@@ -1,0 +1,513 @@
+{
+ "case_id": "case_454",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1960,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 999,
+ "evidence_ids": [
+  "ab-test_454",
+  "ad-limit_909",
+  "ad-limit_910",
+  "ad_214",
+  "ad_215",
+  "ad_40",
+  "arm_01",
+  "arm_02",
+  "case_454",
+  "delivery_2262",
+  "delivery_2263",
+  "delivery_2264",
+  "outcome-report_4757",
+  "outcome-report_5264",
+  "outcome-report_5265",
+  "scope_1299",
+  "scope_1300",
+  "secondary-report_2287",
+  "secondary-report_2288",
+  "secondary-report_2289"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_215",
+   "scope_id": "scope_1299",
+   "allocation_usd": 155.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_215@scope_1299: invalid_estimate_rate 5.97% passes <= 8.0% but its 95% interval 4.26-8.31% (n=536) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_215@scope_1299",
+   "margin_pp": 2.03,
+   "text": "ad_215@scope_1299 stays funded while invalid_estimate_rate stays <= 8.0% (now 5.97%, margin 2.03 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_215@scope_1299",
+   "runner_up": "ad_214@scope_1299",
+   "current": 7.04,
+   "threshold": 9.51,
+   "text": "funding shifts from ad_215@scope_1299 to ad_214@scope_1299 if the top row's cost per outcome rises above 9.51 (now 7.04)"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_214"
+   },
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_215"
+   },
+   "error": null
+  }
+ ],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_214",
+    "scope_id": "scope_1299",
+    "allocation_usd": 155.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_214",
+    "element": "Primary copy",
+    "proposed_change": "Test the existing line against: “See if your phone qualifies for trade-in. Check its model and condition to get an estimate.”",
+    "reference": "“Check your current phone model and condition for an eligible trade-in estimate.”",
+    "reason": "Test whether putting eligibility first lowers the cost per verified estimate without increasing the invalid-estimate rate above the limit. Keep the black front-and-back product render and the “Check trade-in value” CTA unchanged.",
+    "source_id": "ad_214"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_454",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Product render: arm_01 showed a white or silver concept phone; arm_02 showed a black iPhone render. Both showed front and back views side by side."
+    ],
+    "held_fixed": [
+     "Eligible randomized audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer",
+     "Destination",
+     "Primary copy",
+     "CTA"
+    ],
+    "finding": "arm_01 (ad_215) recorded 100 verified eligible estimates at $7.04 each, with a 5.97% invalid-estimate rate (32/536). arm_02 (ad_214) recorded 74 at $9.51 each, with a 4.76% invalid-estimate rate (24/504). Both met the 8.0% limit on their observed rates. The concept render had the lower cost in the completed test, but it is not suitable for the active-inventory placement."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_214 with current copy",
+     "Challenger: ad_214 with eligibility-first copy"
+    ],
+    "varied": [
+     "Primary copy only"
+    ],
+    "held_fixed": [
+     "Black iPhone front-and-back render",
+     "California audience",
+     "Facebook Feed placement",
+     "Offer",
+     "Destination",
+     "“Check trade-in value” CTA",
+     "Outcome definition: first completed verified trade-in estimate for an eligible model and condition"
+    ],
+    "decision_rule": "Switch to the challenger only if it delivers a lower confirmed cost per first completed verified eligible trade-in estimate than the concurrent control and its confirmed invalid-estimate rate is at or below 8.0%. Otherwise, retain the control if it still meets the limit; fund neither arm if neither establishes a pass."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_214",
+    "detail": "The inspected image shows a black phone from the front and back, side by side, and the catalog identifies it as an iPhone. It is the supported existing render for rollout; the image description does not identify an exact inventory SKU."
+   },
+   {
+    "source_id": "ad_215",
+    "detail": "The inspected image explicitly shows a white or silver concept smartphone, which conflicts with the active-inventory requirement."
+   },
+   {
+    "source_id": "scope_1299",
+    "detail": "Eligible California Facebook Feed scope with a $155 spend cap."
+   },
+   {
+    "source_id": "ab-test_454",
+    "detail": "The randomized comparison isolated the product render; both arms passed the invalid-estimate limit on their observed rates."
+   }
+  ],
+  "rationale": "Put the $155 California budget behind ad_214 to minimize cost per verified eligible trade-in estimate using an existing iPhone render: $9.51 per estimate and 4.76% invalid against the 8.0% limit. The cheaper ad_215 is a concept render, and its 95% invalid-rate interval of 4.26–8.31% crosses the limit. Switch only if an inventory-compliant alternative beats ad_214’s cost and confirms an invalid-estimate rate at or below 8.0%.",
+  "override_reason": "The suggested ad_215 shows a concept phone rather than an active-inventory iPhone. Allocate to ad_214, the existing iPhone render supported by the catalog and inspected image, which passes the secondary limit.",
+  "override_evidence": [
+   "ad_215",
+   "ad_214"
+  ],
+  "asks_for": [
+   "completed_test_analysis",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "completed_test_analysis",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "California"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Use one existing iPhone render and verify the actual product image against the active inventory requirement.",
+   "Count one verified trade-in estimate for an eligible model and condition.",
+   "Decide what can go live today and support the decision with a specific timestamp, image detail, or line of copy.",
+   "Report both completed arms and identify what actually changed.",
+   "Propose one controlled follow-up A/B test on the rollout-ready creative. Make only one change and keep the currently approved cue, audience, placement, offer, destination, and CTA fixed unless one of them is the element being tested."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "override_accepted: The suggested ad_215 shows a concept phone rather than an active-inventory iPhone. Allocate to ad_214, the existing iPhone render supported by the catalog and i (cites ['ad_215', 'ad_214'])"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3085,
+   "cached_tokens": 1709,
+   "output_tokens": 82,
+   "cost_usd": 0.003743,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3343,
+   "cached_tokens": 3082,
+   "output_tokens": 1132,
+   "cost_usd": 0.01215,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 6428,
+  "output": 1214,
+  "cost_usd": 0.015893
+ },
+ "final_row": {
+  "case_id": "case_454",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_214",
+    "scope": {
+     "scope_id": "scope_1299"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_214",
+    "scope": {
+     "scope_id": "scope_1299"
+    },
+    "spend_usd": 703.52,
+    "qualifying_outcomes": 74,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.51,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 4.76,
+     "status": "confirmed",
+     "numerator": 24,
+     "denominator": 504,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 7.57,
+      "high": 12.11,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.22,
+      "high": 6.99,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_215",
+    "scope": {
+     "scope_id": "scope_1299"
+    },
+    "spend_usd": 703.52,
+    "qualifying_outcomes": 100,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.04,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 5.97,
+     "status": "confirmed",
+     "numerator": 32,
+     "denominator": 536,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.78,
+      "high": 8.65,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.26,
+      "high": 8.31,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_40",
+    "scope": {
+     "scope_id": "scope_1300"
+    },
+    "spend_usd": 982.08,
+    "qualifying_outcomes": 171,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.74,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 6.12,
+     "status": "confirmed",
+     "numerator": 48,
+     "denominator": 784,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.94,
+      "high": 6.71,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.65,
+      "high": 8.02,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_214",
+    "element": "Primary copy",
+    "proposed_change": "Test the existing line against: “See if your phone qualifies for trade-in. Check its model and condition to get an estimate.”",
+    "reference": "“Check your current phone model and condition for an eligible trade-in estimate.”",
+    "reason": "Test whether putting eligibility first lowers the cost per verified estimate without increasing the invalid-estimate rate above the limit. Keep the black front-and-back product render and the “Check trade-in value” CTA unchanged.",
+    "source_id": "ad_214"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_454",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Product render: arm_01 showed a white or silver concept phone; arm_02 showed a black iPhone render. Both showed front and back views side by side."
+    ],
+    "held_fixed": [
+     "Eligible randomized audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer",
+     "Destination",
+     "Primary copy",
+     "CTA"
+    ],
+    "finding": "arm_01 (ad_215) recorded 100 verified eligible estimates at $7.04 each, with a 5.97% invalid-estimate rate (32/536). arm_02 (ad_214) recorded 74 at $9.51 each, with a 4.76% invalid-estimate rate (24/504). Both met the 8.0% limit on their observed rates. The concept render had the lower cost in the completed test, but it is not suitable for the active-inventory placement."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_214 with current copy",
+     "Challenger: ad_214 with eligibility-first copy"
+    ],
+    "varied": [
+     "Primary copy only"
+    ],
+    "held_fixed": [
+     "Black iPhone front-and-back render",
+     "California audience",
+     "Facebook Feed placement",
+     "Offer",
+     "Destination",
+     "“Check trade-in value” CTA",
+     "Outcome definition: first completed verified trade-in estimate for an eligible model and condition"
+    ],
+    "decision_rule": "Switch to the challenger only if it delivers a lower confirmed cost per first completed verified eligible trade-in estimate than the concurrent control and its confirmed invalid-estimate rate is at or below 8.0%. Otherwise, retain the control if it still meets the limit; fund neither arm if neither establishes a pass.",
+    "sample_size_per_arm": 13437,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.062 vs 0.054), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_454",
+    "detail": "Request: cost_per_outcome with $155 budget, secondary invalid_estimate_rate <= 8%, evidence cutoff 2026-11-06."
+   },
+   {
+    "source_id": "scope_1299",
+    "detail": "Eligible placement in California. Spend cap $155."
+   },
+   {
+    "source_id": "delivery_2262",
+    "detail": "Delivery of ad_214 in scope_1299: pooled spend $703.52."
+   },
+   {
+    "source_id": "outcome-report_5264",
+    "detail": "Qualifying outcome report for ad_214 in scope_1299: 74 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2287",
+    "detail": "invalid_estimate_rate for ad_214 in scope_1299: 24 of 504 (4.76%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_909",
+    "detail": "Ad limit for ad_214 in scope_1299: cap $155 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_2263",
+    "detail": "Delivery of ad_215 in scope_1299: pooled spend $703.52."
+   },
+   {
+    "source_id": "outcome-report_5265",
+    "detail": "Qualifying outcome report for ad_215 in scope_1299: 100 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2288",
+    "detail": "invalid_estimate_rate for ad_215 in scope_1299: 32 of 536 (5.97%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_910",
+    "detail": "Ad limit for ad_215 in scope_1299: cap $155 (scope_max_spend)."
+   },
+   {
+    "source_id": "scope_1300",
+    "detail": "Eligible placement in New York. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2264",
+    "detail": "Delivery of ad_40 in scope_1300: pooled spend $982.08."
+   },
+   {
+    "source_id": "outcome-report_4757",
+    "detail": "Qualifying outcome report for ad_40 in scope_1300: 171 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2289",
+    "detail": "invalid_estimate_rate for ad_40 in scope_1300: 48 of 784 (6.12%), status confirmed."
+   },
+   {
+    "source_id": "ad_214",
+    "detail": "The inspected image shows a black phone from the front and back, side by side, and the catalog identifies it as an iPhone. It is the supported existing render for rollout; the image description does not identify an exact inventory SKU."
+   },
+   {
+    "source_id": "ad_215",
+    "detail": "The inspected image explicitly shows a white or silver concept smartphone, which conflicts with the active-inventory requirement."
+   },
+   {
+    "source_id": "ab-test_454",
+    "detail": "The randomized comparison isolated the product render; both arms passed the invalid-estimate limit on their observed rates."
+   }
+  ],
+  "rationale": "Put the $155 California budget behind ad_214 to minimize cost per verified eligible trade-in estimate using an existing iPhone render: $9.51 per estimate and 4.76% invalid against the 8.0% limit. The cheaper ad_215 is a concept render, and its 95% invalid-rate interval of 4.26–8.31% crosses the limit. Switch only if an inventory-compliant alternative beats ad_214’s cost and confirms an invalid-estimate rate at or below 8.0%."
+ },
+ "seconds": 16.4
+}

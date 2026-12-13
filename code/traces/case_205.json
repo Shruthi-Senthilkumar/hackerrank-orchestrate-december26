@@ -1,0 +1,439 @@
+{
+ "case_id": "case_205",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1461,
+ "pack_sections": [],
+ "model_view_tokens": 856,
+ "evidence_ids": [
+  "ad-limit_510",
+  "ad-limit_511",
+  "ad_164",
+  "ad_63",
+  "ad_64",
+  "case_205",
+  "delivery_2390",
+  "delivery_2391",
+  "delivery_2392",
+  "outcome-report_5016",
+  "outcome-report_5018",
+  "outcome-report_5020",
+  "scope_1392",
+  "scope_1393",
+  "secondary-report_2401",
+  "secondary-report_2402",
+  "secondary-report_2403"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_63",
+   "scope_id": "scope_1392",
+   "allocation_usd": 85.0
+  },
+  {
+   "ad_variant_id": "ad_64",
+   "scope_id": "scope_1393",
+   "allocation_usd": 55.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_63@scope_1392",
+   "margin_pp": 2.2,
+   "text": "ad_63@scope_1392 stays funded while install_eligibility_rejection_rate stays <= 5.0% (now 2.8%, margin 2.2 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_64@scope_1393",
+   "margin_pp": 2.35,
+   "text": "ad_64@scope_1393 stays funded while install_eligibility_rejection_rate stays <= 5.0% (now 2.65%, margin 2.35 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_63@scope_1392",
+   "runner_up": "ad_64@scope_1393",
+   "current": 3.13,
+   "threshold": 4.35,
+   "text": "funding shifts from ad_63@scope_1392 to ad_64@scope_1393 if the top row's cost per outcome rises above 4.35 (now 3.13)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_164@scope_1392",
+   "secondary_pct": 9.57,
+   "limit_pct": 5.0,
+   "text": "ad_164@scope_1392 has a better cost_per_outcome (2.37) but its install_eligibility_rejection_rate 9.57% misses <= 5.0%; it would win if that reached 5.0% or better"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope_id": "scope_1392",
+    "allocation_usd": 85.0
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope_id": "scope_1393",
+    "allocation_usd": 55.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: current ad_63 copy",
+     "Treatment: plain-language first-session copy"
+    ],
+    "varied": [
+     "Body copy only: replace the current opener and description with “Install and open the DraftKings fantasy app. On your first visit, you can explore how the Battle Royale fantasy contest works.”"
+    ],
+    "held_fixed": [
+     "Image",
+     "Install Now CTA",
+     "scope_1392 audience and placement",
+     "Delivery window",
+     "Attribution and eligibility rules: count one eligible first app open after a new install attributed to the ad"
+    ],
+    "finding": "Awaiting approval; do not use this proposal to change today’s spend. The evidence pack contains no completed A/B test results.",
+    "decision_rule": "Switch area A to the plain-language copy only if it delivers a lower confirmed cost per eligible attributed first app open than the concurrent control and its install eligibility rejection rate is at or below 5.0%."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_63",
+    "detail": "Area A rollout at the $85 cap; $3.13 per eligible attributed first app open and 2.8% rejection. Its current Battle Royale copy is the proposed control."
+   },
+   {
+    "source_id": "ad_64",
+    "detail": "Area B rollout receives $55; $4.35 per eligible attributed first app open and 2.65% rejection."
+   },
+   {
+    "source_id": "ad_164",
+    "detail": "Excluded despite a $2.37 cost per eligible attributed first app open because its 9.57% rejection rate exceeds the 5.0% limit."
+   },
+   {
+    "source_id": "scope_1392",
+    "detail": "Approved area A market and proposed test scope."
+   },
+   {
+    "source_id": "scope_1393",
+    "detail": "Approved area B market."
+   }
+  ],
+  "rationale": "To minimize cost per eligible attributed first app open, commit $85 to area A at $3.13 per open and $55 to area B at $4.35 per open, using the full $140 budget. Their rejection rates of 2.8% and 2.65% pass the 5.0% limit; ad_164 fails it at 9.57%. The proposed test is awaiting approval and does not affect today’s spend. Re-rank if ad_63’s cost rises above $4.35, either funded ad exceeds 5.0% rejection, or ad_164 reaches 5.0% rejection or lower while retaining its $2.37 cost advantage.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Split $140 across the two approved markets.",
+   "The proposed creative test is awaiting approval.",
+   "Recommend a comparison only if it addresses whether explaining the first session more plainly improves verified opens.",
+   "Count one eligible first app open following a new install attributed to the ad."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1145,
+   "cached_tokens": 0,
+   "output_tokens": 296,
+   "cost_usd": 0.00525,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2927,
+   "cached_tokens": 1709,
+   "output_tokens": 871,
+   "cost_usd": 0.011317,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4072,
+  "output": 1167,
+  "cost_usd": 0.016567
+ },
+ "final_row": {
+  "case_id": "case_205",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1392"
+    },
+    "allocation_usd": 85
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1393"
+    },
+    "allocation_usd": 55
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_164",
+    "scope": {
+     "scope_id": "scope_1392"
+    },
+    "spend_usd": 860.97,
+    "qualifying_outcomes": 363,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.37,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.57,
+     "status": "confirmed",
+     "numerator": 45,
+     "denominator": 470,
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 2.14,
+      "high": 2.64,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.23,
+      "high": 12.57,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1392"
+    },
+    "spend_usd": 860.97,
+    "qualifying_outcomes": 275,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.13,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 2.8,
+     "status": "confirmed",
+     "numerator": 18,
+     "denominator": 642,
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.78,
+      "high": 3.54,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 1.78,
+      "high": 4.39,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1393"
+    },
+    "spend_usd": 860.97,
+    "qualifying_outcomes": 198,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.35,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 2.65,
+     "status": "confirmed",
+     "numerator": 15,
+     "denominator": 565,
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.78,
+      "high": 5.02,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 1.62,
+      "high": 4.33,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: current ad_63 copy",
+     "Treatment: plain-language first-session copy"
+    ],
+    "varied": [
+     "Body copy only: replace the current opener and description with “Install and open the DraftKings fantasy app. On your first visit, you can explore how the Battle Royale fantasy contest works.”"
+    ],
+    "held_fixed": [
+     "Image",
+     "Install Now CTA",
+     "scope_1392 audience and placement",
+     "Delivery window",
+     "Attribution and eligibility rules: count one eligible first app open after a new install attributed to the ad"
+    ],
+    "finding": "Awaiting approval; do not use this proposal to change today’s spend. The evidence pack contains no completed A/B test results.",
+    "decision_rule": "Switch area A to the plain-language copy only if it delivers a lower confirmed cost per eligible attributed first app open than the concurrent control and its install eligibility rejection rate is at or below 5.0%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_205",
+    "detail": "Request: cost_per_outcome with $140 budget, secondary install_eligibility_rejection_rate <= 5%, evidence cutoff 2026-09-15."
+   },
+   {
+    "source_id": "scope_1392",
+    "detail": "Eligible placement in designated area A. Spend cap $140."
+   },
+   {
+    "source_id": "delivery_2392",
+    "detail": "Delivery of ad_164 in scope_1392: pooled spend $860.97."
+   },
+   {
+    "source_id": "outcome-report_5020",
+    "detail": "Qualifying outcome report for ad_164 in scope_1392: 363 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2403",
+    "detail": "install_eligibility_rejection_rate for ad_164 in scope_1392: 45 of 470 (9.57%), status confirmed."
+   },
+   {
+    "source_id": "delivery_2390",
+    "detail": "Delivery of ad_63 in scope_1392: pooled spend $860.97."
+   },
+   {
+    "source_id": "outcome-report_5016",
+    "detail": "Qualifying outcome report for ad_63 in scope_1392: 275 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2401",
+    "detail": "install_eligibility_rejection_rate for ad_63 in scope_1392: 18 of 642 (2.8%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_510",
+    "detail": "Ad limit for ad_63 in scope_1392: cap $85 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "scope_1393",
+    "detail": "Eligible placement in designated area B. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2391",
+    "detail": "Delivery of ad_64 in scope_1393: pooled spend $860.97."
+   },
+   {
+    "source_id": "outcome-report_5018",
+    "detail": "Qualifying outcome report for ad_64 in scope_1393: 198 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2402",
+    "detail": "install_eligibility_rejection_rate for ad_64 in scope_1393: 15 of 565 (2.65%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_511",
+    "detail": "Ad limit for ad_64 in scope_1393: cap $80 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_63",
+    "detail": "Area A rollout at the $85 cap; $3.13 per eligible attributed first app open and 2.8% rejection. Its current Battle Royale copy is the proposed control."
+   },
+   {
+    "source_id": "ad_64",
+    "detail": "Area B rollout receives $55; $4.35 per eligible attributed first app open and 2.65% rejection."
+   },
+   {
+    "source_id": "ad_164",
+    "detail": "Excluded despite a $2.37 cost per eligible attributed first app open because its 9.57% rejection rate exceeds the 5.0% limit."
+   }
+  ],
+  "rationale": "To minimize cost per eligible attributed first app open, commit $85 to area A at $3.13 per open and $55 to area B at $4.35 per open, using the full $140 budget. Their rejection rates of 2.8% and 2.65% pass the 5.0% limit; ad_164 fails it at 9.57%. The proposed test is awaiting approval and does not affect today’s spend. Re-rank if ad_63’s cost rises above $4.35, either funded ad exceeds 5.0% rejection, or ad_164 reaches 5.0% rejection or lower while retaining its $2.37 cost advantage."
+ },
+ "seconds": 15.7
+}

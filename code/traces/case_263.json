@@ -1,0 +1,398 @@
+{
+ "case_id": "case_263",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1151,
+ "pack_sections": [],
+ "model_view_tokens": 554,
+ "evidence_ids": [
+  "ad-limit_99",
+  "ad_58",
+  "ad_61",
+  "case_263",
+  "delivery_1013",
+  "delivery_1014",
+  "delivery_1015",
+  "outcome-report_2089",
+  "outcome-report_2090",
+  "outcome-report_2093",
+  "scope_459",
+  "scope_460",
+  "secondary-report_1082",
+  "secondary-report_1083",
+  "secondary-report_1084"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_61",
+   "scope_id": "scope_459",
+   "allocation_usd": 67.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_61@scope_459: two_channel_publication_failure_rate 10.11% passes <= 12.0% but its 95% interval 7.39-13.68% (n=356) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_61@scope_459",
+   "margin_pp": 1.89,
+   "text": "ad_61@scope_459 stays funded while two_channel_publication_failure_rate stays <= 12.0% (now 10.11%, margin 1.89 points)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_58@scope_459",
+   "settles_on": "2026-04-11",
+   "text": "ad_58@scope_459 has a report still pending (settles 2026-04-11); the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope_id": "scope_459",
+    "allocation_usd": 67.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_61",
+    "detail": "In US Eastern, 44 workspaces confirmed their first cross-post on both assigned channels at $7.16 each. The publication failure rate was 10.11%, with a 95% interval of 7.39–13.68% (n=356)."
+   },
+   {
+    "source_id": "ad_58",
+    "detail": "The US Eastern outcome count is pending, not zero, and is due to settle on 2026-04-11, after the 2026-04-10 decision deadline. The pack contains no completed A/B test to analyze."
+   },
+   {
+    "source_id": "scope_460",
+    "detail": "US Pacific is ineligible, so its confirmed outcomes do not justify an allocation or establish the US Eastern cohort's result."
+   }
+  ],
+  "rationale": "To minimize cost per workspace with a first announcement confirmed live on both assigned channels, commit $67 of the $135 budget to ad_61 in US Eastern at $7.16 per confirmed workspace and leave the rest unallocated. Its 10.11% publication failure rate passes the 12.0% limit, but the 95% interval of 7.39–13.68% crosses it. Defer the ad_58 revision and follow-up test because the current count is pending, not zero. Keep ad_61 funded while its failure rate stays at or below 12.0%, and recommend an ad_58 creative test only if the report due April 11 settles at zero.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [
+   "ad_58"
+  ],
+  "constraints": [
+   "Follow-up creative test for ad_58 only if the current cohort has a settled count of zero.",
+   "Count each workspace once its first announcement is confirmed live on both assigned channels."
+  ]
+ },
+ "violations_initial": [
+  {
+   "rule": "required.creative",
+   "item": "creative_recommendations",
+   "message": "a creative edit or brief was asked for"
+  },
+  {
+   "rule": "required.proposed_test",
+   "item": "comparisons",
+   "message": "a proposed comparison was asked for"
+  }
+ ],
+ "repair_used": true,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2572,
+   "cached_tokens": 1709,
+   "output_tokens": 564,
+   "cost_usd": 0.007537,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1164,
+   "cached_tokens": 0,
+   "output_tokens": 800,
+   "cost_usd": 0.010328,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3736,
+  "output": 1364,
+  "cost_usd": 0.017865
+ },
+ "final_row": {
+  "case_id": "case_263",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_459"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_459"
+    },
+    "spend_usd": 265.16,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "unit": "percent",
+     "value": 10.32,
+     "status": "confirmed",
+     "numerator": 26,
+     "denominator": 252,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 7.14,
+      "high": 14.69,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_460"
+    },
+    "spend_usd": 132.56,
+    "qualifying_outcomes": 8,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 16.57,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "unit": "percent",
+     "value": 8.77,
+     "status": "confirmed",
+     "numerator": 20,
+     "denominator": 228,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 8.41,
+      "high": 38.48,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.75,
+      "high": 13.16,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_459"
+    },
+    "spend_usd": 314.84,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.16,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "unit": "percent",
+     "value": 10.11,
+     "status": "confirmed",
+     "numerator": 36,
+     "denominator": 356,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.33,
+      "high": 9.85,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.39,
+      "high": 13.68,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "element": "Headline",
+    "proposed_change": "If the US Eastern outcome count due on 2026-04-11 settles at zero, revise the headline to emphasize getting the first announcement live on both assigned channels. Leave the rest of the creative unchanged.",
+    "reason": "This tests whether making the desired outcome explicit improves performance without treating the pending count as zero.",
+    "source_id": "ad_58"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_58 with its current headline",
+     "ad_58 with the revised headline"
+    ],
+    "varied": [
+     "Headline"
+    ],
+    "held_fixed": [
+     "US Eastern audience eligibility",
+     "All other creative elements",
+     "Placements",
+     "Bidding",
+     "Outcome measurement"
+    ],
+    "decision_rule": "Run the test only if the US Eastern outcome count due on 2026-04-11 settles at zero. Prefer the revised headline only if it lowers cost per workspace with a first announcement confirmed live on both assigned channels and its publication failure rate is at or below 12.0%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_263",
+    "detail": "Request: cost_per_outcome with $135 budget, secondary two_channel_publication_failure_rate <= 12%, evidence cutoff 2026-04-07."
+   },
+   {
+    "source_id": "scope_459",
+    "detail": "Eligible placement in US Eastern. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1013",
+    "detail": "Delivery of ad_58 in scope_459: pooled spend $265.16."
+   },
+   {
+    "source_id": "outcome-report_2090",
+    "detail": "Qualifying outcome report for ad_58 in scope_459: None outcomes."
+   },
+   {
+    "source_id": "secondary-report_1082",
+    "detail": "two_channel_publication_failure_rate for ad_58 in scope_459: 26 of 252 (10.32%), status confirmed."
+   },
+   {
+    "source_id": "scope_460",
+    "detail": "Eligible placement in US Pacific. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1015",
+    "detail": "Delivery of ad_58 in scope_460: pooled spend $132.56."
+   },
+   {
+    "source_id": "outcome-report_2093",
+    "detail": "Qualifying outcome report for ad_58 in scope_460: 8 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1084",
+    "detail": "two_channel_publication_failure_rate for ad_58 in scope_460: 20 of 228 (8.77%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1014",
+    "detail": "Delivery of ad_61 in scope_459: pooled spend $314.84."
+   },
+   {
+    "source_id": "outcome-report_2089",
+    "detail": "Qualifying outcome report for ad_61 in scope_459: 44 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1083",
+    "detail": "two_channel_publication_failure_rate for ad_61 in scope_459: 36 of 356 (10.11%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_99",
+    "detail": "Ad limit for ad_61 in scope_459: cap $67 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_61",
+    "detail": "In US Eastern, 44 workspaces confirmed their first cross-post on both assigned channels at $7.16 each. The publication failure rate was 10.11%, with a 95% interval of 7.39–13.68% (n=356)."
+   },
+   {
+    "source_id": "ad_58",
+    "detail": "The US Eastern outcome count is pending, not zero, and is due to settle on 2026-04-11, after the 2026-04-10 decision deadline. The pack contains no completed A/B test to analyze."
+   }
+  ],
+  "rationale": "To minimize cost per workspace with a first announcement confirmed live on both assigned channels, commit $67 of the $135 budget to ad_61 in US Eastern at $7.16 per confirmed workspace and leave the rest unallocated. Its 10.11% publication failure rate passes the 12.0% limit, but the 95% interval of 7.39–13.68% crosses it. Defer the ad_58 revision and follow-up test because the current count is pending, not zero. Keep ad_61 funded while its failure rate stays at or below 12.0%, and recommend an ad_58 creative test only if the report due April 11 settles at zero."
+ },
+ "seconds": 18.8
+}

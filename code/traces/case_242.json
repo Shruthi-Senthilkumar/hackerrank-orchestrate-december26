@@ -1,0 +1,409 @@
+{
+ "case_id": "case_242",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1328,
+ "pack_sections": [],
+ "model_view_tokens": 736,
+ "evidence_ids": [
+  "ad_97",
+  "ad_98",
+  "ad_99",
+  "case_242",
+  "delivery_2110",
+  "delivery_2111",
+  "delivery_2112",
+  "outcome-report_4433",
+  "outcome-report_4435",
+  "outcome-report_4437",
+  "scope_1188",
+  "scope_1189",
+  "secondary-report_2158",
+  "secondary-report_2159",
+  "secondary-report_2160"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_97",
+   "scope_id": "scope_1188",
+   "allocation_usd": 130.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_97@scope_1188: seven_day_uninstall_rate 7.41% passes <= 10.0% but its 95% interval 5.17-10.5% (n=378) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_97@scope_1188",
+   "margin_pp": 2.59,
+   "text": "ad_97@scope_1188 stays funded while seven_day_uninstall_rate stays <= 10.0% (now 7.41%, margin 2.59 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_97@scope_1188",
+   "runner_up": "ad_98@scope_1188",
+   "current": 4.27,
+   "threshold": 4.27,
+   "text": "funding shifts from ad_97@scope_1188 to ad_98@scope_1188 if the top row's cost per outcome rises above 4.27 (now 4.27)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope_id": "scope_1188",
+    "allocation_usd": 130.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_97",
+    "element": "Early-access wording, drop visual, and first-order cue",
+    "proposed_change": "Ship the existing ad unchanged. Keep “Looking for early-access drops?” visible as the opener, retain the current retro studio drop image, and keep the Install Now CTA. In the test variant only, move the first-order cue into the sentence immediately after the opener: “For your first order, check what’s available in the PUMA app.”",
+    "reference": "“Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.”; vintage, retro-style indoor studio image",
+    "reason": "Retain the wording and visual required for placement approval while testing whether an earlier first-order cue reduces seven-day uninstalls.",
+    "source_id": "ad_97"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: current ad_97 with the first-order cue at the end of the second sentence",
+     "Variant: ad_97 with the first-order cue at the start of the second sentence"
+    ],
+    "varied": [
+     "Position of the first-order cue in the copy"
+    ],
+    "held_fixed": [
+     "Early-access drop opener and existing retro studio image",
+     "Install Now CTA",
+     "Colorado Instagram Feed iOS audience and measurement window",
+     "Count only the first paid app order after an ad-attributed new install, and only once fulfilled"
+    ],
+    "finding": "No completed A/B test results were supplied. The observed rows tie at $4.27 per fulfilled first app order; seven-day uninstall rates were 7.41% for ad_97 and 7.02% for ad_98, both within the 10.0% limit. The ads differ in copy and imagery, so these results do not isolate cue timing.",
+    "decision_rule": "Switch to the earlier-cue variant only if it retains placement approval, has a lower confirmed seven-day uninstall rate than the concurrent control and stays at or below 10.0%, and has a confirmed cost per fulfilled first app order no higher than the control’s."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_97",
+    "detail": "Carries the early-access drop opener and existing retro studio image; the first-order cue is at the end of the copy."
+   },
+   {
+    "source_id": "ad_98",
+    "detail": "Its current copy lacks early-access drop wording, so it cannot replace ad_97 as shipped."
+   },
+   {
+    "source_id": "scope_1188",
+    "detail": "Eligible Colorado Instagram Feed iOS scope with a $130 spend cap."
+   },
+   {
+    "source_id": "scope_1189",
+    "detail": "Texas scope is ineligible."
+   }
+  ],
+  "rationale": "Fund ad_97 in Colorado with the full $130 budget to minimize cost per fulfilled first app order, currently $4.27. Its 7.41% seven-day uninstall rate passes the 10.0% limit, but the 95% interval of 5.17–10.5% crosses it. Revisit funding if uninstalls exceed 10.0% or cost rises above $4.27; ad_98 is a fallback only if it meets the placement requirement.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Placement approval requires the shipped creative to use early-access drop wording and visual.",
+   "Count the first paid app order after an ad-attributed new install only once the order is fulfilled."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1128,
+   "cached_tokens": 0,
+   "output_tokens": 301,
+   "cost_usd": 0.005266,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2764,
+   "cached_tokens": 1709,
+   "output_tokens": 903,
+   "cost_usd": 0.011311,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3892,
+  "output": 1204,
+  "cost_usd": 0.016577
+ },
+ "final_row": {
+  "case_id": "case_242",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1188"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1188"
+    },
+    "spend_usd": 567.63,
+    "qualifying_outcomes": 133,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.27,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.41,
+     "status": "confirmed",
+     "numerator": 28,
+     "denominator": 378,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.6,
+      "high": 5.1,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.17,
+      "high": 10.5,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1188"
+    },
+    "spend_usd": 567.63,
+    "qualifying_outcomes": 133,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.27,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.02,
+     "status": "confirmed",
+     "numerator": 24,
+     "denominator": 342,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.6,
+      "high": 5.1,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.76,
+      "high": 10.23,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_99",
+    "scope": {
+     "scope_id": "scope_1189"
+    },
+    "spend_usd": 691.32,
+    "qualifying_outcomes": 175,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.95,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.25,
+     "status": "confirmed",
+     "numerator": 45,
+     "denominator": 621,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.41,
+      "high": 4.61,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.46,
+      "high": 9.56,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "element": "Early-access wording, drop visual, and first-order cue",
+    "proposed_change": "Ship the existing ad unchanged. Keep “Looking for early-access drops?” visible as the opener, retain the current retro studio drop image, and keep the Install Now CTA. In the test variant only, move the first-order cue into the sentence immediately after the opener: “For your first order, check what’s available in the PUMA app.”",
+    "reference": "“Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.”; vintage, retro-style indoor studio image",
+    "reason": "Retain the wording and visual required for placement approval while testing whether an earlier first-order cue reduces seven-day uninstalls.",
+    "source_id": "ad_97"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: current ad_97 with the first-order cue at the end of the second sentence",
+     "Variant: ad_97 with the first-order cue at the start of the second sentence"
+    ],
+    "varied": [
+     "Position of the first-order cue in the copy"
+    ],
+    "held_fixed": [
+     "Early-access drop opener and existing retro studio image",
+     "Install Now CTA",
+     "Colorado Instagram Feed iOS audience and measurement window",
+     "Count only the first paid app order after an ad-attributed new install, and only once fulfilled"
+    ],
+    "finding": "No completed A/B test results were supplied. The observed rows tie at $4.27 per fulfilled first app order; seven-day uninstall rates were 7.41% for ad_97 and 7.02% for ad_98, both within the 10.0% limit. The ads differ in copy and imagery, so these results do not isolate cue timing.",
+    "decision_rule": "Switch to the earlier-cue variant only if it retains placement approval, has a lower confirmed seven-day uninstall rate than the concurrent control and stays at or below 10.0%, and has a confirmed cost per fulfilled first app order no higher than the control’s."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_242",
+    "detail": "Request: cost_per_outcome with $130 budget, secondary seven_day_uninstall_rate <= 10%, evidence cutoff 2026-10-16."
+   },
+   {
+    "source_id": "scope_1188",
+    "detail": "Eligible placement in Colorado. Spend cap $130."
+   },
+   {
+    "source_id": "delivery_2110",
+    "detail": "Delivery of ad_97 in scope_1188: pooled spend $567.63."
+   },
+   {
+    "source_id": "outcome-report_4433",
+    "detail": "Qualifying outcome report for ad_97 in scope_1188: 133 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2158",
+    "detail": "seven_day_uninstall_rate for ad_97 in scope_1188: 28 of 378 (7.41%), status confirmed."
+   },
+   {
+    "source_id": "delivery_2111",
+    "detail": "Delivery of ad_98 in scope_1188: pooled spend $567.63."
+   },
+   {
+    "source_id": "outcome-report_4435",
+    "detail": "Qualifying outcome report for ad_98 in scope_1188: 133 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2159",
+    "detail": "seven_day_uninstall_rate for ad_98 in scope_1188: 24 of 342 (7.02%), status confirmed."
+   },
+   {
+    "source_id": "scope_1189",
+    "detail": "Eligible placement in Texas. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2112",
+    "detail": "Delivery of ad_99 in scope_1189: pooled spend $691.32."
+   },
+   {
+    "source_id": "outcome-report_4437",
+    "detail": "Qualifying outcome report for ad_99 in scope_1189: 175 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2160",
+    "detail": "seven_day_uninstall_rate for ad_99 in scope_1189: 45 of 621 (7.25%), status confirmed."
+   },
+   {
+    "source_id": "ad_97",
+    "detail": "Carries the early-access drop opener and existing retro studio image; the first-order cue is at the end of the copy."
+   },
+   {
+    "source_id": "ad_98",
+    "detail": "Its current copy lacks early-access drop wording, so it cannot replace ad_97 as shipped."
+   }
+  ],
+  "rationale": "Fund ad_97 in Colorado with the full $130 budget to minimize cost per fulfilled first app order, currently $4.27. Its 7.41% seven-day uninstall rate passes the 10.0% limit, but the 95% interval of 5.17–10.5% crosses it. Revisit funding if uninstalls exceed 10.0% or cost rises above $4.27; ad_98 is a fallback only if it meets the placement requirement."
+ },
+ "seconds": 16.8
+}

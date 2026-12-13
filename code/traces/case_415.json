@@ -1,0 +1,488 @@
+{
+ "case_id": "case_415",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 2055,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 1074,
+ "evidence_ids": [
+  "ab-test_415",
+  "ad_166",
+  "ad_67",
+  "ad_68",
+  "arm_01",
+  "arm_02",
+  "case_415",
+  "delivery_611",
+  "delivery_612",
+  "delivery_613",
+  "outcome-report_1278",
+  "outcome-report_1280",
+  "outcome-report_1282",
+  "scope_185",
+  "scope_186",
+  "secondary-report_703",
+  "secondary-report_704",
+  "secondary-report_705",
+  "video-segment_175",
+  "video-segment_176",
+  "video-segment_183",
+  "video-segment_184"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_166",
+   "scope_id": "scope_185",
+   "allocation_usd": 145.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_166@scope_185: stock_related_cancellation_rate 6.6% passes <= 8.0% but its 95% interval 4.92-8.81% (n=636) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_166@scope_185",
+   "margin_pp": 1.4,
+   "text": "ad_166@scope_185 stays funded while stock_related_cancellation_rate stays <= 8.0% (now 6.6%, margin 1.4 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_166@scope_185",
+   "runner_up": "ad_67@scope_185",
+   "current": 4.24,
+   "threshold": 6.96,
+   "text": "funding shifts from ad_166@scope_185 to ad_67@scope_185 if the top row's cost per outcome rises above 6.96 (now 4.24)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_166",
+    "scope_id": "scope_185",
+    "allocation_usd": 145.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_67",
+    "element": "Caption opener",
+    "proposed_change": "Apply the tested ad_166 opener before the next Greater London flight: “Check participating retailers for the featured multipack before the holidays.” Run ad_166, which already contains the edit, and keep the video, original body copy, and “Learn more” CTA unchanged.",
+    "reference": "ad_166 caption opening line: “Check participating retailers for the featured multipack before the holidays.”",
+    "reason": "The A/B test isolated the caption opener. The retailer-first version lowered cost per fulfilled featured multipack order from $6.96 to $4.24, and both arms met the stock-related cancellation limit.",
+    "source_id": "ad_166"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_415",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opener"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "arm_01 (ad_67, holiday-gathering opener) recorded 84 confirmed fulfilled featured multipack orders at $6.96 each, with 7.29% stock-related cancellations (42 of 576). arm_02 (ad_166, retailer-first opener) recorded 138 confirmed fulfilled featured multipack orders at $4.24 each, with 6.6% stock-related cancellations (42 of 636). Both met the 8.0% limit; the retailer-first opener had the lower cost per fulfilled order."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_67: holiday-gathering opener",
+     "ad_166: retailer-first opener"
+    ],
+    "varied": [
+     "Caption opener only"
+    ],
+    "held_fixed": [
+     "Greater London audience eligibility",
+     "Instagram Feed placement on iOS",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Learn more CTA",
+     "Equal arm spend",
+     "Count each paid featured multipack order once, only after fulfillment"
+    ],
+    "decision_rule": "Switch funding to ad_67 if it confirms a stock-related cancellation rate of 8.0% or less and either has a lower confirmed cost per fulfilled featured multipack order than ad_166 or ad_166 no longer establishes that it meets the 8.0% limit. Leave spend unallocated if neither arm establishes that it meets the limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_415",
+    "detail": "The completed Greater London test isolated the caption opener; the retailer-first treatment had the lower cost per fulfilled order."
+   },
+   {
+    "source_id": "ad_166",
+    "detail": "Contains the tested retailer-first caption opener to use before the next flight."
+   },
+   {
+    "source_id": "scope_185",
+    "detail": "Eligible Greater London scope with a $145 spend cap."
+   }
+  ],
+  "rationale": "Put the $145 Greater London budget behind ad_166 at $4.24 per fulfilled featured multipack order, counting each paid order once after fulfillment. Its 6.6% stock-related cancellation rate meets the 8.0% limit, but the 95% interval (4.92%–8.81%; n=636) crosses that limit. Switch to ad_67 if ad_166’s cost rises above $6.96 or its cancellation rate exceeds 8.0%, provided ad_67 still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "creative_edit",
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "creative_edit",
+  "asks_for": [
+   "creative_edit",
+   "completed_test_analysis"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Greater London"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Apply the proposed creative edit before the next flight.",
+   "Count each paid order for the featured multipack once it is fulfilled."
+  ]
+ },
+ "violations_initial": [
+  {
+   "rule": "creative.quote_not_found",
+   "item": "creative_recommendations[0]",
+   "message": "quoted text not found in ad copy or on-screen text: Check participating retailers for the featured multipack bef"
+  }
+ ],
+ "repair_used": true,
+ "fallback_used": true,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [
+  {
+   "rule": "creative.quote_not_found",
+   "item": "creative_recommendations[0]",
+   "message": "quoted text not found in ad copy or on-screen text: Check participating retailers for the featured multipack bef"
+  }
+ ],
+ "violations_final": [
+  {
+   "rule": "required.creative",
+   "item": "creative_recommendations",
+   "message": "a creative edit or brief was asked for"
+  }
+ ],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1103,
+   "cached_tokens": 0,
+   "output_tokens": 175,
+   "cost_usd": 0.003956,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3120,
+   "cached_tokens": 1709,
+   "output_tokens": 909,
+   "cost_usd": 0.012083,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "input_tokens": 1657,
+   "cached_tokens": 0,
+   "output_tokens": 1176,
+   "cost_usd": 0.0,
+   "fallback_used": true,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 5880,
+  "output": 2260,
+  "cost_usd": 0.016039
+ },
+ "final_row": {
+  "case_id": "case_415",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_166",
+    "scope": {
+     "scope_id": "scope_185"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_166",
+    "scope": {
+     "scope_id": "scope_185"
+    },
+    "spend_usd": 584.94,
+    "qualifying_outcomes": 138,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.24,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 6.6,
+     "status": "confirmed",
+     "numerator": 42,
+     "denominator": 636,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.59,
+      "high": 5.05,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.92,
+      "high": 8.81,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_185"
+    },
+    "spend_usd": 584.94,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.96,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 7.29,
+     "status": "confirmed",
+     "numerator": 42,
+     "denominator": 576,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.62,
+      "high": 8.73,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.44,
+      "high": 9.71,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_186"
+    },
+    "spend_usd": 497.22,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.96,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 6.54,
+     "status": "confirmed",
+     "numerator": 42,
+     "denominator": 642,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.54,
+      "high": 3.46,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.88,
+      "high": 8.73,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_415",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opener"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "arm_01 (ad_67, holiday-gathering opener) recorded 84 confirmed fulfilled featured multipack orders at $6.96 each, with 7.29% stock-related cancellations (42 of 576). arm_02 (ad_166, retailer-first opener) recorded 138 confirmed fulfilled featured multipack orders at $4.24 each, with 6.6% stock-related cancellations (42 of 636). Both met the 8.0% limit; the retailer-first opener had the lower cost per fulfilled order."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_67: holiday-gathering opener",
+     "ad_166: retailer-first opener"
+    ],
+    "varied": [
+     "Caption opener only"
+    ],
+    "held_fixed": [
+     "Greater London audience eligibility",
+     "Instagram Feed placement on iOS",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Learn more CTA",
+     "Equal arm spend",
+     "Count each paid featured multipack order once, only after fulfillment"
+    ],
+    "decision_rule": "Switch funding to ad_67 if it confirms a stock-related cancellation rate of 8.0% or less and either has a lower confirmed cost per fulfilled featured multipack order than ad_166 or ad_166 no longer establishes that it meets the 8.0% limit. Leave spend unallocated if neither arm establishes that it meets the limit.",
+    "sample_size_per_arm": 3335,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.042 vs 0.057), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_415",
+    "detail": "Request: cost_per_outcome with $145 budget, secondary stock_related_cancellation_rate <= 8%, evidence cutoff 2026-12-19."
+   },
+   {
+    "source_id": "scope_185",
+    "detail": "Eligible placement in Greater London. Spend cap $145."
+   },
+   {
+    "source_id": "delivery_612",
+    "detail": "Delivery of ad_166 in scope_185: pooled spend $584.94."
+   },
+   {
+    "source_id": "outcome-report_1280",
+    "detail": "Qualifying outcome report for ad_166 in scope_185: 138 outcomes."
+   },
+   {
+    "source_id": "secondary-report_704",
+    "detail": "stock_related_cancellation_rate for ad_166 in scope_185: 42 of 636 (6.6%), status confirmed."
+   },
+   {
+    "source_id": "delivery_611",
+    "detail": "Delivery of ad_67 in scope_185: pooled spend $584.94."
+   },
+   {
+    "source_id": "outcome-report_1278",
+    "detail": "Qualifying outcome report for ad_67 in scope_185: 84 outcomes."
+   },
+   {
+    "source_id": "secondary-report_703",
+    "detail": "stock_related_cancellation_rate for ad_67 in scope_185: 42 of 576 (7.29%), status confirmed."
+   },
+   {
+    "source_id": "scope_186",
+    "detail": "Eligible placement in West Midlands. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_613",
+    "detail": "Delivery of ad_68 in scope_186: pooled spend $497.22."
+   },
+   {
+    "source_id": "outcome-report_1282",
+    "detail": "Qualifying outcome report for ad_68 in scope_186: 168 outcomes."
+   },
+   {
+    "source_id": "secondary-report_705",
+    "detail": "stock_related_cancellation_rate for ad_68 in scope_186: 42 of 642 (6.54%), status confirmed."
+   },
+   {
+    "source_id": "ab-test_415",
+    "detail": "The completed Greater London test isolated the caption opener; the retailer-first treatment had the lower cost per fulfilled order."
+   },
+   {
+    "source_id": "ad_166",
+    "detail": "Contains the tested retailer-first caption opener to use before the next flight."
+   }
+  ],
+  "rationale": "Put the $145 Greater London budget behind ad_166 at $4.24 per fulfilled featured multipack order, counting each paid order once after fulfillment. Its 6.6% stock-related cancellation rate meets the 8.0% limit, but the 95% interval (4.92%–8.81%; n=636) crosses that limit. Switch to ad_67 if ad_166’s cost rises above $6.96 or its cancellation rate exceeds 8.0%, provided ad_67 still meets the limit. Note: 1 model-written item(s) failed verification and were removed."
+ },
+ "seconds": 38.8
+}

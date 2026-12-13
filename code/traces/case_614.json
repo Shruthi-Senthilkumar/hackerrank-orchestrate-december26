@@ -1,0 +1,449 @@
+{
+ "case_id": "case_614",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1639,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 989,
+ "evidence_ids": [
+  "ad-limit_680",
+  "ad-limit_683",
+  "ad_18",
+  "ad_21",
+  "ad_23",
+  "case_614",
+  "delivery_2363",
+  "delivery_2364",
+  "delivery_2365",
+  "outcome-report_4962",
+  "outcome-report_4964",
+  "outcome-report_4966",
+  "scope_1373",
+  "scope_1374",
+  "secondary-report_2374",
+  "secondary-report_2375",
+  "secondary-report_2376",
+  "video-segment_463",
+  "video-segment_464",
+  "video-segment_465",
+  "video-segment_466",
+  "video-segment_467",
+  "video-segment_500",
+  "video-segment_501",
+  "video-segment_61",
+  "video-segment_62"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_21",
+   "scope_id": "scope_1373",
+   "allocation_usd": 116.0
+  },
+  {
+   "ad_variant_id": "ad_23",
+   "scope_id": "scope_1373",
+   "allocation_usd": 19.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_21@scope_1373",
+   "margin_pp": 3.0,
+   "text": "ad_21@scope_1373 stays funded while rejected_eligible_area_claim_rate stays <= 8.0% (now 5.0%, margin 3.0 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_23@scope_1373",
+   "margin_pp": 3.45,
+   "text": "ad_23@scope_1373 stays funded while rejected_eligible_area_claim_rate stays <= 8.0% (now 4.55%, margin 3.45 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_21@scope_1373",
+   "runner_up": "ad_23@scope_1373",
+   "current": 5.35,
+   "threshold": 5.35,
+   "text": "funding shifts from ad_21@scope_1373 to ad_23@scope_1373 if the top row's cost per outcome rises above 5.35 (now 5.35)"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_21"
+   },
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_23"
+   },
+   "error": null
+  }
+ ],
+ "raw_plan": {
+  "allocations": [],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_21",
+    "element": "Kiosk reveal and gift sign",
+    "proposed_change": "For the shorter cut, keep the purple kiosk window opening and the immediate reveal of the ‘Send a free gift secretly’ sign. Cut the later mist sequence, retain the Learn More CTA, and replace the expired footer with the exact live production-approved terms before testing.",
+    "reference": "00:00-00:02: the kiosk window opens and the presenter raises the gift sign; the footer reads ‘Ends 20/12/2020.’",
+    "reason": "The opening establishes the Secret Santa setting and explains the offer before the later effect obscures the presenter. The expired footer blocks the current cut from running.",
+    "source_id": "ad_21"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Full-length ad_21 with live production-approved terms",
+     "Shortened ad_21 with kiosk reveal and gift sign, without the later mist sequence, and with the same approved terms"
+    ],
+    "varied": [
+     "Edit length and retention of the later mist sequence"
+    ],
+    "held_fixed": [
+     "Greater London Instagram Reels audience and placement",
+     "Ad copy and Learn More CTA",
+     "Approved offer terms and eligibility rules",
+     "Claim flow, measurement window and dispatch-confirmation criteria"
+    ],
+    "decision_rule": "Run only after both variants receive live production sign-off. Switch to the shorter cut if its cost per eligible gift claim confirmed for dispatch is lower than the full-length cut’s and its confirmed rejected eligible-area claim rate is at or below 8.0%; do not fund either arm if it fails or cannot establish that limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_21",
+    "detail": "The inspected footage shows ‘Ends 20/12/2020’ and includes the kiosk reveal and gift sign. The Greater London row reports $5.35 per confirmed eligible gift claim and a 5.0% rejection rate."
+   },
+   {
+    "source_id": "ad_23",
+    "detail": "The inspected purple graphic also shows ‘Ends 20/12/2020.’ The Greater London row reports $5.35 per confirmed eligible gift claim and a 4.55% rejection rate."
+   },
+   {
+    "source_id": "scope_1373",
+    "detail": "Greater London is the eligible scope for the requested placement."
+   }
+  ],
+  "rationale": "The $135 Greater London budget is for minimizing cost per eligible gift claim confirmed for dispatch, with a rejection-rate limit of 8.0%. Both cuts report $5.35 per confirmed claim and pass the limit (ad_21 at 5.0%, ad_23 at 4.55%), but neither can run as shown: both display a 2020 expiry, and live production sign-off is not in the pack. Reconsider funding once corrected footage is signed off and the rejection rate remains at or below 8.0%; if both cuts clear those gates, priority shifts to ad_23 if ad_21’s cost per confirmed claim rises above $5.35.",
+  "override_reason": "Hold the full budget: both suggested cuts display an expired offer date, and the evidence does not establish live production sign-off for either current cut.",
+  "override_evidence": [
+   "ad_21",
+   "ad_23"
+  ],
+  "asks_for": [
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "creative_edit",
+  "asks_for": [
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Greater London"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Use the live production sign-off and actual footage to decide which current cut can run.",
+   "Count only eligible gift claims confirmed for dispatch."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "override_accepted: Hold the full budget: both suggested cuts display an expired offer date, and the evidence does not establish live production sign-off for either current cut. (cites ['ad_21', 'ad_23'])"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1108,
+   "cached_tokens": 0,
+   "output_tokens": 172,
+   "cost_usd": 0.003936,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3088,
+   "cached_tokens": 1709,
+   "output_tokens": 127,
+   "cost_usd": 0.004199,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 4038,
+   "cached_tokens": 3085,
+   "output_tokens": 842,
+   "cost_usd": 0.010634,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 8234,
+  "output": 1141,
+  "cost_usd": 0.018769
+ },
+ "final_row": {
+  "case_id": "case_614",
+  "allocations_json": [],
+  "unallocated_budget_usd": 135,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_18",
+    "scope": {
+     "scope_id": "scope_1374"
+    },
+    "spend_usd": 850.88,
+    "qualifying_outcomes": 192,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.43,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 5.88,
+     "status": "confirmed",
+     "numerator": 64,
+     "denominator": 1088,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.85,
+      "high": 5.13,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.63,
+      "high": 7.44,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_1373"
+    },
+    "spend_usd": 770.24,
+    "qualifying_outcomes": 144,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.35,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 5.0,
+     "status": "confirmed",
+     "numerator": 24,
+     "denominator": 480,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.54,
+      "high": 6.34,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.38,
+      "high": 7.33,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_1373"
+    },
+    "spend_usd": 770.24,
+    "qualifying_outcomes": 144,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.35,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 4.55,
+     "status": "confirmed",
+     "numerator": 16,
+     "denominator": 352,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.54,
+      "high": 6.34,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.82,
+      "high": 7.26,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "element": "Kiosk reveal and gift sign",
+    "proposed_change": "For the shorter cut, keep the purple kiosk window opening and the immediate reveal of the ‘Send a free gift secretly’ sign. Cut the later mist sequence, retain the Learn More CTA, and replace the expired footer with the exact live production-approved terms before testing.",
+    "reference": "00:00-00:02: the kiosk window opens and the presenter raises the gift sign; the footer reads ‘Ends 20/12/2020.’",
+    "reason": "The opening establishes the Secret Santa setting and explains the offer before the later effect obscures the presenter. The expired footer blocks the current cut from running.",
+    "source_id": "ad_21"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Full-length ad_21 with live production-approved terms",
+     "Shortened ad_21 with kiosk reveal and gift sign, without the later mist sequence, and with the same approved terms"
+    ],
+    "varied": [
+     "Edit length and retention of the later mist sequence"
+    ],
+    "held_fixed": [
+     "Greater London Instagram Reels audience and placement",
+     "Ad copy and Learn More CTA",
+     "Approved offer terms and eligibility rules",
+     "Claim flow, measurement window and dispatch-confirmation criteria"
+    ],
+    "decision_rule": "Run only after both variants receive live production sign-off. Switch to the shorter cut if its cost per eligible gift claim confirmed for dispatch is lower than the full-length cut’s and its confirmed rejected eligible-area claim rate is at or below 8.0%; do not fund either arm if it fails or cannot establish that limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_614",
+    "detail": "Request: cost_per_outcome with $135 budget, secondary rejected_eligible_area_claim_rate <= 8%, evidence cutoff 2026-12-11."
+   },
+   {
+    "source_id": "scope_1374",
+    "detail": "Eligible placement in West Midlands. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2365",
+    "detail": "Delivery of ad_18 in scope_1374: pooled spend $850.88."
+   },
+   {
+    "source_id": "outcome-report_4966",
+    "detail": "Qualifying outcome report for ad_18 in scope_1374: 192 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2376",
+    "detail": "rejected_eligible_area_claim_rate for ad_18 in scope_1374: 64 of 1088 (5.88%), status confirmed."
+   },
+   {
+    "source_id": "scope_1373",
+    "detail": "Eligible placement in Greater London. Spend cap $135."
+   },
+   {
+    "source_id": "delivery_2363",
+    "detail": "Delivery of ad_21 in scope_1373: pooled spend $770.24."
+   },
+   {
+    "source_id": "outcome-report_4962",
+    "detail": "Qualifying outcome report for ad_21 in scope_1373: 144 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2374",
+    "detail": "rejected_eligible_area_claim_rate for ad_21 in scope_1373: 24 of 480 (5.0%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_680",
+    "detail": "Ad limit for ad_21 in scope_1373: cap $116 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "delivery_2364",
+    "detail": "Delivery of ad_23 in scope_1373: pooled spend $770.24."
+   },
+   {
+    "source_id": "outcome-report_4964",
+    "detail": "Qualifying outcome report for ad_23 in scope_1373: 144 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2375",
+    "detail": "rejected_eligible_area_claim_rate for ad_23 in scope_1373: 16 of 352 (4.55%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_683",
+    "detail": "Ad limit for ad_23 in scope_1373: cap $135 (scope_max_spend)."
+   },
+   {
+    "source_id": "ad_21",
+    "detail": "The inspected footage shows ‘Ends 20/12/2020’ and includes the kiosk reveal and gift sign. The Greater London row reports $5.35 per confirmed eligible gift claim and a 5.0% rejection rate."
+   },
+   {
+    "source_id": "ad_23",
+    "detail": "The inspected purple graphic also shows ‘Ends 20/12/2020.’ The Greater London row reports $5.35 per confirmed eligible gift claim and a 4.55% rejection rate."
+   }
+  ],
+  "rationale": "The $135 Greater London budget is for minimizing cost per eligible gift claim confirmed for dispatch, with a rejection-rate limit of 8.0%. Both cuts report $5.35 per confirmed claim and pass the limit (ad_21 at 5.0%, ad_23 at 4.55%), but neither can run as shown: both display a 2020 expiry, and live production sign-off is not in the pack. Reconsider funding once corrected footage is signed off and the rejection rate remains at or below 8.0%; if both cuts clear those gates, priority shifts to ad_23 if ad_21’s cost per confirmed claim rises above $5.35."
+ },
+ "seconds": 17.3
+}

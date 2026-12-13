@@ -1,0 +1,366 @@
+{
+ "case_id": "case_307",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [
+  "ad 'ad_41' not valid",
+  "ad 'ad_42' not valid"
+ ],
+ "pack_tokens": 1463,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 860,
+ "evidence_ids": [
+  "ad-limit_716",
+  "ad-limit_718",
+  "ad_41",
+  "ad_42",
+  "case_307",
+  "delivery_1045",
+  "delivery_1046",
+  "delivery_1047",
+  "outcome-report_2161",
+  "outcome-report_2163",
+  "outcome-report_2166",
+  "scope_480",
+  "scope_481",
+  "secondary-report_1114",
+  "secondary-report_1115",
+  "secondary-report_1116",
+  "video-segment_107",
+  "video-segment_108",
+  "video-segment_119",
+  "video-segment_120"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_41",
+   "scope_id": "scope_480",
+   "allocation_usd": 75.0
+  },
+  {
+   "ad_variant_id": "ad_42",
+   "scope_id": "scope_480",
+   "allocation_usd": 85.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_41@scope_480",
+   "margin_pp": 2.37,
+   "text": "ad_41@scope_480 stays funded while eligible_fold8_return_rate stays <= 10.0% (now 7.63%, margin 2.37 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_42@scope_480",
+   "margin_pp": 2.59,
+   "text": "ad_42@scope_480 stays funded while eligible_fold8_return_rate stays <= 10.0% (now 7.41%, margin 2.59 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_41@scope_480",
+   "runner_up": "ad_42@scope_480",
+   "current": 190,
+   "threshold": 130,
+   "text": "funding shifts from ad_41@scope_480 to ad_42@scope_480 if the top row's confirmed outcomes fall below 130 (now 190)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope_id": "scope_480",
+    "allocation_usd": 75.0
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope_id": "scope_480",
+    "allocation_usd": 85.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "The goal is to maximize retained eligible Fold8 switcher orders. The full $160 is allocated: $75 to ad_41 (primary 190; return rate 7.63%) and $85 to ad_42 (primary 130; return rate 7.41%), both within the 10% secondary limit. The plan changes if either funded ad’s return rate rises above 10% (current margins: 2.37 and 2.59 percentage points, respectively).",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "California"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Book at most one complete media block at its signed price; no partial blocks.",
+   "The signed full-block prices are $75 for ad_41 and $151 for ad_42. Each block covers one market and one ad and includes capacity.",
+   "Count only the first paid and fulfilled eligible Fold8 switcher order per household, after its return window closes.",
+   "For each block, divide its quoted budget by historical spend on that ad, multiply by qualifying outcomes from the same delivery, and round down to a whole outcome.",
+   "Use the settled historical secondary rate to check eligibility."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1364,
+   "cached_tokens": 0,
+   "output_tokens": 270,
+   "cost_usd": 0.005428,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 777,
+   "cached_tokens": 0,
+   "output_tokens": 458,
+   "cost_usd": 0.000307,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2141,
+  "output": 728,
+  "cost_usd": 0.005735
+ },
+ "final_row": {
+  "case_id": "case_307",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_480"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_480"
+    },
+    "allocation_usd": 85
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_480"
+    },
+    "spend_usd": 1041.5,
+    "qualifying_outcomes": 190,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 190,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 7.63,
+     "status": "confirmed",
+     "numerator": 81,
+     "denominator": 1062,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 163.94,
+      "high": 219.02,
+      "method": "poisson"
+     },
+     "secondary": {
+      "low": 6.18,
+      "high": 9.38,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_481"
+    },
+    "spend_usd": 1041.5,
+    "qualifying_outcomes": 240,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 240,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 7.02,
+     "status": "confirmed",
+     "numerator": 52,
+     "denominator": 741,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 210.59,
+      "high": 272.36,
+      "method": "poisson"
+     },
+     "secondary": {
+      "low": 5.39,
+      "high": 9.09,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_480"
+    },
+    "spend_usd": 1041.5,
+    "qualifying_outcomes": 130,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 130,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 7.41,
+     "status": "confirmed",
+     "numerator": 60,
+     "denominator": 810,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 108.61,
+      "high": 154.37,
+      "method": "poisson"
+     },
+     "secondary": {
+      "low": 5.8,
+      "high": 9.42,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_307",
+    "detail": "Request: max_confirmed_outcomes with $160 budget, secondary eligible_fold8_return_rate <= 10%, evidence cutoff 2026-03-26."
+   },
+   {
+    "source_id": "scope_480",
+    "detail": "Eligible placement in California. Spend cap $160."
+   },
+   {
+    "source_id": "delivery_1045",
+    "detail": "Delivery of ad_41 in scope_480: pooled spend $1041.5."
+   },
+   {
+    "source_id": "outcome-report_2161",
+    "detail": "Qualifying outcome report for ad_41 in scope_480: 190 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1114",
+    "detail": "eligible_fold8_return_rate for ad_41 in scope_480: 81 of 1062 (7.63%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_716",
+    "detail": "Ad limit for ad_41 in scope_480: cap $75 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "scope_481",
+    "detail": "Eligible placement in Seoul. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1047",
+    "detail": "Delivery of ad_41 in scope_481: pooled spend $1041.5."
+   },
+   {
+    "source_id": "outcome-report_2166",
+    "detail": "Qualifying outcome report for ad_41 in scope_481: 240 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1116",
+    "detail": "eligible_fold8_return_rate for ad_41 in scope_481: 52 of 741 (7.02%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1046",
+    "detail": "Delivery of ad_42 in scope_480: pooled spend $1041.5."
+   },
+   {
+    "source_id": "outcome-report_2163",
+    "detail": "Qualifying outcome report for ad_42 in scope_480: 130 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1115",
+    "detail": "eligible_fold8_return_rate for ad_42 in scope_480: 60 of 810 (7.41%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_718",
+    "detail": "Ad limit for ad_42 in scope_480: cap $151 (ad_limit_max_spend)."
+   }
+  ],
+  "rationale": "The goal is to maximize retained eligible Fold8 switcher orders. The full $160 is allocated: $75 to ad_41 (primary 190; return rate 7.63%) and $85 to ad_42 (primary 130; return rate 7.41%), both within the 10% secondary limit. The plan changes if either funded ad’s return rate rises above 10% (current margins: 2.37 and 2.59 percentage points, respectively)."
+ },
+ "seconds": 8.3
+}

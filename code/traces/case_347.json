@@ -1,0 +1,449 @@
+{
+ "case_id": "case_347",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1920,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 937,
+ "evidence_ids": [
+  "ab-test_347",
+  "ad_155",
+  "ad_37",
+  "ad_38",
+  "arm_01",
+  "arm_02",
+  "case_347",
+  "delivery_570",
+  "delivery_571",
+  "delivery_572",
+  "outcome-report_1196",
+  "outcome-report_1198",
+  "outcome-report_1200",
+  "scope_158",
+  "scope_159",
+  "secondary-report_661",
+  "secondary-report_662",
+  "secondary-report_663"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_155",
+   "scope_id": "scope_158",
+   "allocation_usd": 155.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_155@scope_158: invalid_estimate_rate 6.8% passes <= 8.0% but its 95% interval 4.93-9.31% (n=515) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_155@scope_158",
+   "margin_pp": 1.2,
+   "text": "ad_155@scope_158 stays funded while invalid_estimate_rate stays <= 8.0% (now 6.8%, margin 1.2 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_155@scope_158",
+   "runner_up": "ad_37@scope_158",
+   "current": 3.17,
+   "threshold": 7.21,
+   "text": "funding shifts from ad_155@scope_158 to ad_37@scope_158 if the top row's cost per outcome rises above 7.21 (now 3.17)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_155",
+    "scope_id": "scope_158",
+    "allocation_usd": 155.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_347",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening caption line: the treatment added a prompt to check Android model eligibility before starting an estimate"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Total arm spend"
+    ],
+    "finding": "On California Google Display for the iOS audience, control arm_01 recorded 66 first completed eligible trade-in estimates at $7.21 each and a 7.02% invalid estimate rate; treatment arm_02 recorded 150 at $3.17 each and a 6.8% invalid estimate rate. Both met the 8.0% limit. The test design identifies the eligibility opener as the isolated edit, but the ad records list different CTAs; the treatment's advantage is supported, while crediting the opener alone is conditional on confirming that both arms served the same CTA."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Original caption without eligibility opener",
+     "Original caption with eligibility opener"
+    ],
+    "varied": [
+     "Presence of the eligibility opener"
+    ],
+    "held_fixed": [
+     "Served CTA",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "California iOS audience",
+     "Google Display placement",
+     "Delivery window",
+     "Arm spend"
+    ],
+    "decision_rule": "Keep the opener if it delivers a lower cost per first completed eligible trade-in estimate than the no-opener arm and its confirmed invalid estimate rate is at or below 8.0%. Switch to the no-opener arm if it has a confirmed invalid estimate rate at or below 8.0% and the opener either costs more per eligible estimate or cannot establish that it meets the limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_347",
+    "detail": "The completed test supports a lower cost per first completed eligible estimate for the treatment in the tested California audience and placement."
+   },
+   {
+    "source_id": "ad_155",
+    "detail": "The treatment adds the eligibility opener and lists a Learn More CTA."
+   },
+   {
+    "source_id": "ad_37",
+    "detail": "The control omits the opener and lists a Check trade-in value CTA."
+   },
+   {
+    "source_id": "scope_158",
+    "detail": "California iOS Google Display is the eligible scope and the closest setting for a repeat."
+   },
+   {
+    "source_id": "scope_159",
+    "detail": "New York Android is ineligible for this spend and is not a comparable benchmark for repeating the California test; no comparable peer benchmark was supplied."
+   }
+  ],
+  "rationale": "Put the $155 budget into ad_155 on California iOS Google Display: at $3.17 per first completed estimate for a supported device and condition, it is the lowest-cost eligible option. Its 6.8% invalid estimate rate meets the 8.0% limit, but the 95% interval of 4.93–9.31% crosses it. Reallocate if its invalid estimate rate no longer meets 8.0%, or shift to ad_37 if ad_155’s cost rises above $7.21 and ad_37 still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "claim_check",
+  "asks_for": [
+   "completed_test_analysis"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Count only the first completed trade-in estimate for a supported device and condition."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2944,
+   "cached_tokens": 1709,
+   "output_tokens": 906,
+   "cost_usd": 0.011701,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2944,
+  "output": 906,
+  "cost_usd": 0.011701
+ },
+ "final_row": {
+  "case_id": "case_347",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_155",
+    "scope": {
+     "scope_id": "scope_158"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_155",
+    "scope": {
+     "scope_id": "scope_158"
+    },
+    "spend_usd": 475.92,
+    "qualifying_outcomes": 150,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.17,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 6.8,
+     "status": "confirmed",
+     "numerator": 35,
+     "denominator": 515,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.7,
+      "high": 3.75,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.93,
+      "high": 9.31,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_158"
+    },
+    "spend_usd": 475.92,
+    "qualifying_outcomes": 66,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.21,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 7.02,
+     "status": "confirmed",
+     "numerator": 28,
+     "denominator": 399,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.67,
+      "high": 9.32,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.9,
+      "high": 9.96,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_159"
+    },
+    "spend_usd": 404.52,
+    "qualifying_outcomes": 180,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.25,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 6.9,
+     "status": "confirmed",
+     "numerator": 36,
+     "denominator": 522,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 1.94,
+      "high": 2.62,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.02,
+      "high": 9.4,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_347",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening caption line: the treatment added a prompt to check Android model eligibility before starting an estimate"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Total arm spend"
+    ],
+    "finding": "On California Google Display for the iOS audience, control arm_01 recorded 66 first completed eligible trade-in estimates at $7.21 each and a 7.02% invalid estimate rate; treatment arm_02 recorded 150 at $3.17 each and a 6.8% invalid estimate rate. Both met the 8.0% limit. The test design identifies the eligibility opener as the isolated edit, but the ad records list different CTAs; the treatment's advantage is supported, while crediting the opener alone is conditional on confirming that both arms served the same CTA."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Original caption without eligibility opener",
+     "Original caption with eligibility opener"
+    ],
+    "varied": [
+     "Presence of the eligibility opener"
+    ],
+    "held_fixed": [
+     "Served CTA",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "California iOS audience",
+     "Google Display placement",
+     "Delivery window",
+     "Arm spend"
+    ],
+    "decision_rule": "Keep the opener if it delivers a lower cost per first completed eligible trade-in estimate than the no-opener arm and its confirmed invalid estimate rate is at or below 8.0%. Switch to the no-opener arm if it has a confirmed invalid estimate rate at or below 8.0% and the opener either costs more per eligible estimate or cannot establish that it meets the limit.",
+    "sample_size_per_arm": 494,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.053 vs 0.100), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_347",
+    "detail": "Request: cost_per_outcome with $155 budget, secondary invalid_estimate_rate <= 8%, evidence cutoff 2026-11-07."
+   },
+   {
+    "source_id": "scope_158",
+    "detail": "Eligible placement in California. Spend cap $155."
+   },
+   {
+    "source_id": "delivery_571",
+    "detail": "Delivery of ad_155 in scope_158: pooled spend $475.92."
+   },
+   {
+    "source_id": "outcome-report_1198",
+    "detail": "Qualifying outcome report for ad_155 in scope_158: 150 outcomes."
+   },
+   {
+    "source_id": "secondary-report_662",
+    "detail": "invalid_estimate_rate for ad_155 in scope_158: 35 of 515 (6.8%), status confirmed."
+   },
+   {
+    "source_id": "delivery_570",
+    "detail": "Delivery of ad_37 in scope_158: pooled spend $475.92."
+   },
+   {
+    "source_id": "outcome-report_1196",
+    "detail": "Qualifying outcome report for ad_37 in scope_158: 66 outcomes."
+   },
+   {
+    "source_id": "secondary-report_661",
+    "detail": "invalid_estimate_rate for ad_37 in scope_158: 28 of 399 (7.02%), status confirmed."
+   },
+   {
+    "source_id": "scope_159",
+    "detail": "Eligible placement in New York. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_572",
+    "detail": "Delivery of ad_38 in scope_159: pooled spend $404.52."
+   },
+   {
+    "source_id": "outcome-report_1200",
+    "detail": "Qualifying outcome report for ad_38 in scope_159: 180 outcomes."
+   },
+   {
+    "source_id": "secondary-report_663",
+    "detail": "invalid_estimate_rate for ad_38 in scope_159: 36 of 522 (6.9%), status confirmed."
+   },
+   {
+    "source_id": "ab-test_347",
+    "detail": "The completed test supports a lower cost per first completed eligible estimate for the treatment in the tested California audience and placement."
+   },
+   {
+    "source_id": "ad_155",
+    "detail": "The treatment adds the eligibility opener and lists a Learn More CTA."
+   },
+   {
+    "source_id": "ad_37",
+    "detail": "The control omits the opener and lists a Check trade-in value CTA."
+   }
+  ],
+  "rationale": "Put the $155 budget into ad_155 on California iOS Google Display: at $3.17 per first completed estimate for a supported device and condition, it is the lowest-cost eligible option. Its 6.8% invalid estimate rate meets the 8.0% limit, but the 95% interval of 4.93–9.31% crosses it. Reallocate if its invalid estimate rate no longer meets 8.0%, or shift to ad_37 if ad_155’s cost rises above $7.21 and ad_37 still meets the limit."
+ },
+ "seconds": 11.2
+}

@@ -1,0 +1,319 @@
+{
+ "case_id": "case_141",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1255,
+ "pack_sections": [],
+ "model_view_tokens": 665,
+ "evidence_ids": [
+  "ad_101",
+  "ad_102",
+  "case_141",
+  "delivery_903",
+  "delivery_904",
+  "delivery_905",
+  "outcome-report_1835",
+  "outcome-report_1837",
+  "outcome-report_1839",
+  "scope_387",
+  "scope_388",
+  "secondary-report_972",
+  "secondary-report_973",
+  "secondary-report_974"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_101",
+   "scope_id": "scope_387",
+   "allocation_usd": 135.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_101@scope_387",
+   "margin_pp": 2.0,
+   "text": "ad_101@scope_387 stays funded while paid_pickup_cancellation_rate stays <= 8.0% (now 6.0%, margin 2.0 points)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_102@scope_387",
+   "secondary_pct": 9.0,
+   "limit_pct": 8.0,
+   "text": "ad_102@scope_387 has a better cost_per_outcome (4.28) but its paid_pickup_cancellation_rate 9.0% misses <= 8.0%; it would win if that reached 8.0% or better"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope_id": "scope_387",
+    "allocation_usd": 135.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "For fulfilled paid featured tiramisu drink orders, the $135 budget goes to ad_101@scope_387 (cost per outcome $5.62), with paid pickup cancellations at 6.0% against the 8% limit. Although ad_102@scope_387 has a lower cost per outcome ($4.28), its cancellation rate is 9.0% and misses the limit. ad_101@scope_387 stays funded while its cancellation rate remains at or below 8%; ad_102@scope_387 would win if its rate reached 8% or lower.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Budget: $135.",
+   "Paid pickup cancellation rate must not exceed 8%.",
+   "Count only paid orders for featured tiramisu drinks once fulfilled, and count each order ID only once."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1118,
+   "cached_tokens": 0,
+   "output_tokens": 180,
+   "cost_usd": 0.004036,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 764,
+   "cached_tokens": 0,
+   "output_tokens": 375,
+   "cost_usd": 0.000264,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 1882,
+  "output": 555,
+  "cost_usd": 0.0043
+ },
+ "final_row": {
+  "case_id": "case_141",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_387"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_387"
+    },
+    "spend_usd": 898.7,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.62,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 6.0,
+     "status": "confirmed",
+     "numerator": 45,
+     "denominator": 750,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.81,
+      "high": 6.6,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.51,
+      "high": 7.93,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_387"
+    },
+    "spend_usd": 898.7,
+    "qualifying_outcomes": 210,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.28,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 9.0,
+     "status": "confirmed",
+     "numerator": 45,
+     "denominator": 500,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 3.74,
+      "high": 4.92,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.79,
+      "high": 11.83,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_388"
+    },
+    "spend_usd": 1123.4,
+    "qualifying_outcomes": 270,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.16,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 7.0,
+     "status": "confirmed",
+     "numerator": 56,
+     "denominator": 800,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.69,
+      "high": 4.71,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.43,
+      "high": 8.98,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_141",
+    "detail": "Request: cost_per_outcome with $135 budget, secondary paid_pickup_cancellation_rate <= 8%, evidence cutoff 2026-07-26."
+   },
+   {
+    "source_id": "scope_387",
+    "detail": "Eligible placement in Los Angeles. Spend cap $135."
+   },
+   {
+    "source_id": "delivery_904",
+    "detail": "Delivery of ad_101 in scope_387: pooled spend $898.7."
+   },
+   {
+    "source_id": "outcome-report_1837",
+    "detail": "Qualifying outcome report for ad_101 in scope_387: 160 outcomes."
+   },
+   {
+    "source_id": "secondary-report_973",
+    "detail": "paid_pickup_cancellation_rate for ad_101 in scope_387: 45 of 750 (6.0%), status confirmed."
+   },
+   {
+    "source_id": "delivery_903",
+    "detail": "Delivery of ad_102 in scope_387: pooled spend $898.7."
+   },
+   {
+    "source_id": "outcome-report_1835",
+    "detail": "Qualifying outcome report for ad_102 in scope_387: 210 outcomes."
+   },
+   {
+    "source_id": "secondary-report_972",
+    "detail": "paid_pickup_cancellation_rate for ad_102 in scope_387: 45 of 500 (9.0%), status confirmed."
+   },
+   {
+    "source_id": "scope_388",
+    "detail": "Eligible placement in Orange County. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_905",
+    "detail": "Delivery of ad_102 in scope_388: pooled spend $1123.4."
+   },
+   {
+    "source_id": "outcome-report_1839",
+    "detail": "Qualifying outcome report for ad_102 in scope_388: 270 outcomes."
+   },
+   {
+    "source_id": "secondary-report_974",
+    "detail": "paid_pickup_cancellation_rate for ad_102 in scope_388: 56 of 800 (7.0%), status confirmed."
+   }
+  ],
+  "rationale": "For fulfilled paid featured tiramisu drink orders, the $135 budget goes to ad_101@scope_387 (cost per outcome $5.62), with paid pickup cancellations at 6.0% against the 8% limit. Although ad_102@scope_387 has a lower cost per outcome ($4.28), its cancellation rate is 9.0% and misses the limit. ad_101@scope_387 stays funded while its cancellation rate remains at or below 8%; ad_102@scope_387 would win if its rate reached 8% or lower."
+ },
+ "seconds": 6.9
+}

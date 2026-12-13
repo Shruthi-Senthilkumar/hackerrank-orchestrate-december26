@@ -1,0 +1,388 @@
+{
+ "case_id": "case_495",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1174,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 731,
+ "evidence_ids": [
+  "ad-limit_590",
+  "ad-limit_591",
+  "ad_131",
+  "ad_132",
+  "case_495",
+  "delivery_2441",
+  "delivery_2442",
+  "outcome-report_5118",
+  "outcome-report_5120",
+  "scope_1433",
+  "scope_1434",
+  "secondary-report_2452",
+  "secondary-report_2453"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_131",
+   "scope_id": "scope_1433",
+   "allocation_usd": 70.0
+  },
+  {
+   "ad_variant_id": "ad_132",
+   "scope_id": "scope_1434",
+   "allocation_usd": 50.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_131@scope_1433: first_sandbox_publish_failure_rate 8.33% passes <= 10.0% but its 95% interval 5.46-12.52% (n=240) crosses the limit",
+  "ad_132@scope_1434: first_sandbox_publish_failure_rate 6.94% passes <= 10.0% but its 95% interval 4.54-10.48% (n=288) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_131@scope_1433",
+   "margin_pp": 1.67,
+   "text": "ad_131@scope_1433 stays funded while first_sandbox_publish_failure_rate stays <= 10.0% (now 8.33%, margin 1.67 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_132@scope_1434",
+   "margin_pp": 3.06,
+   "text": "ad_132@scope_1434 stays funded while first_sandbox_publish_failure_rate stays <= 10.0% (now 6.94%, margin 3.06 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_131@scope_1433",
+   "runner_up": "ad_132@scope_1434",
+   "current": 6.5,
+   "threshold": 9.1,
+   "text": "funding shifts from ad_131@scope_1433 to ad_132@scope_1434 if the top row's cost per outcome rises above 9.1 (now 6.5)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope_id": "scope_1433",
+    "allocation_usd": 70.0
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope_id": "scope_1434",
+    "allocation_usd": 50.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_132",
+    "element": "Primary copy order",
+    "proposed_change": "After approval, test the draft-to-publish step first: “Take your first campaign from draft to published in the Campaign Manager sandbox.” Follow it with the benefit: “Practice launching your first LinkedIn ad campaign.” Use the same two lines in reverse order for the comparison arm, and keep the image and CTA unchanged.",
+    "reference": "Current opening: “3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads”",
+    "reason": "The current copy does not explain the draft-to-publish step. Reversing the same two lines isolates whether the step should come before the benefit.",
+    "source_id": "ad_132"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_132 benefit first",
+     "ad_132 draft-to-publish step first"
+    ],
+    "varied": [
+     "Order of the same two primary-copy lines: high-level benefit and draft-to-publish step"
+    ],
+    "held_fixed": [
+     "Exact wording of both lines",
+     "ad_132 image and “Try the campaign exercise” CTA",
+     "New York audience, LinkedIn feed placement, and delivery window",
+     "Count each eligible organization once when its first sandbox campaign is verified as published"
+    ],
+    "decision_rule": "Run only after approval. Switch to step-first copy if it delivers a lower cost per verified first sandbox campaign published than benefit-first copy and its confirmed first_sandbox_publish_failure_rate is at or below 10.0%; otherwise do not switch."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_131",
+    "detail": "Texas rollout cost is $6.50 per verified first sandbox campaign published, with an 8.33% failure rate and a $70 row cap."
+   },
+   {
+    "source_id": "ad_132",
+    "detail": "New York rollout cost is $9.10 per verified first sandbox campaign published, with a 6.94% failure rate and a $50 row cap. The rollout rows differ in both creative and market, and no completed A/B-test results are supplied, so these rows do not establish which copy order works better."
+   }
+  ],
+  "rationale": "Commit the full $120 shared budget next week to minimize cost per verified first sandbox campaign published: $70 to ad_131 at $6.50 per outcome, then $50 to ad_132 at $9.10. Both pass the 10.0% failure-rate limit at 8.33% and 6.94%, respectively, though both 95% intervals cross it. Re-rank in favor of ad_132 within its cap if ad_131’s cost rises above $9.10, and stop funding either row if its confirmed failure rate exceeds 10.0%.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [
+   "ad_131",
+   "ad_132"
+  ],
+  "constraints": [
+   "$120 remaining for next week's budget.",
+   "The current $120 cap is shared by ad_131 and ad_132 and effective 2026-08-24.",
+   "The follow-up test is awaiting approval.",
+   "Recommend a comparison only if it addresses whether the draft-to-publish step should appear before the high-level benefit.",
+   "Count each eligible organization once when its first campaign is verified as published in the sandbox."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1204,
+   "cached_tokens": 0,
+   "output_tokens": 247,
+   "cost_usd": 0.004878,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2914,
+   "cached_tokens": 1709,
+   "output_tokens": 900,
+   "cost_usd": 0.011581,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4118,
+  "output": 1147,
+  "cost_usd": 0.016459
+ },
+ "final_row": {
+  "case_id": "case_495",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1433"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1434"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1433"
+    },
+    "spend_usd": 546.0,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.5,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 8.33,
+     "status": "confirmed",
+     "numerator": 20,
+     "denominator": 240,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.25,
+      "high": 8.15,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.46,
+      "high": 12.52,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1434"
+    },
+    "spend_usd": 546.0,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.1,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 6.94,
+     "status": "confirmed",
+     "numerator": 20,
+     "denominator": 288,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 7.07,
+      "high": 11.93,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.54,
+      "high": 10.48,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_132",
+    "element": "Primary copy order",
+    "proposed_change": "After approval, test the draft-to-publish step first: “Take your first campaign from draft to published in the Campaign Manager sandbox.” Follow it with the benefit: “Practice launching your first LinkedIn ad campaign.” Use the same two lines in reverse order for the comparison arm, and keep the image and CTA unchanged.",
+    "reference": "Current opening: “3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads”",
+    "reason": "The current copy does not explain the draft-to-publish step. Reversing the same two lines isolates whether the step should come before the benefit.",
+    "source_id": "ad_132"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_132 benefit first",
+     "ad_132 draft-to-publish step first"
+    ],
+    "varied": [
+     "Order of the same two primary-copy lines: high-level benefit and draft-to-publish step"
+    ],
+    "held_fixed": [
+     "Exact wording of both lines",
+     "ad_132 image and “Try the campaign exercise” CTA",
+     "New York audience, LinkedIn feed placement, and delivery window",
+     "Count each eligible organization once when its first sandbox campaign is verified as published"
+    ],
+    "decision_rule": "Run only after approval. Switch to step-first copy if it delivers a lower cost per verified first sandbox campaign published than benefit-first copy and its confirmed first_sandbox_publish_failure_rate is at or below 10.0%; otherwise do not switch."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_495",
+    "detail": "Request: cost_per_outcome with $120 budget, secondary first_sandbox_publish_failure_rate <= 10%, evidence cutoff 2026-08-25."
+   },
+   {
+    "source_id": "scope_1433",
+    "detail": "Eligible placement in Texas. Spend cap $105."
+   },
+   {
+    "source_id": "delivery_2441",
+    "detail": "Delivery of ad_131 in scope_1433: pooled spend $546.0."
+   },
+   {
+    "source_id": "outcome-report_5118",
+    "detail": "Qualifying outcome report for ad_131 in scope_1433: 84 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2452",
+    "detail": "first_sandbox_publish_failure_rate for ad_131 in scope_1433: 20 of 240 (8.33%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_590",
+    "detail": "Ad limit for ad_131 in scope_1433: cap $70 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "scope_1434",
+    "detail": "Eligible placement in New York. Spend cap $85."
+   },
+   {
+    "source_id": "delivery_2442",
+    "detail": "Delivery of ad_132 in scope_1434: pooled spend $546.0."
+   },
+   {
+    "source_id": "outcome-report_5120",
+    "detail": "Qualifying outcome report for ad_132 in scope_1434: 60 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2453",
+    "detail": "first_sandbox_publish_failure_rate for ad_132 in scope_1434: 20 of 288 (6.94%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_591",
+    "detail": "Ad limit for ad_132 in scope_1434: cap $50 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_131",
+    "detail": "Texas rollout cost is $6.50 per verified first sandbox campaign published, with an 8.33% failure rate and a $70 row cap."
+   },
+   {
+    "source_id": "ad_132",
+    "detail": "New York rollout cost is $9.10 per verified first sandbox campaign published, with a 6.94% failure rate and a $50 row cap. The rollout rows differ in both creative and market, and no completed A/B-test results are supplied, so these rows do not establish which copy order works better."
+   }
+  ],
+  "rationale": "Commit the full $120 shared budget next week to minimize cost per verified first sandbox campaign published: $70 to ad_131 at $6.50 per outcome, then $50 to ad_132 at $9.10. Both pass the 10.0% failure-rate limit at 8.33% and 6.94%, respectively, though both 95% intervals cross it. Re-rank in favor of ad_132 within its cap if ad_131’s cost rises above $9.10, and stop funding either row if its confirmed failure rate exceeds 10.0%."
+ },
+ "seconds": 15.7
+}

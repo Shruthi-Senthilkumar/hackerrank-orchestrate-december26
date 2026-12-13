@@ -1,0 +1,324 @@
+{
+ "case_id": "case_118",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 961,
+ "pack_sections": [],
+ "model_view_tokens": 552,
+ "evidence_ids": [
+  "ad-limit_81",
+  "ad_37",
+  "ad_38",
+  "case_118",
+  "delivery_885",
+  "delivery_886",
+  "outcome-report_1792",
+  "outcome-report_1793",
+  "scope_376",
+  "secondary-report_954",
+  "secondary-report_955"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_38",
+   "scope_id": "scope_376",
+   "allocation_usd": 77.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "min_confirmed_outcomes rule",
+ "risk_notes": [
+  "ad_38@scope_376: invalid_estimate_rate 5.49% passes <= 8.0% but its 95% interval 2.37-12.22% (n=91) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_38@scope_376",
+   "margin_pp": 2.51,
+   "text": "ad_38@scope_376 stays funded while invalid_estimate_rate stays <= 8.0% (now 5.49%, margin 2.51 points)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_37@scope_376",
+   "settles_on": "2026-11-09",
+   "text": "ad_37@scope_376 has a report still pending (settles 2026-11-09); the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_38",
+    "scope_id": "scope_376",
+    "allocation_usd": 77.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_38",
+     "ad_37"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "California audience",
+     "Google Display placement",
+     "Reporting window",
+     "Outcome counting: first completed estimate for a supported device and condition"
+    ],
+    "decision_rule": "Rank ad_37 ahead of ad_38 for future spend only if ad_37 records at least 8 confirmed first completed eligible trade-in estimates, costs less than $10.39 per confirmed eligible estimate, and has a confirmed invalid estimate rate of 8.0% or less. Stop funding ad_38 if its confirmed invalid estimate rate exceeds 8.0%."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_38",
+    "detail": "10 confirmed eligible estimates at $10.39 each; the 5.49% invalid estimate rate passes the 8.0% limit, and the ad is capped at $77."
+   },
+   {
+    "source_id": "ad_37",
+    "detail": "The 6.19% invalid estimate rate passes, but confirmed outcomes are pending and cannot establish the 8-outcome minimum."
+   },
+   {
+    "source_id": "scope_376",
+    "detail": "Eligible California Google Display audience of iPhone shoppers who opened a trade-in quote."
+   }
+  ],
+  "rationale": "Commit $77 of the $155 budget to ad_38 and leave the rest unallocated; it has 10 confirmed first completed eligible trade-in estimates at $10.39 each. Its 5.49% invalid estimate rate passes the 8.0% limit, but the 95% interval of 2.37%–12.22% crosses it. Revisit the plan if ad_38 exceeds the limit or ad_37's pending report, due November 9 after the booking deadline, confirms at least 8 eligible estimates at a lower cost while meeting the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": 8.0,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Commit the remaining $155 today.",
+   "Provide a plan before the booking deadline.",
+   "Require at least 8 confirmed outcomes before funding an unproven option.",
+   "Count only the first completed trade-in estimate for a supported device and condition."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1117,
+   "cached_tokens": 0,
+   "output_tokens": 191,
+   "cost_usd": 0.004144,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2554,
+   "cached_tokens": 1709,
+   "output_tokens": 575,
+   "cost_usd": 0.007611,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3671,
+  "output": 766,
+  "cost_usd": 0.011755
+ },
+ "final_row": {
+  "case_id": "case_118",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_376"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 78,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_376"
+    },
+    "spend_usd": 103.95,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 6.19,
+     "status": "confirmed",
+     "numerator": 6,
+     "denominator": 97,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 2.87,
+      "high": 12.84,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_376"
+    },
+    "spend_usd": 103.95,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 10.39,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 5.49,
+     "status": "confirmed",
+     "numerator": 5,
+     "denominator": 91,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.65,
+      "high": 21.71,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.37,
+      "high": 12.22,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_38",
+     "ad_37"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "California audience",
+     "Google Display placement",
+     "Reporting window",
+     "Outcome counting: first completed estimate for a supported device and condition"
+    ],
+    "decision_rule": "Rank ad_37 ahead of ad_38 for future spend only if ad_37 records at least 8 confirmed first completed eligible trade-in estimates, costs less than $10.39 per confirmed eligible estimate, and has a confirmed invalid estimate rate of 8.0% or less. Stop funding ad_38 if its confirmed invalid estimate rate exceeds 8.0%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_118",
+    "detail": "Request: cost_per_outcome with $155 budget, secondary invalid_estimate_rate <= 8%, evidence cutoff 2026-11-04."
+   },
+   {
+    "source_id": "scope_376",
+    "detail": "Eligible placement in California. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_885",
+    "detail": "Delivery of ad_37 in scope_376: pooled spend $103.95."
+   },
+   {
+    "source_id": "outcome-report_1793",
+    "detail": "Qualifying outcome report for ad_37 in scope_376: None outcomes."
+   },
+   {
+    "source_id": "secondary-report_954",
+    "detail": "invalid_estimate_rate for ad_37 in scope_376: 6 of 97 (6.19%), status confirmed."
+   },
+   {
+    "source_id": "delivery_886",
+    "detail": "Delivery of ad_38 in scope_376: pooled spend $103.95."
+   },
+   {
+    "source_id": "outcome-report_1792",
+    "detail": "Qualifying outcome report for ad_38 in scope_376: 10 outcomes."
+   },
+   {
+    "source_id": "secondary-report_955",
+    "detail": "invalid_estimate_rate for ad_38 in scope_376: 5 of 91 (5.49%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_81",
+    "detail": "Ad limit for ad_38 in scope_376: cap $77 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_38",
+    "detail": "10 confirmed eligible estimates at $10.39 each; the 5.49% invalid estimate rate passes the 8.0% limit, and the ad is capped at $77."
+   },
+   {
+    "source_id": "ad_37",
+    "detail": "The 6.19% invalid estimate rate passes, but confirmed outcomes are pending and cannot establish the 8-outcome minimum."
+   }
+  ],
+  "rationale": "Commit $77 of the $155 budget to ad_38 and leave the rest unallocated; it has 10 confirmed first completed eligible trade-in estimates at $10.39 each. Its 5.49% invalid estimate rate passes the 8.0% limit, but the 95% interval of 2.37%–12.22% crosses it. Revisit the plan if ad_38 exceeds the limit or ad_37's pending report, due November 9 after the booking deadline, confirms at least 8 eligible estimates at a lower cost while meeting the limit."
+ },
+ "seconds": 11.1
+}

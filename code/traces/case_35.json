@@ -1,0 +1,278 @@
+{
+ "case_id": "case_35",
+ "input": "sample_marketing_requests.csv",
+ "run_id": "5b-smoke29",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1018,
+ "pack_sections": [],
+ "model_view_tokens": 603,
+ "evidence_ids": [
+  "ad-limit_07",
+  "ad-limit_08",
+  "ad_75",
+  "ad_76",
+  "case_35",
+  "delivery_521",
+  "delivery_522",
+  "outcome-report_1042",
+  "outcome-report_1044",
+  "scope_126",
+  "secondary-report_582",
+  "secondary-report_583"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_76",
+   "scope_id": "scope_126",
+   "allocation_usd": 50.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [
+  "ad_76@scope_126: dealer_no_show_rate 10.0% passes <= 18.0% but its 95% interval 2.79-30.1% (n=20) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_76@scope_126",
+   "margin_pp": 8.0,
+   "text": "ad_76@scope_126 stays funded while dealer_no_show_rate stays <= 18.0% (now 10.0%, margin 8.0 points)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope_id": "scope_126",
+    "allocation_usd": 50.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_76",
+    "detail": "Allocation 50.0, secondary_pct 10.0% meets limit"
+   }
+  ],
+  "rationale": "The client goal is to minimize cost per attended eligible test drive while staying within a $70 budget. The plan allocates $50 to ad_76 in scope_126, meeting the secondary dealer no‑show rate limit of 18% (currently 10%). The remaining $20 is unallocated; a change would fund ad_76@scope_126 to remain funded while the dealer no‑show rate stays <=18% (margin 8.0 points).",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "West Midlands"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Place today's $70 using the two signed ad limits.",
+   "The cheaper West Midlands Renault dealer has stopped taking appointments.",
+   "Count an attended drive in the featured trim as one result per eligible business."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1134,
+   "cached_tokens": 0,
+   "output_tokens": 183,
+   "cost_usd": 0.004098,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "groq",
+   "model": "openai/gpt-oss-20b",
+   "input_tokens": 856,
+   "cached_tokens": 0,
+   "output_tokens": 238,
+   "cost_usd": 0.0,
+   "fallback_used": true,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 1990,
+  "output": 421,
+  "cost_usd": 0.004098
+ },
+ "final_row": {
+  "case_id": "case_35",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_126"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 20,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_126"
+    },
+    "spend_usd": 45.0,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.0,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "unit": "percent",
+     "value": 10.0,
+     "status": "confirmed",
+     "numerator": 2,
+     "denominator": 20,
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 1.82,
+      "high": 5.36,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.79,
+      "high": 30.1,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_126"
+    },
+    "spend_usd": 60.0,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.0,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "unit": "percent",
+     "value": 10.0,
+     "status": "confirmed",
+     "numerator": 2,
+     "denominator": 20,
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.86,
+      "high": 9.69,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.79,
+      "high": 30.1,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_35",
+    "detail": "Request: cost_per_outcome with $70 budget, secondary dealer_no_show_rate <= 18%, evidence cutoff 2026-04-15."
+   },
+   {
+    "source_id": "scope_126",
+    "detail": "Eligible placement in West Midlands. Spend cap $70."
+   },
+   {
+    "source_id": "delivery_521",
+    "detail": "Delivery of ad_75 in scope_126: pooled spend $45.0."
+   },
+   {
+    "source_id": "outcome-report_1042",
+    "detail": "Qualifying outcome report for ad_75 in scope_126: 15 outcomes."
+   },
+   {
+    "source_id": "secondary-report_582",
+    "detail": "dealer_no_show_rate for ad_75 in scope_126: 2 of 20 (10.0%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_07",
+    "detail": "Ad limit for ad_75 in scope_126: cap $0 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "delivery_522",
+    "detail": "Delivery of ad_76 in scope_126: pooled spend $60.0."
+   },
+   {
+    "source_id": "outcome-report_1044",
+    "detail": "Qualifying outcome report for ad_76 in scope_126: 12 outcomes."
+   },
+   {
+    "source_id": "secondary-report_583",
+    "detail": "dealer_no_show_rate for ad_76 in scope_126: 2 of 20 (10.0%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_08",
+    "detail": "Ad limit for ad_76 in scope_126: cap $50 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_76",
+    "detail": "Allocation 50.0, secondary_pct 10.0% meets limit"
+   }
+  ],
+  "rationale": "The client goal is to minimize cost per attended eligible test drive while staying within a $70 budget. The plan allocates $50 to ad_76 in scope_126, meeting the secondary dealer no‑show rate limit of 18% (currently 10%). The remaining $20 is unallocated; a change would fund ad_76@scope_126 to remain funded while the dealer no‑show rate stays <=18% (margin 8.0 points)."
+ },
+ "seconds": 7.8
+}

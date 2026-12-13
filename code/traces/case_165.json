@@ -1,0 +1,367 @@
+{
+ "case_id": "case_165",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1187,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 736,
+ "evidence_ids": [
+  "ad-limit_502",
+  "ad-limit_503",
+  "ad_135",
+  "ad_136",
+  "case_165",
+  "delivery_2385",
+  "delivery_2386",
+  "outcome-report_5006",
+  "outcome-report_5008",
+  "scope_1388",
+  "scope_1389",
+  "secondary-report_2396",
+  "secondary-report_2397"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_135",
+   "scope_id": "scope_1388",
+   "allocation_usd": 72.0
+  },
+  {
+   "ad_variant_id": "ad_136",
+   "scope_id": "scope_1389",
+   "allocation_usd": 53.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_136@scope_1389: first_exercise_test_failure_rate 10.47% passes <= 12.0% but its 95% interval 7.29-14.8% (n=258) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_135@scope_1388",
+   "margin_pp": 2.91,
+   "text": "ad_135@scope_1388 stays funded while first_exercise_test_failure_rate stays <= 12.0% (now 9.09%, margin 2.91 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_136@scope_1389",
+   "margin_pp": 1.53,
+   "text": "ad_136@scope_1389 stays funded while first_exercise_test_failure_rate stays <= 12.0% (now 10.47%, margin 1.53 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_135@scope_1388",
+   "runner_up": "ad_136@scope_1389",
+   "current": 4.56,
+   "threshold": 7.3,
+   "text": "funding shifts from ad_135@scope_1388 to ad_136@scope_1389 if the top row's cost per outcome rises above 7.3 (now 4.56)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope_id": "scope_1388",
+    "allocation_usd": 72.0
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope_id": "scope_1389",
+    "allocation_usd": 53.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_136: demo preview before passing test result",
+     "ad_136: passing test result before demo preview"
+    ],
+    "varied": [
+     "Order of the passing test result and demo preview"
+    ],
+    "held_fixed": [
+     "Same passing-result and demo-preview footage, copy, CTA, and runtime",
+     "Same eligible West Coast audience, LinkedIn placement, and measurement window",
+     "One confirmed review per eligible developer, counted only after the assigned change passes the tests and the developer submits the review"
+    ],
+    "finding": "This follow-up is awaiting approval and has no results yet.",
+    "decision_rule": "Once approved, switch ad_136 to the result-first version only if it has a lower confirmed cost per first submitted review of a passing agent change than the preview-first version and a confirmed first-exercise test failure rate of 12.0% or less."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_135",
+    "detail": "Northeast: $4.56 per confirmed review, 9.09% first-exercise test failure rate, and a $72 row cap."
+   },
+   {
+    "source_id": "ad_136",
+    "detail": "West Coast: $7.30 per confirmed review, 10.47% first-exercise test failure rate, and a $53 row cap; this is the variant for the proposed follow-up."
+   }
+  ],
+  "rationale": "Commit the full current $125 shared cap to minimize cost per first submitted review of a passing agent change: $72 to ad_135 at $4.56 per review and $53 to ad_136 at $7.30. Both meet the 12.0% first-exercise test failure limit at 9.09% and 10.47%, respectively, but ad_136’s 95% interval of 7.29–14.8% crosses the limit. Keep funding each row only while it meets the limit, and prioritize ad_136 if ad_135’s cost per review rises above $7.30 and ad_136 still qualifies.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [
+   "ad_135",
+   "ad_136"
+  ],
+  "constraints": [
+   "$125 remaining for next week's rollout budget.",
+   "The current $125 cap, published and effective on 2026-10-05, applies to ad_135 and ad_136 together.",
+   "The test is awaiting approval.",
+   "Recommend a comparison only if it addresses whether the ad should show a passing test result before the demo preview.",
+   "Credit one review per eligible developer only after the assigned change passes the tests and the developer submits the review."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1209,
+   "cached_tokens": 0,
+   "output_tokens": 249,
+   "cost_usd": 0.004908,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2863,
+   "cached_tokens": 1709,
+   "output_tokens": 616,
+   "cost_usd": 0.008639,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4072,
+  "output": 865,
+  "cost_usd": 0.013547
+ },
+ "final_row": {
+  "case_id": "case_165",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1388"
+    },
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1389"
+    },
+    "allocation_usd": 53
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1388"
+    },
+    "spend_usd": 438.06,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.56,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 9.09,
+     "status": "confirmed",
+     "numerator": 46,
+     "denominator": 506,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.74,
+      "high": 5.63,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.88,
+      "high": 11.91,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1389"
+    },
+    "spend_usd": 438.06,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.3,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 10.47,
+     "status": "confirmed",
+     "numerator": 27,
+     "denominator": 258,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.67,
+      "high": 9.57,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.29,
+      "high": 14.8,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_136: demo preview before passing test result",
+     "ad_136: passing test result before demo preview"
+    ],
+    "varied": [
+     "Order of the passing test result and demo preview"
+    ],
+    "held_fixed": [
+     "Same passing-result and demo-preview footage, copy, CTA, and runtime",
+     "Same eligible West Coast audience, LinkedIn placement, and measurement window",
+     "One confirmed review per eligible developer, counted only after the assigned change passes the tests and the developer submits the review"
+    ],
+    "finding": "This follow-up is awaiting approval and has no results yet.",
+    "decision_rule": "Once approved, switch ad_136 to the result-first version only if it has a lower confirmed cost per first submitted review of a passing agent change than the preview-first version and a confirmed first-exercise test failure rate of 12.0% or less."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_165",
+    "detail": "Request: cost_per_outcome with $125 budget, secondary first_exercise_test_failure_rate <= 12%, evidence cutoff 2026-10-06."
+   },
+   {
+    "source_id": "scope_1388",
+    "detail": "Eligible placement in Northeast. Spend cap $125."
+   },
+   {
+    "source_id": "delivery_2385",
+    "detail": "Delivery of ad_135 in scope_1388: pooled spend $438.06."
+   },
+   {
+    "source_id": "outcome-report_5006",
+    "detail": "Qualifying outcome report for ad_135 in scope_1388: 96 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2396",
+    "detail": "first_exercise_test_failure_rate for ad_135 in scope_1388: 46 of 506 (9.09%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_502",
+    "detail": "Ad limit for ad_135 in scope_1388: cap $72 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "scope_1389",
+    "detail": "Eligible placement in West Coast. Spend cap $125."
+   },
+   {
+    "source_id": "delivery_2386",
+    "detail": "Delivery of ad_136 in scope_1389: pooled spend $438.06."
+   },
+   {
+    "source_id": "outcome-report_5008",
+    "detail": "Qualifying outcome report for ad_136 in scope_1389: 60 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2397",
+    "detail": "first_exercise_test_failure_rate for ad_136 in scope_1389: 27 of 258 (10.47%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_503",
+    "detail": "Ad limit for ad_136 in scope_1389: cap $53 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_135",
+    "detail": "Northeast: $4.56 per confirmed review, 9.09% first-exercise test failure rate, and a $72 row cap."
+   },
+   {
+    "source_id": "ad_136",
+    "detail": "West Coast: $7.30 per confirmed review, 10.47% first-exercise test failure rate, and a $53 row cap; this is the variant for the proposed follow-up."
+   }
+  ],
+  "rationale": "Commit the full current $125 shared cap to minimize cost per first submitted review of a passing agent change: $72 to ad_135 at $4.56 per review and $53 to ad_136 at $7.30. Both meet the 12.0% first-exercise test failure limit at 9.09% and 10.47%, respectively, but ad_136’s 95% interval of 7.29–14.8% crosses the limit. Keep funding each row only while it meets the limit, and prioritize ad_136 if ad_135’s cost per review rises above $7.30 and ad_136 still qualifies."
+ },
+ "seconds": 12.4
+}

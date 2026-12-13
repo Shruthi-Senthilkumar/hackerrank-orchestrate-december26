@@ -1,0 +1,354 @@
+{
+ "case_id": "case_505",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1243,
+ "pack_sections": [],
+ "model_view_tokens": 633,
+ "evidence_ids": [
+  "ad-limit_396",
+  "ad-limit_397",
+  "ad_117",
+  "ad_118",
+  "case_505",
+  "delivery_1800",
+  "delivery_1801",
+  "delivery_1802",
+  "outcome-report_3781",
+  "outcome-report_3783",
+  "outcome-report_3785",
+  "scope_975",
+  "scope_976",
+  "secondary-report_1869",
+  "secondary-report_1870",
+  "secondary-report_1871"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_117",
+   "scope_id": "scope_975",
+   "allocation_usd": 75.0
+  },
+  {
+   "ad_variant_id": "ad_118",
+   "scope_id": "scope_976",
+   "allocation_usd": 35.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [
+  "ad_117@scope_975: eligible_soundgear_clips_return_rate 7.59% passes <= 10.0% but its 95% interval 5.45-10.46% (n=435) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_117@scope_975",
+   "margin_pp": 2.41,
+   "text": "ad_117@scope_975 stays funded while eligible_soundgear_clips_return_rate stays <= 10.0% (now 7.59%, margin 2.41 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_118@scope_976",
+   "margin_pp": 2.72,
+   "text": "ad_118@scope_976 stays funded while eligible_soundgear_clips_return_rate stays <= 10.0% (now 7.28%, margin 2.72 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_117@scope_975",
+   "runner_up": "ad_118@scope_975",
+   "current": 3.62,
+   "threshold": 5.44,
+   "text": "funding shifts from ad_117@scope_975 to ad_118@scope_975 if the top row's cost per outcome rises above 5.44 (now 3.62)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope_id": "scope_975",
+    "allocation_usd": 75.0
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope_id": "scope_976",
+    "allocation_usd": 35.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "The goal is to minimize cost per retained eligible Soundgear Clips order, using the $150 budget; $110 is allocated and $40 remains unallocated. Both funded placements meet the secondary limit of eligible Soundgear Clips return rate ≤10%: ad_117 in scope_975 gets $75 at 7.59%, and ad_118 in scope_976 gets $35 at 7.28%. Keep both funded while their return rates stay ≤10%.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Use only approved markets, stay within the available room in each, and allocate only where delivery-level results support funding.",
+   "Count only paid, fulfilled Soundgear Clips orders that customers keep through the return window."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1126,
+   "cached_tokens": 0,
+   "output_tokens": 181,
+   "cost_usd": 0.004062,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 831,
+   "cached_tokens": 0,
+   "output_tokens": 307,
+   "cost_usd": 0.000237,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 1957,
+  "output": 488,
+  "cost_usd": 0.004299
+ },
+ "final_row": {
+  "case_id": "case_505",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_975"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_976"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 40,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_975"
+    },
+    "spend_usd": 587.07,
+    "qualifying_outcomes": 162,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.62,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 7.59,
+     "status": "confirmed",
+     "numerator": 33,
+     "denominator": 435,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.11,
+      "high": 4.25,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.45,
+      "high": 10.46,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_975"
+    },
+    "spend_usd": 587.07,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.44,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 6.67,
+     "status": "confirmed",
+     "numerator": 17,
+     "denominator": 255,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.5,
+      "high": 6.63,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.2,
+      "high": 10.42,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_976"
+    },
+    "spend_usd": 623.7,
+    "qualifying_outcomes": 81,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.7,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 7.28,
+     "status": "confirmed",
+     "numerator": 44,
+     "denominator": 604,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.2,
+      "high": 9.7,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.47,
+      "high": 9.64,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_505",
+    "detail": "Request: cost_per_outcome with $150 budget, secondary eligible_soundgear_clips_return_rate <= 10%, evidence cutoff 2026-07-15."
+   },
+   {
+    "source_id": "scope_975",
+    "detail": "Eligible placement in California. Spend cap $75."
+   },
+   {
+    "source_id": "delivery_1801",
+    "detail": "Delivery of ad_117 in scope_975: pooled spend $587.07."
+   },
+   {
+    "source_id": "outcome-report_3783",
+    "detail": "Qualifying outcome report for ad_117 in scope_975: 162 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1870",
+    "detail": "eligible_soundgear_clips_return_rate for ad_117 in scope_975: 33 of 435 (7.59%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_397",
+    "detail": "Ad limit for ad_117 in scope_975: cap $75 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_1800",
+    "detail": "Delivery of ad_118 in scope_975: pooled spend $587.07."
+   },
+   {
+    "source_id": "outcome-report_3781",
+    "detail": "Qualifying outcome report for ad_118 in scope_975: 108 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1869",
+    "detail": "eligible_soundgear_clips_return_rate for ad_118 in scope_975: 17 of 255 (6.67%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_396",
+    "detail": "Ad limit for ad_118 in scope_975: cap $75 (scope_max_spend)."
+   },
+   {
+    "source_id": "scope_976",
+    "detail": "Eligible placement in Florida. Spend cap $35."
+   },
+   {
+    "source_id": "delivery_1802",
+    "detail": "Delivery of ad_118 in scope_976: pooled spend $623.7."
+   },
+   {
+    "source_id": "outcome-report_3785",
+    "detail": "Qualifying outcome report for ad_118 in scope_976: 81 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1871",
+    "detail": "eligible_soundgear_clips_return_rate for ad_118 in scope_976: 44 of 604 (7.28%), status confirmed."
+   }
+  ],
+  "rationale": "The goal is to minimize cost per retained eligible Soundgear Clips order, using the $150 budget; $110 is allocated and $40 remains unallocated. Both funded placements meet the secondary limit of eligible Soundgear Clips return rate ≤10%: ad_117 in scope_975 gets $75 at 7.59%, and ad_118 in scope_976 gets $35 at 7.28%. Keep both funded while their return rates stay ≤10%."
+ },
+ "seconds": 6.4
+}

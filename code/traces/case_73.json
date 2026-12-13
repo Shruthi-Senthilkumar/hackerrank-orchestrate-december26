@@ -1,0 +1,455 @@
+{
+ "case_id": "case_73",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1500,
+ "pack_sections": [
+  "peers"
+ ],
+ "model_view_tokens": 742,
+ "evidence_ids": [
+  "ad_135",
+  "ad_136",
+  "case_73",
+  "delivery_1985",
+  "delivery_1986",
+  "delivery_1987",
+  "delivery_1988",
+  "outcome-report_4172",
+  "outcome-report_4174",
+  "outcome-report_4176",
+  "scope_1099",
+  "scope_1100",
+  "scope_1101",
+  "secondary-report_2050",
+  "secondary-report_2051",
+  "secondary-report_2052"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_135",
+   "scope_id": "scope_1100",
+   "allocation_usd": 125.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_135@scope_1100: first_exercise_test_failure_rate 10.0% passes <= 12.0% but its 95% interval 6.25-15.63% (n=160) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_135@scope_1100",
+   "margin_pp": 2.0,
+   "text": "ad_135@scope_1100 stays funded while first_exercise_test_failure_rate stays <= 12.0% (now 10.0%, margin 2.0 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_135@scope_1100",
+   "runner_up": "ad_136@scope_1100",
+   "current": 4.91,
+   "threshold": 6.22,
+   "text": "funding shifts from ad_135@scope_1100 to ad_136@scope_1100 if the top row's cost per outcome rises above 6.22 (now 4.91)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_135@scope_1099",
+   "settles_on": null,
+   "text": "ad_135@scope_1099 has a report still pending; the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_1988"
+   },
+   "error": null
+  }
+ ],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope_id": "scope_1100",
+    "allocation_usd": 125.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_135",
+     "ad_136"
+    ],
+    "varied": [
+     "Full ad creative, including copy and CTA"
+    ],
+    "held_fixed": [
+     "Eligible audience and placement in scope_1100",
+     "Reporting and verification windows",
+     "Credit only the first submitted review per eligible developer, after the assigned change passes its tests"
+    ],
+    "decision_rule": "Switch to ad_136 if its confirmed first-exercise test failure rate is at or below 12.0% and it either has a lower confirmed cost per first submitted review of a passing agent change than ad_135 or ad_135 no longer establishes that it meets the 12.0% limit. If neither arm establishes that it meets the limit, fund neither."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_135",
+    "detail": "In scope_1100, the ad recorded 76 confirmed outcomes at $4.91 each and a 10.0% first-exercise test failure rate."
+   },
+   {
+    "source_id": "ad_136",
+    "detail": "In scope_1100, the ad recorded 60 confirmed outcomes at $6.22 each and a 9.8% first-exercise test failure rate; its $3.79 West Coast result is ineligible for funding."
+   },
+   {
+    "source_id": "scope_1100",
+    "detail": "The only eligible scope has a $125 spending cap."
+   },
+   {
+    "source_id": "scope_1099",
+    "detail": "The ad_135 report is pending, and the scope is currently ineligible."
+   }
+  ],
+  "rationale": "Put the full $125 into ad_135 in scope_1100 to minimize cost per first submitted review of a passing change: $4.91 per review at a 10.0% first-exercise test failure rate, below the 12.0% limit. Its 95% interval (6.25–15.63%, n=160) crosses that limit. No benchmark was returned for the requested delivery_1988 reference, so the past report cannot be verified as comparable on the outcome, failure metric, audience, or reporting window. Revisit funding if ad_135 exceeds the failure limit or its cost rises above ad_136’s $6.22 while ad_136 still meets the limit, or if the pending scope_1099 report posts and that scope becomes eligible.",
+  "override_evidence": [],
+  "asks_for": [
+   "benchmark_check",
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "benchmark_check",
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Use delivery_1988 as the reference extract.",
+   "Credit only the first submitted review per eligible developer, and only after the assigned change passes the tests."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1128,
+   "cached_tokens": 0,
+   "output_tokens": 283,
+   "cost_usd": 0.005086,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2781,
+   "cached_tokens": 1709,
+   "output_tokens": 200,
+   "cost_usd": 0.004315,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2874,
+   "cached_tokens": 2778,
+   "output_tokens": 709,
+   "cost_usd": 0.00756,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 6783,
+  "output": 1192,
+  "cost_usd": 0.016961
+ },
+ "final_row": {
+  "case_id": "case_73",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1100"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1099"
+    },
+    "spend_usd": 352.28,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "unavailable",
+     "numerator": null,
+     "denominator": null,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": null
+    },
+    "interval": {
+     "primary": null,
+     "secondary": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1100"
+    },
+    "spend_usd": 373.04,
+    "qualifying_outcomes": 76,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.91,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 10.0,
+     "status": "confirmed",
+     "numerator": 16,
+     "denominator": 160,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.92,
+      "high": 6.23,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.25,
+      "high": 15.63,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1100"
+    },
+    "spend_usd": 373.04,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.22,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 9.8,
+     "status": "confirmed",
+     "numerator": 20,
+     "denominator": 204,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.83,
+      "high": 8.15,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.44,
+      "high": 14.66,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1101"
+    },
+    "spend_usd": 439.32,
+    "qualifying_outcomes": 116,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.79,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 9.24,
+     "status": "confirmed",
+     "numerator": 44,
+     "denominator": 476,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.16,
+      "high": 4.58,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.96,
+      "high": 12.18,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_135",
+     "ad_136"
+    ],
+    "varied": [
+     "Full ad creative, including copy and CTA"
+    ],
+    "held_fixed": [
+     "Eligible audience and placement in scope_1100",
+     "Reporting and verification windows",
+     "Credit only the first submitted review per eligible developer, after the assigned change passes its tests"
+    ],
+    "decision_rule": "Switch to ad_136 if its confirmed first-exercise test failure rate is at or below 12.0% and it either has a lower confirmed cost per first submitted review of a passing agent change than ad_135 or ad_135 no longer establishes that it meets the 12.0% limit. If neither arm establishes that it meets the limit, fund neither."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_73",
+    "detail": "Request: cost_per_outcome with $125 budget, secondary first_exercise_test_failure_rate <= 12%, evidence cutoff 2026-10-10."
+   },
+   {
+    "source_id": "scope_1099",
+    "detail": "Eligible placement in Northeast. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1988",
+    "detail": "Delivery of ad_135 in scope_1099: pooled spend $352.28."
+   },
+   {
+    "source_id": "scope_1100",
+    "detail": "Eligible placement in Northeast. Spend cap $125."
+   },
+   {
+    "source_id": "delivery_1985",
+    "detail": "Delivery of ad_135 in scope_1100: pooled spend $373.04."
+   },
+   {
+    "source_id": "outcome-report_4172",
+    "detail": "Qualifying outcome report for ad_135 in scope_1100: 76 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2050",
+    "detail": "first_exercise_test_failure_rate for ad_135 in scope_1100: 16 of 160 (10.0%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1986",
+    "detail": "Delivery of ad_136 in scope_1100: pooled spend $373.04."
+   },
+   {
+    "source_id": "outcome-report_4174",
+    "detail": "Qualifying outcome report for ad_136 in scope_1100: 60 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2051",
+    "detail": "first_exercise_test_failure_rate for ad_136 in scope_1100: 20 of 204 (9.8%), status confirmed."
+   },
+   {
+    "source_id": "scope_1101",
+    "detail": "Eligible placement in West Coast. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1987",
+    "detail": "Delivery of ad_136 in scope_1101: pooled spend $439.32."
+   },
+   {
+    "source_id": "outcome-report_4176",
+    "detail": "Qualifying outcome report for ad_136 in scope_1101: 116 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2052",
+    "detail": "first_exercise_test_failure_rate for ad_136 in scope_1101: 44 of 476 (9.24%), status confirmed."
+   },
+   {
+    "source_id": "ad_135",
+    "detail": "In scope_1100, the ad recorded 76 confirmed outcomes at $4.91 each and a 10.0% first-exercise test failure rate."
+   },
+   {
+    "source_id": "ad_136",
+    "detail": "In scope_1100, the ad recorded 60 confirmed outcomes at $6.22 each and a 9.8% first-exercise test failure rate; its $3.79 West Coast result is ineligible for funding."
+   }
+  ],
+  "rationale": "Put the full $125 into ad_135 in scope_1100 to minimize cost per first submitted review of a passing change: $4.91 per review at a 10.0% first-exercise test failure rate, below the 12.0% limit. Its 95% interval (6.25–15.63%, n=160) crosses that limit. No benchmark was returned for the requested delivery_1988 reference, so the past report cannot be verified as comparable on the outcome, failure metric, audience, or reporting window. Revisit funding if ad_135 exceeds the failure limit or its cost rises above ad_136’s $6.22 while ad_136 still meets the limit, or if the pending scope_1099 report posts and that scope becomes eligible."
+ },
+ "seconds": 17.0
+}

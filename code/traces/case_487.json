@@ -1,0 +1,324 @@
+{
+ "case_id": "case_487",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 955,
+ "pack_sections": [],
+ "model_view_tokens": 546,
+ "evidence_ids": [
+  "ad-limit_114",
+  "ad_01",
+  "ad_05",
+  "case_487",
+  "delivery_1190",
+  "delivery_1191",
+  "outcome-report_2490",
+  "outcome-report_2491",
+  "scope_576",
+  "secondary-report_1259",
+  "secondary-report_1260"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_05",
+   "scope_id": "scope_576",
+   "allocation_usd": 60.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "min_confirmed_outcomes rule",
+ "risk_notes": [
+  "ad_05@scope_576: kit_eligibility_rejection_rate 9.88% passes <= 12.0% but its 95% interval 5.09-18.3% (n=81) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_05@scope_576",
+   "margin_pp": 2.12,
+   "text": "ad_05@scope_576 stays funded while kit_eligibility_rejection_rate stays <= 12.0% (now 9.88%, margin 2.12 points)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_01@scope_576",
+   "settles_on": "2026-01-31",
+   "text": "ad_01@scope_576 has a report still pending (settles 2026-01-31); the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope_id": "scope_576",
+    "allocation_usd": 60.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_05",
+     "ad_01"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "New York City model-checker audience",
+     "Facebook Feed on iOS",
+     "Reporting window",
+     "Fulfillment verification and deduplication rules"
+    ],
+    "decision_rule": "After the pending report settles, switch first priority to ad_01 only if it has at least 9 unique, fulfillment-confirmed eligible kit requests, a lower cost per confirmed eligible kit request than ad_05, a confirmed kit eligibility rejection rate of 12.0% or less, and a supported spend cap."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_05",
+    "detail": "11 confirmed eligible kit requests at $8.12 each, a 9.88% kit eligibility rejection rate, and a $60 spend cap."
+   },
+   {
+    "source_id": "ad_01",
+    "detail": "The kit eligibility rejection rate is confirmed at 9.52%, but the outcome count and cost per outcome are pending until January 31, after the January 30 booking deadline."
+   },
+   {
+    "source_id": "scope_576",
+    "detail": "Eligible New York City scope for dresser owners who opened the model checker."
+   }
+  ],
+  "rationale": "To minimize cost per confirmed eligible kit request, commit $60 of the $120 budget today to ad_05 and leave the rest unallocated. It has 11 confirmed requests at $8.12 each, and its 9.88% rejection rate is below the 12.0% limit, though the 95% interval of 5.09%–18.3% crosses that limit. Revisit the plan if ad_05 exceeds 12.0% or if ad_01’s January 31 report, due after the booking deadline, confirms at least 9 requests at a lower cost while meeting the rejection limit and establishing a spend cap.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": 9.0,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Commitment is for the remaining $120 today.",
+   "Provide a plan before the booking deadline.",
+   "Require at least 9 confirmed outcomes before funding an unproven option.",
+   "Count each eligible wall-anchoring kit request only once and only after fulfillment confirms it."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2565,
+   "cached_tokens": 1709,
+   "output_tokens": 548,
+   "cost_usd": 0.007363,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2565,
+  "output": 548,
+  "cost_usd": 0.007363
+ },
+ "final_row": {
+  "case_id": "case_487",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_576"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_576"
+    },
+    "spend_usd": 89.35,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.52,
+     "status": "confirmed",
+     "numerator": 10,
+     "denominator": 105,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 5.26,
+      "high": 16.65,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_576"
+    },
+    "spend_usd": 89.35,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.12,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.88,
+     "status": "confirmed",
+     "numerator": 8,
+     "denominator": 81,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.54,
+      "high": 16.29,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.09,
+      "high": 18.3,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_05",
+     "ad_01"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "New York City model-checker audience",
+     "Facebook Feed on iOS",
+     "Reporting window",
+     "Fulfillment verification and deduplication rules"
+    ],
+    "decision_rule": "After the pending report settles, switch first priority to ad_01 only if it has at least 9 unique, fulfillment-confirmed eligible kit requests, a lower cost per confirmed eligible kit request than ad_05, a confirmed kit eligibility rejection rate of 12.0% or less, and a supported spend cap."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_487",
+    "detail": "Request: cost_per_outcome with $120 budget, secondary kit_eligibility_rejection_rate <= 12%, evidence cutoff 2026-01-27."
+   },
+   {
+    "source_id": "scope_576",
+    "detail": "Eligible placement in New York City. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1190",
+    "detail": "Delivery of ad_01 in scope_576: pooled spend $89.35."
+   },
+   {
+    "source_id": "outcome-report_2491",
+    "detail": "Qualifying outcome report for ad_01 in scope_576: None outcomes."
+   },
+   {
+    "source_id": "secondary-report_1259",
+    "detail": "kit_eligibility_rejection_rate for ad_01 in scope_576: 10 of 105 (9.52%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1191",
+    "detail": "Delivery of ad_05 in scope_576: pooled spend $89.35."
+   },
+   {
+    "source_id": "outcome-report_2490",
+    "detail": "Qualifying outcome report for ad_05 in scope_576: 11 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1260",
+    "detail": "kit_eligibility_rejection_rate for ad_05 in scope_576: 8 of 81 (9.88%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_114",
+    "detail": "Ad limit for ad_05 in scope_576: cap $60 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_05",
+    "detail": "11 confirmed eligible kit requests at $8.12 each, a 9.88% kit eligibility rejection rate, and a $60 spend cap."
+   },
+   {
+    "source_id": "ad_01",
+    "detail": "The kit eligibility rejection rate is confirmed at 9.52%, but the outcome count and cost per outcome are pending until January 31, after the January 30 booking deadline."
+   }
+  ],
+  "rationale": "To minimize cost per confirmed eligible kit request, commit $60 of the $120 budget today to ad_05 and leave the rest unallocated. It has 11 confirmed requests at $8.12 each, and its 9.88% rejection rate is below the 12.0% limit, though the 95% interval of 5.09%–18.3% crosses that limit. Revisit the plan if ad_05 exceeds 12.0% or if ad_01’s January 31 report, due after the booking deadline, confirms at least 9 requests at a lower cost while meeting the rejection limit and establishing a spend cap."
+ },
+ "seconds": 7.3
+}

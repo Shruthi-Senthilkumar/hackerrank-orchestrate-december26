@@ -1,0 +1,312 @@
+{
+ "case_id": "case_518",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1354,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 794,
+ "evidence_ids": [
+  "ad-limit_764",
+  "ad-limit_766",
+  "ad_127",
+  "ad_128",
+  "case_518",
+  "delivery_1218",
+  "delivery_1219",
+  "delivery_1220",
+  "outcome-report_2550",
+  "outcome-report_2551",
+  "outcome-report_2553",
+  "scope_594",
+  "scope_595",
+  "secondary-report_1287",
+  "secondary-report_1288",
+  "secondary-report_1289"
+ ],
+ "suggested_allocations": [],
+ "path": "full",
+ "lite_reason": "an unsettled row could outrank a funded row",
+ "risk_notes": [],
+ "flip_thresholds": [],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_127",
+    "detail": "Northeast: 126 qualifying retained orders on $630.14 in historical spend, with a settled substitution rate of 7.69%; net value is unavailable."
+   },
+   {
+    "source_id": "ad_128",
+    "detail": "Northeast: 154 qualifying retained orders on $630.14 in historical spend, with a settled substitution rate of 7.46%; net value is unavailable."
+   },
+   {
+    "source_id": "scope_594",
+    "detail": "Eligible Northeast scope with a $160 spend cap; the reservations are mutually exclusive."
+   }
+  ],
+  "rationale": "The goal is to maximize positive net contribution from qualifying Northeast orders on a $160 budget. Both placements pass the 10.0% substitution ceiling, but neither has a verified net value after the $0.70 per-order offer credit and media cost, so the budget stays unallocated. Fund only the reservation with the higher positive net value once Finance’s signed per-order contributions and reservation economics are available and verified.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "net_value",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Northeast"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Apply the substitution ceiling before ranking, using the settled historical secondary rate.",
+   "Count one qualifying outcome per paid and fulfilled order that still contains an eligible featured Creme Bar after returns and substitutions.",
+   "Treat the reservations as full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value.",
+   "Project whole qualifying outcomes by multiplying each reservation price by historical outcomes per historical ad dollar and rounding down.",
+   "Subtract the published per-order offer credit from the signed contribution per qualifying order before incentives, then subtract the reservation price from total projected contribution."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1205,
+   "cached_tokens": 0,
+   "output_tokens": 411,
+   "cost_usd": 0.00652,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2704,
+   "cached_tokens": 1709,
+   "output_tokens": 519,
+   "cost_usd": 0.007351,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3909,
+  "output": 930,
+  "cost_usd": 0.013871
+ },
+ "final_row": {
+  "case_id": "case_518",
+  "allocations_json": [],
+  "unallocated_budget_usd": 160,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_594"
+    },
+    "spend_usd": 630.14,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 7.69,
+     "status": "confirmed",
+     "numerator": 44,
+     "denominator": 572,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 5.78,
+      "high": 10.17,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_595"
+    },
+    "spend_usd": 630.14,
+    "qualifying_outcomes": 231,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 7.02,
+     "status": "confirmed",
+     "numerator": 56,
+     "denominator": 798,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 5.44,
+      "high": 9.0,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_594"
+    },
+    "spend_usd": 630.14,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 7.46,
+     "status": "confirmed",
+     "numerator": 35,
+     "denominator": 469,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 5.41,
+      "high": 10.2,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_518",
+    "detail": "Request: net_value with $160 budget, secondary featured_bar_substitution_rate <= 10%, evidence cutoff 2026-05-07."
+   },
+   {
+    "source_id": "scope_594",
+    "detail": "Eligible placement in Northeast. Spend cap $160."
+   },
+   {
+    "source_id": "delivery_1218",
+    "detail": "Delivery of ad_127 in scope_594: pooled spend $630.14."
+   },
+   {
+    "source_id": "outcome-report_2551",
+    "detail": "Qualifying outcome report for ad_127 in scope_594: 126 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1287",
+    "detail": "featured_bar_substitution_rate for ad_127 in scope_594: 44 of 572 (7.69%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_764",
+    "detail": "Ad limit for ad_127 in scope_594: cap $160 (scope_max_spend)."
+   },
+   {
+    "source_id": "scope_595",
+    "detail": "Eligible placement in Toronto. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1220",
+    "detail": "Delivery of ad_127 in scope_595: pooled spend $630.14."
+   },
+   {
+    "source_id": "outcome-report_2553",
+    "detail": "Qualifying outcome report for ad_127 in scope_595: 231 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1289",
+    "detail": "featured_bar_substitution_rate for ad_127 in scope_595: 56 of 798 (7.02%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1219",
+    "detail": "Delivery of ad_128 in scope_594: pooled spend $630.14."
+   },
+   {
+    "source_id": "outcome-report_2550",
+    "detail": "Qualifying outcome report for ad_128 in scope_594: 154 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1288",
+    "detail": "featured_bar_substitution_rate for ad_128 in scope_594: 35 of 469 (7.46%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_766",
+    "detail": "Ad limit for ad_128 in scope_594: cap $160 (scope_max_spend)."
+   },
+   {
+    "source_id": "ad_127",
+    "detail": "Northeast: 126 qualifying retained orders on $630.14 in historical spend, with a settled substitution rate of 7.69%; net value is unavailable."
+   },
+   {
+    "source_id": "ad_128",
+    "detail": "Northeast: 154 qualifying retained orders on $630.14 in historical spend, with a settled substitution rate of 7.46%; net value is unavailable."
+   }
+  ],
+  "rationale": "The goal is to maximize positive net contribution from qualifying Northeast orders on a $160 budget. Both placements pass the 10.0% substitution ceiling, but neither has a verified net value after the $0.70 per-order offer credit and media cost, so the budget stays unallocated. Fund only the reservation with the higher positive net value once Finance’s signed per-order contributions and reservation economics are available and verified."
+ },
+ "seconds": 13.1
+}

@@ -1,0 +1,450 @@
+{
+ "case_id": "case_592",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1335,
+ "pack_sections": [],
+ "model_view_tokens": 748,
+ "evidence_ids": [
+  "ad-limit_52",
+  "ad_75",
+  "ad_76",
+  "case_592",
+  "delivery_792",
+  "delivery_793",
+  "delivery_794",
+  "outcome-report_1583",
+  "outcome-report_1585",
+  "outcome-report_1587",
+  "scope_315",
+  "scope_316",
+  "secondary-report_861",
+  "secondary-report_862",
+  "secondary-report_863"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_75",
+   "scope_id": "scope_315",
+   "allocation_usd": 69.0
+  },
+  {
+   "ad_variant_id": "ad_76",
+   "scope_id": "scope_316",
+   "allocation_usd": 78.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_75@scope_315: dealer_no_show_rate 16.0% passes <= 18.0% but its 95% interval 8.34-28.51% (n=50) crosses the limit",
+  "ad_76@scope_316: dealer_no_show_rate 15.22% passes <= 18.0% but its 95% interval 7.57-28.22% (n=46) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_75@scope_315",
+   "margin_pp": 2.0,
+   "text": "ad_75@scope_315 stays funded while dealer_no_show_rate stays <= 18.0% (now 16.0%, margin 2.0 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_76@scope_316",
+   "margin_pp": 2.78,
+   "text": "ad_76@scope_316 stays funded while dealer_no_show_rate stays <= 18.0% (now 15.22%, margin 2.78 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_75@scope_315",
+   "runner_up": "ad_76@scope_316",
+   "current": 4.52,
+   "threshold": 6.5,
+   "text": "funding shifts from ad_75@scope_315 to ad_76@scope_316 if the top row's cost per outcome rises above 6.5 (now 4.52)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_76@scope_315",
+   "secondary_pct": 20.69,
+   "limit_pct": 18.0,
+   "text": "ad_76@scope_315 has a better cost_per_outcome (3.47) but its dealer_no_show_rate 20.69% misses <= 18.0%; it would win if that reached 18.0% or better"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope_id": "scope_315",
+    "allocation_usd": 69.0
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope_id": "scope_316",
+    "allocation_usd": 78.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "Booking cue in the primary copy",
+    "proposed_change": "Replace the second sentence with “Book a test drive in the featured Kangoo E-Tech electric trim at a participating Renault dealer.” Keep the image and Learn More button unchanged for the test.",
+    "reference": "Get a closer look at the van before you book a test drive.",
+    "reason": "The revised cue makes the next step, vehicle trim, and dealer requirement explicit without changing the image or button.",
+    "source_id": "ad_75"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Greater London control: current ad_75",
+     "Greater London challenger: ad_75 with explicit booking cue"
+    ],
+    "varied": [
+     "Second sentence of the primary copy only"
+    ],
+    "held_fixed": [
+     "Image",
+     "Learn More button",
+     "Greater London audience and Facebook Feed placement",
+     "Dealer booking flow and featured trim",
+     "Run dates and equal media per arm",
+     "One confirmed attended test drive in the featured trim per eligible business"
+    ],
+    "finding": "The balance after rollout can cover the $28 minimum per arm on budget alone. Confirm that the separate test slot has its own spending approval: if it shares the $103 Greater London rollout cap, the remaining scope headroom cannot cover both arms. The April 26 review date is not supported for a switch unless confirmed attendance and no-show results for both arms can mature by then; the pack does not establish that timing.",
+    "decision_rule": "Switch Greater London to the clearer cue only if mature results show a lower cost per confirmed eligible attended test drive than the concurrent control and a confirmed dealer no-show rate of 18.0% or less. Do not switch on pending results."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_315",
+    "detail": "Greater London rollout: ad_75 costs $4.52 per confirmed outcome with a 16.0% dealer no-show rate, passing the limit. The full ad_76 costs $3.47 but fails at 20.69%; this comparison does not isolate the booking cue."
+   },
+   {
+    "source_id": "scope_316",
+    "detail": "West Midlands rollout: ad_76 costs $6.50 per confirmed outcome with a 15.22% dealer no-show rate and passes the limit."
+   },
+   {
+    "source_id": "ad_75",
+    "detail": "The current copy mentions booking indirectly and provides the control for a copy-only test."
+   }
+  ],
+  "rationale": "Use the $204 budget to minimize cost per confirmed attended Kangoo E-Tech test drive in the featured trim, counting one per eligible business and keeping dealer no-shows at or below 18.0%. Fund Greater London at $69 and West Midlands at $78; their no-show rates pass at 16.0% and 15.22%, respectively, but both 95% intervals cross the limit. Revisit the plan if either funded row exceeds 18.0%, if the London control’s cost rises above $6.50, or if London’s $3.47 alternative reaches 18.0% no-shows or less.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": 28.0,
+  "one_time_fees": [],
+  "number_of_arms": 2,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Greater London",
+   "West Midlands"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Use mature evidence to fund approved rollout placements up to their applicable caps.",
+   "Use only the budget remaining after rollout allocations for the separate Greater London test slot.",
+   "A useful comparison requires at least $28 of media per arm.",
+   "Count one attended Kangoo E-Tech test drive in the featured trim per eligible business."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "test cost: 2 arms x 28.0 + fees 0 = 56.0 vs available 57.0"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2971,
+   "cached_tokens": 1709,
+   "output_tokens": 943,
+   "cost_usd": 0.012125,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2971,
+  "output": 943,
+  "cost_usd": 0.012125
+ },
+ "final_row": {
+  "case_id": "case_592",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_315"
+    },
+    "allocation_usd": 69
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_316"
+    },
+    "allocation_usd": 78
+   }
+  ],
+  "unallocated_budget_usd": 57,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_315"
+    },
+    "spend_usd": 104.0,
+    "qualifying_outcomes": 23,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.52,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "unit": "percent",
+     "value": 16.0,
+     "status": "confirmed",
+     "numerator": 8,
+     "denominator": 50,
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.01,
+      "high": 7.14,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 8.34,
+      "high": 28.51,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_315"
+    },
+    "spend_usd": 104.0,
+    "qualifying_outcomes": 30,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.47,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "unit": "percent",
+     "value": 20.69,
+     "status": "confirmed",
+     "numerator": 12,
+     "denominator": 58,
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 2.43,
+      "high": 5.14,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 12.25,
+      "high": 32.77,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_316"
+    },
+    "spend_usd": 104.0,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.5,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "unit": "percent",
+     "value": 15.22,
+     "status": "confirmed",
+     "numerator": 7,
+     "denominator": 46,
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.0,
+      "high": 11.38,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.57,
+      "high": 28.22,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "Booking cue in the primary copy",
+    "proposed_change": "Replace the second sentence with “Book a test drive in the featured Kangoo E-Tech electric trim at a participating Renault dealer.” Keep the image and Learn More button unchanged for the test.",
+    "reference": "Get a closer look at the van before you book a test drive.",
+    "reason": "The revised cue makes the next step, vehicle trim, and dealer requirement explicit without changing the image or button.",
+    "source_id": "ad_75"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Greater London control: current ad_75",
+     "Greater London challenger: ad_75 with explicit booking cue"
+    ],
+    "varied": [
+     "Second sentence of the primary copy only"
+    ],
+    "held_fixed": [
+     "Image",
+     "Learn More button",
+     "Greater London audience and Facebook Feed placement",
+     "Dealer booking flow and featured trim",
+     "Run dates and equal media per arm",
+     "One confirmed attended test drive in the featured trim per eligible business"
+    ],
+    "finding": "The balance after rollout can cover the $28 minimum per arm on budget alone. Confirm that the separate test slot has its own spending approval: if it shares the $103 Greater London rollout cap, the remaining scope headroom cannot cover both arms. The April 26 review date is not supported for a switch unless confirmed attendance and no-show results for both arms can mature by then; the pack does not establish that timing.",
+    "decision_rule": "Switch Greater London to the clearer cue only if mature results show a lower cost per confirmed eligible attended test drive than the concurrent control and a confirmed dealer no-show rate of 18.0% or less. Do not switch on pending results.",
+    "estimated_cost_usd": 56,
+    "available_for_test_usd": 57,
+    "fits_budget": true
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_592",
+    "detail": "Request: cost_per_outcome with $204 budget, secondary dealer_no_show_rate <= 18%, evidence cutoff 2026-04-22."
+   },
+   {
+    "source_id": "scope_315",
+    "detail": "Eligible placement in Greater London. Spend cap $103."
+   },
+   {
+    "source_id": "delivery_792",
+    "detail": "Delivery of ad_75 in scope_315: pooled spend $104.0."
+   },
+   {
+    "source_id": "outcome-report_1583",
+    "detail": "Qualifying outcome report for ad_75 in scope_315: 23 outcomes."
+   },
+   {
+    "source_id": "secondary-report_861",
+    "detail": "dealer_no_show_rate for ad_75 in scope_315: 8 of 50 (16.0%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_52",
+    "detail": "Ad limit for ad_75 in scope_315: cap $69 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "delivery_794",
+    "detail": "Delivery of ad_76 in scope_315: pooled spend $104.0."
+   },
+   {
+    "source_id": "outcome-report_1587",
+    "detail": "Qualifying outcome report for ad_76 in scope_315: 30 outcomes."
+   },
+   {
+    "source_id": "secondary-report_863",
+    "detail": "dealer_no_show_rate for ad_76 in scope_315: 12 of 58 (20.69%), status confirmed."
+   },
+   {
+    "source_id": "scope_316",
+    "detail": "Eligible placement in West Midlands. Spend cap $78."
+   },
+   {
+    "source_id": "delivery_793",
+    "detail": "Delivery of ad_76 in scope_316: pooled spend $104.0."
+   },
+   {
+    "source_id": "outcome-report_1585",
+    "detail": "Qualifying outcome report for ad_76 in scope_316: 16 outcomes."
+   },
+   {
+    "source_id": "secondary-report_862",
+    "detail": "dealer_no_show_rate for ad_76 in scope_316: 7 of 46 (15.22%), status confirmed."
+   },
+   {
+    "source_id": "ad_75",
+    "detail": "The current copy mentions booking indirectly and provides the control for a copy-only test."
+   }
+  ],
+  "rationale": "Use the $204 budget to minimize cost per confirmed attended Kangoo E-Tech test drive in the featured trim, counting one per eligible business and keeping dealer no-shows at or below 18.0%. Fund Greater London at $69 and West Midlands at $78; their no-show rates pass at 16.0% and 15.22%, respectively, but both 95% intervals cross the limit. Revisit the plan if either funded row exceeds 18.0%, if the London control’s cost rises above $6.50, or if London’s $3.47 alternative reaches 18.0% no-shows or less."
+ },
+ "seconds": 12.5
+}

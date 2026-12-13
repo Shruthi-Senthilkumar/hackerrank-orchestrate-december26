@@ -1,0 +1,416 @@
+{
+ "case_id": "case_513",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1398,
+ "pack_sections": [],
+ "model_view_tokens": 797,
+ "evidence_ids": [
+  "ad-limit_656",
+  "ad-limit_659",
+  "ad_101",
+  "ad_102",
+  "ad_106",
+  "case_513",
+  "delivery_2295",
+  "delivery_2296",
+  "delivery_2297",
+  "outcome-report_4821",
+  "outcome-report_4823",
+  "outcome-report_4825",
+  "scope_1323",
+  "scope_1324",
+  "secondary-report_2314",
+  "secondary-report_2316",
+  "secondary-report_2499"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_102",
+   "scope_id": "scope_1323",
+   "allocation_usd": 135.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_102@scope_1323: paid_pickup_cancellation_rate 5.88% passes <= 8.0% but its 95% interval 3.75-9.11% (n=306) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_102@scope_1323",
+   "margin_pp": 2.12,
+   "text": "ad_102@scope_1323 stays funded while paid_pickup_cancellation_rate stays <= 8.0% (now 5.88%, margin 2.12 points)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_101",
+    "element": "Product card and pickup copy",
+    "proposed_change": "Preserve the layered matcha drink photo, CHAGEE branding, product name, and tasting notes for a later approved run. Leave the card unchanged and test a pickup-focused line in the surrounding ad copy: “Check pickup availability at a participating CHAGEE shop.”",
+    "reference": "CHAGEE | ① te'aramisu Matcha Latte | (earthy, creamy, smooth)",
+    "reason": "This is the matching inventory-approved product card. Its latest closed cancellation cohort blocks today's placement, so preserve the approved image and test the copy separately once a run is cleared.",
+    "source_id": "ad_101"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Approved product card with current drink-choice copy",
+     "Same approved product card with pickup-availability copy"
+    ],
+    "varied": [
+     "Surrounding ad copy only"
+    ],
+    "held_fixed": [
+     "Inventory-approved product card",
+     "Los Angeles audience and Facebook Feed placement",
+     "Pickup offer and reporting window",
+     "Count each paid featured-drink order once, only after fulfillment"
+    ],
+    "decision_rule": "Run only after the placement is cleared for testing. Switch from no reservation to the approved arm with the lowest confirmed cost per fulfilled paid featured-drink order among arms whose closed-cohort paid pickup cancellation rate is at or below 8.0%. Adopt the edited copy if it is the only arm that passes or if both pass and it has a lower confirmed cost than the current copy. If neither passes, keep spend unallocated."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_101",
+    "detail": "The named Matcha Latte product card matches the requested image. Its latest closed LA cohort had 31 cancellations out of 348 paid pickups (8.91%), above the 8.0% limit, at $5.33 per fulfilled order."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "The Polaroid-style image is not the requested product card. Its LA cancellation rate was 18 out of 306 (5.88%), but the 95% interval of 3.75–9.11% crosses the limit."
+   },
+   {
+    "source_id": "scope_1323",
+    "detail": "Los Angeles is eligible with a $135 spend cap, but no matching product-card row passes the cancellation limit."
+   }
+  ],
+  "rationale": "LA's goal is to minimize cost per fulfilled paid featured-drink order, counting each order once after fulfillment. Reserve nothing and leave the full $135 unallocated: the approved card cost $5.33 per order, but its latest closed cancellation rate was 8.91%, above the 8.0% limit. The suggested Polaroid image is not the approved card, and its 5.88% rate has a 95% interval of 3.75–9.11% that crosses the limit. Reconsider the reservation when the approved card has a confirmed closed-cohort cancellation rate at or below 8.0%.",
+  "override_reason": "The suggested allocation uses ad_102, which is not the inventory-approved product card. The matching card, ad_101, fails the latest closed LA cancellation limit, so no spend can be reserved today.",
+  "override_evidence": [
+   "ad_101",
+   "ad_102",
+   "scope_1323"
+  ],
+  "asks_for": [
+   "allocation",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "LA"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Use the inventory-approved product card for the CHAGEE pickup slot.",
+   "Check the latest closed cancellation cohort before reserving the placement.",
+   "If the placement is blocked, tell the designer what to preserve for a later approved run.",
+   "Credit each paid featured-drink order once, only after fulfillment."
+  ]
+ },
+ "violations_initial": [
+  {
+   "rule": "creative.quote_not_found",
+   "item": "creative_recommendations[0]",
+   "message": "quoted text not found in ad copy or on-screen text: CHAGEE | ① te'aramisu Matcha Latte | (earthy, creamy, smooth"
+  }
+ ],
+ "repair_used": true,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "override_accepted: The suggested allocation uses ad_102, which is not the inventory-approved product card. The matching card, ad_101, fails the latest closed LA cancellation limit (cites ['ad_101', 'ad_102', 'scope_1323'])"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1132,
+   "cached_tokens": 0,
+   "output_tokens": 319,
+   "cost_usd": 0.005454,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2832,
+   "cached_tokens": 1709,
+   "output_tokens": 943,
+   "cost_usd": 0.011847,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1488,
+   "cached_tokens": 0,
+   "output_tokens": 808,
+   "cost_usd": 0.011056,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 5452,
+  "output": 2070,
+  "cost_usd": 0.028357
+ },
+ "final_row": {
+  "case_id": "case_513",
+  "allocations_json": [],
+  "unallocated_budget_usd": 135,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_1323"
+    },
+    "spend_usd": 736.08,
+    "qualifying_outcomes": 138,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.33,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 8.91,
+     "status": "confirmed",
+     "numerator": 31,
+     "denominator": 348,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 4.51,
+      "high": 6.35,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.35,
+      "high": 12.37,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1323"
+    },
+    "spend_usd": 736.08,
+    "qualifying_outcomes": 138,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.33,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.88,
+     "status": "confirmed",
+     "numerator": 18,
+     "denominator": 306,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.51,
+      "high": 6.35,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.75,
+      "high": 9.11,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_106",
+    "scope": {
+     "scope_id": "scope_1324"
+    },
+    "spend_usd": 874.14,
+    "qualifying_outcomes": 174,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.02,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.47,
+     "status": "confirmed",
+     "numerator": 42,
+     "denominator": 768,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.33,
+      "high": 5.86,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.07,
+      "high": 7.31,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "element": "Product card and pickup copy",
+    "proposed_change": "Preserve the layered matcha drink photo, CHAGEE branding, product name, and tasting notes for a later approved run. Leave the card unchanged and test a pickup-focused line in the surrounding ad copy: “Check pickup availability at a participating CHAGEE shop.”",
+    "reason": "This is the matching inventory-approved product card. Its latest closed cancellation cohort blocks today's placement, so preserve the approved image and test the copy separately once a run is cleared.",
+    "source_id": "ad_101"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Approved product card with current drink-choice copy",
+     "Same approved product card with pickup-availability copy"
+    ],
+    "varied": [
+     "Surrounding ad copy only"
+    ],
+    "held_fixed": [
+     "Inventory-approved product card",
+     "Los Angeles audience and Facebook Feed placement",
+     "Pickup offer and reporting window",
+     "Count each paid featured-drink order once, only after fulfillment"
+    ],
+    "decision_rule": "Run only after the placement is cleared for testing. Switch from no reservation to the approved arm with the lowest confirmed cost per fulfilled paid featured-drink order among arms whose closed-cohort paid pickup cancellation rate is at or below 8.0%. Adopt the edited copy if it is the only arm that passes or if both pass and it has a lower confirmed cost than the current copy. If neither passes, keep spend unallocated."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_513",
+    "detail": "Request: cost_per_outcome with $135 budget, secondary paid_pickup_cancellation_rate <= 8%, evidence cutoff 2026-07-24."
+   },
+   {
+    "source_id": "scope_1323",
+    "detail": "Eligible placement in Los Angeles. Spend cap $135."
+   },
+   {
+    "source_id": "delivery_2296",
+    "detail": "Delivery of ad_101 in scope_1323: pooled spend $736.08."
+   },
+   {
+    "source_id": "outcome-report_4823",
+    "detail": "Qualifying outcome report for ad_101 in scope_1323: 138 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2499",
+    "detail": "paid_pickup_cancellation_rate for ad_101 in scope_1323: 31 of 348 (8.91%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_656",
+    "detail": "Ad limit for ad_101 in scope_1323: cap $135 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_2295",
+    "detail": "Delivery of ad_102 in scope_1323: pooled spend $736.08."
+   },
+   {
+    "source_id": "outcome-report_4821",
+    "detail": "Qualifying outcome report for ad_102 in scope_1323: 138 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2314",
+    "detail": "paid_pickup_cancellation_rate for ad_102 in scope_1323: 18 of 306 (5.88%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_659",
+    "detail": "Ad limit for ad_102 in scope_1323: cap $135 (scope_max_spend)."
+   },
+   {
+    "source_id": "scope_1324",
+    "detail": "Eligible placement in Orange County. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2297",
+    "detail": "Delivery of ad_106 in scope_1324: pooled spend $874.14."
+   },
+   {
+    "source_id": "outcome-report_4825",
+    "detail": "Qualifying outcome report for ad_106 in scope_1324: 174 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2316",
+    "detail": "paid_pickup_cancellation_rate for ad_106 in scope_1324: 42 of 768 (5.47%), status confirmed."
+   },
+   {
+    "source_id": "ad_101",
+    "detail": "The named Matcha Latte product card matches the requested image. Its latest closed LA cohort had 31 cancellations out of 348 paid pickups (8.91%), above the 8.0% limit, at $5.33 per fulfilled order."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "The Polaroid-style image is not the requested product card. Its LA cancellation rate was 18 out of 306 (5.88%), but the 95% interval of 3.75–9.11% crosses the limit."
+   }
+  ],
+  "rationale": "LA's goal is to minimize cost per fulfilled paid featured-drink order, counting each order once after fulfillment. Reserve nothing and leave the full $135 unallocated: the approved card cost $5.33 per order, but its latest closed cancellation rate was 8.91%, above the 8.0% limit. The suggested Polaroid image is not the approved card, and its 5.88% rate has a 95% interval of 3.75–9.11% that crosses the limit. Reconsider the reservation when the approved card has a confirmed closed-cohort cancellation rate at or below 8.0%."
+ },
+ "seconds": 26.8
+}

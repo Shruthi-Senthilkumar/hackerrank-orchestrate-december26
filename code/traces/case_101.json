@@ -1,0 +1,430 @@
+{
+ "case_id": "case_101",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1383,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 783,
+ "evidence_ids": [
+  "ad-limit_650",
+  "ad-limit_653",
+  "ad_101",
+  "ad_102",
+  "ad_106",
+  "case_101",
+  "delivery_2005",
+  "delivery_2006",
+  "delivery_2007",
+  "outcome-report_4213",
+  "outcome-report_4215",
+  "outcome-report_4217",
+  "scope_1113",
+  "scope_1114",
+  "secondary-report_2068",
+  "secondary-report_2069",
+  "secondary-report_2070"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_101",
+   "scope_id": "scope_1113",
+   "allocation_usd": 135.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_101@scope_1113",
+   "margin_pp": 2.83,
+   "text": "ad_101@scope_1113 stays funded while paid_pickup_cancellation_rate stays <= 8.0% (now 5.17%, margin 2.83 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_101@scope_1113",
+   "runner_up": "ad_102@scope_1113",
+   "current": 4.4,
+   "threshold": 4.4,
+   "text": "funding shifts from ad_101@scope_1113 to ad_102@scope_1113 if the top row's cost per outcome rises above 4.4 (now 4.4)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope_id": "scope_1113",
+    "allocation_usd": 135.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_101",
+    "element": "Numbered matcha product label",
+    "proposed_change": "Carry the exact “① te'aramisu Matcha Latte” label into the refresh, keeping it beside the layered matcha drink photo.",
+    "reference": "Menu-style image: “① te'aramisu Matcha Latte | (earthy, creamy, smooth)”",
+    "reason": "The label identifies the featured drink shoppers can pick up. The current results support funding the full image, not attributing its performance to the label; test the label separately.",
+    "source_id": "ad_101"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "LA refresh without the numbered matcha label",
+     "Same LA refresh with “① te'aramisu Matcha Latte” beside the drink photo"
+    ],
+    "varied": [
+     "Presence of the numbered matcha product label"
+    ],
+    "held_fixed": [
+     "Product photography and layout",
+     "All other copy and CTA treatment",
+     "LA audience and Facebook Feed placement",
+     "Participating-shop pickup availability",
+     "Test window and fulfillment-based order counting"
+    ],
+    "decision_rule": "Switch future LA spend from the current ad to the labeled refresh if it beats the unlabeled refresh on cost per fulfilled paid featured tiramisu drink order, costs less than the current $4.40 per fulfilled order, and has a confirmed paid pickup cancellation rate at or below 8.0%."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_1113",
+    "detail": "Eligible Los Angeles Facebook Feed placement with a $135 spend cap."
+   },
+   {
+    "source_id": "ad_101",
+    "detail": "Menu-style matcha image at $4.40 per confirmed fulfilled order and 5.17% paid pickup cancellations in LA."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "LA alternative at the same $4.40 per confirmed fulfilled order and 5.88% paid pickup cancellations."
+   }
+  ],
+  "rationale": "Put the full $135 into ad_101 in the eligible LA pickup placement to minimize cost per fulfilled paid featured tiramisu drink order, counted once after fulfillment. Both LA images cost $4.40 per fulfilled order, but ad_101 has the lower paid pickup cancellation rate: 5.17% versus 5.88%, both within the 8.0% limit. Shift to ad_102 if ad_101 rises above $4.40 per fulfilled order or exceeds the 8.0% cancellation limit, provided ad_102 still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "creative_edit",
+  "asks_for": [
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "LA"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Use the final pickup availability note and the current cancellation review.",
+   "A paid order counts once after a shop fulfills the featured tiramisu drink."
+  ]
+ },
+ "violations_initial": [
+  {
+   "rule": "creative.quote_not_found",
+   "item": "creative_recommendations[0]",
+   "message": "quoted text not found in ad copy or on-screen text: ① te'aramisu Matcha Latte | (earthy, creamy, smooth)"
+  }
+ ],
+ "repair_used": true,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1125,
+   "cached_tokens": 0,
+   "output_tokens": 173,
+   "cost_usd": 0.00398,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2792,
+   "cached_tokens": 1709,
+   "output_tokens": 684,
+   "cost_usd": 0.009177,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1338,
+   "cached_tokens": 0,
+   "output_tokens": 689,
+   "cost_usd": 0.009566,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 5255,
+  "output": 1546,
+  "cost_usd": 0.022723
+ },
+ "final_row": {
+  "case_id": "case_101",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_1113"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_1113"
+    },
+    "spend_usd": 709.17,
+    "qualifying_outcomes": 161,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.4,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.17,
+     "status": "confirmed",
+     "numerator": 21,
+     "denominator": 406,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.77,
+      "high": 5.17,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.41,
+      "high": 7.78,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1113"
+    },
+    "spend_usd": 709.17,
+    "qualifying_outcomes": 161,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.4,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.88,
+     "status": "confirmed",
+     "numerator": 21,
+     "denominator": 357,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.77,
+      "high": 5.17,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.88,
+      "high": 8.82,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_106",
+    "scope": {
+     "scope_id": "scope_1114"
+    },
+    "spend_usd": 842.17,
+    "qualifying_outcomes": 203,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.15,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.47,
+     "status": "confirmed",
+     "numerator": 49,
+     "denominator": 896,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.62,
+      "high": 4.78,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.16,
+      "high": 7.16,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "element": "Numbered matcha product label",
+    "proposed_change": "Carry the exact “① te'aramisu Matcha Latte” label into the refresh, keeping it beside the layered matcha drink photo.",
+    "reference": "Menu-style image: “① te'aramisu Matcha Latte”",
+    "reason": "The label identifies the featured drink shoppers can pick up. The current results support funding the full image, not attributing its performance to the label; test the label separately.",
+    "source_id": "ad_101"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "LA refresh without the numbered matcha label",
+     "Same LA refresh with “① te'aramisu Matcha Latte” beside the drink photo"
+    ],
+    "varied": [
+     "Presence of the numbered matcha product label"
+    ],
+    "held_fixed": [
+     "Product photography and layout",
+     "All other copy and CTA treatment",
+     "LA audience and Facebook Feed placement",
+     "Participating-shop pickup availability",
+     "Test window and fulfillment-based order counting"
+    ],
+    "decision_rule": "Switch future LA spend from the current ad to the labeled refresh if it beats the unlabeled refresh on cost per fulfilled paid featured tiramisu drink order, costs less than the current $4.40 per fulfilled order, and has a confirmed paid pickup cancellation rate at or below 8.0%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_101",
+    "detail": "Request: cost_per_outcome with $135 budget, secondary paid_pickup_cancellation_rate <= 8%, evidence cutoff 2026-07-24."
+   },
+   {
+    "source_id": "scope_1113",
+    "detail": "Eligible placement in Los Angeles. Spend cap $135."
+   },
+   {
+    "source_id": "delivery_2006",
+    "detail": "Delivery of ad_101 in scope_1113: pooled spend $709.17."
+   },
+   {
+    "source_id": "outcome-report_4215",
+    "detail": "Qualifying outcome report for ad_101 in scope_1113: 161 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2069",
+    "detail": "paid_pickup_cancellation_rate for ad_101 in scope_1113: 21 of 406 (5.17%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_653",
+    "detail": "Ad limit for ad_101 in scope_1113: cap $135 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_2005",
+    "detail": "Delivery of ad_102 in scope_1113: pooled spend $709.17."
+   },
+   {
+    "source_id": "outcome-report_4213",
+    "detail": "Qualifying outcome report for ad_102 in scope_1113: 161 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2068",
+    "detail": "paid_pickup_cancellation_rate for ad_102 in scope_1113: 21 of 357 (5.88%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_650",
+    "detail": "Ad limit for ad_102 in scope_1113: cap $135 (scope_max_spend)."
+   },
+   {
+    "source_id": "scope_1114",
+    "detail": "Eligible placement in Orange County. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2007",
+    "detail": "Delivery of ad_106 in scope_1114: pooled spend $842.17."
+   },
+   {
+    "source_id": "outcome-report_4217",
+    "detail": "Qualifying outcome report for ad_106 in scope_1114: 203 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2070",
+    "detail": "paid_pickup_cancellation_rate for ad_106 in scope_1114: 49 of 896 (5.47%), status confirmed."
+   },
+   {
+    "source_id": "ad_101",
+    "detail": "Menu-style matcha image at $4.40 per confirmed fulfilled order and 5.17% paid pickup cancellations in LA."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "LA alternative at the same $4.40 per confirmed fulfilled order and 5.88% paid pickup cancellations."
+   }
+  ],
+  "rationale": "Put the full $135 into ad_101 in the eligible LA pickup placement to minimize cost per fulfilled paid featured tiramisu drink order, counted once after fulfillment. Both LA images cost $4.40 per fulfilled order, but ad_101 has the lower paid pickup cancellation rate: 5.17% versus 5.88%, both within the 8.0% limit. Shift to ad_102 if ad_101 rises above $4.40 per fulfilled order or exceeds the 8.0% cancellation limit, provided ad_102 still meets the limit."
+ },
+ "seconds": 20.9
+}

@@ -1,0 +1,319 @@
+{
+ "case_id": "case_542",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1235,
+ "pack_sections": [],
+ "model_view_tokens": 644,
+ "evidence_ids": [
+  "ad_107",
+  "ad_108",
+  "case_542",
+  "delivery_1237",
+  "delivery_1238",
+  "delivery_1239",
+  "outcome-report_2593",
+  "outcome-report_2595",
+  "outcome-report_2597",
+  "scope_606",
+  "scope_607",
+  "secondary-report_1306",
+  "secondary-report_1307",
+  "secondary-report_1308"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_108",
+   "scope_id": "scope_606",
+   "allocation_usd": 140.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_108@scope_606",
+   "margin_pp": 2.0,
+   "text": "ad_108@scope_606 stays funded while live_mode_misrouting_rate stays <= 2.0% (now 0.0%, margin 2.0 points)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_107@scope_606",
+   "secondary_pct": 3.0,
+   "limit_pct": 2.0,
+   "text": "ad_107@scope_606 has a better cost_per_outcome (3.79) but its live_mode_misrouting_rate 3.0% misses <= 2.0%; it would win if that reached 2.0% or better"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_108",
+    "scope_id": "scope_606",
+    "allocation_usd": 140.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "For first completed assigned test-mode checkouts, allocate the $140 budget to ad_108 in scope_606: its cost per outcome is $5.15 and its live-mode misrouting rate is 0.0%, within the 2% limit. ad_107 in scope_606 would change the plan if its 3.0% misrouting rate fell to 2.0% or lower, since its cost per outcome is $3.79.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Budget: $140",
+   "Live-mode misrouting rate must not exceed 2%",
+   "Credit only the merchant’s first completed checkout on the assigned Payment Link in test mode"
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 751,
+   "cached_tokens": 0,
+   "output_tokens": 254,
+   "cost_usd": 0.000202,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 751,
+  "output": 254,
+  "cost_usd": 0.000202
+ },
+ "final_row": {
+  "case_id": "case_542",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_606"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_606"
+    },
+    "spend_usd": 432.54,
+    "qualifying_outcomes": 114,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.79,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "unit": "percent",
+     "value": 3.0,
+     "status": "confirmed",
+     "numerator": 9,
+     "denominator": 300,
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 3.16,
+      "high": 4.6,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 1.59,
+      "high": 5.6,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_607"
+    },
+    "spend_usd": 540.66,
+    "qualifying_outcomes": 150,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.6,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "unit": "percent",
+     "value": 1.0,
+     "status": "confirmed",
+     "numerator": 2,
+     "denominator": 200,
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.07,
+      "high": 4.26,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.27,
+      "high": 3.57,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_606"
+    },
+    "spend_usd": 432.54,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.15,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "unit": "percent",
+     "value": 0.0,
+     "status": "confirmed",
+     "numerator": 0,
+     "denominator": 405,
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.16,
+      "high": 6.46,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.0,
+      "high": 0.94,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_542",
+    "detail": "Request: cost_per_outcome with $140 budget, secondary live_mode_misrouting_rate <= 2%, evidence cutoff 2026-10-25."
+   },
+   {
+    "source_id": "scope_606",
+    "detail": "Eligible placement in US Eastern. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1237",
+    "detail": "Delivery of ad_107 in scope_606: pooled spend $432.54."
+   },
+   {
+    "source_id": "outcome-report_2593",
+    "detail": "Qualifying outcome report for ad_107 in scope_606: 114 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1306",
+    "detail": "live_mode_misrouting_rate for ad_107 in scope_606: 9 of 300 (3.0%), status confirmed."
+   },
+   {
+    "source_id": "scope_607",
+    "detail": "Eligible placement in US Pacific. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1239",
+    "detail": "Delivery of ad_107 in scope_607: pooled spend $540.66."
+   },
+   {
+    "source_id": "outcome-report_2597",
+    "detail": "Qualifying outcome report for ad_107 in scope_607: 150 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1308",
+    "detail": "live_mode_misrouting_rate for ad_107 in scope_607: 2 of 200 (1.0%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1238",
+    "detail": "Delivery of ad_108 in scope_606: pooled spend $432.54."
+   },
+   {
+    "source_id": "outcome-report_2595",
+    "detail": "Qualifying outcome report for ad_108 in scope_606: 84 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1307",
+    "detail": "live_mode_misrouting_rate for ad_108 in scope_606: 0 of 405 (0.0%), status confirmed."
+   }
+  ],
+  "rationale": "For first completed assigned test-mode checkouts, allocate the $140 budget to ad_108 in scope_606: its cost per outcome is $5.15 and its live-mode misrouting rate is 0.0%, within the 2% limit. ad_107 in scope_606 would change the plan if its 3.0% misrouting rate fell to 2.0% or lower, since its cost per outcome is $3.79."
+ },
+ "seconds": 3.0
+}

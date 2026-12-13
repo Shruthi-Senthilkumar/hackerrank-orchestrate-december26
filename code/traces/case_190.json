@@ -1,0 +1,467 @@
+{
+ "case_id": "case_190",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1862,
+ "pack_sections": [
+  "peers"
+ ],
+ "model_view_tokens": 1130,
+ "evidence_ids": [
+  "ad_101",
+  "ad_102",
+  "ad_105",
+  "case_190",
+  "delivery_2068",
+  "delivery_2069",
+  "delivery_2070",
+  "delivery_2071",
+  "delivery_740",
+  "delivery_741",
+  "outcome-report_1082",
+  "outcome-report_1084",
+  "outcome-report_4346",
+  "outcome-report_4348",
+  "outcome-report_4350",
+  "scope_1158",
+  "scope_1159",
+  "scope_1160",
+  "scope_277",
+  "scope_278",
+  "secondary-report_2122",
+  "secondary-report_2123",
+  "secondary-report_2124",
+  "secondary-report_602",
+  "secondary-report_603"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_102",
+   "scope_id": "scope_1159",
+   "allocation_usd": 135.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_102@scope_1159",
+   "margin_pp": 3.65,
+   "text": "ad_102@scope_1159 stays funded while paid_pickup_cancellation_rate stays <= 8.0% (now 4.35%, margin 3.65 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_102@scope_1159",
+   "runner_up": "ad_101@scope_1159",
+   "current": 4.33,
+   "threshold": 5.48,
+   "text": "funding shifts from ad_102@scope_1159 to ad_101@scope_1159 if the top row's cost per outcome rises above 5.48 (now 4.33)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_102@scope_1158",
+   "settles_on": null,
+   "text": "ad_102@scope_1158 has a report still pending; the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope_id": "scope_1159",
+    "allocation_usd": 135.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "element": "On-image headline",
+    "proposed_change": "Scene: retain ad_102’s polaroid-style product photography and textured background. Copy: replace the on-image descriptors with “Tiramisu Tea Duo.” CTA: keep the existing invitation to choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+    "reference": "Gong cha Vietnam copy: “TRIPLE MINT JOY”",
+    "reason": "The peer headline gives the featured drinks one memorable name. Borrow that naming idea for CHAGEE’s two flavors without using the peer’s results as a performance target.",
+    "source_id": "ad_105"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_102 — current on-image descriptors",
+     "ad_102 — Tiramisu Tea Duo headline"
+    ],
+    "varied": [
+     "On-image headline"
+    ],
+    "held_fixed": [
+     "Polaroid-style imagery and layout",
+     "Body copy and pickup CTA",
+     "Los Angeles Facebook Feed audience and placement",
+     "Offer and measurement window",
+     "Count only fulfilled paid featured tiramisu drink orders, once per order ID"
+    ],
+    "decision_rule": "Switch to the headline variant only if its confirmed cost per fulfilled paid featured tiramisu drink order is lower than the control’s and its confirmed paid pickup cancellation rate is at or below 8.0%; otherwise, do not switch."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_105",
+    "detail": "Not comparable for setting an engagement target: the supplied extracts are delivery_740 and delivery_741, not the requested delivery_2071. They report mint-drink pickup orders and a different cancellation metric, not engagement. The Vietnam Instagram audience differs from the Los Angeles Facebook Feed audience, and reporting-window comparability is unverified."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "In scope_1159, 152 confirmed outcomes at $4.33 per order and a 4.35% paid pickup cancellation rate; the scope supports the full $135 allocation."
+   },
+   {
+    "source_id": "ad_101",
+    "detail": "In scope_1159, 120 confirmed outcomes at $5.48 per order and a 5.56% paid pickup cancellation rate. The lower-cost Orange County row is ineligible."
+   },
+   {
+    "source_id": "scope_1158",
+    "detail": "Currently ineligible; the pending report cannot establish either cost per outcome or compliance with the cancellation limit."
+   }
+  ],
+  "rationale": "Spend the $135 budget on ad_102 in the eligible Los Angeles Facebook Feed scope: it has the lowest eligible cost per fulfilled paid featured tiramisu drink order at $4.33, counting each order ID once. Its 4.35% paid pickup cancellation rate is below the 8.0% limit. Do not set an engagement target from Gong cha Vietnam: delivery_2071 is missing, and the supplied extracts are not comparable. Move spend to ad_101 if ad_102 exceeds $5.48 per order or breaches the 8.0% limit while ad_101 still qualifies, and reassess if the pending scope_1158 report posts and that scope becomes eligible.",
+  "override_evidence": [],
+  "asks_for": [
+   "benchmark_check",
+   "allocation",
+   "new_creative_brief"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "benchmark_check",
+  "asks_for": [
+   "benchmark_check",
+   "allocation",
+   "new_creative_brief"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Vietnam"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Use delivery_2071 as the reference extract for the review.",
+   "Suggest one idea from the peer creative and cite the detail that inspired it.",
+   "Count only fulfilled paid orders for featured tiramisu drinks, and count each order ID once."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1146,
+   "cached_tokens": 0,
+   "output_tokens": 366,
+   "cost_usd": 0.005952,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3206,
+   "cached_tokens": 1709,
+   "output_tokens": 947,
+   "cost_usd": 0.012635,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4352,
+  "output": 1313,
+  "cost_usd": 0.018587
+ },
+ "final_row": {
+  "case_id": "case_190",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1159"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_1159"
+    },
+    "spend_usd": 657.76,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.48,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.56,
+     "status": "confirmed",
+     "numerator": 24,
+     "denominator": 432,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.58,
+      "high": 6.61,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.76,
+      "high": 8.13,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_1160"
+    },
+    "spend_usd": 774.72,
+    "qualifying_outcomes": 232,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.34,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.05,
+     "status": "confirmed",
+     "numerator": 25,
+     "denominator": 495,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.94,
+      "high": 3.81,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.44,
+      "high": 7.35,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1158"
+    },
+    "spend_usd": 621.28,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "unavailable",
+     "numerator": null,
+     "denominator": null,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": null
+    },
+    "interval": {
+     "primary": null,
+     "secondary": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1159"
+    },
+    "spend_usd": 657.76,
+    "qualifying_outcomes": 152,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.33,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 4.35,
+     "status": "confirmed",
+     "numerator": 10,
+     "denominator": 230,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.69,
+      "high": 5.11,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.38,
+      "high": 7.82,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "element": "On-image headline",
+    "proposed_change": "Scene: retain ad_102’s polaroid-style product photography and textured background. Copy: replace the on-image descriptors with “Tiramisu Tea Duo.” CTA: keep the existing invitation to choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+    "reference": "Gong cha Vietnam copy: “TRIPLE MINT JOY”",
+    "reason": "The peer headline gives the featured drinks one memorable name. Borrow that naming idea for CHAGEE’s two flavors without using the peer’s results as a performance target.",
+    "source_id": "ad_105"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_102 — current on-image descriptors",
+     "ad_102 — Tiramisu Tea Duo headline"
+    ],
+    "varied": [
+     "On-image headline"
+    ],
+    "held_fixed": [
+     "Polaroid-style imagery and layout",
+     "Body copy and pickup CTA",
+     "Los Angeles Facebook Feed audience and placement",
+     "Offer and measurement window",
+     "Count only fulfilled paid featured tiramisu drink orders, once per order ID"
+    ],
+    "decision_rule": "Switch to the headline variant only if its confirmed cost per fulfilled paid featured tiramisu drink order is lower than the control’s and its confirmed paid pickup cancellation rate is at or below 8.0%; otherwise, do not switch."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_190",
+    "detail": "Request: cost_per_outcome with $135 budget, secondary paid_pickup_cancellation_rate <= 8%, evidence cutoff 2026-07-26."
+   },
+   {
+    "source_id": "scope_1159",
+    "detail": "Eligible placement in Los Angeles. Spend cap $135."
+   },
+   {
+    "source_id": "delivery_2069",
+    "detail": "Delivery of ad_101 in scope_1159: pooled spend $657.76."
+   },
+   {
+    "source_id": "outcome-report_4348",
+    "detail": "Qualifying outcome report for ad_101 in scope_1159: 120 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2123",
+    "detail": "paid_pickup_cancellation_rate for ad_101 in scope_1159: 24 of 432 (5.56%), status confirmed."
+   },
+   {
+    "source_id": "scope_1160",
+    "detail": "Eligible placement in Orange County. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2070",
+    "detail": "Delivery of ad_101 in scope_1160: pooled spend $774.72."
+   },
+   {
+    "source_id": "outcome-report_4350",
+    "detail": "Qualifying outcome report for ad_101 in scope_1160: 232 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2124",
+    "detail": "paid_pickup_cancellation_rate for ad_101 in scope_1160: 25 of 495 (5.05%), status confirmed."
+   },
+   {
+    "source_id": "scope_1158",
+    "detail": "Eligible placement in Los Angeles. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2071",
+    "detail": "Delivery of ad_102 in scope_1158: pooled spend $621.28."
+   },
+   {
+    "source_id": "delivery_2068",
+    "detail": "Delivery of ad_102 in scope_1159: pooled spend $657.76."
+   },
+   {
+    "source_id": "outcome-report_4346",
+    "detail": "Qualifying outcome report for ad_102 in scope_1159: 152 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2122",
+    "detail": "paid_pickup_cancellation_rate for ad_102 in scope_1159: 10 of 230 (4.35%), status confirmed."
+   },
+   {
+    "source_id": "ad_105",
+    "detail": "Not comparable for setting an engagement target: the supplied extracts are delivery_740 and delivery_741, not the requested delivery_2071. They report mint-drink pickup orders and a different cancellation metric, not engagement. The Vietnam Instagram audience differs from the Los Angeles Facebook Feed audience, and reporting-window comparability is unverified."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "In scope_1159, 152 confirmed outcomes at $4.33 per order and a 4.35% paid pickup cancellation rate; the scope supports the full $135 allocation."
+   },
+   {
+    "source_id": "ad_101",
+    "detail": "In scope_1159, 120 confirmed outcomes at $5.48 per order and a 5.56% paid pickup cancellation rate. The lower-cost Orange County row is ineligible."
+   }
+  ],
+  "rationale": "Spend the $135 budget on ad_102 in the eligible Los Angeles Facebook Feed scope: it has the lowest eligible cost per fulfilled paid featured tiramisu drink order at $4.33, counting each order ID once. Its 4.35% paid pickup cancellation rate is below the 8.0% limit. Do not set an engagement target from Gong cha Vietnam: delivery_2071 is missing, and the supplied extracts are not comparable. Move spend to ad_101 if ad_102 exceeds $5.48 per order or breaches the 8.0% limit while ad_101 still qualifies, and reassess if the pending scope_1158 report posts and that scope becomes eligible."
+ },
+ "seconds": 17.1
+}

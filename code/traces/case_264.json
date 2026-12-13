@@ -1,0 +1,366 @@
+{
+ "case_id": "case_264",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1261,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 777,
+ "evidence_ids": [
+  "ad-limit_526",
+  "ad-limit_527",
+  "ad_24",
+  "ad_25",
+  "case_264",
+  "delivery_2400",
+  "delivery_2401",
+  "outcome-report_5036",
+  "outcome-report_5038",
+  "scope_1400",
+  "scope_1401",
+  "secondary-report_2411",
+  "secondary-report_2412"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_24",
+   "scope_id": "scope_1400",
+   "allocation_usd": 80.0
+  },
+  {
+   "ad_variant_id": "ad_25",
+   "scope_id": "scope_1401",
+   "allocation_usd": 60.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_25@scope_1401: failed_guide_delivery_rate 5.68% passes <= 8.0% but its 95% interval 3.47-9.16% (n=264) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_24@scope_1400",
+   "margin_pp": 3.4,
+   "text": "ad_24@scope_1400 stays funded while failed_guide_delivery_rate stays <= 8.0% (now 4.6%, margin 3.4 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_25@scope_1401",
+   "margin_pp": 2.32,
+   "text": "ad_25@scope_1401 stays funded while failed_guide_delivery_rate stays <= 8.0% (now 5.68%, margin 2.32 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_24@scope_1400",
+   "runner_up": "ad_25@scope_1401",
+   "current": 5.6,
+   "threshold": 8.0,
+   "text": "funding shifts from ad_24@scope_1400 to ad_25@scope_1401 if the top row's cost per outcome rises above 8.0 (now 5.6)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope_id": "scope_1400",
+    "allocation_usd": 80.0
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope_id": "scope_1401",
+    "allocation_usd": 60.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: current ad_25 copy",
+     "Treatment: ad_25 copy with a finance-specific API governance example"
+    ],
+    "varied": [
+     "Presence of a finance-specific example in the body copy"
+    ],
+    "held_fixed": [
+     "FinServ guide name, advertised PDF, and Download CTA",
+     "Image, audience, placement, and test window",
+     "Landing page, delivery flow, and outcome counting"
+    ],
+    "finding": "Awaiting approval; no rollout funds are committed to this test. Randomize eligible people between arms in scope_1401. Use clicks on the FinServ guide CTA as a recognition signal, but count no more than one outcome per eligible person and only when delivery of the advertised FinServ PDF is confirmed.",
+    "decision_rule": "Replace the current ad_25 copy only if the treatment gets a higher FinServ guide CTA click rate, lowers cost per unique confirmed intended guide download versus the control, and establishes a failed guide delivery rate of 8.0% or less."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_24",
+    "detail": "In scope_1400, 60 confirmed outcomes at $5.60 each and a 4.6% failed guide delivery rate; passes the limit and is funded first up to its $80 cap."
+   },
+   {
+    "source_id": "ad_25",
+    "detail": "In scope_1401, 42 confirmed outcomes at $8.00 each and a 5.68% failed guide delivery rate; passes the limit and is funded up to its $60 cap. No completed A/B test record is supplied, so the results across these different scopes do not isolate the effect of finance-specific copy."
+   }
+  ],
+  "rationale": "Commit the full $140 under the shared cap effective February 17 to minimize cost per unique confirmed download of the advertised guide: $80 to ad_24 at $5.60 per download and $60 to ad_25 at $8.00. Both pass the 8.0% failed guide delivery limit (4.6% and 5.68%, respectively), but ad_25’s 95% interval of 3.47–9.16% crosses it. Stop funding either row if it no longer meets the delivery limit, and prioritize ad_25 within its cap if ad_24’s cost rises above $8.00 while ad_25 remains eligible.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [
+   "ad_24",
+   "ad_25"
+  ],
+  "constraints": [
+   "$140 remaining for next week’s rollout.",
+   "The current $140 cap applies to ad_24 and ad_25 together and was published and effective on 2026-02-17.",
+   "The follow-up test is awaiting approval. Recommend a comparison only if it addresses whether finance-specific examples make the right guide easier to recognize.",
+   "Credit one download per eligible person only when delivery of the guide advertised to them is confirmed."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1201,
+   "cached_tokens": 0,
+   "output_tokens": 244,
+   "cost_usd": 0.004842,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2878,
+   "cached_tokens": 1709,
+   "output_tokens": 765,
+   "cost_usd": 0.010159,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4079,
+  "output": 1009,
+  "cost_usd": 0.015001
+ },
+ "final_row": {
+  "case_id": "case_264",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_1400"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_1401"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_1400"
+    },
+    "spend_usd": 336.12,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.6,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 4.6,
+     "status": "confirmed",
+     "numerator": 12,
+     "denominator": 261,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.35,
+      "high": 7.34,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.65,
+      "high": 7.86,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_1401"
+    },
+    "spend_usd": 336.12,
+    "qualifying_outcomes": 42,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.0,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.68,
+     "status": "confirmed",
+     "numerator": 15,
+     "denominator": 264,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.92,
+      "high": 11.11,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.47,
+      "high": 9.16,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: current ad_25 copy",
+     "Treatment: ad_25 copy with a finance-specific API governance example"
+    ],
+    "varied": [
+     "Presence of a finance-specific example in the body copy"
+    ],
+    "held_fixed": [
+     "FinServ guide name, advertised PDF, and Download CTA",
+     "Image, audience, placement, and test window",
+     "Landing page, delivery flow, and outcome counting"
+    ],
+    "finding": "Awaiting approval; no rollout funds are committed to this test. Randomize eligible people between arms in scope_1401. Use clicks on the FinServ guide CTA as a recognition signal, but count no more than one outcome per eligible person and only when delivery of the advertised FinServ PDF is confirmed.",
+    "decision_rule": "Replace the current ad_25 copy only if the treatment gets a higher FinServ guide CTA click rate, lowers cost per unique confirmed intended guide download versus the control, and establishes a failed guide delivery rate of 8.0% or less."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_264",
+    "detail": "Request: cost_per_outcome with $140 budget, secondary failed_guide_delivery_rate <= 8%, evidence cutoff 2026-02-18."
+   },
+   {
+    "source_id": "scope_1400",
+    "detail": "Eligible placement in United States. Spend cap $115."
+   },
+   {
+    "source_id": "delivery_2400",
+    "detail": "Delivery of ad_24 in scope_1400: pooled spend $336.12."
+   },
+   {
+    "source_id": "outcome-report_5036",
+    "detail": "Qualifying outcome report for ad_24 in scope_1400: 60 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2411",
+    "detail": "failed_guide_delivery_rate for ad_24 in scope_1400: 12 of 261 (4.6%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_526",
+    "detail": "Ad limit for ad_24 in scope_1400: cap $80 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "scope_1401",
+    "detail": "Eligible placement in Canada. Spend cap $140."
+   },
+   {
+    "source_id": "delivery_2401",
+    "detail": "Delivery of ad_25 in scope_1401: pooled spend $336.12."
+   },
+   {
+    "source_id": "outcome-report_5038",
+    "detail": "Qualifying outcome report for ad_25 in scope_1401: 42 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2412",
+    "detail": "failed_guide_delivery_rate for ad_25 in scope_1401: 15 of 264 (5.68%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_527",
+    "detail": "Ad limit for ad_25 in scope_1401: cap $60 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_24",
+    "detail": "In scope_1400, 60 confirmed outcomes at $5.60 each and a 4.6% failed guide delivery rate; passes the limit and is funded first up to its $80 cap."
+   },
+   {
+    "source_id": "ad_25",
+    "detail": "In scope_1401, 42 confirmed outcomes at $8.00 each and a 5.68% failed guide delivery rate; passes the limit and is funded up to its $60 cap. No completed A/B test record is supplied, so the results across these different scopes do not isolate the effect of finance-specific copy."
+   }
+  ],
+  "rationale": "Commit the full $140 under the shared cap effective February 17 to minimize cost per unique confirmed download of the advertised guide: $80 to ad_24 at $5.60 per download and $60 to ad_25 at $8.00. Both pass the 8.0% failed guide delivery limit (4.6% and 5.68%, respectively), but ad_25’s 95% interval of 3.47–9.16% crosses it. Stop funding either row if it no longer meets the delivery limit, and prioritize ad_25 within its cap if ad_24’s cost rises above $8.00 while ad_25 remains eligible."
+ },
+ "seconds": 14.3
+}

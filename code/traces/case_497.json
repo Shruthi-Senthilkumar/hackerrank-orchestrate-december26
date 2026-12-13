@@ -1,0 +1,323 @@
+{
+ "case_id": "case_497",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1243,
+ "pack_sections": [],
+ "model_view_tokens": 636,
+ "evidence_ids": [
+  "ad_113",
+  "ad_114",
+  "case_497",
+  "delivery_1198",
+  "delivery_1199",
+  "delivery_1200",
+  "outcome-report_2506",
+  "outcome-report_2508",
+  "outcome-report_2510",
+  "scope_581",
+  "scope_582",
+  "secondary-report_1267",
+  "secondary-report_1268",
+  "secondary-report_1269"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_113",
+   "scope_id": "scope_581",
+   "allocation_usd": 145.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [
+  "ad_113@scope_581: post_publish_verification_failure_rate 10.0% passes <= 10.0% but its 95% interval 8.11-12.27% (n=800) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_113@scope_581",
+   "margin_pp": 0.0,
+   "text": "ad_113@scope_581 stays funded while post_publish_verification_failure_rate stays <= 10.0% (now 10.0%, margin 0.0 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_113@scope_581",
+   "runner_up": "ad_114@scope_581",
+   "current": 4.48,
+   "threshold": 6.08,
+   "text": "funding shifts from ad_113@scope_581 to ad_114@scope_581 if the top row's cost per outcome rises above 6.08 (now 4.48)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope_id": "scope_581",
+    "allocation_usd": 145.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "The goal is to minimize cost per verified first published working project; the full $145 budget goes to ad_113 for scope_581 at $4.48 per outcome, with a 10.0% verification failure rate against the <=10% limit. Funding stays there while the rate remains <=10%; it shifts to ad_114 for scope_581 if ad_113’s cost per outcome rises above $6.08 (currently $4.48).",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Budget: $145.",
+   "Optimize for verified first published working projects.",
+   "Post-publish verification failure rate must not exceed 10%.",
+   "Count one first published project per builder only after its URL and prescribed workflow are verified."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 793,
+   "cached_tokens": 0,
+   "output_tokens": 302,
+   "cost_usd": 0.00023,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 793,
+  "output": 302,
+  "cost_usd": 0.00023
+ },
+ "final_row": {
+  "case_id": "case_497",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_581"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_581"
+    },
+    "spend_usd": 680.48,
+    "qualifying_outcomes": 152,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.48,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 10.0,
+     "status": "confirmed",
+     "numerator": 80,
+     "denominator": 800,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.82,
+      "high": 5.28,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 8.11,
+      "high": 12.27,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_582"
+    },
+    "spend_usd": 850.56,
+    "qualifying_outcomes": 200,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.25,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 9.0,
+     "status": "confirmed",
+     "numerator": 54,
+     "denominator": 600,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.7,
+      "high": 4.91,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.96,
+      "high": 11.56,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_581"
+    },
+    "spend_usd": 680.48,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.08,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "numerator": 40,
+     "denominator": 500,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.05,
+      "high": 7.38,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.93,
+      "high": 10.71,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_497",
+    "detail": "Request: cost_per_outcome with $145 budget, secondary post_publish_verification_failure_rate <= 10%, evidence cutoff 2026-02-08."
+   },
+   {
+    "source_id": "scope_581",
+    "detail": "Eligible placement in Northeast. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1198",
+    "detail": "Delivery of ad_113 in scope_581: pooled spend $680.48."
+   },
+   {
+    "source_id": "outcome-report_2506",
+    "detail": "Qualifying outcome report for ad_113 in scope_581: 152 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1267",
+    "detail": "post_publish_verification_failure_rate for ad_113 in scope_581: 80 of 800 (10.0%), status confirmed."
+   },
+   {
+    "source_id": "scope_582",
+    "detail": "Eligible placement in West Coast. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1200",
+    "detail": "Delivery of ad_113 in scope_582: pooled spend $850.56."
+   },
+   {
+    "source_id": "outcome-report_2510",
+    "detail": "Qualifying outcome report for ad_113 in scope_582: 200 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1269",
+    "detail": "post_publish_verification_failure_rate for ad_113 in scope_582: 54 of 600 (9.0%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1199",
+    "detail": "Delivery of ad_114 in scope_581: pooled spend $680.48."
+   },
+   {
+    "source_id": "outcome-report_2508",
+    "detail": "Qualifying outcome report for ad_114 in scope_581: 112 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1268",
+    "detail": "post_publish_verification_failure_rate for ad_114 in scope_581: 40 of 500 (8.0%), status confirmed."
+   }
+  ],
+  "rationale": "The goal is to minimize cost per verified first published working project; the full $145 budget goes to ad_113 for scope_581 at $4.48 per outcome, with a 10.0% verification failure rate against the <=10% limit. Funding stays there while the rate remains <=10%; it shifts to ad_114 for scope_581 if ad_113’s cost per outcome rises above $6.08 (currently $4.48)."
+ },
+ "seconds": 2.8
+}

@@ -1,0 +1,341 @@
+{
+ "case_id": "case_226",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1243,
+ "pack_sections": [],
+ "model_view_tokens": 657,
+ "evidence_ids": [
+  "ad_75",
+  "ad_76",
+  "case_226",
+  "delivery_972",
+  "delivery_973",
+  "delivery_974",
+  "outcome-report_1992",
+  "outcome-report_1994",
+  "outcome-report_1996",
+  "scope_433",
+  "scope_434",
+  "secondary-report_1041",
+  "secondary-report_1042",
+  "secondary-report_1043"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_76",
+   "scope_id": "scope_433",
+   "allocation_usd": 155.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [
+  "ad_76@scope_433: dealer_no_show_rate 16.0% passes <= 18.0% but its 95% interval 12.82-19.79% (n=425) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_76@scope_433",
+   "margin_pp": 2.0,
+   "text": "ad_76@scope_433 stays funded while dealer_no_show_rate stays <= 18.0% (now 16.0%, margin 2.0 points)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_75@scope_433",
+   "secondary_pct": 19.0,
+   "limit_pct": 18.0,
+   "text": "ad_75@scope_433 has a better cost_per_outcome (4.41) but its dealer_no_show_rate 19.0% misses <= 18.0%; it would win if that reached 18.0% or better"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope_id": "scope_433",
+    "allocation_usd": 155.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "1",
+    "detail": "ad_76@scope_433 cost 5.71, dealer_no_show_rate 16.0% meets limit"
+   }
+  ],
+  "rationale": "The client goal is to optimize cost per attended eligible Kangoo E‑Tech test drive with a budget of $155 and a secondary limit of dealer no‑show rate ≤18%. The plan allocates the full $155 to ad_76 at scope_433, achieving a cost per outcome of $5.71 and a dealer no‑show rate of 16.0%, which meets the limit. The plan would change if the dealer no‑show rate for ad_75 at scope_433 dropped to 18.0% or better, allowing it to win the allocation.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Budget: $155",
+   "Optimize for attended eligible Kangoo E-Tech test drives",
+   "Dealer no-show rate must not exceed 18%",
+   "Count one attended Kangoo E-Tech test drive in the featured trim per eligible business"
+  ]
+ },
+ "violations_initial": [
+  {
+   "rule": "cite.unknown_id",
+   "item": "evidence_refs[12]",
+   "message": "1 does not exist"
+  }
+ ],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 1,
+ "citations_dropped": [
+  {
+   "source_id": "1",
+   "where": "evidence_refs",
+   "reason": "1 does not exist"
+  }
+ ],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "auto-cleaned 1 unverifiable model-written citation(s)"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1115,
+   "cached_tokens": 0,
+   "output_tokens": 188,
+   "cost_usd": 0.00411,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "groq",
+   "model": "openai/gpt-oss-20b",
+   "input_tokens": 916,
+   "cached_tokens": 0,
+   "output_tokens": 223,
+   "cost_usd": 0.0,
+   "fallback_used": true,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2031,
+  "output": 411,
+  "cost_usd": 0.00411
+ },
+ "final_row": {
+  "case_id": "case_226",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_433"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_433"
+    },
+    "spend_usd": 485.05,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.41,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "unit": "percent",
+     "value": 19.0,
+     "status": "confirmed",
+     "numerator": 95,
+     "denominator": 500,
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 3.66,
+      "high": 5.37,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 15.8,
+      "high": 22.67,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_434"
+    },
+    "spend_usd": 606.3,
+    "qualifying_outcomes": 140,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.33,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "unit": "percent",
+     "value": 17.0,
+     "status": "confirmed",
+     "numerator": 85,
+     "denominator": 500,
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.67,
+      "high": 5.15,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 13.96,
+      "high": 20.54,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_433"
+    },
+    "spend_usd": 485.05,
+    "qualifying_outcomes": 85,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.71,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "unit": "percent",
+     "value": 16.0,
+     "status": "confirmed",
+     "numerator": 68,
+     "denominator": 425,
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.61,
+      "high": 7.14,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 12.82,
+      "high": 19.79,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_226",
+    "detail": "Request: cost_per_outcome with $155 budget, secondary dealer_no_show_rate <= 18%, evidence cutoff 2026-04-26."
+   },
+   {
+    "source_id": "scope_433",
+    "detail": "Eligible placement in Greater London. Spend cap $155."
+   },
+   {
+    "source_id": "delivery_972",
+    "detail": "Delivery of ad_75 in scope_433: pooled spend $485.05."
+   },
+   {
+    "source_id": "outcome-report_1992",
+    "detail": "Qualifying outcome report for ad_75 in scope_433: 110 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1041",
+    "detail": "dealer_no_show_rate for ad_75 in scope_433: 95 of 500 (19.0%), status confirmed."
+   },
+   {
+    "source_id": "scope_434",
+    "detail": "Eligible placement in West Midlands. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_974",
+    "detail": "Delivery of ad_75 in scope_434: pooled spend $606.3."
+   },
+   {
+    "source_id": "outcome-report_1996",
+    "detail": "Qualifying outcome report for ad_75 in scope_434: 140 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1043",
+    "detail": "dealer_no_show_rate for ad_75 in scope_434: 85 of 500 (17.0%), status confirmed."
+   },
+   {
+    "source_id": "delivery_973",
+    "detail": "Delivery of ad_76 in scope_433: pooled spend $485.05."
+   },
+   {
+    "source_id": "outcome-report_1994",
+    "detail": "Qualifying outcome report for ad_76 in scope_433: 85 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1042",
+    "detail": "dealer_no_show_rate for ad_76 in scope_433: 68 of 425 (16.0%), status confirmed."
+   }
+  ],
+  "rationale": "The client goal is to optimize cost per attended eligible Kangoo E‑Tech test drive with a budget of $155 and a secondary limit of dealer no‑show rate ≤18%. The plan allocates the full $155 to ad_76 at scope_433, achieving a cost per outcome of $5.71 and a dealer no‑show rate of 16.0%, which meets the limit. The plan would change if the dealer no‑show rate for ad_75 at scope_433 dropped to 18.0% or better, allowing it to win the allocation."
+ },
+ "seconds": 8.1
+}

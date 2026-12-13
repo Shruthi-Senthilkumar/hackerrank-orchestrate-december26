@@ -1,0 +1,455 @@
+{
+ "case_id": "case_236",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1469,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 819,
+ "evidence_ids": [
+  "ad-limit_626",
+  "ad-limit_629",
+  "ad_12",
+  "ad_13",
+  "ad_146",
+  "case_236",
+  "delivery_2097",
+  "delivery_2098",
+  "delivery_2099",
+  "outcome-report_4406",
+  "outcome-report_4408",
+  "outcome-report_4410",
+  "scope_1179",
+  "scope_1180",
+  "secondary-report_2146",
+  "secondary-report_2147",
+  "secondary-report_2148",
+  "video-segment_460",
+  "video-segment_461",
+  "video-segment_462",
+  "video-segment_499"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_12",
+   "scope_id": "scope_1179",
+   "allocation_usd": 130.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_12@scope_1179",
+   "margin_pp": 3.48,
+   "text": "ad_12@scope_1179 stays funded while seven_day_uninstall_rate stays <= 10.0% (now 6.52%, margin 3.48 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_12@scope_1179",
+   "runner_up": "ad_13@scope_1179",
+   "current": 6.41,
+   "threshold": 6.41,
+   "text": "funding shifts from ad_12@scope_1179 to ad_13@scope_1179 if the top row's cost per outcome rises above 6.41 (now 6.41)"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_12"
+   },
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_13"
+   },
+   "error": null
+  }
+ ],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope_id": "scope_1179",
+    "allocation_usd": 130.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "Opening shot and on-screen message",
+    "proposed_change": "For the follow-up version, replace the drink handoff opener with the app’s pickup-time selector and the line “Pick the time that works for you.” Keep the rest of the clip, the ad copy, and the “Install Now” CTA unchanged.",
+    "reference": "00:04-00:07.8 in the segment report; the clip shows pickup-time options over swirling espresso crema.",
+    "reason": "This segment shows how to choose a pickup time, while the current opener only introduces the coffee break. Test whether showing the app feature first lowers the cost of a fulfilled order; the segment report does not establish that it will.",
+    "source_id": "video-segment_462"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Unchanged ad_13: iced-drink handoff opener",
+     "Edited ad_13: pickup-time selector opener"
+    ],
+    "varied": [
+     "Opening visual and on-screen message"
+    ],
+    "held_fixed": [
+     "Rest of the clip, ad copy, and Install Now CTA",
+     "Seattle iOS audience and Facebook Feed placement",
+     "Delivery window and measurement rules"
+    ],
+    "finding": "The existing Seattle versions tied at $6.41 per confirmed first fulfilled attributed app order. Both passed the 10.0% seven-day uninstall limit: ad_12 was at 6.52% and ad_13 was at 7.84%. The available evidence supports a full-ad comparison, not credit for any single element.",
+    "decision_rule": "Switch future eligible Seattle spend to the edited version only if its confirmed cost per first paid app order from an attributed install, fulfilled by a participating store, is lower than the unchanged arm’s and below the current $6.41 booking benchmark, with a confirmed seven-day uninstall rate of 10.0% or less."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_1179",
+    "detail": "Seattle is eligible for the Facebook Feed placement and has a $130 scope cap."
+   },
+   {
+    "source_id": "ad_12",
+    "detail": "Seattle: 104 confirmed orders at $6.41 each, 6.52% seven-day uninstall rate, and a $130 cap."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "Seattle: 104 confirmed orders at $6.41 each, 7.84% seven-day uninstall rate, and a $105 cap. The clip opens with an iced-drink handoff."
+   },
+   {
+    "source_id": "video-segment_462",
+    "detail": "The segment report identifies the espresso-crema shot at 00:04-00:07.8, and the clip shows the app’s pickup-time selector over it."
+   }
+  ],
+  "rationale": "Book ad_12 for Seattle’s last slot and put the full $130 budget toward minimizing cost per confirmed first fulfilled attributed app order. Both versions cost $6.41 per order, but ad_12 can take the full budget and its 6.52% seven-day uninstall rate is below the 10.0% limit. Keep ad_12 funded while it meets the uninstall limit, and shift to ad_13 if ad_12’s cost per order rises above $6.41 and ad_13 still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Seattle"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Seattle has one pickup slot left.",
+   "Book an existing version under the latest placement approval.",
+   "Use the clip itself and the video segment report to recommend what to bring into the opening of a later test.",
+   "Count only first paid app orders from attributed installs once a participating store fulfills them."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1119,
+   "cached_tokens": 0,
+   "output_tokens": 325,
+   "cost_usd": 0.005488,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2855,
+   "cached_tokens": 1709,
+   "output_tokens": 120,
+   "cost_usd": 0.003663,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3333,
+   "cached_tokens": 2852,
+   "output_tokens": 1116,
+   "cost_usd": 0.012407,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 7307,
+  "output": 1561,
+  "cost_usd": 0.021558
+ },
+ "final_row": {
+  "case_id": "case_236",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1179"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1179"
+    },
+    "spend_usd": 666.32,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.41,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 6.52,
+     "status": "confirmed",
+     "numerator": 24,
+     "denominator": 368,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.29,
+      "high": 7.84,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.42,
+      "high": 9.52,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1179"
+    },
+    "spend_usd": 666.32,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.41,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.84,
+     "status": "confirmed",
+     "numerator": 32,
+     "denominator": 408,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.29,
+      "high": 7.84,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.61,
+      "high": 10.86,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_146",
+    "scope": {
+     "scope_id": "scope_1180"
+    },
+    "spend_usd": 753.52,
+    "qualifying_outcomes": 152,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.96,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.33,
+     "status": "confirmed",
+     "numerator": 55,
+     "denominator": 750,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.23,
+      "high": 5.85,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.68,
+      "high": 9.42,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "Opening shot and on-screen message",
+    "proposed_change": "For the follow-up version, replace the drink handoff opener with the app’s pickup-time selector and the line “Pick the time that works for you.” Keep the rest of the clip, the ad copy, and the “Install Now” CTA unchanged.",
+    "reference": "00:04-00:07.8 in the segment report; the clip shows pickup-time options over swirling espresso crema.",
+    "reason": "This segment shows how to choose a pickup time, while the current opener only introduces the coffee break. Test whether showing the app feature first lowers the cost of a fulfilled order; the segment report does not establish that it will.",
+    "source_id": "video-segment_462"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Unchanged ad_13: iced-drink handoff opener",
+     "Edited ad_13: pickup-time selector opener"
+    ],
+    "varied": [
+     "Opening visual and on-screen message"
+    ],
+    "held_fixed": [
+     "Rest of the clip, ad copy, and Install Now CTA",
+     "Seattle iOS audience and Facebook Feed placement",
+     "Delivery window and measurement rules"
+    ],
+    "finding": "The existing Seattle versions tied at $6.41 per confirmed first fulfilled attributed app order. Both passed the 10.0% seven-day uninstall limit: ad_12 was at 6.52% and ad_13 was at 7.84%. The available evidence supports a full-ad comparison, not credit for any single element.",
+    "decision_rule": "Switch future eligible Seattle spend to the edited version only if its confirmed cost per first paid app order from an attributed install, fulfilled by a participating store, is lower than the unchanged arm’s and below the current $6.41 booking benchmark, with a confirmed seven-day uninstall rate of 10.0% or less."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_236",
+    "detail": "Request: cost_per_outcome with $130 budget, secondary seven_day_uninstall_rate <= 10%, evidence cutoff 2026-06-04."
+   },
+   {
+    "source_id": "scope_1179",
+    "detail": "Eligible placement in Seattle. Spend cap $130."
+   },
+   {
+    "source_id": "delivery_2098",
+    "detail": "Delivery of ad_12 in scope_1179: pooled spend $666.32."
+   },
+   {
+    "source_id": "outcome-report_4408",
+    "detail": "Qualifying outcome report for ad_12 in scope_1179: 104 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2147",
+    "detail": "seven_day_uninstall_rate for ad_12 in scope_1179: 24 of 368 (6.52%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_629",
+    "detail": "Ad limit for ad_12 in scope_1179: cap $130 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_2097",
+    "detail": "Delivery of ad_13 in scope_1179: pooled spend $666.32."
+   },
+   {
+    "source_id": "outcome-report_4406",
+    "detail": "Qualifying outcome report for ad_13 in scope_1179: 104 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2146",
+    "detail": "seven_day_uninstall_rate for ad_13 in scope_1179: 32 of 408 (7.84%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_626",
+    "detail": "Ad limit for ad_13 in scope_1179: cap $105 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "scope_1180",
+    "detail": "Eligible placement in Boston. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2099",
+    "detail": "Delivery of ad_146 in scope_1180: pooled spend $753.52."
+   },
+   {
+    "source_id": "outcome-report_4410",
+    "detail": "Qualifying outcome report for ad_146 in scope_1180: 152 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2148",
+    "detail": "seven_day_uninstall_rate for ad_146 in scope_1180: 55 of 750 (7.33%), status confirmed."
+   },
+   {
+    "source_id": "ad_12",
+    "detail": "Seattle: 104 confirmed orders at $6.41 each, 6.52% seven-day uninstall rate, and a $130 cap."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "Seattle: 104 confirmed orders at $6.41 each, 7.84% seven-day uninstall rate, and a $105 cap. The clip opens with an iced-drink handoff."
+   },
+   {
+    "source_id": "video-segment_462",
+    "detail": "The segment report identifies the espresso-crema shot at 00:04-00:07.8, and the clip shows the app’s pickup-time selector over it."
+   }
+  ],
+  "rationale": "Book ad_12 for Seattle’s last slot and put the full $130 budget toward minimizing cost per confirmed first fulfilled attributed app order. Both versions cost $6.41 per order, but ad_12 can take the full budget and its 6.52% seven-day uninstall rate is below the 10.0% limit. Keep ad_12 funded while it meets the uninstall limit, and shift to ad_13 if ad_12’s cost per order rises above $6.41 and ad_13 still meets the limit."
+ },
+ "seconds": 21.6
+}

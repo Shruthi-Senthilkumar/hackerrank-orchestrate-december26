@@ -1,0 +1,464 @@
+{
+ "case_id": "case_471",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1952,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 963,
+ "evidence_ids": [
+  "ab-test_471",
+  "ad_153",
+  "ad_33",
+  "ad_34",
+  "arm_01",
+  "arm_02",
+  "case_471",
+  "delivery_561",
+  "delivery_562",
+  "delivery_563",
+  "outcome-report_1178",
+  "outcome-report_1180",
+  "outcome-report_1182",
+  "scope_152",
+  "scope_153",
+  "secondary-report_651",
+  "secondary-report_652",
+  "secondary-report_653"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_153",
+   "scope_id": "scope_152",
+   "allocation_usd": 150.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_153@scope_152: eligible_case_return_rate 9.2% passes <= 10.0% but its 95% interval 7.27-11.57% (n=696) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_153@scope_152",
+   "margin_pp": 0.8,
+   "text": "ad_153@scope_152 stays funded while eligible_case_return_rate stays <= 10.0% (now 9.2%, margin 0.8 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_153@scope_152",
+   "runner_up": "ad_33@scope_152",
+   "current": 5.33,
+   "threshold": 8.76,
+   "text": "funding shifts from ad_153@scope_152 to ad_33@scope_152 if the top row's cost per outcome rises above 8.76 (now 5.33)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_153",
+    "scope_id": "scope_152",
+    "allocation_usd": 150.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_153",
+    "element": "Caption opening line",
+    "proposed_change": "Before the next Mumbai flight, use the tested caption opening: “Check your iPhone model before choosing a Stack Leatherette color.” Keep the body copy, image, offer, and CTA unchanged.",
+    "reference": "“Check your iPhone model before choosing a Stack Leatherette color.”",
+    "reason": "The isolated opener lowered the cost per retained eligible order from $8.76 to $5.33. The return rate rose from 8.74% to 9.2% but stayed within the 10.0% limit on the observed result.",
+    "source_id": "ad_153"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_471",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Presence of the iPhone model-check opening line"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "The control, arm_01 (ad_33), recorded 112 retained eligible orders at $8.76 per order and an 8.74% eligible case return rate (72 of 824). The opener, arm_02 (ad_153), recorded 184 at $5.33 per order and a 9.2% return rate (64 of 696). Both met the 10.0% return-rate limit; the opener lowered cost per retained eligible order."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_33 original caption",
+     "Treatment: ad_153 caption with the iPhone model-check opener"
+    ],
+    "varied": [
+     "Presence of the iPhone model-check opening line"
+    ],
+    "held_fixed": [
+     "Mumbai audience eligibility",
+     "Instagram Feed placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Body copy",
+     "CTA label",
+     "Equal arm spend",
+     "Order eligibility and return-window measurement"
+    ],
+    "decision_rule": "After the return window closes, count only eligible Stack Leatherette orders that were paid for, fulfilled, and kept. Switch to the original caption if its confirmed eligible case return rate is at or below 10.0% and either the opener does not establish that it meets the same limit or the original caption has a lower confirmed cost per retained eligible order. Fund neither arm if neither establishes that it meets the return-rate limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_471",
+    "detail": "The completed Mumbai test isolated the caption opener and reported confirmed cost per retained eligible order and eligible case return rates for both arms."
+   },
+   {
+    "source_id": "ad_153",
+    "detail": "Source for the exact tested opening line recommended for the next flight."
+   },
+   {
+    "source_id": "scope_152",
+    "detail": "Mumbai is eligible for the full $150 budget."
+   }
+  ],
+  "rationale": "Put the $150 Mumbai budget behind ad_153 before the next flight: at $5.33 per retained eligible order, it had the lowest eligible cost. Its 9.2% return rate meets the 10.0% limit, but the 95% interval of 7.27–11.57% crosses that limit. Stop funding ad_153 if its return rate exceeds 10.0%, and shift to ad_33 if ad_153’s cost rises above $8.76 and ad_33 still meets the return-rate limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "creative_edit",
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "creative_edit",
+  "asks_for": [
+   "creative_edit",
+   "completed_test_analysis"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Mumbai"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Apply the proposed creative edit before the next flight.",
+   "Count only eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2994,
+   "cached_tokens": 1709,
+   "output_tokens": 909,
+   "cost_usd": 0.011831,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2994,
+  "output": 909,
+  "cost_usd": 0.011831
+ },
+ "final_row": {
+  "case_id": "case_471",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_153",
+    "scope": {
+     "scope_id": "scope_152"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_153",
+    "scope": {
+     "scope_id": "scope_152"
+    },
+    "spend_usd": 981.6,
+    "qualifying_outcomes": 184,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.33,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 9.2,
+     "status": "confirmed",
+     "numerator": 64,
+     "denominator": 696,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.62,
+      "high": 6.2,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.27,
+      "high": 11.57,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_152"
+    },
+    "spend_usd": 981.6,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.76,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 8.74,
+     "status": "confirmed",
+     "numerator": 72,
+     "denominator": 824,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 7.28,
+      "high": 10.64,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.0,
+      "high": 10.86,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_153"
+    },
+    "spend_usd": 834.4,
+    "qualifying_outcomes": 224,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.73,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 9.32,
+     "status": "confirmed",
+     "numerator": 88,
+     "denominator": 944,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.27,
+      "high": 4.27,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.63,
+      "high": 11.35,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_153",
+    "element": "Caption opening line",
+    "proposed_change": "Before the next Mumbai flight, use the tested caption opening: “Check your iPhone model before choosing a Stack Leatherette color.” Keep the body copy, image, offer, and CTA unchanged.",
+    "reference": "“Check your iPhone model before choosing a Stack Leatherette color.”",
+    "reason": "The isolated opener lowered the cost per retained eligible order from $8.76 to $5.33. The return rate rose from 8.74% to 9.2% but stayed within the 10.0% limit on the observed result.",
+    "source_id": "ad_153"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_471",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Presence of the iPhone model-check opening line"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "The control, arm_01 (ad_33), recorded 112 retained eligible orders at $8.76 per order and an 8.74% eligible case return rate (72 of 824). The opener, arm_02 (ad_153), recorded 184 at $5.33 per order and a 9.2% return rate (64 of 696). Both met the 10.0% return-rate limit; the opener lowered cost per retained eligible order."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_33 original caption",
+     "Treatment: ad_153 caption with the iPhone model-check opener"
+    ],
+    "varied": [
+     "Presence of the iPhone model-check opening line"
+    ],
+    "held_fixed": [
+     "Mumbai audience eligibility",
+     "Instagram Feed placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Body copy",
+     "CTA label",
+     "Equal arm spend",
+     "Order eligibility and return-window measurement"
+    ],
+    "decision_rule": "After the return window closes, count only eligible Stack Leatherette orders that were paid for, fulfilled, and kept. Switch to the original caption if its confirmed eligible case return rate is at or below 10.0% and either the opener does not establish that it meets the same limit or the original caption has a lower confirmed cost per retained eligible order. Fund neither arm if neither establishes that it meets the return-rate limit.",
+    "sample_size_per_arm": 4289,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.023 vs 0.033), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_471",
+    "detail": "Request: cost_per_outcome with $150 budget, secondary eligible_case_return_rate <= 10%, evidence cutoff 2026-05-16."
+   },
+   {
+    "source_id": "scope_152",
+    "detail": "Eligible placement in Mumbai. Spend cap $150."
+   },
+   {
+    "source_id": "delivery_562",
+    "detail": "Delivery of ad_153 in scope_152: pooled spend $981.6."
+   },
+   {
+    "source_id": "outcome-report_1180",
+    "detail": "Qualifying outcome report for ad_153 in scope_152: 184 outcomes."
+   },
+   {
+    "source_id": "secondary-report_652",
+    "detail": "eligible_case_return_rate for ad_153 in scope_152: 64 of 696 (9.2%), status confirmed."
+   },
+   {
+    "source_id": "delivery_561",
+    "detail": "Delivery of ad_33 in scope_152: pooled spend $981.6."
+   },
+   {
+    "source_id": "outcome-report_1178",
+    "detail": "Qualifying outcome report for ad_33 in scope_152: 112 outcomes."
+   },
+   {
+    "source_id": "secondary-report_651",
+    "detail": "eligible_case_return_rate for ad_33 in scope_152: 72 of 824 (8.74%), status confirmed."
+   },
+   {
+    "source_id": "scope_153",
+    "detail": "Eligible placement in Delhi NCR. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_563",
+    "detail": "Delivery of ad_34 in scope_153: pooled spend $834.4."
+   },
+   {
+    "source_id": "outcome-report_1182",
+    "detail": "Qualifying outcome report for ad_34 in scope_153: 224 outcomes."
+   },
+   {
+    "source_id": "secondary-report_653",
+    "detail": "eligible_case_return_rate for ad_34 in scope_153: 88 of 944 (9.32%), status confirmed."
+   },
+   {
+    "source_id": "ab-test_471",
+    "detail": "The completed Mumbai test isolated the caption opener and reported confirmed cost per retained eligible order and eligible case return rates for both arms."
+   },
+   {
+    "source_id": "ad_153",
+    "detail": "Source for the exact tested opening line recommended for the next flight."
+   }
+  ],
+  "rationale": "Put the $150 Mumbai budget behind ad_153 before the next flight: at $5.33 per retained eligible order, it had the lowest eligible cost. Its 9.2% return rate meets the 10.0% limit, but the 95% interval of 7.27–11.57% crosses that limit. Stop funding ad_153 if its return rate exceeds 10.0%, and shift to ad_33 if ad_153’s cost rises above $8.76 and ad_33 still meets the return-rate limit."
+ },
+ "seconds": 11.5
+}

@@ -1,0 +1,448 @@
+{
+ "case_id": "case_483",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1466,
+ "pack_sections": [
+  "peers"
+ ],
+ "model_view_tokens": 734,
+ "evidence_ids": [
+  "ad_67",
+  "ad_68",
+  "case_483",
+  "delivery_2279",
+  "delivery_2280",
+  "delivery_2281",
+  "delivery_2282",
+  "outcome-report_4787",
+  "outcome-report_4789",
+  "outcome-report_4791",
+  "scope_1311",
+  "scope_1312",
+  "scope_1313",
+  "secondary-report_2302",
+  "secondary-report_2303",
+  "secondary-report_2304"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_67",
+   "scope_id": "scope_1312",
+   "allocation_usd": 145.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_67@scope_1312",
+   "margin_pp": 3.56,
+   "text": "ad_67@scope_1312 stays funded while stock_related_cancellation_rate stays <= 8.0% (now 4.44%, margin 3.56 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_67@scope_1312",
+   "runner_up": "ad_68@scope_1312",
+   "current": 5.55,
+   "threshold": 7.14,
+   "text": "funding shifts from ad_67@scope_1312 to ad_68@scope_1312 if the top row's cost per outcome rises above 7.14 (now 5.55)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_67@scope_1311",
+   "settles_on": null,
+   "text": "ad_67@scope_1311 has a report still pending; the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "error": null
+  }
+ ],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope_id": "scope_1312",
+    "allocation_usd": 145.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_67",
+     "ad_68"
+    ],
+    "varied": [
+     "Full ad variant"
+    ],
+    "held_fixed": [
+     "scope_1312 audience and placement",
+     "Featured multipack offer",
+     "Reporting window",
+     "Fulfilled-order counting rule"
+    ],
+    "decision_rule": "Switch funding to ad_68 if its confirmed cost per fulfilled featured multipack order is lower than ad_67's, or if ad_67 no longer meets the limit, provided ad_68 has a confirmed cost per fulfilled order and a confirmed stock-related cancellation rate of 8.0% or less."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_67",
+    "detail": "In scope_1312, 180 confirmed fulfilled featured multipack orders at $5.55 per order and a 4.44% stock-related cancellation rate."
+   },
+   {
+    "source_id": "ad_68",
+    "detail": "In scope_1312, 140 confirmed fulfilled featured multipack orders at $7.14 per order and a 6.38% stock-related cancellation rate."
+   },
+   {
+    "source_id": "scope_1312",
+    "detail": "Eligible Greater London scope with a $145 spend cap."
+   },
+   {
+    "source_id": "scope_1311",
+    "detail": "Ineligible for this allocation, with the ad_67 report still pending."
+   }
+  ],
+  "rationale": "Spend the full $145 on ad_67 in scope_1312 to minimize cost per paid featured multipack order, counting each order once upon fulfillment: $5.55 per order with 4.44% stock-related cancellations, below the 8.0% limit. The requested delivery_2282 extract was not available, so the stronger past report is not a usable benchmark: the outcome, cancellation metric, audience and reporting window could not be verified as comparable. Switch to ad_68 if ad_67 rises above $7.14 per fulfilled order or breaches the 8.0% limit while ad_68 still qualifies; revisit scope_1311 when its pending report posts, but fund it only if it becomes eligible.",
+  "override_evidence": [],
+  "asks_for": [
+   "benchmark_check",
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "benchmark_check",
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Reference extract specified for the review: delivery_2282.",
+   "Count each paid order for the featured multipack once it is fulfilled."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1118,
+   "cached_tokens": 0,
+   "output_tokens": 171,
+   "cost_usd": 0.003946,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2706,
+   "cached_tokens": 1709,
+   "output_tokens": 89,
+   "cost_usd": 0.003055,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2774,
+   "cached_tokens": 2703,
+   "output_tokens": 675,
+   "cost_usd": 0.007162,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 6598,
+  "output": 935,
+  "cost_usd": 0.014163
+ },
+ "final_row": {
+  "case_id": "case_483",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1312"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1311"
+    },
+    "spend_usd": 944.2,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "unavailable",
+     "numerator": null,
+     "denominator": null,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": null
+    },
+    "interval": {
+     "primary": null,
+     "secondary": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1312"
+    },
+    "spend_usd": 999.8,
+    "qualifying_outcomes": 180,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.55,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 4.44,
+     "status": "confirmed",
+     "numerator": 20,
+     "denominator": 450,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.8,
+      "high": 6.46,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.9,
+      "high": 6.76,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1312"
+    },
+    "spend_usd": 999.8,
+    "qualifying_outcomes": 140,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.14,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 6.38,
+     "status": "confirmed",
+     "numerator": 30,
+     "denominator": 470,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.05,
+      "high": 8.49,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.51,
+      "high": 8.97,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1313"
+    },
+    "spend_usd": 1177.5,
+    "qualifying_outcomes": 280,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.21,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 5.38,
+     "status": "confirmed",
+     "numerator": 45,
+     "denominator": 837,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.74,
+      "high": 4.74,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.04,
+      "high": 7.12,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_67",
+     "ad_68"
+    ],
+    "varied": [
+     "Full ad variant"
+    ],
+    "held_fixed": [
+     "scope_1312 audience and placement",
+     "Featured multipack offer",
+     "Reporting window",
+     "Fulfilled-order counting rule"
+    ],
+    "decision_rule": "Switch funding to ad_68 if its confirmed cost per fulfilled featured multipack order is lower than ad_67's, or if ad_67 no longer meets the limit, provided ad_68 has a confirmed cost per fulfilled order and a confirmed stock-related cancellation rate of 8.0% or less."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_483",
+    "detail": "Request: cost_per_outcome with $145 budget, secondary stock_related_cancellation_rate <= 8%, evidence cutoff 2026-12-20."
+   },
+   {
+    "source_id": "scope_1311",
+    "detail": "Eligible placement in Greater London. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2282",
+    "detail": "Delivery of ad_67 in scope_1311: pooled spend $944.2."
+   },
+   {
+    "source_id": "scope_1312",
+    "detail": "Eligible placement in Greater London. Spend cap $145."
+   },
+   {
+    "source_id": "delivery_2279",
+    "detail": "Delivery of ad_67 in scope_1312: pooled spend $999.8."
+   },
+   {
+    "source_id": "outcome-report_4787",
+    "detail": "Qualifying outcome report for ad_67 in scope_1312: 180 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2302",
+    "detail": "stock_related_cancellation_rate for ad_67 in scope_1312: 20 of 450 (4.44%), status confirmed."
+   },
+   {
+    "source_id": "delivery_2280",
+    "detail": "Delivery of ad_68 in scope_1312: pooled spend $999.8."
+   },
+   {
+    "source_id": "outcome-report_4789",
+    "detail": "Qualifying outcome report for ad_68 in scope_1312: 140 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2303",
+    "detail": "stock_related_cancellation_rate for ad_68 in scope_1312: 30 of 470 (6.38%), status confirmed."
+   },
+   {
+    "source_id": "scope_1313",
+    "detail": "Eligible placement in West Midlands. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2281",
+    "detail": "Delivery of ad_68 in scope_1313: pooled spend $1177.5."
+   },
+   {
+    "source_id": "outcome-report_4791",
+    "detail": "Qualifying outcome report for ad_68 in scope_1313: 280 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2304",
+    "detail": "stock_related_cancellation_rate for ad_68 in scope_1313: 45 of 837 (5.38%), status confirmed."
+   },
+   {
+    "source_id": "ad_67",
+    "detail": "In scope_1312, 180 confirmed fulfilled featured multipack orders at $5.55 per order and a 4.44% stock-related cancellation rate."
+   },
+   {
+    "source_id": "ad_68",
+    "detail": "In scope_1312, 140 confirmed fulfilled featured multipack orders at $7.14 per order and a 6.38% stock-related cancellation rate."
+   }
+  ],
+  "rationale": "Spend the full $145 on ad_67 in scope_1312 to minimize cost per paid featured multipack order, counting each order once upon fulfillment: $5.55 per order with 4.44% stock-related cancellations, below the 8.0% limit. The requested delivery_2282 extract was not available, so the stronger past report is not a usable benchmark: the outcome, cancellation metric, audience and reporting window could not be verified as comparable. Switch to ad_68 if ad_67 rises above $7.14 per fulfilled order or breaches the 8.0% limit while ad_68 still qualifies; revisit scope_1311 when its pending report posts, but fund it only if it becomes eligible."
+ },
+ "seconds": 14.6
+}

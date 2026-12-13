@@ -1,0 +1,508 @@
+{
+ "case_id": "case_579",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 2135,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 1099,
+ "evidence_ids": [
+  "ab-test_579",
+  "ad-limit_885",
+  "ad-limit_886",
+  "ad_210",
+  "ad_211",
+  "ad_26",
+  "arm_01",
+  "arm_02",
+  "case_579",
+  "delivery_2322",
+  "delivery_2323",
+  "delivery_2324",
+  "outcome-report_4881",
+  "outcome-report_5256",
+  "outcome-report_5257",
+  "scope_1342",
+  "scope_1343",
+  "secondary-report_2338",
+  "secondary-report_2339",
+  "secondary-report_2340"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_210",
+   "scope_id": "scope_1342",
+   "allocation_usd": 140.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_210@scope_1342: failed_guide_delivery_rate 5.88% passes <= 8.0% but its 95% interval 3.7-9.22% (n=289) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_210@scope_1342",
+   "margin_pp": 2.12,
+   "text": "ad_210@scope_1342 stays funded while failed_guide_delivery_rate stays <= 8.0% (now 5.88%, margin 2.12 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_210@scope_1342",
+   "runner_up": "ad_211@scope_1342",
+   "current": 6.07,
+   "threshold": 8.21,
+   "text": "funding shifts from ad_210@scope_1342 to ad_211@scope_1342 if the top row's cost per outcome rises above 8.21 (now 6.07)"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_210"
+   },
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_211"
+   },
+   "error": null
+  }
+ ],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_210",
+    "scope_id": "scope_1342",
+    "allocation_usd": 140.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_210",
+    "element": "LinkedIn ad copy",
+    "proposed_change": "For the follow-up test only, try: “Planning an API governance review? Download Postman’s financial-services guide to managing API sprawl.”",
+    "reference": "Current copy: “Download the assigned Postman guide to managing API sprawl.” Approved cover cue: “Platform Engineering for Financial Services:”",
+    "reason": "Test whether a message tied to the audience’s upcoming governance review lowers cost per confirmed delivery without changing the advertised edition or its handoff.",
+    "source_id": "ad_210"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_579",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Full ad-and-handoff package: cover edition cue, advertised PDF edition, and edition-specific destination"
+    ],
+    "held_fixed": [
+     "Eligible randomized audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Ad copy",
+     "Download CTA"
+    ],
+    "finding": "arm_01 (ad_211), with the “API Platform Engineering:” cover and its matching guide handoff, recorded 68 confirmed intended-guide downloads at $8.21 each and a 5.56% failed guide delivery rate (20 of 360), meeting the 8.0% limit. arm_02 (ad_210), with the “Platform Engineering for Financial Services:” cover and its matching guide handoff, recorded 92 at $6.07 each and a 5.88% failed guide delivery rate (17 of 289), also meeting the limit. arm_02 was cheaper, but the comparison does not isolate the cover: the advertised PDF edition and destination changed with it."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_210 with current ad copy",
+     "Challenger: ad_210 with governance-review ad copy"
+    ],
+    "varied": [
+     "Ad copy only: current generic message versus a governance-review message"
+    ],
+    "held_fixed": [
+     "Approved “Platform Engineering for Financial Services:” cover cue and thumbnail",
+     "Same eligible US engineering-manager audience, randomized between arms",
+     "LinkedIn feed placement",
+     "Financial-services guide offer and exact PDF edition",
+     "Current edition-specific destination and delivery handoff",
+     "Download CTA",
+     "Measurement window and first-successful-delivery counting rule"
+    ],
+    "decision_rule": "Switch to the challenger only if it delivers a lower cost per unique confirmed intended-guide download than the concurrent control and its confirmed failed guide delivery rate is at or below 8.0%. Credit only the first successful delivery of the exact advertised PDF to each eligible person; duplicate deliveries and deliveries of another edition do not count."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_210",
+    "detail": "The cover reads “Platform Engineering for Financial Services:” above “From API Sprawl to Governed by Default”; run it with the matching financial-services PDF handoff."
+   },
+   {
+    "source_id": "ad_211",
+    "detail": "The lookalike cover reads “API Platform Engineering:” above the same subtitle, identifying the other edition."
+   },
+   {
+    "source_id": "ab-test_579",
+    "detail": "The completed comparison confirms that the advertised PDF edition and destination changed along with the cover presentation."
+   },
+   {
+    "source_id": "scope_1342",
+    "detail": "Eligible US LinkedIn feed placement for engineering managers planning an API governance review, with a $140 scope cap."
+   }
+  ],
+  "rationale": "Put the full $140 US budget behind ad_210 today: it has the lowest eligible cost per confirmed intended-guide download ($6.07) and a 5.88% failed guide delivery rate against the 8.0% limit. Its 95% interval (3.7%–9.22%, n=289) crosses that limit. Keep ad_210 funded while it meets the delivery limit and remains cost-competitive; shift to ad_211 if ad_210 exceeds the limit or its cost rises above $8.21, provided ad_211 still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "US"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Select one guide placement for Postman's US engineering audience.",
+   "Inspect both thumbnail covers and the active handoff.",
+   "Credit only the first successful delivery of the exact guide advertised to each eligible person.",
+   "Decide what can go live today and support the decision with a specific timestamp, image detail, or line of copy.",
+   "Report both completed arms and what actually changed."
+  ]
+ },
+ "violations_initial": [
+  {
+   "rule": "cmp.element_not_isolated",
+   "item": "comparisons[0]",
+   "message": "test does not isolate one element (held_fixed lacks audience/placement/offer); compare full ads"
+  }
+ ],
+ "repair_used": true,
+ "fallback_used": true,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [
+  {
+   "rule": "cmp.element_not_isolated",
+   "item": "comparisons[0]",
+   "message": "test does not isolate one element (held_fixed lacks audience/placement/offer); compare full ads"
+  }
+ ],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3122,
+   "cached_tokens": 1709,
+   "output_tokens": 65,
+   "cost_usd": 0.003647,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3445,
+   "cached_tokens": 3119,
+   "output_tokens": 1145,
+   "cost_usd": 0.012414,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1624,
+   "cached_tokens": 0,
+   "output_tokens": 1056,
+   "cost_usd": 0.013808,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 8191,
+  "output": 2266,
+  "cost_usd": 0.029869
+ },
+ "final_row": {
+  "case_id": "case_579",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_210",
+    "scope": {
+     "scope_id": "scope_1342"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_210",
+    "scope": {
+     "scope_id": "scope_1342"
+    },
+    "spend_usd": 558.46,
+    "qualifying_outcomes": 92,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.07,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.88,
+     "status": "confirmed",
+     "numerator": 17,
+     "denominator": 289,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.95,
+      "high": 7.53,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.7,
+      "high": 9.22,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_211",
+    "scope": {
+     "scope_id": "scope_1342"
+    },
+    "spend_usd": 558.46,
+    "qualifying_outcomes": 68,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.21,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.56,
+     "status": "confirmed",
+     "numerator": 20,
+     "denominator": 360,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.48,
+      "high": 10.58,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.62,
+      "high": 8.42,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_26",
+    "scope": {
+     "scope_id": "scope_1343"
+    },
+    "spend_usd": 466.15,
+    "qualifying_outcomes": 125,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.73,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 6.02,
+     "status": "confirmed",
+     "numerator": 40,
+     "denominator": 665,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.13,
+      "high": 4.48,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.45,
+      "high": 8.09,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_210",
+    "element": "LinkedIn ad copy",
+    "proposed_change": "For the follow-up test only, try: “Planning an API governance review? Download Postman’s financial-services guide to managing API sprawl.”",
+    "reference": "Current copy: “Download the assigned Postman guide to managing API sprawl.” Approved cover cue: “Platform Engineering for Financial Services:”",
+    "reason": "Test whether a message tied to the audience’s upcoming governance review lowers cost per confirmed delivery without changing the advertised edition or its handoff.",
+    "source_id": "ad_210"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_210 with current ad copy",
+     "Challenger: ad_210 with governance-review ad copy"
+    ],
+    "varied": [
+     "Ad copy only: current generic message versus a governance-review message"
+    ],
+    "held_fixed": [
+     "Approved “Platform Engineering for Financial Services:” cover cue and thumbnail",
+     "Same eligible US engineering-manager audience, randomized between arms",
+     "LinkedIn feed placement",
+     "Financial-services guide offer and exact PDF edition",
+     "Current edition-specific destination and delivery handoff",
+     "Download CTA",
+     "Measurement window and first-successful-delivery counting rule"
+    ],
+    "decision_rule": "Switch to the challenger only if it delivers a lower cost per unique confirmed intended-guide download than the concurrent control and its confirmed failed guide delivery rate is at or below 8.0%. Credit only the first successful delivery of the exact advertised PDF to each eligible person; duplicate deliveries and deliveries of another edition do not count.",
+    "sample_size_per_arm": 416,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.083 vs 0.144), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_579",
+    "detail": "Request: cost_per_outcome with $140 budget, secondary failed_guide_delivery_rate <= 8%, evidence cutoff 2026-02-20."
+   },
+   {
+    "source_id": "scope_1342",
+    "detail": "Eligible placement in United States. Spend cap $140."
+   },
+   {
+    "source_id": "delivery_2323",
+    "detail": "Delivery of ad_210 in scope_1342: pooled spend $558.46."
+   },
+   {
+    "source_id": "outcome-report_5257",
+    "detail": "Qualifying outcome report for ad_210 in scope_1342: 92 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2339",
+    "detail": "failed_guide_delivery_rate for ad_210 in scope_1342: 17 of 289 (5.88%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_886",
+    "detail": "Ad limit for ad_210 in scope_1342: cap $140 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_2322",
+    "detail": "Delivery of ad_211 in scope_1342: pooled spend $558.46."
+   },
+   {
+    "source_id": "outcome-report_5256",
+    "detail": "Qualifying outcome report for ad_211 in scope_1342: 68 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2338",
+    "detail": "failed_guide_delivery_rate for ad_211 in scope_1342: 20 of 360 (5.56%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_885",
+    "detail": "Ad limit for ad_211 in scope_1342: cap $140 (scope_max_spend)."
+   },
+   {
+    "source_id": "scope_1343",
+    "detail": "Eligible placement in Canada. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2324",
+    "detail": "Delivery of ad_26 in scope_1343: pooled spend $466.15."
+   },
+   {
+    "source_id": "outcome-report_4881",
+    "detail": "Qualifying outcome report for ad_26 in scope_1343: 125 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2340",
+    "detail": "failed_guide_delivery_rate for ad_26 in scope_1343: 40 of 665 (6.02%), status confirmed."
+   },
+   {
+    "source_id": "ad_210",
+    "detail": "The cover reads “Platform Engineering for Financial Services:” above “From API Sprawl to Governed by Default”; run it with the matching financial-services PDF handoff."
+   },
+   {
+    "source_id": "ad_211",
+    "detail": "The lookalike cover reads “API Platform Engineering:” above the same subtitle, identifying the other edition."
+   },
+   {
+    "source_id": "ab-test_579",
+    "detail": "The completed comparison confirms that the advertised PDF edition and destination changed along with the cover presentation."
+   }
+  ],
+  "rationale": "Put the full $140 US budget behind ad_210 today: it has the lowest eligible cost per confirmed intended-guide download ($6.07) and a 5.88% failed guide delivery rate against the 8.0% limit. Its 95% interval (3.7%–9.22%, n=289) crosses that limit. Keep ad_210 funded while it meets the delivery limit and remains cost-competitive; shift to ad_211 if ad_210 exceeds the limit or its cost rises above $8.21, provided ad_211 still meets the limit. Note: 1 model-written item(s) failed verification and were removed."
+ },
+ "seconds": 29.3
+}

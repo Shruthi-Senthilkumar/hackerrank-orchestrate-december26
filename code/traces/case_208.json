@@ -1,0 +1,481 @@
+{
+ "case_id": "case_208",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1975,
+ "pack_sections": [],
+ "model_view_tokens": 815,
+ "evidence_ids": [
+  "ad_28",
+  "ad_29",
+  "case_208",
+  "delivery_1484",
+  "delivery_1485",
+  "delivery_1486",
+  "delivery_1487",
+  "delivery_1488",
+  "delivery_1489",
+  "outcome-report_3123",
+  "outcome-report_3125",
+  "outcome-report_3127",
+  "outcome-report_3129",
+  "outcome-report_3131",
+  "outcome-report_3133",
+  "scope_766",
+  "scope_767",
+  "scope_768",
+  "secondary-report_1553",
+  "secondary-report_1554",
+  "secondary-report_1555",
+  "secondary-report_1556",
+  "secondary-report_1557",
+  "secondary-report_1558"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_28",
+   "scope_id": "scope_766",
+   "allocation_usd": 145.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [
+  "ad_28@scope_766: number_transfer_failure_rate 5.71% passes <= 10.0% but its 95% interval 3.13-10.2% (n=175) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_28@scope_766",
+   "margin_pp": 4.29,
+   "text": "ad_28@scope_766 stays funded while number_transfer_failure_rate stays <= 10.0% (now 5.71%, margin 4.29 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_28@scope_766",
+   "runner_up": "ad_29@scope_766",
+   "current": 5.58,
+   "threshold": 8.78,
+   "text": "funding shifts from ad_28@scope_766 to ad_29@scope_766 if the top row's cost per outcome rises above 8.78 (now 5.58)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope_id": "scope_766",
+    "allocation_usd": 145.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "The goal is to minimize cost per outcome for households with four distinct active lines and completed ports. The ad-by-scope breakdown favors ad_28 in scope_766, funded with the full $145 budget at a cost per outcome of $5.58. The secondary limit is a number-transfer failure rate of no more than 10%; this row is at 5.71%. Funding shifts to ad_29 in scope_766 if ad_28’s cost per outcome rises above $8.78, or stops while the failure rate exceeds 10%.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Credit one outcome per eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1113,
+   "cached_tokens": 0,
+   "output_tokens": 165,
+   "cost_usd": 0.003876,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 879,
+   "cached_tokens": 0,
+   "output_tokens": 380,
+   "cost_usd": 0.000278,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 1992,
+  "output": 545,
+  "cost_usd": 0.004154
+ },
+ "final_row": {
+  "case_id": "case_208",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_766"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_766"
+    },
+    "spend_usd": 737.16,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.58,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 5.71,
+     "status": "confirmed",
+     "numerator": 10,
+     "denominator": 175,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.71,
+      "high": 6.67,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.13,
+      "high": 10.2,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_767"
+    },
+    "spend_usd": 737.16,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.45,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 6.67,
+     "status": "confirmed",
+     "numerator": 9,
+     "denominator": 135,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 7.57,
+      "high": 11.96,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.55,
+      "high": 12.18,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_768"
+    },
+    "spend_usd": 1965.72,
+    "qualifying_outcomes": 150,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 13.1,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "status": "confirmed",
+     "numerator": 28,
+     "denominator": 392,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 11.17,
+      "high": 15.48,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.99,
+      "high": 10.13,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_766"
+    },
+    "spend_usd": 737.16,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.78,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 7.25,
+     "status": "confirmed",
+     "numerator": 25,
+     "denominator": 345,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 7.09,
+      "high": 11.0,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.96,
+      "high": 10.48,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_767"
+    },
+    "spend_usd": 737.16,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.73,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 7.47,
+     "status": "confirmed",
+     "numerator": 39,
+     "denominator": 522,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.04,
+      "high": 5.56,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.51,
+      "high": 10.05,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_768"
+    },
+    "spend_usd": 1392.36,
+    "qualifying_outcomes": 204,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.83,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 7.41,
+     "status": "confirmed",
+     "numerator": 58,
+     "denominator": 783,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.95,
+      "high": 7.87,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.77,
+      "high": 9.46,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_208",
+    "detail": "Request: cost_per_outcome with $145 budget, secondary number_transfer_failure_rate <= 10%, evidence cutoff 2026-03-14."
+   },
+   {
+    "source_id": "scope_766",
+    "detail": "Eligible placement in Dallas–Fort Worth. Spend cap $145."
+   },
+   {
+    "source_id": "delivery_1484",
+    "detail": "Delivery of ad_28 in scope_766: pooled spend $737.16."
+   },
+   {
+    "source_id": "outcome-report_3123",
+    "detail": "Qualifying outcome report for ad_28 in scope_766: 132 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1553",
+    "detail": "number_transfer_failure_rate for ad_28 in scope_766: 10 of 175 (5.71%), status confirmed."
+   },
+   {
+    "source_id": "scope_767",
+    "detail": "Eligible placement in Dallas–Fort Worth. Spend cap $0."
+   },
+   {
+    "source_id": "delivery_1486",
+    "detail": "Delivery of ad_28 in scope_767: pooled spend $737.16."
+   },
+   {
+    "source_id": "outcome-report_3127",
+    "detail": "Qualifying outcome report for ad_28 in scope_767: 78 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1555",
+    "detail": "number_transfer_failure_rate for ad_28 in scope_767: 9 of 135 (6.67%), status confirmed."
+   },
+   {
+    "source_id": "scope_768",
+    "detail": "Eligible placement in Houston. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1488",
+    "detail": "Delivery of ad_28 in scope_768: pooled spend $1965.72."
+   },
+   {
+    "source_id": "outcome-report_3131",
+    "detail": "Qualifying outcome report for ad_28 in scope_768: 150 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1557",
+    "detail": "number_transfer_failure_rate for ad_28 in scope_768: 28 of 392 (7.14%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1485",
+    "detail": "Delivery of ad_29 in scope_766: pooled spend $737.16."
+   },
+   {
+    "source_id": "outcome-report_3125",
+    "detail": "Qualifying outcome report for ad_29 in scope_766: 84 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1554",
+    "detail": "number_transfer_failure_rate for ad_29 in scope_766: 25 of 345 (7.25%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1487",
+    "detail": "Delivery of ad_29 in scope_767: pooled spend $737.16."
+   },
+   {
+    "source_id": "outcome-report_3129",
+    "detail": "Qualifying outcome report for ad_29 in scope_767: 156 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1556",
+    "detail": "number_transfer_failure_rate for ad_29 in scope_767: 39 of 522 (7.47%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1489",
+    "detail": "Delivery of ad_29 in scope_768: pooled spend $1392.36."
+   },
+   {
+    "source_id": "outcome-report_3133",
+    "detail": "Qualifying outcome report for ad_29 in scope_768: 204 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1558",
+    "detail": "number_transfer_failure_rate for ad_29 in scope_768: 58 of 783 (7.41%), status confirmed."
+   }
+  ],
+  "rationale": "The goal is to minimize cost per outcome for households with four distinct active lines and completed ports. The ad-by-scope breakdown favors ad_28 in scope_766, funded with the full $145 budget at a cost per outcome of $5.58. The secondary limit is a number-transfer failure rate of no more than 10%; this row is at 5.71%. Funding shifts to ad_29 in scope_766 if ad_28’s cost per outcome rises above $8.78, or stops while the failure rate exceeds 10%."
+ },
+ "seconds": 6.4
+}

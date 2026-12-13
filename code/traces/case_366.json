@@ -1,0 +1,410 @@
+{
+ "case_id": "case_366",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1346,
+ "pack_sections": [],
+ "model_view_tokens": 715,
+ "evidence_ids": [
+  "ad-limit_106",
+  "ad_28",
+  "ad_29",
+  "case_366",
+  "delivery_1101",
+  "delivery_1102",
+  "delivery_1103",
+  "outcome-report_2290",
+  "outcome-report_2291",
+  "outcome-report_2294",
+  "scope_517",
+  "scope_518",
+  "secondary-report_1170",
+  "secondary-report_1171",
+  "secondary-report_1172"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_29",
+   "scope_id": "scope_517",
+   "allocation_usd": 72.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_29@scope_517: number_transfer_failure_rate 7.55% passes <= 10.0% but its 95% interval 5.59-10.11% (n=530) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_29@scope_517",
+   "margin_pp": 2.45,
+   "text": "ad_29@scope_517 stays funded while number_transfer_failure_rate stays <= 10.0% (now 7.55%, margin 2.45 points)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_28@scope_517",
+   "settles_on": "2026-03-16",
+   "text": "ad_28@scope_517 has a report still pending (settles 2026-03-16); the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope_id": "scope_517",
+    "allocation_usd": 72.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_28",
+    "element": "Eligibility copy",
+    "proposed_change": "Keep the current copy unchanged for now.",
+    "reference": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.",
+    "reason": "The Dallas–Fort Worth count is pending, not a confirmed zero, so the condition for recommending a follow-up creative test has not been met.",
+    "source_id": "ad_28"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_29",
+    "detail": "Dallas–Fort Worth has 60 confirmed eligible households at $10.26 each, a 7.55% transfer failure rate, and a $72 spend cap."
+   },
+   {
+    "source_id": "ad_28",
+    "detail": "The Dallas–Fort Worth primary result is pending until 2026-03-16. No completed A/B test results were supplied, so there is no basis for attributing performance to a creative change."
+   },
+   {
+    "source_id": "scope_518",
+    "detail": "Houston is ineligible for this allocation."
+   }
+  ],
+  "rationale": "To minimize cost per confirmed household with four distinct lines active and required transfers complete within seven days of the click, commit $72 of the $145 budget to ad_29 in Dallas–Fort Worth at $10.26 per household and leave the rest unallocated. Its 7.55% transfer failure rate passes the 10.0% limit, but the 95% interval of 5.59–10.11% crosses it. Revisit funding if ad_29 exceeds the failure-rate limit, and reconsider ad_28 once its report posts on March 16, recommending a follow-up creative test only if the settled count is zero.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal",
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [
+   "ad_28"
+  ],
+  "constraints": [
+   "Recommend a follow-up creative test for ad_28 only if the current cohort's settled count is zero.",
+   "Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click."
+  ]
+ },
+ "violations_initial": [
+  {
+   "rule": "required.proposed_test",
+   "item": "comparisons",
+   "message": "a creative edit needs a proposed test (or an analyzed one covering it)"
+  },
+  {
+   "rule": "required.proposed_test",
+   "item": "comparisons",
+   "message": "a proposed comparison was asked for"
+  }
+ ],
+ "repair_used": true,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2715,
+   "cached_tokens": 1709,
+   "output_tokens": 683,
+   "cost_usd": 0.009013,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1203,
+   "cached_tokens": 0,
+   "output_tokens": 770,
+   "cost_usd": 0.010106,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3918,
+  "output": 1453,
+  "cost_usd": 0.019119
+ },
+ "final_row": {
+  "case_id": "case_366",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_517"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_517"
+    },
+    "spend_usd": 518.6,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 7.87,
+     "status": "confirmed",
+     "numerator": 50,
+     "denominator": 635,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 6.02,
+      "high": 10.23,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_518"
+    },
+    "spend_usd": 259.3,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 25.93,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 8.22,
+     "status": "confirmed",
+     "numerator": 24,
+     "denominator": 292,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 14.1,
+      "high": 54.16,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.59,
+      "high": 11.94,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_517"
+    },
+    "spend_usd": 615.8,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 10.26,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 7.55,
+     "status": "confirmed",
+     "numerator": 40,
+     "denominator": 530,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 7.97,
+      "high": 13.45,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.59,
+      "high": 10.11,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "element": "Eligibility copy",
+    "proposed_change": "Keep the current copy unchanged for now.",
+    "reference": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.",
+    "reason": "The Dallas–Fort Worth count is pending, not a confirmed zero, so the condition for recommending a follow-up creative test has not been met.",
+    "source_id": "ad_28"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_28 with current eligibility copy",
+     "ad_28 with revised eligibility copy that clarifies the four-eligible-phone requirement without implying guaranteed qualification"
+    ],
+    "varied": [
+     "Eligibility copy"
+    ],
+    "held_fixed": [
+     "Dallas–Fort Worth audience",
+     "Advertised offer",
+     "Placements",
+     "All other creative elements",
+     "Spend per arm",
+     "Seven-day conversion window"
+    ],
+    "decision_rule": "Launch only if the settled Dallas–Fort Worth count for ad_28 is zero. Adopt the revised copy only if it lowers cost per confirmed eligible household with four distinct lines active and required transfers complete within seven days of the click, while keeping the transfer failure rate at or below 10.0%. Otherwise, retain the current copy."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_366",
+    "detail": "Request: cost_per_outcome with $145 budget, secondary number_transfer_failure_rate <= 10%, evidence cutoff 2026-03-11."
+   },
+   {
+    "source_id": "scope_517",
+    "detail": "Eligible placement in Dallas–Fort Worth. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1101",
+    "detail": "Delivery of ad_28 in scope_517: pooled spend $518.6."
+   },
+   {
+    "source_id": "outcome-report_2291",
+    "detail": "Qualifying outcome report for ad_28 in scope_517: None outcomes."
+   },
+   {
+    "source_id": "secondary-report_1170",
+    "detail": "number_transfer_failure_rate for ad_28 in scope_517: 50 of 635 (7.87%), status confirmed."
+   },
+   {
+    "source_id": "scope_518",
+    "detail": "Eligible placement in Houston. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1103",
+    "detail": "Delivery of ad_28 in scope_518: pooled spend $259.3."
+   },
+   {
+    "source_id": "outcome-report_2294",
+    "detail": "Qualifying outcome report for ad_28 in scope_518: 10 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1172",
+    "detail": "number_transfer_failure_rate for ad_28 in scope_518: 24 of 292 (8.22%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1102",
+    "detail": "Delivery of ad_29 in scope_517: pooled spend $615.8."
+   },
+   {
+    "source_id": "outcome-report_2290",
+    "detail": "Qualifying outcome report for ad_29 in scope_517: 60 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1171",
+    "detail": "number_transfer_failure_rate for ad_29 in scope_517: 40 of 530 (7.55%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_106",
+    "detail": "Ad limit for ad_29 in scope_517: cap $72 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_29",
+    "detail": "Dallas–Fort Worth has 60 confirmed eligible households at $10.26 each, a 7.55% transfer failure rate, and a $72 spend cap."
+   },
+   {
+    "source_id": "ad_28",
+    "detail": "The Dallas–Fort Worth primary result is pending until 2026-03-16. No completed A/B test results were supplied, so there is no basis for attributing performance to a creative change."
+   }
+  ],
+  "rationale": "To minimize cost per confirmed household with four distinct lines active and required transfers complete within seven days of the click, commit $72 of the $145 budget to ad_29 in Dallas–Fort Worth at $10.26 per household and leave the rest unallocated. Its 7.55% transfer failure rate passes the 10.0% limit, but the 95% interval of 5.59–10.11% crosses it. Revisit funding if ad_29 exceeds the failure-rate limit, and reconsider ad_28 once its report posts on March 16, recommending a follow-up creative test only if the settled count is zero."
+ },
+ "seconds": 18.5
+}

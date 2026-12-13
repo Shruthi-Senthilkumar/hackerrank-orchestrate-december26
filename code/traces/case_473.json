@@ -1,0 +1,280 @@
+{
+ "case_id": "case_473",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1030,
+ "pack_sections": [],
+ "model_view_tokens": 592,
+ "evidence_ids": [
+  "ad-limit_371",
+  "ad-limit_373",
+  "ad_37",
+  "ad_38",
+  "case_473",
+  "delivery_1769",
+  "delivery_1770",
+  "outcome-report_3718",
+  "outcome-report_3720",
+  "scope_951",
+  "scope_952",
+  "secondary-report_1838",
+  "secondary-report_1839"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_38",
+   "scope_id": "scope_952",
+   "allocation_usd": 77.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_38@scope_952",
+   "margin_pp": 2.74,
+   "text": "ad_38@scope_952 stays funded while invalid_estimate_rate stays <= 8.0% (now 5.26%, margin 2.74 points)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_38",
+    "scope_id": "scope_952",
+    "allocation_usd": 77.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "The goal is to minimize cost per first completed eligible trade-in estimate, with a $155 budget: $77 is allocated and $78 remains unallocated. The secondary limit is an invalid-estimate rate of at most 8%; ad_38 is at 5.26% (2.74 points below the limit), with a primary estimate of 14.1. ad_38 at scope_952 stays funded while its invalid-estimate rate remains at or below 8.0%.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "capacity_check",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Additional spend must be usable before the next operating cutoff.",
+   "Count only the first completed trade-in estimate for a supported device and condition."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1095,
+   "cached_tokens": 0,
+   "output_tokens": 276,
+   "cost_usd": 0.00495,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "parse_question/reask",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1175,
+   "cached_tokens": 1092,
+   "output_tokens": 211,
+   "cost_usd": 0.002385,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 658,
+   "cached_tokens": 0,
+   "output_tokens": 353,
+   "cost_usd": 0.000242,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2928,
+  "output": 840,
+  "cost_usd": 0.007577
+ },
+ "final_row": {
+  "case_id": "case_473",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_952"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 78,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_951"
+    },
+    "spend_usd": 789.53,
+    "qualifying_outcomes": 98,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.06,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 4.6,
+     "status": "confirmed",
+     "numerator": 28,
+     "denominator": 609,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.61,
+      "high": 9.92,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.2,
+      "high": 6.56,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_952"
+    },
+    "spend_usd": 789.53,
+    "qualifying_outcomes": 56,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 14.1,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 5.26,
+     "status": "confirmed",
+     "numerator": 34,
+     "denominator": 646,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 10.86,
+      "high": 18.67,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.79,
+      "high": 7.26,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_473",
+    "detail": "Request: cost_per_outcome with $155 budget, secondary invalid_estimate_rate <= 8%, evidence cutoff 2026-11-05."
+   },
+   {
+    "source_id": "scope_951",
+    "detail": "Eligible placement in California. Spend cap $70."
+   },
+   {
+    "source_id": "delivery_1769",
+    "detail": "Delivery of ad_37 in scope_951: pooled spend $789.53."
+   },
+   {
+    "source_id": "outcome-report_3718",
+    "detail": "Qualifying outcome report for ad_37 in scope_951: 98 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1838",
+    "detail": "invalid_estimate_rate for ad_37 in scope_951: 28 of 609 (4.6%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_371",
+    "detail": "Ad limit for ad_37 in scope_951: cap $0 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "scope_952",
+    "detail": "Eligible placement in New York. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1770",
+    "detail": "Delivery of ad_38 in scope_952: pooled spend $789.53."
+   },
+   {
+    "source_id": "outcome-report_3720",
+    "detail": "Qualifying outcome report for ad_38 in scope_952: 56 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1839",
+    "detail": "invalid_estimate_rate for ad_38 in scope_952: 34 of 646 (5.26%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_373",
+    "detail": "Ad limit for ad_38 in scope_952: cap $77 (ad_limit_max_spend)."
+   }
+  ],
+  "rationale": "The goal is to minimize cost per first completed eligible trade-in estimate, with a $155 budget: $77 is allocated and $78 remains unallocated. The secondary limit is an invalid-estimate rate of at most 8%; ad_38 is at 5.26% (2.74 points below the limit), with a primary estimate of 14.1. ad_38 at scope_952 stays funded while its invalid-estimate rate remains at or below 8.0%."
+ },
+ "seconds": 11.1
+}

@@ -1,0 +1,322 @@
+{
+ "case_id": "case_129",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1087,
+ "pack_sections": [],
+ "model_view_tokens": 630,
+ "evidence_ids": [
+  "ad-limit_84",
+  "ad_24",
+  "ad_25",
+  "case_129",
+  "delivery_896",
+  "delivery_897",
+  "outcome-report_1819",
+  "outcome-report_1820",
+  "scope_383",
+  "secondary-report_965",
+  "secondary-report_966"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_25",
+   "scope_id": "scope_383",
+   "allocation_usd": 70.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "min_confirmed_outcomes rule",
+ "risk_notes": [
+  "ad_25@scope_383: failed_guide_delivery_rate 5.83% passes <= 8.0% but its 95% interval 2.7-12.13% (n=103) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_25@scope_383",
+   "margin_pp": 2.17,
+   "text": "ad_25@scope_383 stays funded while failed_guide_delivery_rate stays <= 8.0% (now 5.83%, margin 2.17 points)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_24@scope_383",
+   "settles_on": "2026-02-22",
+   "text": "ad_24@scope_383 has a report still pending (settles 2026-02-22); the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope_id": "scope_383",
+    "allocation_usd": 70.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_25 (FinServ guide ad)",
+     "ad_24 (platform engineering guide ad)"
+    ],
+    "varied": [
+     "Full ad and advertised guide edition"
+    ],
+    "held_fixed": [
+     "scope_383 audience and placement",
+     "Reporting window",
+     "One confirmed delivery of the advertised PDF per eligible person"
+    ],
+    "decision_rule": "Prioritize ad_24 in a future booking if it records at least 9 unique confirmed intended PDF downloads, beats ad_25 on cost per confirmed download (currently $9.84), and has a failed guide delivery rate of 8.0% or less."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_25",
+    "detail": "11 confirmed intended downloads at $9.84 each; 5.83% failed guide delivery rate and a $70 spend cap."
+   },
+   {
+    "source_id": "ad_24",
+    "detail": "The 5.83% failed guide delivery rate passes, but the intended-download report is pending until 2026-02-22, after the booking deadline."
+   },
+   {
+    "source_id": "scope_383",
+    "detail": "Eligible US Instagram Feed audience with a $140 scope spend limit."
+   }
+  ],
+  "rationale": "Commit $70 of the remaining $140 to ad_25 at its cap and leave the rest unallocated: it delivered 11 unique confirmed intended PDF downloads at $9.84 each. Its 5.83% failed guide delivery rate passes the 8.0% limit, but the 95% interval (2.7–12.13%, n=103) crosses that limit. Revisit the plan if ad_25 exceeds 8.0% or if ad_24’s February 22 report, due after the booking deadline, confirms at least 9 intended downloads at a lower cost while meeting the delivery limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": 9.0,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Commit no more than the remaining $140 today.",
+   "Provide a plan before the booking deadline.",
+   "Require at least 9 confirmed outcomes before funding an unproven option.",
+   "Credit one download per eligible person only when delivery of the advertised PDF guide to that person is confirmed."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1119,
+   "cached_tokens": 0,
+   "output_tokens": 199,
+   "cost_usd": 0.004228,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2621,
+   "cached_tokens": 1709,
+   "output_tokens": 604,
+   "cost_usd": 0.008035,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3740,
+  "output": 803,
+  "cost_usd": 0.012263
+ },
+ "final_row": {
+  "case_id": "case_129",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_383"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 70,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_383"
+    },
+    "spend_usd": 108.27,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.83,
+     "status": "confirmed",
+     "numerator": 7,
+     "denominator": 120,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 2.85,
+      "high": 11.55,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_383"
+    },
+    "spend_usd": 108.27,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.84,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.83,
+     "status": "confirmed",
+     "numerator": 6,
+     "denominator": 103,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.5,
+      "high": 19.74,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.7,
+      "high": 12.13,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_25 (FinServ guide ad)",
+     "ad_24 (platform engineering guide ad)"
+    ],
+    "varied": [
+     "Full ad and advertised guide edition"
+    ],
+    "held_fixed": [
+     "scope_383 audience and placement",
+     "Reporting window",
+     "One confirmed delivery of the advertised PDF per eligible person"
+    ],
+    "decision_rule": "Prioritize ad_24 in a future booking if it records at least 9 unique confirmed intended PDF downloads, beats ad_25 on cost per confirmed download (currently $9.84), and has a failed guide delivery rate of 8.0% or less."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_129",
+    "detail": "Request: cost_per_outcome with $140 budget, secondary failed_guide_delivery_rate <= 8%, evidence cutoff 2026-02-18."
+   },
+   {
+    "source_id": "scope_383",
+    "detail": "Eligible placement in United States. Spend cap $140."
+   },
+   {
+    "source_id": "delivery_896",
+    "detail": "Delivery of ad_24 in scope_383: pooled spend $108.27."
+   },
+   {
+    "source_id": "outcome-report_1820",
+    "detail": "Qualifying outcome report for ad_24 in scope_383: None outcomes."
+   },
+   {
+    "source_id": "secondary-report_965",
+    "detail": "failed_guide_delivery_rate for ad_24 in scope_383: 7 of 120 (5.83%), status confirmed."
+   },
+   {
+    "source_id": "delivery_897",
+    "detail": "Delivery of ad_25 in scope_383: pooled spend $108.27."
+   },
+   {
+    "source_id": "outcome-report_1819",
+    "detail": "Qualifying outcome report for ad_25 in scope_383: 11 outcomes."
+   },
+   {
+    "source_id": "secondary-report_966",
+    "detail": "failed_guide_delivery_rate for ad_25 in scope_383: 6 of 103 (5.83%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_84",
+    "detail": "Ad limit for ad_25 in scope_383: cap $70 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_25",
+    "detail": "11 confirmed intended downloads at $9.84 each; 5.83% failed guide delivery rate and a $70 spend cap."
+   },
+   {
+    "source_id": "ad_24",
+    "detail": "The 5.83% failed guide delivery rate passes, but the intended-download report is pending until 2026-02-22, after the booking deadline."
+   }
+  ],
+  "rationale": "Commit $70 of the remaining $140 to ad_25 at its cap and leave the rest unallocated: it delivered 11 unique confirmed intended PDF downloads at $9.84 each. Its 5.83% failed guide delivery rate passes the 8.0% limit, but the 95% interval (2.7–12.13%, n=103) crosses that limit. Revisit the plan if ad_25 exceeds 8.0% or if ad_24’s February 22 report, due after the booking deadline, confirms at least 9 intended downloads at a lower cost while meeting the delivery limit."
+ },
+ "seconds": 12.8
+}

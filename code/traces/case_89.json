@@ -1,0 +1,454 @@
+{
+ "case_id": "case_89",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1935,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 964,
+ "evidence_ids": [
+  "ab-test_89",
+  "ad_153",
+  "ad_33",
+  "ad_34",
+  "arm_01",
+  "arm_02",
+  "case_89",
+  "delivery_564",
+  "delivery_565",
+  "delivery_566",
+  "outcome-report_1184",
+  "outcome-report_1186",
+  "outcome-report_1188",
+  "scope_154",
+  "scope_155",
+  "secondary-report_654",
+  "secondary-report_655",
+  "secondary-report_657"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_33",
+   "scope_id": "scope_154",
+   "allocation_usd": 150.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_33@scope_154: eligible_case_return_rate 8.74% passes <= 10.0% but its 95% interval 6.76-11.23% (n=618) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_33@scope_154",
+   "margin_pp": 1.26,
+   "text": "ad_33@scope_154 stays funded while eligible_case_return_rate stays <= 10.0% (now 8.74%, margin 1.26 points)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_153@scope_154",
+   "settles_on": "2026-05-19",
+   "text": "ad_153@scope_154 has a report still pending (settles 2026-05-19); the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope_id": "scope_154",
+    "allocation_usd": 150.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_153",
+    "element": "Opening caption line",
+    "proposed_change": "Prepare the model-check opener before the next flight: “Check your iPhone model before choosing a Stack Leatherette color.” Keep the original body copy, image, offer, and CTA unchanged. Use the edit in the test variant, not in the funded control.",
+    "reference": "Control caption: “Find the Stack Leatherette case for your phone model and pick the colour that suits you.”",
+    "reason": "The opening line was the only element changed in the completed test. The treatment had a lower cost per retained eligible order, but its return rate is still pending.",
+    "source_id": "ab-test_89"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_89",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening caption line"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "Control arm_01 cost $8.17 per retained eligible order (84 confirmed) and met the return-rate limit at 8.74% (54 of 618). Treatment arm_02 cost $4.97 per retained eligible order (138 confirmed), but its return rate is pending, so it has not established that it meets the 10.0% limit."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Mumbai control: original caption opener (ad_33)",
+     "Mumbai treatment: model-check caption opener (ad_153)"
+    ],
+    "varied": [
+     "Opening caption line only"
+    ],
+    "held_fixed": [
+     "Mumbai Instagram Feed audience eligibility and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "decision_rule": "Switch funding to the model-check opener only if its confirmed cost per retained eligible Stack Leatherette order is lower than the control’s and its confirmed eligible case return rate is at or below 10.0%. Count only eligible orders that were paid for, fulfilled, and kept after the return window."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_154",
+    "detail": "Mumbai is eligible for up to $150."
+   },
+   {
+    "source_id": "ab-test_89",
+    "detail": "The test isolated the opening caption line; only the control has a confirmed return rate that meets the limit."
+   },
+   {
+    "source_id": "ad_153",
+    "detail": "The model-check opener is ready for the test variant, but its return-rate report is pending."
+   }
+  ],
+  "rationale": "To minimize cost per retained eligible Stack Leatherette order in Mumbai, fund the control with the full $150 at $8.17 per order. Its 8.74% return rate passes the 10.0% limit, but the 95% interval of 6.76%–11.23% crosses it. Prepare the edit before the flight without rolling it into the funded ad. Keep the control funded while it meets the limit, and reconsider the cheaper edit when its pending report settles on 2026-05-19 and can establish whether it passes.",
+  "override_evidence": [],
+  "asks_for": [
+   "creative_edit",
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "creative_edit",
+  "asks_for": [
+   "creative_edit",
+   "completed_test_analysis"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Mumbai"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Apply the proposed creative edit before the next flight.",
+   "Count only eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1106,
+   "cached_tokens": 0,
+   "output_tokens": 235,
+   "cost_usd": 0.004562,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2975,
+   "cached_tokens": 1709,
+   "output_tokens": 937,
+   "cost_usd": 0.012073,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4081,
+  "output": 1172,
+  "cost_usd": 0.016635
+ },
+ "final_row": {
+  "case_id": "case_89",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_154"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_153",
+    "scope": {
+     "scope_id": "scope_154"
+    },
+    "spend_usd": 686.16,
+    "qualifying_outcomes": 138,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.97,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "numerator": null,
+     "denominator": null,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": null
+    },
+    "interval": {
+     "primary": {
+      "low": 4.21,
+      "high": 5.92,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_154"
+    },
+    "spend_usd": 686.16,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.17,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 8.74,
+     "status": "confirmed",
+     "numerator": 54,
+     "denominator": 618,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.6,
+      "high": 10.24,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.76,
+      "high": 11.23,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_155"
+    },
+    "spend_usd": 583.26,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.47,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 9.32,
+     "status": "confirmed",
+     "numerator": 66,
+     "denominator": 708,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.98,
+      "high": 4.06,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.39,
+      "high": 11.69,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_153",
+    "element": "Opening caption line",
+    "proposed_change": "Prepare the model-check opener before the next flight: “Check your iPhone model before choosing a Stack Leatherette color.” Keep the original body copy, image, offer, and CTA unchanged. Use the edit in the test variant, not in the funded control.",
+    "reference": "Control caption: “Find the Stack Leatherette case for your phone model and pick the colour that suits you.”",
+    "reason": "The opening line was the only element changed in the completed test. The treatment had a lower cost per retained eligible order, but its return rate is still pending.",
+    "source_id": "ab-test_89"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_89",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening caption line"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "Control arm_01 cost $8.17 per retained eligible order (84 confirmed) and met the return-rate limit at 8.74% (54 of 618). Treatment arm_02 cost $4.97 per retained eligible order (138 confirmed), but its return rate is pending, so it has not established that it meets the 10.0% limit."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Mumbai control: original caption opener (ad_33)",
+     "Mumbai treatment: model-check caption opener (ad_153)"
+    ],
+    "varied": [
+     "Opening caption line only"
+    ],
+    "held_fixed": [
+     "Mumbai Instagram Feed audience eligibility and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "decision_rule": "Switch funding to the model-check opener only if its confirmed cost per retained eligible Stack Leatherette order is lower than the control’s and its confirmed eligible case return rate is at or below 10.0%. Count only eligible orders that were paid for, fulfilled, and kept after the return window.",
+    "sample_size_per_arm": 1769,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.030 vs 0.048), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_89",
+    "detail": "Request: cost_per_outcome with $150 budget, secondary eligible_case_return_rate <= 10%, evidence cutoff 2026-05-16."
+   },
+   {
+    "source_id": "scope_154",
+    "detail": "Eligible placement in Mumbai. Spend cap $150."
+   },
+   {
+    "source_id": "delivery_565",
+    "detail": "Delivery of ad_153 in scope_154: pooled spend $686.16."
+   },
+   {
+    "source_id": "outcome-report_1186",
+    "detail": "Qualifying outcome report for ad_153 in scope_154: 138 outcomes."
+   },
+   {
+    "source_id": "secondary-report_655",
+    "detail": "eligible_case_return_rate for ad_153 in scope_154: None of None (None%), status pending."
+   },
+   {
+    "source_id": "delivery_564",
+    "detail": "Delivery of ad_33 in scope_154: pooled spend $686.16."
+   },
+   {
+    "source_id": "outcome-report_1184",
+    "detail": "Qualifying outcome report for ad_33 in scope_154: 84 outcomes."
+   },
+   {
+    "source_id": "secondary-report_654",
+    "detail": "eligible_case_return_rate for ad_33 in scope_154: 54 of 618 (8.74%), status confirmed."
+   },
+   {
+    "source_id": "scope_155",
+    "detail": "Eligible placement in Delhi NCR. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_566",
+    "detail": "Delivery of ad_34 in scope_155: pooled spend $583.26."
+   },
+   {
+    "source_id": "outcome-report_1188",
+    "detail": "Qualifying outcome report for ad_34 in scope_155: 168 outcomes."
+   },
+   {
+    "source_id": "secondary-report_657",
+    "detail": "eligible_case_return_rate for ad_34 in scope_155: 66 of 708 (9.32%), status confirmed."
+   },
+   {
+    "source_id": "ab-test_89",
+    "detail": "The test isolated the opening caption line; only the control has a confirmed return rate that meets the limit."
+   },
+   {
+    "source_id": "ad_153",
+    "detail": "The model-check opener is ready for the test variant, but its return-rate report is pending."
+   }
+  ],
+  "rationale": "To minimize cost per retained eligible Stack Leatherette order in Mumbai, fund the control with the full $150 at $8.17 per order. Its 8.74% return rate passes the 10.0% limit, but the 95% interval of 6.76%–11.23% crosses it. Prepare the edit before the flight without rolling it into the funded ad. Keep the control funded while it meets the limit, and reconsider the cheaper edit when its pending report settles on 2026-05-19 and can establish whether it passes."
+ },
+ "seconds": 15.3
+}

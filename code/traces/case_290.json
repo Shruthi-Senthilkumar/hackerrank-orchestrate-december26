@@ -1,0 +1,269 @@
+{
+ "case_id": "case_290",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1048,
+ "pack_sections": [],
+ "model_view_tokens": 609,
+ "evidence_ids": [
+  "ad-limit_253",
+  "ad-limit_255",
+  "ad_127",
+  "ad_128",
+  "case_290",
+  "delivery_1582",
+  "delivery_1583",
+  "outcome-report_3329",
+  "outcome-report_3331",
+  "scope_824",
+  "scope_825",
+  "secondary-report_1651",
+  "secondary-report_1652"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_128",
+   "scope_id": "scope_825",
+   "allocation_usd": 80.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_128@scope_825",
+   "margin_pp": 2.41,
+   "text": "ad_128@scope_825 stays funded while featured_bar_substitution_rate stays <= 10.0% (now 7.59%, margin 2.41 points)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_128",
+    "scope_id": "scope_825",
+    "allocation_usd": 80.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "The goal is to minimize cost per retained order with a featured Creme Bar, using a $160 budget; $80 is allocated and $80 remains unallocated. The secondary limit is a featured-bar substitution rate of no more than 10%; the funded ad is currently at 7.59% (2.41 percentage points below the limit). Only ad_128 at scope_825 is funded, at $80. The plan changes if its substitution rate rises above 10%.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "capacity_check",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Additional spend must be usable before the next operating cutoff.",
+   "Count only paid and fulfilled orders that retain a featured Creme Bar after returns and substitutions."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1103,
+   "cached_tokens": 0,
+   "output_tokens": 238,
+   "cost_usd": 0.004586,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 667,
+   "cached_tokens": 0,
+   "output_tokens": 289,
+   "cost_usd": 0.000211,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 1770,
+  "output": 527,
+  "cost_usd": 0.004797
+ },
+ "final_row": {
+  "case_id": "case_290",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_825"
+    },
+    "allocation_usd": 80
+   }
+  ],
+  "unallocated_budget_usd": 80,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_824"
+    },
+    "spend_usd": 1167.48,
+    "qualifying_outcomes": 216,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.41,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 6.38,
+     "status": "confirmed",
+     "numerator": 27,
+     "denominator": 423,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.73,
+      "high": 6.2,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.42,
+      "high": 9.13,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_825"
+    },
+    "spend_usd": 1167.48,
+    "qualifying_outcomes": 162,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.21,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 7.59,
+     "status": "confirmed",
+     "numerator": 88,
+     "denominator": 1160,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.18,
+      "high": 8.46,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.2,
+      "high": 9.25,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_290",
+    "detail": "Request: cost_per_outcome with $160 budget, secondary featured_bar_substitution_rate <= 10%, evidence cutoff 2026-05-06."
+   },
+   {
+    "source_id": "scope_824",
+    "detail": "Eligible placement in Northeast. Spend cap $160."
+   },
+   {
+    "source_id": "delivery_1582",
+    "detail": "Delivery of ad_127 in scope_824: pooled spend $1167.48."
+   },
+   {
+    "source_id": "outcome-report_3329",
+    "detail": "Qualifying outcome report for ad_127 in scope_824: 216 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1651",
+    "detail": "featured_bar_substitution_rate for ad_127 in scope_824: 27 of 423 (6.38%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_253",
+    "detail": "Ad limit for ad_127 in scope_824: cap $0 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "scope_825",
+    "detail": "Eligible placement in Midwest. Spend cap $160."
+   },
+   {
+    "source_id": "delivery_1583",
+    "detail": "Delivery of ad_128 in scope_825: pooled spend $1167.48."
+   },
+   {
+    "source_id": "outcome-report_3331",
+    "detail": "Qualifying outcome report for ad_128 in scope_825: 162 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1652",
+    "detail": "featured_bar_substitution_rate for ad_128 in scope_825: 88 of 1160 (7.59%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_255",
+    "detail": "Ad limit for ad_128 in scope_825: cap $80 (ad_limit_max_spend)."
+   }
+  ],
+  "rationale": "The goal is to minimize cost per retained order with a featured Creme Bar, using a $160 budget; $80 is allocated and $80 remains unallocated. The secondary limit is a featured-bar substitution rate of no more than 10%; the funded ad is currently at 7.59% (2.41 percentage points below the limit). Only ad_128 at scope_825 is funded, at $80. The plan changes if its substitution rate rises above 10%."
+ },
+ "seconds": 6.4
+}

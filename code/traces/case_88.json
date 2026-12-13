@@ -1,0 +1,451 @@
+{
+ "case_id": "case_88",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [
+  "ad 'ad_01' not valid"
+ ],
+ "pack_tokens": 1236,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 636,
+ "evidence_ids": [
+  "ad-limit_13",
+  "ad_01",
+  "ad_05",
+  "case_88",
+  "delivery_753",
+  "delivery_754",
+  "delivery_755",
+  "outcome-report_1505",
+  "outcome-report_1507",
+  "outcome-report_1509",
+  "scope_289",
+  "scope_290",
+  "secondary-report_822",
+  "secondary-report_823",
+  "secondary-report_824"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_01",
+   "scope_id": "scope_289",
+   "allocation_usd": 81.0
+  },
+  {
+   "ad_variant_id": "ad_05",
+   "scope_id": "scope_290",
+   "allocation_usd": 68.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_01@scope_289: kit_eligibility_rejection_rate 8.33% passes <= 12.0% but its 95% interval 3.29-19.55% (n=48) crosses the limit",
+  "ad_05@scope_290: kit_eligibility_rejection_rate 8.89% passes <= 12.0% but its 95% interval 3.51-20.73% (n=45) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_01@scope_289",
+   "margin_pp": 3.67,
+   "text": "ad_01@scope_289 stays funded while kit_eligibility_rejection_rate stays <= 12.0% (now 8.33%, margin 3.67 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_05@scope_290",
+   "margin_pp": 3.11,
+   "text": "ad_05@scope_290 stays funded while kit_eligibility_rejection_rate stays <= 12.0% (now 8.89%, margin 3.11 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_01@scope_289",
+   "runner_up": "ad_05@scope_290",
+   "current": 4.33,
+   "threshold": 6.07,
+   "text": "funding shifts from ad_01@scope_289 to ad_05@scope_290 if the top row's cost per outcome rises above 6.07 (now 4.33)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_05@scope_289",
+   "secondary_pct": 14.29,
+   "limit_pct": 12.0,
+   "text": "ad_05@scope_289 has a better cost_per_outcome (3.25) but its kit_eligibility_rejection_rate 14.29% misses <= 12.0%; it would win if that reached 12.0% or better"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope_id": "scope_289",
+    "allocation_usd": 81.0
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope_id": "scope_290",
+    "allocation_usd": 68.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Current opening: “Own an eligible IKEA dresser and need a replacement wall anchor?”",
+     "Model-check opening: “Check whether your IKEA dresser model qualifies for a free wall-anchoring kit.”"
+    ],
+    "varied": [
+     "Opening copy only"
+    ],
+    "held_fixed": [
+     "New York City eligible dresser-owner audience",
+     "Facebook Feed on iOS",
+     "Image, remaining message, Learn More CTA, and landing page",
+     "Delivery window and measurement rules"
+    ],
+    "finding": "Do not book the follow-up. The remaining budget cannot cover even one quoted $22 arm, before the $6 readout setup fee and settlement. The pack lists a January 28 start and two review days but does not confirm settlement timing, so a settled result by January 31 is not established. If that deadline cannot be met, keep the approved bookings and defer the test. No completed-test arm results were supplied, so there is no completed comparison to analyze.",
+    "decision_rule": "Switch New York City to the model-check opening only if its cost per confirmed fulfilled kit request for an eligible dresser model is lower than the current opening’s and its confirmed kit eligibility rejection rate is at or below 12.0%. Pending or unavailable results do not qualify."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_01",
+    "detail": "New York City: $4.33 per confirmed eligible kit request and an 8.33% eligibility rejection rate; the current copy supplies the control opening."
+   },
+   {
+    "source_id": "ad_05",
+    "detail": "Chicago: $6.07 per confirmed eligible kit request and an 8.89% rejection rate. New York City: $3.25 per outcome, but a 14.29% rejection rate fails the limit."
+   },
+   {
+    "source_id": "scope_289",
+    "detail": "Eligible New York City Facebook Feed scope."
+   },
+   {
+    "source_id": "scope_290",
+    "detail": "Eligible Chicago Facebook Feed scope with a $68 spend cap."
+   }
+  ],
+  "rationale": "To minimize cost per confirmed fulfilled kit request for eligible dresser models within the $166 budget, approve $81 in New York City at $4.33 per outcome and $68 in Chicago at $6.07. Rejection rates of 8.33% and 8.89% pass the 12.0% limit, but both 95% intervals cross it. The remaining balance cannot buy the follow-up, so leave it unallocated. Revisit funding if either booked row exceeds 12.0%, New York City’s booked cost rises above $6.07, or the $3.25 New York City alternative reaches a rejection rate of 12.0% or less.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": 22.0,
+  "one_time_fees": [
+   {
+    "label": "experiment readout setup",
+    "usd": 6.0
+   }
+  ],
+  "number_of_arms": null,
+  "test_start_date": "2026-01-28",
+  "required_per_arm": 15.0,
+  "available_per_arm": 34.0,
+  "daily_capacity_per_arm": 18.0,
+  "review_days": 2.0,
+  "result_needed_by": "2026-01-31",
+  "markets_named": [
+   "New York City",
+   "Chicago"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Use the current signed quote, including setup and settlement.",
+   "Only confirmed fulfilled requests for eligible dresser models count."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "test cost: 2 arms x 22.0 + fees 6.0 = 50.0 vs available 17.0",
+  "result ready 2026-01-31 vs needed 2026-01-31"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1271,
+   "cached_tokens": 0,
+   "output_tokens": 355,
+   "cost_usd": 0.006092,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2911,
+   "cached_tokens": 1709,
+   "output_tokens": 892,
+   "cost_usd": 0.011495,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4182,
+  "output": 1247,
+  "cost_usd": 0.017587
+ },
+ "final_row": {
+  "case_id": "case_88",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_289"
+    },
+    "allocation_usd": 81
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_290"
+    },
+    "allocation_usd": 68
+   }
+  ],
+  "unallocated_budget_usd": 17,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_289"
+    },
+    "spend_usd": 91.0,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.33,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 8.33,
+     "status": "confirmed",
+     "numerator": 4,
+     "denominator": 48,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.83,
+      "high": 7.0,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.29,
+      "high": 19.55,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_289"
+    },
+    "spend_usd": 91.0,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.25,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 14.29,
+     "status": "confirmed",
+     "numerator": 8,
+     "denominator": 56,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 2.25,
+      "high": 4.89,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.42,
+      "high": 25.74,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_290"
+    },
+    "spend_usd": 91.0,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.07,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 8.89,
+     "status": "confirmed",
+     "numerator": 4,
+     "denominator": 45,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.68,
+      "high": 10.85,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.51,
+      "high": 20.73,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Current opening: “Own an eligible IKEA dresser and need a replacement wall anchor?”",
+     "Model-check opening: “Check whether your IKEA dresser model qualifies for a free wall-anchoring kit.”"
+    ],
+    "varied": [
+     "Opening copy only"
+    ],
+    "held_fixed": [
+     "New York City eligible dresser-owner audience",
+     "Facebook Feed on iOS",
+     "Image, remaining message, Learn More CTA, and landing page",
+     "Delivery window and measurement rules"
+    ],
+    "finding": "Do not book the follow-up. The remaining budget cannot cover even one quoted $22 arm, before the $6 readout setup fee and settlement. The pack lists a January 28 start and two review days but does not confirm settlement timing, so a settled result by January 31 is not established. If that deadline cannot be met, keep the approved bookings and defer the test. No completed-test arm results were supplied, so there is no completed comparison to analyze.",
+    "decision_rule": "Switch New York City to the model-check opening only if its cost per confirmed fulfilled kit request for an eligible dresser model is lower than the current opening’s and its confirmed kit eligibility rejection rate is at or below 12.0%. Pending or unavailable results do not qualify.",
+    "estimated_cost_usd": 50,
+    "available_for_test_usd": 17,
+    "fits_budget": false,
+    "required_per_arm": 15,
+    "available_per_arm": 34,
+    "enough_sample": true,
+    "test_start_date": "2026-01-28",
+    "delivery_days": 1,
+    "review_days": 2,
+    "result_ready_on": "2026-01-31",
+    "result_needed_by": "2026-01-31",
+    "fits_deadline": true
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_88",
+    "detail": "Request: cost_per_outcome with $166 budget, secondary kit_eligibility_rejection_rate <= 12%, evidence cutoff 2026-01-27."
+   },
+   {
+    "source_id": "scope_289",
+    "detail": "Eligible placement in New York City. Spend cap $99."
+   },
+   {
+    "source_id": "delivery_753",
+    "detail": "Delivery of ad_01 in scope_289: pooled spend $91.0."
+   },
+   {
+    "source_id": "outcome-report_1505",
+    "detail": "Qualifying outcome report for ad_01 in scope_289: 21 outcomes."
+   },
+   {
+    "source_id": "secondary-report_822",
+    "detail": "kit_eligibility_rejection_rate for ad_01 in scope_289: 4 of 48 (8.33%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_13",
+    "detail": "Ad limit for ad_01 in scope_289: cap $81 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "delivery_755",
+    "detail": "Delivery of ad_05 in scope_289: pooled spend $91.0."
+   },
+   {
+    "source_id": "outcome-report_1509",
+    "detail": "Qualifying outcome report for ad_05 in scope_289: 28 outcomes."
+   },
+   {
+    "source_id": "secondary-report_824",
+    "detail": "kit_eligibility_rejection_rate for ad_05 in scope_289: 8 of 56 (14.29%), status confirmed."
+   },
+   {
+    "source_id": "scope_290",
+    "detail": "Eligible placement in Chicago. Spend cap $68."
+   },
+   {
+    "source_id": "delivery_754",
+    "detail": "Delivery of ad_05 in scope_290: pooled spend $91.0."
+   },
+   {
+    "source_id": "outcome-report_1507",
+    "detail": "Qualifying outcome report for ad_05 in scope_290: 15 outcomes."
+   },
+   {
+    "source_id": "secondary-report_823",
+    "detail": "kit_eligibility_rejection_rate for ad_05 in scope_290: 4 of 45 (8.89%), status confirmed."
+   },
+   {
+    "source_id": "ad_01",
+    "detail": "New York City: $4.33 per confirmed eligible kit request and an 8.33% eligibility rejection rate; the current copy supplies the control opening."
+   },
+   {
+    "source_id": "ad_05",
+    "detail": "Chicago: $6.07 per confirmed eligible kit request and an 8.89% rejection rate. New York City: $3.25 per outcome, but a 14.29% rejection rate fails the limit."
+   }
+  ],
+  "rationale": "To minimize cost per confirmed fulfilled kit request for eligible dresser models within the $166 budget, approve $81 in New York City at $4.33 per outcome and $68 in Chicago at $6.07. Rejection rates of 8.33% and 8.89% pass the 12.0% limit, but both 95% intervals cross it. The remaining balance cannot buy the follow-up, so leave it unallocated. Revisit funding if either booked row exceeds 12.0%, New York City’s booked cost rises above $6.07, or the $3.25 New York City alternative reaches a rejection rate of 12.0% or less."
+ },
+ "seconds": 16.4
+}

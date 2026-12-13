@@ -1,0 +1,435 @@
+{
+ "case_id": "case_494",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1679,
+ "pack_sections": [
+  "peers"
+ ],
+ "model_view_tokens": 1063,
+ "evidence_ids": [
+  "ad_09",
+  "ad_10",
+  "ad_11",
+  "case_494",
+  "delivery_2287",
+  "delivery_2288",
+  "delivery_2289",
+  "delivery_722",
+  "delivery_723",
+  "outcome-report_1046",
+  "outcome-report_1048",
+  "outcome-report_4803",
+  "outcome-report_4805",
+  "outcome-report_4807",
+  "scope_1318",
+  "scope_1319",
+  "scope_259",
+  "scope_260",
+  "secondary-report_2308",
+  "secondary-report_2309",
+  "secondary-report_2310",
+  "secondary-report_584",
+  "secondary-report_585"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_09",
+   "scope_id": "scope_1318",
+   "allocation_usd": 125.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_09@scope_1318",
+   "margin_pp": 3.3,
+   "text": "ad_09@scope_1318 stays funded while late_gift_fulfillment_rate stays <= 6.0% (now 2.7%, margin 3.3 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_09@scope_1318",
+   "runner_up": "ad_11@scope_1318",
+   "current": 320,
+   "threshold": 256,
+   "text": "funding shifts from ad_09@scope_1318 to ad_11@scope_1318 if the top row's confirmed outcomes fall below 256 (now 320)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope_id": "scope_1318",
+    "allocation_usd": 125.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "element": "Gift-benefit headline",
+    "proposed_change": "Create a Target Facebook feed ad using the existing Apple Watch product image and offer. Open with “Give them a new way to track their wellness.” Keep the CTA “Shop Now.”",
+    "reference": "Best Buy copy: “When you give a Garmin, they get new ways to track their health and wellness.”",
+    "reason": "Test whether leading with what the gift recipient can do with the watch drives more net fulfilled units than leading with the product name. Borrow the framing, not the peer’s performance target.",
+    "source_id": "ad_10"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_09 with the product-name opener",
+     "Challenger: ad_09 with the gift-benefit opener"
+    ],
+    "varied": [
+     "Opening copy line"
+    ],
+    "held_fixed": [
+     "Apple Watch product image",
+     "Remaining copy, offer, and Shop Now CTA",
+     "Twin Cities iOS Facebook Feed audience and placement",
+     "Equal spend, delivery window, and measurement rules"
+    ],
+    "decision_rule": "Switch to the challenger only if it records more confirmed net fulfilled featured Apple units than the control at equal spend and confirms a late gift fulfillment rate of 6.0% or less. Count individual paid, fulfilled featured Apple units and deduct canceled or returned units."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_10",
+    "detail": "Best Buy’s reported results track fulfilled Garmin units and a different late-fulfillment metric, not comparable engagement; audience and reporting-window comparability are not established. The requested delivery_2290 extract is absent, so only the supplied peer copy informs the creative idea."
+   },
+   {
+    "source_id": "ad_09",
+    "detail": "The leading eligible row recorded 320 confirmed net fulfilled featured Apple units and a 2.7% late gift fulfillment rate."
+   },
+   {
+    "source_id": "ad_11",
+    "detail": "The Twin Cities fallback recorded 256 confirmed units and a 4.0% late gift fulfillment rate; its Chicago row is ineligible."
+   },
+   {
+    "source_id": "scope_1318",
+    "detail": "The eligible Twin Cities scope supports the full $125 allocation."
+   }
+  ],
+  "rationale": "To maximize confirmed net fulfilled featured Apple units, put the full $125 into ad_09 in the Twin Cities: it recorded 320 units and a 2.7% late gift fulfillment rate against the 6.0% limit. Best Buy is not a comparable engagement benchmark: its reports use different outcome and fulfillment measures, and the requested delivery_2290 extract is missing. Reassess funding if ad_09 exceeds the 6.0% limit, and shift to eligible ad_11 if ad_09 falls below 256 confirmed units.",
+  "override_evidence": [],
+  "asks_for": [
+   "benchmark_check",
+   "allocation",
+   "new_creative_brief"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "benchmark_check",
+  "asks_for": [
+   "benchmark_check",
+   "allocation",
+   "new_creative_brief"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Use delivery_2290 as the reference extract for this review.",
+   "Suggest one idea from the peer creative and cite the detail that inspired it.",
+   "Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted."
+  ]
+ },
+ "violations_initial": [
+  {
+   "rule": "required.brief_parts",
+   "item": "creative_recommendations",
+   "message": "a new-creative brief needs scene, copy and CTA"
+  }
+ ],
+ "repair_used": true,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1141,
+   "cached_tokens": 0,
+   "output_tokens": 425,
+   "cost_usd": 0.006532,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3052,
+   "cached_tokens": 1709,
+   "output_tokens": 844,
+   "cost_usd": 0.011297,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1371,
+   "cached_tokens": 0,
+   "output_tokens": 767,
+   "cost_usd": 0.010412,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 5564,
+  "output": 2036,
+  "cost_usd": 0.028241
+ },
+ "final_row": {
+  "case_id": "case_494",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1318"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1318"
+    },
+    "spend_usd": 1195.36,
+    "qualifying_outcomes": 320,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 320,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 2.7,
+     "status": "confirmed",
+     "numerator": 16,
+     "denominator": 592,
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 285.89,
+      "high": 357.05,
+      "method": "poisson"
+     },
+     "secondary": {
+      "low": 1.67,
+      "high": 4.34,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1318"
+    },
+    "spend_usd": 1195.36,
+    "qualifying_outcomes": 256,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 256,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 4.0,
+     "status": "confirmed",
+     "numerator": 32,
+     "denominator": 800,
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 225.6,
+      "high": 289.36,
+      "method": "poisson"
+     },
+     "secondary": {
+      "low": 2.85,
+      "high": 5.59,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1319"
+    },
+    "spend_usd": 1407.84,
+    "qualifying_outcomes": 480,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 480,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 3.33,
+     "status": "confirmed",
+     "numerator": 48,
+     "denominator": 1440,
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 438.01,
+      "high": 524.93,
+      "method": "poisson"
+     },
+     "secondary": {
+      "low": 2.52,
+      "high": 4.39,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "element": "Gift-benefit headline",
+    "proposed_change": "Scene: Create a Target Facebook feed ad featuring the existing Apple Watch product image alongside the existing offer. Copy: Open with “Give them a new way to track their wellness.” CTA: Keep “Shop Now.”",
+    "reference": "Best Buy copy: “When you give a Garmin, they get new ways to track their health and wellness.”",
+    "reason": "Test whether leading with what the gift recipient can do with the watch drives more net fulfilled units than leading with the product name. Borrow the framing, not the peer’s performance target.",
+    "source_id": "ad_10"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_09 with the product-name opener",
+     "Challenger: ad_09 with the gift-benefit opener"
+    ],
+    "varied": [
+     "Opening copy line"
+    ],
+    "held_fixed": [
+     "Apple Watch product image",
+     "Remaining copy, offer, and Shop Now CTA",
+     "Twin Cities iOS Facebook Feed audience and placement",
+     "Equal spend, delivery window, and measurement rules"
+    ],
+    "decision_rule": "Switch to the challenger only if it records more confirmed net fulfilled featured Apple units than the control at equal spend and confirms a late gift fulfillment rate of 6.0% or less. Count individual paid, fulfilled featured Apple units and deduct canceled or returned units."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_494",
+    "detail": "Request: max_confirmed_outcomes with $125 budget, secondary late_gift_fulfillment_rate <= 6%, evidence cutoff 2026-12-20."
+   },
+   {
+    "source_id": "scope_1318",
+    "detail": "Eligible placement in Twin Cities. Spend cap $125."
+   },
+   {
+    "source_id": "delivery_2287",
+    "detail": "Delivery of ad_09 in scope_1318: pooled spend $1195.36."
+   },
+   {
+    "source_id": "outcome-report_4803",
+    "detail": "Qualifying outcome report for ad_09 in scope_1318: 320 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2308",
+    "detail": "late_gift_fulfillment_rate for ad_09 in scope_1318: 16 of 592 (2.7%), status confirmed."
+   },
+   {
+    "source_id": "delivery_2288",
+    "detail": "Delivery of ad_11 in scope_1318: pooled spend $1195.36."
+   },
+   {
+    "source_id": "outcome-report_4805",
+    "detail": "Qualifying outcome report for ad_11 in scope_1318: 256 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2309",
+    "detail": "late_gift_fulfillment_rate for ad_11 in scope_1318: 32 of 800 (4.0%), status confirmed."
+   },
+   {
+    "source_id": "scope_1319",
+    "detail": "Eligible placement in Chicago. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2289",
+    "detail": "Delivery of ad_11 in scope_1319: pooled spend $1407.84."
+   },
+   {
+    "source_id": "outcome-report_4807",
+    "detail": "Qualifying outcome report for ad_11 in scope_1319: 480 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2310",
+    "detail": "late_gift_fulfillment_rate for ad_11 in scope_1319: 48 of 1440 (3.33%), status confirmed."
+   },
+   {
+    "source_id": "ad_10",
+    "detail": "Best Buy’s reported results track fulfilled Garmin units and a different late-fulfillment metric, not comparable engagement; audience and reporting-window comparability are not established. The requested delivery_2290 extract is absent, so only the supplied peer copy informs the creative idea."
+   },
+   {
+    "source_id": "ad_09",
+    "detail": "The leading eligible row recorded 320 confirmed net fulfilled featured Apple units and a 2.7% late gift fulfillment rate."
+   },
+   {
+    "source_id": "ad_11",
+    "detail": "The Twin Cities fallback recorded 256 confirmed units and a 4.0% late gift fulfillment rate; its Chicago row is ineligible."
+   }
+  ],
+  "rationale": "To maximize confirmed net fulfilled featured Apple units, put the full $125 into ad_09 in the Twin Cities: it recorded 320 units and a 2.7% late gift fulfillment rate against the 6.0% limit. Best Buy is not a comparable engagement benchmark: its reports use different outcome and fulfillment measures, and the requested delivery_2290 extract is missing. Reassess funding if ad_09 exceeds the 6.0% limit, and shift to eligible ad_11 if ad_09 falls below 256 confirmed units."
+ },
+ "seconds": 26.9
+}

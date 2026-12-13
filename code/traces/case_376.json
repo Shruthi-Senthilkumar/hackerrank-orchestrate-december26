@@ -1,0 +1,511 @@
+{
+ "case_id": "case_376",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 2199,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 1217,
+ "evidence_ids": [
+  "ab-test_376",
+  "ad-limit_843",
+  "ad-limit_844",
+  "ad_178",
+  "ad_204",
+  "ad_205",
+  "arm_01",
+  "arm_02",
+  "case_376",
+  "delivery_2212",
+  "delivery_2213",
+  "delivery_2214",
+  "outcome-report_4653",
+  "outcome-report_5242",
+  "outcome-report_5243",
+  "scope_1263",
+  "scope_1264",
+  "secondary-report_2242",
+  "secondary-report_2243",
+  "secondary-report_2244",
+  "video-segment_579",
+  "video-segment_580",
+  "video-segment_581",
+  "video-segment_582",
+  "video-segment_583",
+  "video-segment_584"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_205",
+   "scope_id": "scope_1263",
+   "allocation_usd": 140.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_205@scope_1263",
+   "margin_pp": 2.0,
+   "text": "ad_205@scope_1263 stays funded while live_mode_misrouting_rate stays <= 2.0% (now 0.0%, margin 2.0 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_205@scope_1263",
+   "runner_up": "ad_204@scope_1263",
+   "current": 7.87,
+   "threshold": 10.65,
+   "text": "funding shifts from ad_205@scope_1263 to ad_204@scope_1263 if the top row's cost per outcome rises above 10.65 (now 7.87)"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_205"
+   },
+   "error": null
+  },
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_376"
+   },
+   "error": null
+  }
+ ],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_205",
+    "scope_id": "scope_1263",
+    "allocation_usd": 140.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_205",
+    "element": "Primary ad copy",
+    "proposed_change": "On the cleared rollout version, test adding the sentence “Start with the link assigned to you.” before the existing copy. Leave the existing test-mode line, video, and Sign Up CTA unchanged.",
+    "reference": "“Use the assigned Stripe Payment Link to complete a test-mode checkout.”",
+    "reason": "The existing line explicitly cues both the assigned link and test mode. The added sentence tests whether emphasizing the first step lowers cost per confirmed checkout without increasing live-mode misrouting beyond the limit.",
+    "source_id": "ad_205"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_376",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Video presentation",
+     "CTA: Learn More versus Sign Up"
+    ],
+    "held_fixed": [
+     "Eligible randomized US Eastern audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer",
+     "Destination"
+    ],
+    "finding": "arm_01 (ad_204) produced 34 confirmed first completed checkouts on the assigned Payment Link in test mode at $10.65 each, with 0.0% live-mode misrouting (0/275). arm_02 (ad_205) produced 46 at $7.87 each, with 0.0% misrouting (0/220). Both met the 2.0% limit. The animated Stripe presentation with Learn More was compared with a presenter-led demo with Sign Up. Despite the isolation flag, both the presentation and CTA changed, so the lower observed cost favors the full ad_205 package, not either element on its own."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: cleared ad_205 with current primary copy",
+     "Challenger: same ad with one added opening sentence"
+    ],
+    "varied": [
+     "Primary copy only: add “Start with the link assigned to you.”"
+    ],
+    "held_fixed": [
+     "Existing assigned-link and test-mode cue",
+     "Cleared video",
+     "US Eastern small-merchant audience",
+     "LinkedIn feed placement",
+     "Offer",
+     "Assigned test-mode Payment Link destination",
+     "Sign Up CTA"
+    ],
+    "decision_rule": "Switch to the challenger if its settled cost per confirmed first completed checkout on the assigned Payment Link in test mode is lower than the control’s and its confirmed live-mode misrouting rate is at or below 2.0%. Otherwise retain the control only if it independently meets the limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_1263",
+    "detail": "Eligible US Eastern LinkedIn feed placement with a $140 spend cap."
+   },
+   {
+    "source_id": "ad_205",
+    "detail": "The catalog copy explicitly says to use the assigned Stripe Payment Link for a test-mode checkout, and the CTA is Sign Up. The 00:20–00:25 playback shows payment methods under “PREFER WALLETS, LOCAL METHODS.” That shot does not substantiate the test-mode cue or establish current account clearance; use only the version the account has cleared."
+   },
+   {
+    "source_id": "ad_204",
+    "detail": "Animated presentation with a Learn More CTA, confirming a CTA difference as well as a presentation difference."
+   },
+   {
+    "source_id": "ab-test_376",
+    "detail": "Both completed arms met the misrouting limit; ad_205 had the lower observed cost per confirmed qualifying checkout. The traffic handoff reports a CTA difference in addition to the planned presentation change."
+   }
+  ],
+  "rationale": "Commit the $140 US Eastern budget to ad_205 at $7.87 per confirmed first completed checkout on the assigned test-mode Payment Link, with 0.0% live-mode misrouting against the 2.0% limit. Run only the account-cleared version: the copy explicitly cues test mode, but the supplied playback does not verify current clearance. Stop funding ad_205 if misrouting exceeds 2.0%, or switch to ad_204 if ad_205’s cost rises above $10.65 and ad_204 remains eligible, cleared, and within the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "completed_test_analysis",
+   "ab_test_proposal",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "completed_test_analysis",
+   "ab_test_proposal",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "US Eastern"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Use one US Eastern Payment Link placement.",
+   "Compare the video viewers received with the current account clearance. Cite the specific timestamp, image detail, or line of copy that supports what can go live today.",
+   "Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+   "Report both completed arms and what actually changed. Separate the overall A/B result from the effect of any single element.",
+   "Propose one controlled follow-up A/B test on the rollout-ready creative with a single change. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed except for the one element selected for the test."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1191,
+   "cached_tokens": 0,
+   "output_tokens": 415,
+   "cost_usd": 0.006532,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3306,
+   "cached_tokens": 1709,
+   "output_tokens": 91,
+   "cost_usd": 0.004275,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 4241,
+   "cached_tokens": 3303,
+   "output_tokens": 1197,
+   "cost_usd": 0.014176,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 8738,
+  "output": 1703,
+  "cost_usd": 0.024983
+ },
+ "final_row": {
+  "case_id": "case_376",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_205",
+    "scope": {
+     "scope_id": "scope_1263"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_178",
+    "scope": {
+     "scope_id": "scope_1264"
+    },
+    "spend_usd": 419.7,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.66,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "unit": "percent",
+     "value": 0.0,
+     "status": "confirmed",
+     "numerator": 0,
+     "denominator": 475,
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.79,
+      "high": 5.8,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.0,
+      "high": 0.8,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_204",
+    "scope": {
+     "scope_id": "scope_1263"
+    },
+    "spend_usd": 362.2,
+    "qualifying_outcomes": 34,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 10.65,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "unit": "percent",
+     "value": 0.0,
+     "status": "confirmed",
+     "numerator": 0,
+     "denominator": 275,
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 7.62,
+      "high": 15.39,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.0,
+      "high": 1.38,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_205",
+    "scope": {
+     "scope_id": "scope_1263"
+    },
+    "spend_usd": 362.2,
+    "qualifying_outcomes": 46,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.87,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "unit": "percent",
+     "value": 0.0,
+     "status": "confirmed",
+     "numerator": 0,
+     "denominator": 220,
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.9,
+      "high": 10.76,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.0,
+      "high": 1.72,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_205",
+    "element": "Primary ad copy",
+    "proposed_change": "On the cleared rollout version, test adding the sentence “Start with the link assigned to you.” before the existing copy. Leave the existing test-mode line, video, and Sign Up CTA unchanged.",
+    "reference": "“Use the assigned Stripe Payment Link to complete a test-mode checkout.”",
+    "reason": "The existing line explicitly cues both the assigned link and test mode. The added sentence tests whether emphasizing the first step lowers cost per confirmed checkout without increasing live-mode misrouting beyond the limit.",
+    "source_id": "ad_205"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_376",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Video presentation",
+     "CTA: Learn More versus Sign Up"
+    ],
+    "held_fixed": [
+     "Eligible randomized US Eastern audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer",
+     "Destination"
+    ],
+    "finding": "arm_01 (ad_204) produced 34 confirmed first completed checkouts on the assigned Payment Link in test mode at $10.65 each, with 0.0% live-mode misrouting (0/275). arm_02 (ad_205) produced 46 at $7.87 each, with 0.0% misrouting (0/220). Both met the 2.0% limit. The animated Stripe presentation with Learn More was compared with a presenter-led demo with Sign Up. Despite the isolation flag, both the presentation and CTA changed, so the lower observed cost favors the full ad_205 package, not either element on its own."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: cleared ad_205 with current primary copy",
+     "Challenger: same ad with one added opening sentence"
+    ],
+    "varied": [
+     "Primary copy only: add “Start with the link assigned to you.”"
+    ],
+    "held_fixed": [
+     "Existing assigned-link and test-mode cue",
+     "Cleared video",
+     "US Eastern small-merchant audience",
+     "LinkedIn feed placement",
+     "Offer",
+     "Assigned test-mode Payment Link destination",
+     "Sign Up CTA"
+    ],
+    "decision_rule": "Switch to the challenger if its settled cost per confirmed first completed checkout on the assigned Payment Link in test mode is lower than the control’s and its confirmed live-mode misrouting rate is at or below 2.0%. Otherwise retain the control only if it independently meets the limit.",
+    "sample_size_per_arm": 2240,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.065 vs 0.088), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_376",
+    "detail": "Request: cost_per_outcome with $140 budget, secondary live_mode_misrouting_rate <= 2%, evidence cutoff 2026-10-23."
+   },
+   {
+    "source_id": "scope_1264",
+    "detail": "Eligible placement in US Pacific. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2214",
+    "detail": "Delivery of ad_178 in scope_1264: pooled spend $419.7."
+   },
+   {
+    "source_id": "outcome-report_4653",
+    "detail": "Qualifying outcome report for ad_178 in scope_1264: 90 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2244",
+    "detail": "live_mode_misrouting_rate for ad_178 in scope_1264: 0 of 475 (0.0%), status confirmed."
+   },
+   {
+    "source_id": "scope_1263",
+    "detail": "Eligible placement in US Eastern. Spend cap $140."
+   },
+   {
+    "source_id": "delivery_2213",
+    "detail": "Delivery of ad_204 in scope_1263: pooled spend $362.2."
+   },
+   {
+    "source_id": "outcome-report_5243",
+    "detail": "Qualifying outcome report for ad_204 in scope_1263: 34 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2243",
+    "detail": "live_mode_misrouting_rate for ad_204 in scope_1263: 0 of 275 (0.0%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_844",
+    "detail": "Ad limit for ad_204 in scope_1263: cap $140 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_2212",
+    "detail": "Delivery of ad_205 in scope_1263: pooled spend $362.2."
+   },
+   {
+    "source_id": "outcome-report_5242",
+    "detail": "Qualifying outcome report for ad_205 in scope_1263: 46 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2242",
+    "detail": "live_mode_misrouting_rate for ad_205 in scope_1263: 0 of 220 (0.0%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_843",
+    "detail": "Ad limit for ad_205 in scope_1263: cap $140 (scope_max_spend)."
+   },
+   {
+    "source_id": "ad_205",
+    "detail": "The catalog copy explicitly says to use the assigned Stripe Payment Link for a test-mode checkout, and the CTA is Sign Up. The 00:20–00:25 playback shows payment methods under “PREFER WALLETS, LOCAL METHODS.” That shot does not substantiate the test-mode cue or establish current account clearance; use only the version the account has cleared."
+   },
+   {
+    "source_id": "ad_204",
+    "detail": "Animated presentation with a Learn More CTA, confirming a CTA difference as well as a presentation difference."
+   },
+   {
+    "source_id": "ab-test_376",
+    "detail": "Both completed arms met the misrouting limit; ad_205 had the lower observed cost per confirmed qualifying checkout. The traffic handoff reports a CTA difference in addition to the planned presentation change."
+   }
+  ],
+  "rationale": "Commit the $140 US Eastern budget to ad_205 at $7.87 per confirmed first completed checkout on the assigned test-mode Payment Link, with 0.0% live-mode misrouting against the 2.0% limit. Run only the account-cleared version: the copy explicitly cues test mode, but the supplied playback does not verify current clearance. Stop funding ad_205 if misrouting exceeds 2.0%, or switch to ad_204 if ad_205’s cost rises above $10.65 and ad_204 remains eligible, cleared, and within the limit."
+ },
+ "seconds": 23.1
+}

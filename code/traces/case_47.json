@@ -1,0 +1,437 @@
+{
+ "case_id": "case_47",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1788,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 785,
+ "evidence_ids": [
+  "ab-test_47",
+  "ad_162",
+  "ad_58",
+  "ad_61",
+  "arm_01",
+  "arm_02",
+  "case_47",
+  "delivery_599",
+  "delivery_600",
+  "delivery_601",
+  "outcome-report_1254",
+  "outcome-report_1256",
+  "outcome-report_1258",
+  "scope_177",
+  "scope_178",
+  "secondary-report_691",
+  "secondary-report_692",
+  "secondary-report_693"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_162",
+   "scope_id": "scope_177",
+   "allocation_usd": 135.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_162@scope_177: two_channel_publication_failure_rate 10.75% passes <= 12.0% but its 95% interval 8.0-14.31% (n=372) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_162@scope_177",
+   "margin_pp": 1.25,
+   "text": "ad_162@scope_177 stays funded while two_channel_publication_failure_rate stays <= 12.0% (now 10.75%, margin 1.25 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_162@scope_177",
+   "runner_up": "ad_58@scope_177",
+   "current": 4.36,
+   "threshold": 9.44,
+   "text": "funding shifts from ad_162@scope_177 to ad_58@scope_177 if the top row's cost per outcome rises above 9.44 (now 4.36)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_162",
+    "scope_id": "scope_177",
+    "allocation_usd": 135.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_47",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening caption: “Schedule a test post” in the control versus “Open the preview and check both publishing destinations.” in the treatment"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "The completed US Eastern test isolated the opening caption. The control (arm_01, ad_58) recorded 48 confirmed first two-channel cross-posts at $9.44 per outcome and an 11.24% publication failure rate; the treatment (arm_02, ad_162) recorded 104 at $4.36 per outcome and a 10.75% failure rate. Both met the 12.0% failure-rate limit. The test supports crediting the caption edit for the lower cost per confirmed outcome in this setting, not claiming that it reliably reduced failures or would work in another market."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "US Eastern control: ad_58 original opening",
+     "US Eastern treatment: ad_162 preview-and-destinations opening"
+    ],
+    "varied": [
+     "Opening caption only"
+    ],
+    "held_fixed": [
+     "US Eastern audience eligibility",
+     "Fanout workspace home prompt placement",
+     "Delivery window",
+     "Media asset",
+     "Offer",
+     "Remaining copy",
+     "CTA label",
+     "Arm spend",
+     "One confirmed outcome per workspace once its first announcement is live on both assigned channels"
+    ],
+    "decision_rule": "Keep the treatment if it has the lower cost per confirmed first two-channel cross-post and a confirmed two-channel publication failure rate at or below 12.0%. Switch to the control if it meets the 12.0% limit and either costs less per confirmed outcome or the treatment fails to establish that it meets the limit; fund neither if neither establishes that it meets the limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_47",
+    "detail": "The completed test isolated the opening caption and supports a lower cost per confirmed outcome in US Eastern."
+   },
+   {
+    "source_id": "scope_177",
+    "detail": "Repeat the test with small marketing teams on Fanout’s web workspace home prompt in US Eastern, the eligible setting used in the completed test."
+   },
+   {
+    "source_id": "scope_178",
+    "detail": "US Pacific is ineligible for this spend, and its separate ad result does not replicate the isolated caption test."
+   }
+  ],
+  "rationale": "Put the full $135 into ad_162 in US Eastern to minimize cost per confirmed first two-channel cross-post ($4.36 versus $9.44 for ad_58). Its 10.75% publication failure rate passes the 12.0% limit, but the 95% interval of 8.0–14.31% crosses it. Reconsider funding if ad_162 no longer meets the failure-rate limit, or shift to ad_58 if ad_162’s cost per confirmed outcome rises above $9.44 and ad_58 still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "claim_check",
+  "asks_for": [
+   "completed_test_analysis"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "A workspace counts once its first announcement is confirmed live on both assigned channels."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1108,
+   "cached_tokens": 0,
+   "output_tokens": 224,
+   "cost_usd": 0.004456,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2804,
+   "cached_tokens": 1709,
+   "output_tokens": 912,
+   "cost_usd": 0.011481,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3912,
+  "output": 1136,
+  "cost_usd": 0.015937
+ },
+ "final_row": {
+  "case_id": "case_47",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_162",
+    "scope": {
+     "scope_id": "scope_177"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_162",
+    "scope": {
+     "scope_id": "scope_177"
+    },
+    "spend_usd": 453.12,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.36,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "unit": "percent",
+     "value": 10.75,
+     "status": "confirmed",
+     "numerator": 40,
+     "denominator": 372,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.6,
+      "high": 5.33,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 8.0,
+      "high": 14.31,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_177"
+    },
+    "spend_usd": 453.12,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.44,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "unit": "percent",
+     "value": 11.24,
+     "status": "confirmed",
+     "numerator": 40,
+     "denominator": 356,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 7.12,
+      "high": 12.8,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 8.36,
+      "high": 14.94,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_178"
+    },
+    "spend_usd": 385.16,
+    "qualifying_outcomes": 124,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.11,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "unit": "percent",
+     "value": 11.11,
+     "status": "confirmed",
+     "numerator": 44,
+     "denominator": 396,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.61,
+      "high": 3.73,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 8.38,
+      "high": 14.59,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_47",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening caption: “Schedule a test post” in the control versus “Open the preview and check both publishing destinations.” in the treatment"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "The completed US Eastern test isolated the opening caption. The control (arm_01, ad_58) recorded 48 confirmed first two-channel cross-posts at $9.44 per outcome and an 11.24% publication failure rate; the treatment (arm_02, ad_162) recorded 104 at $4.36 per outcome and a 10.75% failure rate. Both met the 12.0% failure-rate limit. The test supports crediting the caption edit for the lower cost per confirmed outcome in this setting, not claiming that it reliably reduced failures or would work in another market."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "US Eastern control: ad_58 original opening",
+     "US Eastern treatment: ad_162 preview-and-destinations opening"
+    ],
+    "varied": [
+     "Opening caption only"
+    ],
+    "held_fixed": [
+     "US Eastern audience eligibility",
+     "Fanout workspace home prompt placement",
+     "Delivery window",
+     "Media asset",
+     "Offer",
+     "Remaining copy",
+     "CTA label",
+     "Arm spend",
+     "One confirmed outcome per workspace once its first announcement is live on both assigned channels"
+    ],
+    "decision_rule": "Keep the treatment if it has the lower cost per confirmed first two-channel cross-post and a confirmed two-channel publication failure rate at or below 12.0%. Switch to the control if it meets the 12.0% limit and either costs less per confirmed outcome or the treatment fails to establish that it meets the limit; fund neither if neither establishes that it meets the limit.",
+    "sample_size_per_arm": 2062,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.053 vs 0.074), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_47",
+    "detail": "Request: cost_per_outcome with $135 budget, secondary two_channel_publication_failure_rate <= 12%, evidence cutoff 2026-04-10."
+   },
+   {
+    "source_id": "scope_177",
+    "detail": "Eligible placement in US Eastern. Spend cap $135."
+   },
+   {
+    "source_id": "delivery_600",
+    "detail": "Delivery of ad_162 in scope_177: pooled spend $453.12."
+   },
+   {
+    "source_id": "outcome-report_1256",
+    "detail": "Qualifying outcome report for ad_162 in scope_177: 104 outcomes."
+   },
+   {
+    "source_id": "secondary-report_692",
+    "detail": "two_channel_publication_failure_rate for ad_162 in scope_177: 40 of 372 (10.75%), status confirmed."
+   },
+   {
+    "source_id": "delivery_599",
+    "detail": "Delivery of ad_58 in scope_177: pooled spend $453.12."
+   },
+   {
+    "source_id": "outcome-report_1254",
+    "detail": "Qualifying outcome report for ad_58 in scope_177: 48 outcomes."
+   },
+   {
+    "source_id": "secondary-report_691",
+    "detail": "two_channel_publication_failure_rate for ad_58 in scope_177: 40 of 356 (11.24%), status confirmed."
+   },
+   {
+    "source_id": "scope_178",
+    "detail": "Eligible placement in US Pacific. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_601",
+    "detail": "Delivery of ad_61 in scope_178: pooled spend $385.16."
+   },
+   {
+    "source_id": "outcome-report_1258",
+    "detail": "Qualifying outcome report for ad_61 in scope_178: 124 outcomes."
+   },
+   {
+    "source_id": "secondary-report_693",
+    "detail": "two_channel_publication_failure_rate for ad_61 in scope_178: 44 of 396 (11.11%), status confirmed."
+   },
+   {
+    "source_id": "ab-test_47",
+    "detail": "The completed test isolated the opening caption and supports a lower cost per confirmed outcome in US Eastern."
+   }
+  ],
+  "rationale": "Put the full $135 into ad_162 in US Eastern to minimize cost per confirmed first two-channel cross-post ($4.36 versus $9.44 for ad_58). Its 10.75% publication failure rate passes the 12.0% limit, but the 95% interval of 8.0–14.31% crosses it. Reconsider funding if ad_162 no longer meets the failure-rate limit, or shift to ad_58 if ad_162’s cost per confirmed outcome rises above $9.44 and ad_58 still meets the limit."
+ },
+ "seconds": 15.3
+}

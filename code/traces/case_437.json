@@ -1,0 +1,481 @@
+{
+ "case_id": "case_437",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1931,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 953,
+ "evidence_ids": [
+  "ab-test_437",
+  "ad_127",
+  "ad_128",
+  "ad_183",
+  "arm_01",
+  "arm_02",
+  "case_437",
+  "delivery_690",
+  "delivery_691",
+  "delivery_692",
+  "outcome-report_1436",
+  "outcome-report_1438",
+  "outcome-report_1440",
+  "scope_237",
+  "scope_238",
+  "secondary-report_787",
+  "secondary-report_788",
+  "secondary-report_790"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_127",
+   "scope_id": "scope_237",
+   "allocation_usd": 160.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_127@scope_237: featured_bar_substitution_rate 8.79% passes <= 10.0% but its 95% interval 6.94-11.07% (n=728) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_127@scope_237",
+   "margin_pp": 1.21,
+   "text": "ad_127@scope_237 stays funded while featured_bar_substitution_rate stays <= 10.0% (now 8.79%, margin 1.21 points)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_183@scope_237",
+   "settles_on": "2026-05-13",
+   "text": "ad_183@scope_237 has a report still pending (settles 2026-05-13); the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope_id": "scope_237",
+    "allocation_usd": 160.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_127",
+    "element": "Opening caption line",
+    "proposed_change": "Keep the current opener on the funded Northeast ad. Before the next flight, prepare a test version that adds “Look for the Affogato Creme Bar in your retailer’s current stock.” ahead of the existing copy, but do not run it while its substitution-rate report is pending.",
+    "reference": "Control opener: “Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order.” Treatment opener: “Look for the Affogato Creme Bar in your retailer’s current stock.”",
+    "reason": "The A/B test isolated the added opening line. The treatment lowered the confirmed cost per retained order to $3.55 versus $5.83 for the control, but only the control has confirmed that it meets the substitution limit.",
+    "source_id": "ab-test_437"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_437",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added retailer-stock opening line"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "Control arm_01 recorded 112 confirmed retained orders at $5.83 each and met the featured-bar substitution limit at 8.79% (64 of 728). Treatment arm_02 recorded 184 confirmed retained orders at $3.55 each, but its substitution rate is pending, so it has not established that it meets the 10.0% limit."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Northeast control: ad_127 caption as written",
+     "Northeast treatment: ad_127 caption with the retailer-stock opener from ad_183"
+    ],
+    "varied": [
+     "Presence of the retailer-stock opening line"
+    ],
+    "held_fixed": [
+     "Northeast audience eligibility",
+     "Facebook Feed placement",
+     "Delivery dates",
+     "Video asset",
+     "Offer",
+     "Original body copy",
+     "Shop Now CTA",
+     "Equal arm spend"
+    ],
+    "decision_rule": "Switch to the edited opener only if it has a lower confirmed cost per retained order than the control and a confirmed featured-bar substitution rate of 10.0% or less. Count only paid, fulfilled orders that still contain a featured Creme Bar after returns and substitutions."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_237",
+    "detail": "The eligible Northeast scope is capped at $160."
+   },
+   {
+    "source_id": "ad_127",
+    "detail": "The control is the only Northeast ad with a confirmed substitution rate that meets the limit; its 95% interval is 6.94%–11.07% (n=728)."
+   },
+   {
+    "source_id": "ad_183",
+    "detail": "The edited caption has a lower confirmed cost per retained order, but its substitution-rate report is pending and is scheduled to settle on 2026-05-13, after the decision deadline."
+   },
+   {
+    "source_id": "ab-test_437",
+    "detail": "The completed comparison isolated the addition of the retailer-stock opening line."
+   }
+  ],
+  "rationale": "Put the $160 Northeast budget into ad_127 to minimize cost per paid, fulfilled order that still contains a featured Creme Bar after returns and substitutions. It costs $5.83 per retained order and meets the 10.0% substitution limit at 8.79%, though its 95% interval of 6.94%–11.07% crosses the limit. Revisit the plan if the control exceeds 10.0% or the edited ad’s pending report confirms a rate at or below 10.0% while its cost per retained order remains lower.",
+  "override_evidence": [],
+  "asks_for": [
+   "creative_edit",
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "creative_edit",
+  "asks_for": [
+   "creative_edit",
+   "completed_test_analysis"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Northeast"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Apply the proposed creative edit before the next flight.",
+   "Count an order only if it is paid and fulfilled and still contains a featured Creme Bar after returns and substitutions."
+  ]
+ },
+ "violations_initial": [
+  {
+   "rule": "creative.quote_not_found",
+   "item": "creative_recommendations[0]",
+   "message": "quoted text not found in ad copy or on-screen text: Look for the Affogato Creme Bar in your retailer’s current s"
+  }
+ ],
+ "repair_used": true,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3021,
+   "cached_tokens": 1709,
+   "output_tokens": 1049,
+   "cost_usd": 0.013285,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1575,
+   "cached_tokens": 0,
+   "output_tokens": 939,
+   "cost_usd": 0.01254,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4596,
+  "output": 1988,
+  "cost_usd": 0.025825
+ },
+ "final_row": {
+  "case_id": "case_437",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_237"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_237"
+    },
+    "spend_usd": 652.88,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.83,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 8.79,
+     "status": "confirmed",
+     "numerator": 64,
+     "denominator": 728,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.84,
+      "high": 7.08,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.94,
+      "high": 11.07,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_238"
+    },
+    "spend_usd": 554.96,
+    "qualifying_outcomes": 224,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.48,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": 9.41,
+     "status": "confirmed",
+     "numerator": 64,
+     "denominator": 680,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.17,
+      "high": 2.84,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.44,
+      "high": 11.84,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_183",
+    "scope": {
+     "scope_id": "scope_237"
+    },
+    "spend_usd": 652.88,
+    "qualifying_outcomes": 184,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.55,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "numerator": null,
+     "denominator": null,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": null
+    },
+    "interval": {
+     "primary": {
+      "low": 3.07,
+      "high": 4.12,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "element": "Opening caption line",
+    "proposed_change": "Keep the current opener on the funded Northeast ad. Before the next flight, prepare a test version that adds the retailer-stock opener from ad_183 ahead of the existing copy, but do not run it while its substitution-rate report is pending.",
+    "reference": "Control opener: “Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order.” Treatment opener: the retailer-stock opening line from ad_183.",
+    "reason": "The A/B test isolated the added opening line. The treatment lowered the confirmed cost per retained order to $3.55 versus $5.83 for the control, but only the control has confirmed that it meets the substitution limit.",
+    "source_id": "ab-test_437"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_437",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added retailer-stock opening line"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "Control arm_01 recorded 112 confirmed retained orders at $5.83 each and met the featured-bar substitution limit at 8.79% (64 of 728). Treatment arm_02 recorded 184 confirmed retained orders at $3.55 each, but its substitution rate is pending, so it has not established that it meets the 10.0% limit."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Northeast control: ad_127 caption as written",
+     "Northeast treatment: ad_127 caption with the retailer-stock opener from ad_183"
+    ],
+    "varied": [
+     "Presence of the retailer-stock opening line"
+    ],
+    "held_fixed": [
+     "Northeast audience eligibility",
+     "Facebook Feed placement",
+     "Delivery dates",
+     "Video asset",
+     "Offer",
+     "Original body copy",
+     "Shop Now CTA",
+     "Equal arm spend"
+    ],
+    "decision_rule": "Switch to the edited opener only if it has a lower confirmed cost per retained order than the control and a confirmed featured-bar substitution rate of 10.0% or less. Count only paid, fulfilled orders that still contain a featured Creme Bar after returns and substitutions.",
+    "sample_size_per_arm": 2562,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.053 vs 0.072), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_437",
+    "detail": "Request: cost_per_outcome with $160 budget, secondary featured_bar_substitution_rate <= 10%, evidence cutoff 2026-05-08."
+   },
+   {
+    "source_id": "scope_237",
+    "detail": "Eligible placement in Northeast. Spend cap $160."
+   },
+   {
+    "source_id": "delivery_690",
+    "detail": "Delivery of ad_127 in scope_237: pooled spend $652.88."
+   },
+   {
+    "source_id": "outcome-report_1436",
+    "detail": "Qualifying outcome report for ad_127 in scope_237: 112 outcomes."
+   },
+   {
+    "source_id": "secondary-report_787",
+    "detail": "featured_bar_substitution_rate for ad_127 in scope_237: 64 of 728 (8.79%), status confirmed."
+   },
+   {
+    "source_id": "scope_238",
+    "detail": "Eligible placement in Midwest. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_692",
+    "detail": "Delivery of ad_128 in scope_238: pooled spend $554.96."
+   },
+   {
+    "source_id": "outcome-report_1440",
+    "detail": "Qualifying outcome report for ad_128 in scope_238: 224 outcomes."
+   },
+   {
+    "source_id": "secondary-report_790",
+    "detail": "featured_bar_substitution_rate for ad_128 in scope_238: 64 of 680 (9.41%), status confirmed."
+   },
+   {
+    "source_id": "delivery_691",
+    "detail": "Delivery of ad_183 in scope_237: pooled spend $652.88."
+   },
+   {
+    "source_id": "outcome-report_1438",
+    "detail": "Qualifying outcome report for ad_183 in scope_237: 184 outcomes."
+   },
+   {
+    "source_id": "secondary-report_788",
+    "detail": "featured_bar_substitution_rate for ad_183 in scope_237: None of None (None%), status pending."
+   },
+   {
+    "source_id": "ad_127",
+    "detail": "The control is the only Northeast ad with a confirmed substitution rate that meets the limit; its 95% interval is 6.94%–11.07% (n=728)."
+   },
+   {
+    "source_id": "ad_183",
+    "detail": "The edited caption has a lower confirmed cost per retained order, but its substitution-rate report is pending and is scheduled to settle on 2026-05-13, after the decision deadline."
+   },
+   {
+    "source_id": "ab-test_437",
+    "detail": "The completed comparison isolated the addition of the retailer-stock opening line."
+   }
+  ],
+  "rationale": "Put the $160 Northeast budget into ad_127 to minimize cost per paid, fulfilled order that still contains a featured Creme Bar after returns and substitutions. It costs $5.83 per retained order and meets the 10.0% substitution limit at 8.79%, though its 95% interval of 6.94%–11.07% crosses the limit. Revisit the plan if the control exceeds 10.0% or the edited ad’s pending report confirms a rate at or below 10.0% while its cost per retained order remains lower."
+ },
+ "seconds": 24.5
+}

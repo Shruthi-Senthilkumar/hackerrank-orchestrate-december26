@@ -1,13 +1,12 @@
 # STATE
 
-## Phases 0-6c done (6b = offline bug hunt, 6c = degraded rows; live runs are phase 5b)
-- Security (phase 6): 7 findings fixed, docs/SECURITY.md (threat, control, file, test); red team 6/6 held with obedient mocks; standouts (intervals, flip thresholds, test power, run manifest, trace viewer); full README.
-- Bug hunt (6b), 15 confirmed bugs fixed, each with a failing-then-passing test (code/tests/test_phase6b.py): refusal / length / content-filter responses now fall back without a repair turn and are still billed; 401 raises AuthError and stops the run (not swallowed by repair, fallback, judge or the case loop); insufficient_quota is not retried; spend cap reserved under a lock so concurrent workers cannot overshoot; Throttle.settle by event id; any unexpected exception in one case is recorded and retried by --resume instead of killing the run; --resume reuses the last run id; output CSV, traces and progress written atomically; JSON cells escape U+2028/2029/0085 and rationale is one physical line; "January 31" with a December as_of resolves to next year; "5,10" is two numbers; prompt no longer asks for ambiguous arm_* citations; trace notes de-duplicated; viewer redacts keys; devlog guard covers csk- and Bearer.
-- Phase 6c: every case now gets a row. A case that still fails after retries gets a degraded row built by the pipeline (planner.degraded_row: verified suggestion or no allocation, metrics from the pack, real source ids, rationale naming the error class), trace path=degraded, code/run.log, WARN in the evaluator, counted in the run summary, manifest and usage_report; --resume retries degraded cases; 401, run spend cap (SpendCapError) and OFFLINE stop the run instead; --finalize writes the output with no model calls. Exit code 0 when all rows exist, 1 if any is still missing, 2 on a fatal stop.
-- Dismissed after review (5) (the first item was reversed in 6c): net_value rows with negative value (none in the 52 scored net_value cases); near-tie rule on signed net_value keys (only routes to the full path); same-date snapshot id ordering (no ties in the data); db.close_all across threads (a cross-thread close is refused by sqlite, connections stay valid).
-- Offline checks: 115 tests pass; check_samples 270/270; suggestion 37/37; replay_traces on the 8 stored traces; check_output on the sample CSV; red team 6/6; dry run 500 packs (max 2.7K tokens).
-- Heads-up: always `export OFFLINE=1` in offline sessions (one earlier run without it made a free-tier Groq call).
-- Unverified until the live run: real OpenAI responses (strict structured outputs, refusal/length shapes, cached-token fields), real 401/429 bodies, parallel workers against real rate limits, final token and cost numbers, sample outputs and traces refreshed with the current prompts.
-- Open for 5b (needs keys): validate the OpenAI path on 5-8 samples, full 500 run (--workers 6), evaluator --judge, redteam --live, usage_report --run-id, viewer for scored cases, package_submission, upload.
+## Phases 0-6c done; phase 5b live runs done (full 500 run complete, packaging not yet built)
+- 5b smoke: 37 sample cases live, 36/37 match reference (case_09 differs: question says price independently but also reuse one message; left alone).
+- 5b full run (run 5b-full, 6 workers): 500 rows, 0 failed, 0 degraded, $6.03 (~$0.012/case), 2.2% fallback calls, verifier fallbacks 17/500, residual violations 7, lite 177 / full 323, ledger total $6.65.
+- Judge fix: gpt-6-luna judge hit length at max_tokens=250 (33/37 calls); now 1000.
+- Evaluator on 500 with --judge: 267 PASS / 233 WARN / 0 FAIL. The 10 FAILs were an evaluator edge case (requested secondary metric has no report, so null/unavailable is correct); fixed in evaluation/main.py with tests (code/tests/test_phase5b.py). 157 tests pass.
+- usage_report.md written for run 5b-full; package_submission --dry-run: 0 problems.
+- Open: redteam --live, viewer for scored cases, final package_submission build, upload. 233 WARNs (mostly judge <=2 and rationale cites) not triaged.
+- Heads-up: `export OFFLINE=1` for offline sessions.
 
-## Next: Phase 5b (live runs, final reports, packaging)
+## Next: redteam --live, viewer, package_submission, upload

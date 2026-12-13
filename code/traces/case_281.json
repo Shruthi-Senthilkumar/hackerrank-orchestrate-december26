@@ -1,0 +1,395 @@
+{
+ "case_id": "case_281",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1284,
+ "pack_sections": [],
+ "model_view_tokens": 683,
+ "evidence_ids": [
+  "ad-limit_100",
+  "ad_135",
+  "ad_136",
+  "case_281",
+  "delivery_1028",
+  "delivery_1029",
+  "delivery_1030",
+  "outcome-report_2123",
+  "outcome-report_2125",
+  "outcome-report_2127",
+  "scope_469",
+  "scope_470",
+  "secondary-report_1097",
+  "secondary-report_1098",
+  "secondary-report_1099"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_136",
+   "scope_id": "scope_469",
+   "allocation_usd": 62.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_136@scope_469: first_exercise_test_failure_rate 10.47% passes <= 12.0% but its 95% interval 7.66-14.15% (n=344) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_136@scope_469",
+   "margin_pp": 1.53,
+   "text": "ad_136@scope_469 stays funded while first_exercise_test_failure_rate stays <= 12.0% (now 10.47%, margin 1.53 points)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope_id": "scope_469",
+    "allocation_usd": 62.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_136",
+    "element": "CTA",
+    "proposed_change": "Test replacing “Sign Up” with “Open the starter exercise.”",
+    "reference": "Current CTA: “Sign Up.”",
+    "reason": "The audience has already cloned the starter repository and opened setup. An exercise-specific CTA points to the next step without changing the copy that tells developers to pass the tests before submitting a review.",
+    "source_id": "ad_136"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_136 control: Sign Up",
+     "ad_136 challenger: Open the starter exercise"
+    ],
+    "varied": [
+     "CTA text"
+    ],
+    "held_fixed": [
+     "Video and body copy",
+     "Northeast audience and YouTube in-feed placement",
+     "Verification window and review-counting rules"
+    ],
+    "decision_rule": "Switch to the challenger only if its confirmed cost per first submitted review of a passing agent change is lower than the control’s and its confirmed first-exercise test failure rate is at or below 12.0%. Count one review per eligible developer only after the assigned change passes the tests and the developer submits the review."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_136",
+    "detail": "In the eligible Northeast scope, 44 confirmed outcomes cost $11.88 each. The first-exercise test failure rate was 10.47%, and the spend cap is $62."
+   },
+   {
+    "source_id": "ad_135",
+    "detail": "The Northeast row shows zero outcomes and unavailable cost per outcome, but the pack does not verify that the zero is settled. The West Coast row reports eight confirmed outcomes but is ineligible for spend."
+   },
+   {
+    "source_id": "scope_469",
+    "detail": "This is the eligible Northeast scope for the spend commitment and proposed CTA test."
+   }
+  ],
+  "rationale": "To minimize cost per first submitted review of a passing agent change, commit $62 of the $125 budget to ad_136 in the Northeast at $11.88 per confirmed review and leave the rest unallocated. Its 10.47% first-exercise test failure rate passes the 12.0% limit, but the 95% interval of 7.66–14.15% crosses it. Hold the ad_135 follow-up until its current cohort is verified to have settled at zero; no completed A/B test was supplied. Keep ad_136 funded while its confirmed failure rate stays at or below 12.0%, and stop funding it if the rate exceeds that limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [
+   "ad_135"
+  ],
+  "constraints": [
+   "Recommend a follow-up creative test for ad_135 only if the current cohort has a settled count of zero.",
+   "Credit one review per eligible developer only after the assigned change passes the tests and the developer submits the review."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2666,
+   "cached_tokens": 1709,
+   "output_tokens": 874,
+   "cost_usd": 0.010825,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2666,
+  "output": 874,
+  "cost_usd": 0.010825
+ },
+ "final_row": {
+  "case_id": "case_281",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_469"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_469"
+    },
+    "spend_usd": 440.28,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 10.16,
+     "status": "confirmed",
+     "numerator": 52,
+     "denominator": 512,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 7.83,
+      "high": 13.08,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_470"
+    },
+    "spend_usd": 220.16,
+    "qualifying_outcomes": 8,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 27.52,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 8.47,
+     "status": "confirmed",
+     "numerator": 20,
+     "denominator": 236,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 13.97,
+      "high": 63.91,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.55,
+      "high": 12.73,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_469"
+    },
+    "spend_usd": 522.84,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 11.88,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 10.47,
+     "status": "confirmed",
+     "numerator": 36,
+     "denominator": 344,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 8.85,
+      "high": 16.36,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.66,
+      "high": 14.15,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_136",
+    "element": "CTA",
+    "proposed_change": "Test replacing “Sign Up” with “Open the starter exercise.”",
+    "reference": "Current CTA: “Sign Up.”",
+    "reason": "The audience has already cloned the starter repository and opened setup. An exercise-specific CTA points to the next step without changing the copy that tells developers to pass the tests before submitting a review.",
+    "source_id": "ad_136"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_136 control: Sign Up",
+     "ad_136 challenger: Open the starter exercise"
+    ],
+    "varied": [
+     "CTA text"
+    ],
+    "held_fixed": [
+     "Video and body copy",
+     "Northeast audience and YouTube in-feed placement",
+     "Verification window and review-counting rules"
+    ],
+    "decision_rule": "Switch to the challenger only if its confirmed cost per first submitted review of a passing agent change is lower than the control’s and its confirmed first-exercise test failure rate is at or below 12.0%. Count one review per eligible developer only after the assigned change passes the tests and the developer submits the review."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_281",
+    "detail": "Request: cost_per_outcome with $125 budget, secondary first_exercise_test_failure_rate <= 12%, evidence cutoff 2026-10-06."
+   },
+   {
+    "source_id": "scope_469",
+    "detail": "Eligible placement in Northeast. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1028",
+    "detail": "Delivery of ad_135 in scope_469: pooled spend $440.28."
+   },
+   {
+    "source_id": "outcome-report_2125",
+    "detail": "Qualifying outcome report for ad_135 in scope_469: 0 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1097",
+    "detail": "first_exercise_test_failure_rate for ad_135 in scope_469: 52 of 512 (10.16%), status confirmed."
+   },
+   {
+    "source_id": "scope_470",
+    "detail": "Eligible placement in West Coast. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1030",
+    "detail": "Delivery of ad_135 in scope_470: pooled spend $220.16."
+   },
+   {
+    "source_id": "outcome-report_2127",
+    "detail": "Qualifying outcome report for ad_135 in scope_470: 8 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1099",
+    "detail": "first_exercise_test_failure_rate for ad_135 in scope_470: 20 of 236 (8.47%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1029",
+    "detail": "Delivery of ad_136 in scope_469: pooled spend $522.84."
+   },
+   {
+    "source_id": "outcome-report_2123",
+    "detail": "Qualifying outcome report for ad_136 in scope_469: 44 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1098",
+    "detail": "first_exercise_test_failure_rate for ad_136 in scope_469: 36 of 344 (10.47%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_100",
+    "detail": "Ad limit for ad_136 in scope_469: cap $62 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_136",
+    "detail": "In the eligible Northeast scope, 44 confirmed outcomes cost $11.88 each. The first-exercise test failure rate was 10.47%, and the spend cap is $62."
+   },
+   {
+    "source_id": "ad_135",
+    "detail": "The Northeast row shows zero outcomes and unavailable cost per outcome, but the pack does not verify that the zero is settled. The West Coast row reports eight confirmed outcomes but is ineligible for spend."
+   }
+  ],
+  "rationale": "To minimize cost per first submitted review of a passing agent change, commit $62 of the $125 budget to ad_136 in the Northeast at $11.88 per confirmed review and leave the rest unallocated. Its 10.47% first-exercise test failure rate passes the 12.0% limit, but the 95% interval of 7.66–14.15% crosses it. Hold the ad_135 follow-up until its current cohort is verified to have settled at zero; no completed A/B test was supplied. Keep ad_136 funded while its confirmed failure rate stays at or below 12.0%, and stop funding it if the rate exceeds that limit."
+ },
+ "seconds": 11.0
+}

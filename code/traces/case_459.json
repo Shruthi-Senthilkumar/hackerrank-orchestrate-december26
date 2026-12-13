@@ -1,0 +1,467 @@
+{
+ "case_id": "case_459",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [
+  "ad 'ad_24' not valid"
+ ],
+ "pack_tokens": 1561,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 774,
+ "evidence_ids": [
+  "ad-limit_701",
+  "ad_24",
+  "ad_25",
+  "case_459",
+  "delivery_2271",
+  "delivery_2272",
+  "delivery_2273",
+  "delivery_2274",
+  "outcome-report_4771",
+  "outcome-report_4773",
+  "outcome-report_4775",
+  "scope_1305",
+  "scope_1306",
+  "scope_1307",
+  "secondary-report_2296",
+  "secondary-report_2297",
+  "secondary-report_2298"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_24",
+   "scope_id": "scope_1306",
+   "allocation_usd": 110.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_24@scope_1306: failed_guide_delivery_rate 4.65% passes <= 8.0% but its 95% interval 1.28-15.46% (n=43) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_24@scope_1306",
+   "margin_pp": 3.35,
+   "text": "ad_24@scope_1306 stays funded while failed_guide_delivery_rate stays <= 8.0% (now 4.65%, margin 3.35 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_24@scope_1306",
+   "runner_up": "ad_25@scope_1306",
+   "current": 5.29,
+   "threshold": 7.4,
+   "text": "funding shifts from ad_24@scope_1306 to ad_25@scope_1306 if the top row's cost per outcome rises above 7.4 (now 5.29)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_24@scope_1305",
+   "settles_on": null,
+   "text": "ad_24@scope_1305 has a report still pending; the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope_id": "scope_1306",
+    "allocation_usd": 110.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_24",
+    "element": "Opening copy",
+    "proposed_change": "Test replacing the opening question with “Give every API a clear owner.” Keep the rest of the ad unchanged.",
+    "reference": "“Teams building the same API twice?”",
+    "reason": "This tests whether leading with API ownership rather than duplicate work lowers the cost per successfully delivered guide.",
+    "source_id": "ad_24"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: “Teams building the same API twice?”",
+     "Challenger: “Give every API a clear owner.”"
+    ],
+    "varied": [
+     "Opening sentence only"
+    ],
+    "held_fixed": [
+     "US platform engineering leads in scope_1306",
+     "General-guide PDF",
+     "Download CTA",
+     "Facebook Feed placement",
+     "Image and remaining ad copy",
+     "Eligibility, enrollment window and measurement rules"
+    ],
+    "finding": "A February 25 readout is not yet confirmed: the pack contains neither the latest eligible enrollment roster nor the approved slot quotes. After funding the rollout, verify which approved slot can enroll enough eligible participants, fit the remaining budget, and complete the two-day review by February 25. If both slots qualify, choose the larger sample. Randomly assign eligible participants to the two arms and count at most one successfully delivered intended guide per eligible downloader.",
+    "decision_rule": "Switch to the challenger only if the February 25 readout shows a reliably lower cost per unique confirmed intended guide download than the control and establishes a failed guide delivery rate of 8.0% or less for the challenger. If either result is inconclusive, do not switch based on this test."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_24",
+    "detail": "Supported US general-guide ad and the source of the opening-copy control."
+   },
+   {
+    "source_id": "scope_1306",
+    "detail": "Eligible US Facebook Feed scope with a $110 spend cap."
+   },
+   {
+    "source_id": "ad_25",
+    "detail": "Alternative in the same eligible US scope at $7.40 per confirmed intended guide download and a 6.38% failed guide delivery rate."
+   }
+  ],
+  "rationale": "To minimize cost per confirmed intended guide download, fund the supported US general guide at its $110 cap from the $140 budget. It costs $5.29 per confirmed download and passes the 8.0% failed-delivery limit at 4.65%, though its 95% interval of 1.28%–15.46% crosses the limit. The latest roster and approved slot quotes are missing, so a meaningful February 25 readout is not yet confirmed. Revisit the rollout if failed delivery rises above 8.0% or cost per confirmed download rises above the eligible alternative’s $7.40.",
+  "override_evidence": [],
+  "asks_for": [
+   "ab_test_proposal",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "ab_test_design",
+  "asks_for": [
+   "ab_test_proposal",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": 2,
+  "test_start_date": "2026-02-22",
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": 2.0,
+  "result_needed_by": "2026-02-25",
+  "markets_named": [
+   "US"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Fund the supported US general guide before running the opening-copy test.",
+   "Use the latest eligible enrollment roster and approved slot quotes.",
+   "Preserve the PDF, CTA, and placement.",
+   "Choose the larger sample if both slots fit.",
+   "Count one successfully delivered intended guide per eligible downloader."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "result_needed_by given but start date, sample size, capacity or review days are missing: fits_deadline left unset"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1358,
+   "cached_tokens": 0,
+   "output_tokens": 528,
+   "cost_usd": 0.007996,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2871,
+   "cached_tokens": 1709,
+   "output_tokens": 823,
+   "cost_usd": 0.010725,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4229,
+  "output": 1351,
+  "cost_usd": 0.018721
+ },
+ "final_row": {
+  "case_id": "case_459",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_1306"
+    },
+    "allocation_usd": 110
+   }
+  ],
+  "unallocated_budget_usd": 30,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_1305"
+    },
+    "spend_usd": 69.93,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "unavailable",
+     "numerator": null,
+     "denominator": null,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": null
+    },
+    "interval": {
+     "primary": null,
+     "secondary": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_1306"
+    },
+    "spend_usd": 74.04,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.29,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 4.65,
+     "status": "confirmed",
+     "numerator": 2,
+     "denominator": 43,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.15,
+      "high": 9.68,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 1.28,
+      "high": 15.46,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_1306"
+    },
+    "spend_usd": 74.04,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.4,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 6.38,
+     "status": "confirmed",
+     "numerator": 3,
+     "denominator": 47,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.03,
+      "high": 15.47,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.19,
+      "high": 17.16,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_1307"
+    },
+    "spend_usd": 87.21,
+    "qualifying_outcomes": 24,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.63,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.26,
+     "status": "confirmed",
+     "numerator": 5,
+     "denominator": 95,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.44,
+      "high": 5.67,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.27,
+      "high": 11.74,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "element": "Opening copy",
+    "proposed_change": "Test replacing the opening question with “Give every API a clear owner.” Keep the rest of the ad unchanged.",
+    "reference": "“Teams building the same API twice?”",
+    "reason": "This tests whether leading with API ownership rather than duplicate work lowers the cost per successfully delivered guide.",
+    "source_id": "ad_24"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: “Teams building the same API twice?”",
+     "Challenger: “Give every API a clear owner.”"
+    ],
+    "varied": [
+     "Opening sentence only"
+    ],
+    "held_fixed": [
+     "US platform engineering leads in scope_1306",
+     "General-guide PDF",
+     "Download CTA",
+     "Facebook Feed placement",
+     "Image and remaining ad copy",
+     "Eligibility, enrollment window and measurement rules"
+    ],
+    "finding": "A February 25 readout is not yet confirmed: the pack contains neither the latest eligible enrollment roster nor the approved slot quotes. After funding the rollout, verify which approved slot can enroll enough eligible participants, fit the remaining budget, and complete the two-day review by February 25. If both slots qualify, choose the larger sample. Randomly assign eligible participants to the two arms and count at most one successfully delivered intended guide per eligible downloader.",
+    "decision_rule": "Switch to the challenger only if the February 25 readout shows a reliably lower cost per unique confirmed intended guide download than the control and establishes a failed guide delivery rate of 8.0% or less for the challenger. If either result is inconclusive, do not switch based on this test."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_459",
+    "detail": "Request: cost_per_outcome with $140 budget, secondary failed_guide_delivery_rate <= 8%, evidence cutoff 2026-02-22."
+   },
+   {
+    "source_id": "scope_1305",
+    "detail": "Eligible placement in United States. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2274",
+    "detail": "Delivery of ad_24 in scope_1305: pooled spend $69.93."
+   },
+   {
+    "source_id": "scope_1306",
+    "detail": "Eligible placement in United States. Spend cap $110."
+   },
+   {
+    "source_id": "delivery_2271",
+    "detail": "Delivery of ad_24 in scope_1306: pooled spend $74.04."
+   },
+   {
+    "source_id": "outcome-report_4771",
+    "detail": "Qualifying outcome report for ad_24 in scope_1306: 14 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2296",
+    "detail": "failed_guide_delivery_rate for ad_24 in scope_1306: 2 of 43 (4.65%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_701",
+    "detail": "Ad limit for ad_24 in scope_1306: cap $110 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_2272",
+    "detail": "Delivery of ad_25 in scope_1306: pooled spend $74.04."
+   },
+   {
+    "source_id": "outcome-report_4773",
+    "detail": "Qualifying outcome report for ad_25 in scope_1306: 10 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2297",
+    "detail": "failed_guide_delivery_rate for ad_25 in scope_1306: 3 of 47 (6.38%), status confirmed."
+   },
+   {
+    "source_id": "scope_1307",
+    "detail": "Eligible placement in Canada. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2273",
+    "detail": "Delivery of ad_25 in scope_1307: pooled spend $87.21."
+   },
+   {
+    "source_id": "outcome-report_4775",
+    "detail": "Qualifying outcome report for ad_25 in scope_1307: 24 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2298",
+    "detail": "failed_guide_delivery_rate for ad_25 in scope_1307: 5 of 95 (5.26%), status confirmed."
+   },
+   {
+    "source_id": "ad_24",
+    "detail": "Supported US general-guide ad and the source of the opening-copy control."
+   },
+   {
+    "source_id": "ad_25",
+    "detail": "Alternative in the same eligible US scope at $7.40 per confirmed intended guide download and a 6.38% failed guide delivery rate."
+   }
+  ],
+  "rationale": "To minimize cost per confirmed intended guide download, fund the supported US general guide at its $110 cap from the $140 budget. It costs $5.29 per confirmed download and passes the 8.0% failed-delivery limit at 4.65%, though its 95% interval of 1.28%–15.46% crosses the limit. The latest roster and approved slot quotes are missing, so a meaningful February 25 readout is not yet confirmed. Revisit the rollout if failed delivery rises above 8.0% or cost per confirmed download rises above the eligible alternative’s $7.40."
+ },
+ "seconds": 17.8
+}

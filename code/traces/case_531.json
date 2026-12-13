@@ -1,0 +1,451 @@
+{
+ "case_id": "case_531",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 2084,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 1098,
+ "evidence_ids": [
+  "ab-test_531",
+  "ad_107",
+  "ad_108",
+  "ad_177",
+  "arm_01",
+  "arm_02",
+  "case_531",
+  "delivery_663",
+  "delivery_664",
+  "delivery_665",
+  "outcome-report_1382",
+  "outcome-report_1384",
+  "outcome-report_1386",
+  "scope_219",
+  "scope_220",
+  "secondary-report_758",
+  "secondary-report_759",
+  "secondary-report_760",
+  "video-segment_243",
+  "video-segment_244",
+  "video-segment_261",
+  "video-segment_262"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_177",
+   "scope_id": "scope_219",
+   "allocation_usd": 140.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_177@scope_219: live_mode_misrouting_rate 1.18% passes <= 2.0% but its 95% interval 0.54-2.54% (n=510) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_177@scope_219",
+   "margin_pp": 0.82,
+   "text": "ad_177@scope_219 stays funded while live_mode_misrouting_rate stays <= 2.0% (now 1.18%, margin 0.82 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_177@scope_219",
+   "runner_up": "ad_107@scope_219",
+   "current": 4.11,
+   "threshold": 8.21,
+   "text": "funding shifts from ad_177@scope_219 to ad_107@scope_219 if the top row's cost per outcome rises above 8.21 (now 4.11)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_177",
+    "scope_id": "scope_219",
+    "allocation_usd": 140.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_531",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opener: the treatment added “Open the assigned Payment Link in test mode before starting checkout.”"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "At $689.70 per arm, arm_01 recorded 84 first completed checkouts on the merchant’s assigned test-mode Payment Link at $8.21 each, with 0.99% live-mode misrouting (6 of 606); arm_02 recorded 168 at $4.11 each, with 1.18% misrouting (6 of 510). Both met the 2.0% limit on their observed rates. The test isolates the caption opener, so it supports crediting that edit for the lower observed cost per qualifying checkout in the US Eastern LinkedIn feed, not for reducing misrouting or for an improvement in other markets."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Original caption opener (ad_107)",
+     "Assigned Payment Link reminder opener (ad_177)"
+    ],
+    "varied": [
+     "Caption opener only"
+    ],
+    "held_fixed": [
+     "US Eastern small-merchant audience eligibility",
+     "LinkedIn feed placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Body copy",
+     "CTA label",
+     "Equal arm spend",
+     "Count only each merchant’s first completed checkout on the assigned Payment Link in test mode"
+    ],
+    "finding": "Repeat in the eligible US Eastern LinkedIn feed. Test US Pacific separately only if it becomes eligible; its existing ad is not a replication of the caption test.",
+    "decision_rule": "Keep the reminder opener if it has the lower cost per first completed assigned test-mode checkout and confirmed live-mode misrouting at or below 2.0%. Switch to the original if it meets the 2.0% limit and either has the lower cost per qualifying checkout or the reminder no longer establishes compliance. Fund neither if neither establishes compliance."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_531",
+    "detail": "The completed US Eastern test isolated the caption opener at equal arm spend."
+   },
+   {
+    "source_id": "ad_177",
+    "detail": "The reminder opener had the lowest confirmed cost per qualifying checkout among eligible rows that met the observed misrouting limit."
+   },
+   {
+    "source_id": "scope_219",
+    "detail": "Eligible US Eastern LinkedIn feed; the closest setting for replication."
+   },
+   {
+    "source_id": "scope_220",
+    "detail": "US Pacific is currently ineligible. Its different ad is not a comparable benchmark for the caption effect, and no comparable peer benchmark was supplied."
+   }
+  ],
+  "rationale": "Put the full $140 into ad_177 in US Eastern to minimize cost per first completed checkout on the merchant’s assigned test-mode Payment Link: $4.11 per checkout at 1.18% live-mode misrouting, within the 2.0% limit. The 95% interval of 0.54–2.54% crosses that limit (n=510). Reconsider funding if misrouting exceeds 2.0%, or switch to ad_107 if ad_177’s cost rises above $8.21 and ad_107 still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "claim_check",
+  "asks_for": [
+   "completed_test_analysis"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Credit only the merchant’s first completed checkout on the assigned Payment Link in test mode."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3144,
+   "cached_tokens": 1709,
+   "output_tokens": 931,
+   "cost_usd": 0.012351,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3144,
+  "output": 931,
+  "cost_usd": 0.012351
+ },
+ "final_row": {
+  "case_id": "case_531",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_177",
+    "scope": {
+     "scope_id": "scope_219"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_219"
+    },
+    "spend_usd": 689.7,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.21,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "unit": "percent",
+     "value": 0.99,
+     "status": "confirmed",
+     "numerator": 6,
+     "denominator": 606,
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.63,
+      "high": 10.29,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.45,
+      "high": 2.14,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_220"
+    },
+    "spend_usd": 586.26,
+    "qualifying_outcomes": 198,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.96,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "unit": "percent",
+     "value": 1.12,
+     "status": "confirmed",
+     "numerator": 6,
+     "denominator": 534,
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.58,
+      "high": 3.42,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.52,
+      "high": 2.43,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_177",
+    "scope": {
+     "scope_id": "scope_219"
+    },
+    "spend_usd": 689.7,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.11,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "unit": "percent",
+     "value": 1.18,
+     "status": "confirmed",
+     "numerator": 6,
+     "denominator": 510,
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.53,
+      "high": 4.8,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.54,
+      "high": 2.54,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_531",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opener: the treatment added “Open the assigned Payment Link in test mode before starting checkout.”"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "At $689.70 per arm, arm_01 recorded 84 first completed checkouts on the merchant’s assigned test-mode Payment Link at $8.21 each, with 0.99% live-mode misrouting (6 of 606); arm_02 recorded 168 at $4.11 each, with 1.18% misrouting (6 of 510). Both met the 2.0% limit on their observed rates. The test isolates the caption opener, so it supports crediting that edit for the lower observed cost per qualifying checkout in the US Eastern LinkedIn feed, not for reducing misrouting or for an improvement in other markets."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Original caption opener (ad_107)",
+     "Assigned Payment Link reminder opener (ad_177)"
+    ],
+    "varied": [
+     "Caption opener only"
+    ],
+    "held_fixed": [
+     "US Eastern small-merchant audience eligibility",
+     "LinkedIn feed placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Body copy",
+     "CTA label",
+     "Equal arm spend",
+     "Count only each merchant’s first completed checkout on the assigned Payment Link in test mode"
+    ],
+    "finding": "Repeat in the eligible US Eastern LinkedIn feed. Test US Pacific separately only if it becomes eligible; its existing ad is not a replication of the caption test.",
+    "decision_rule": "Keep the reminder opener if it has the lower cost per first completed assigned test-mode checkout and confirmed live-mode misrouting at or below 2.0%. Switch to the original if it meets the 2.0% limit and either has the lower cost per qualifying checkout or the reminder no longer establishes compliance. Fund neither if neither establishes compliance.",
+    "sample_size_per_arm": 1985,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.069 vs 0.093), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_531",
+    "detail": "Request: cost_per_outcome with $140 budget, secondary live_mode_misrouting_rate <= 2%, evidence cutoff 2026-10-24."
+   },
+   {
+    "source_id": "scope_219",
+    "detail": "Eligible placement in US Eastern. Spend cap $140."
+   },
+   {
+    "source_id": "delivery_663",
+    "detail": "Delivery of ad_107 in scope_219: pooled spend $689.7."
+   },
+   {
+    "source_id": "outcome-report_1382",
+    "detail": "Qualifying outcome report for ad_107 in scope_219: 84 outcomes."
+   },
+   {
+    "source_id": "secondary-report_758",
+    "detail": "live_mode_misrouting_rate for ad_107 in scope_219: 6 of 606 (0.99%), status confirmed."
+   },
+   {
+    "source_id": "scope_220",
+    "detail": "Eligible placement in US Pacific. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_665",
+    "detail": "Delivery of ad_108 in scope_220: pooled spend $586.26."
+   },
+   {
+    "source_id": "outcome-report_1386",
+    "detail": "Qualifying outcome report for ad_108 in scope_220: 198 outcomes."
+   },
+   {
+    "source_id": "secondary-report_760",
+    "detail": "live_mode_misrouting_rate for ad_108 in scope_220: 6 of 534 (1.12%), status confirmed."
+   },
+   {
+    "source_id": "delivery_664",
+    "detail": "Delivery of ad_177 in scope_219: pooled spend $689.7."
+   },
+   {
+    "source_id": "outcome-report_1384",
+    "detail": "Qualifying outcome report for ad_177 in scope_219: 168 outcomes."
+   },
+   {
+    "source_id": "secondary-report_759",
+    "detail": "live_mode_misrouting_rate for ad_177 in scope_219: 6 of 510 (1.18%), status confirmed."
+   },
+   {
+    "source_id": "ab-test_531",
+    "detail": "The completed US Eastern test isolated the caption opener at equal arm spend."
+   },
+   {
+    "source_id": "ad_177",
+    "detail": "The reminder opener had the lowest confirmed cost per qualifying checkout among eligible rows that met the observed misrouting limit."
+   }
+  ],
+  "rationale": "Put the full $140 into ad_177 in US Eastern to minimize cost per first completed checkout on the merchant’s assigned test-mode Payment Link: $4.11 per checkout at 1.18% live-mode misrouting, within the 2.0% limit. The 95% interval of 0.54–2.54% crosses that limit (n=510). Reconsider funding if misrouting exceeds 2.0%, or switch to ad_107 if ad_177’s cost rises above $8.21 and ad_107 still meets the limit."
+ },
+ "seconds": 11.7
+}

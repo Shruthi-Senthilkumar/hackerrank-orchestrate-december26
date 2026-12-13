@@ -1,0 +1,437 @@
+{
+ "case_id": "case_337",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 2063,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 1028,
+ "evidence_ids": [
+  "ab-test_337",
+  "ad_149",
+  "ad_24",
+  "ad_25",
+  "arm_01",
+  "arm_02",
+  "case_337",
+  "delivery_549",
+  "delivery_550",
+  "delivery_551",
+  "outcome-report_1154",
+  "outcome-report_1156",
+  "outcome-report_1158",
+  "scope_144",
+  "scope_145",
+  "secondary-report_639",
+  "secondary-report_640",
+  "secondary-report_641"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_149",
+   "scope_id": "scope_144",
+   "allocation_usd": 140.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_149@scope_144: failed_guide_delivery_rate 7.26% passes <= 8.0% but its 95% interval 5.47-9.57% (n=620) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_149@scope_144",
+   "margin_pp": 0.74,
+   "text": "ad_149@scope_144 stays funded while failed_guide_delivery_rate stays <= 8.0% (now 7.26%, margin 0.74 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_149@scope_144",
+   "runner_up": "ad_24@scope_144",
+   "current": 3.37,
+   "threshold": 7.3,
+   "text": "funding shifts from ad_149@scope_144 to ad_24@scope_144 if the top row's cost per outcome rises above 7.3 (now 3.37)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_149",
+    "scope_id": "scope_144",
+    "allocation_usd": 140.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_337",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening caption: duplicate-API question versus API-ownership hook"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Guide offer",
+     "Original body copy",
+     "CTA label",
+     "Arm spend"
+    ],
+    "finding": "The control (arm_01) recorded 72 unique confirmed intended-guide downloads at $7.30 each, with a 7.45% failed guide delivery rate. The treatment (arm_02) recorded 156 at $3.37 each, with a 7.26% failed guide delivery rate. Both met the 8.0% limit. The test isolated the opening caption, so it supports crediting the API-ownership hook for the improvement in this US LinkedIn feed audience, not for a lift in other markets or for the financial-services edition."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Duplicate-API opener (ad_24)",
+     "API-ownership opener (ad_149)"
+    ],
+    "varied": [
+     "Opening caption only"
+    ],
+    "held_fixed": [
+     "US platform engineering leads reviewing API ownership",
+     "LinkedIn feed on iOS",
+     "Media asset",
+     "Guide offer",
+     "Body copy",
+     "Download CTA",
+     "Delivery window",
+     "Equal arm spend",
+     "One confirmed delivery of the advertised guide per eligible person"
+    ],
+    "decision_rule": "Repeat in the eligible US scope. Keep the API-ownership opener if its failed guide delivery rate is at or below 8.0% and it has the lower cost per unique confirmed intended-guide download among passing arms. Switch to the control if it passes the 8.0% limit and the treatment either cannot establish that it passes or costs more per confirmed download; fund neither if neither can establish that it passes."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_337",
+    "detail": "The completed test isolated the opening caption at equal spend and used confirmed intended-guide downloads."
+   },
+   {
+    "source_id": "scope_144",
+    "detail": "Eligible repeat audience: US platform engineering leads reviewing API ownership, reached in the LinkedIn feed on iOS."
+   },
+   {
+    "source_id": "scope_145",
+    "detail": "The Canadian LinkedIn Android scope is ineligible, and the separate financial-services ad does not replicate the US opener test."
+   }
+  ],
+  "rationale": "Put the $140 budget into ad_149 in the eligible US scope to minimize cost per unique confirmed intended-guide download: $3.37 versus $7.30 for the control. Its 7.26% failed guide delivery rate passes the 8.0% limit, but the 95% interval of 5.47%–9.57% crosses that limit (n=620). Switch to ad_24 if it still passes the limit and ad_149 either no longer establishes a failed guide delivery rate at or below 8.0% or rises above the control's $7.30 per confirmed download.",
+  "override_evidence": [],
+  "asks_for": [
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "claim_check",
+  "asks_for": [
+   "completed_test_analysis"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Credit one download per eligible person only when delivery of the guide advertised to that person is confirmed."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3012,
+   "cached_tokens": 1709,
+   "output_tokens": 877,
+   "cost_usd": 0.011547,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3012,
+  "output": 877,
+  "cost_usd": 0.011547
+ },
+ "final_row": {
+  "case_id": "case_337",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_149",
+    "scope": {
+     "scope_id": "scope_144"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_149",
+    "scope": {
+     "scope_id": "scope_144"
+    },
+    "spend_usd": 525.42,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.37,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 7.26,
+     "status": "confirmed",
+     "numerator": 45,
+     "denominator": 620,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.88,
+      "high": 3.97,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.47,
+      "high": 9.57,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_144"
+    },
+    "spend_usd": 525.42,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.3,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 7.45,
+     "status": "confirmed",
+     "numerator": 35,
+     "denominator": 470,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.79,
+      "high": 9.33,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.4,
+      "high": 10.18,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_145"
+    },
+    "spend_usd": 446.58,
+    "qualifying_outcomes": 186,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.4,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 7.29,
+     "status": "confirmed",
+     "numerator": 42,
+     "denominator": 576,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.08,
+      "high": 2.79,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.44,
+      "high": 9.71,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_337",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening caption: duplicate-API question versus API-ownership hook"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Guide offer",
+     "Original body copy",
+     "CTA label",
+     "Arm spend"
+    ],
+    "finding": "The control (arm_01) recorded 72 unique confirmed intended-guide downloads at $7.30 each, with a 7.45% failed guide delivery rate. The treatment (arm_02) recorded 156 at $3.37 each, with a 7.26% failed guide delivery rate. Both met the 8.0% limit. The test isolated the opening caption, so it supports crediting the API-ownership hook for the improvement in this US LinkedIn feed audience, not for a lift in other markets or for the financial-services edition."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Duplicate-API opener (ad_24)",
+     "API-ownership opener (ad_149)"
+    ],
+    "varied": [
+     "Opening caption only"
+    ],
+    "held_fixed": [
+     "US platform engineering leads reviewing API ownership",
+     "LinkedIn feed on iOS",
+     "Media asset",
+     "Guide offer",
+     "Body copy",
+     "Download CTA",
+     "Delivery window",
+     "Equal arm spend",
+     "One confirmed delivery of the advertised guide per eligible person"
+    ],
+    "decision_rule": "Repeat in the eligible US scope. Keep the API-ownership opener if its failed guide delivery rate is at or below 8.0% and it has the lower cost per unique confirmed intended-guide download among passing arms. Switch to the control if it passes the 8.0% limit and the treatment either cannot establish that it passes or costs more per confirmed download; fund neither if neither can establish that it passes.",
+    "sample_size_per_arm": 445,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.061 vs 0.113), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_337",
+    "detail": "Request: cost_per_outcome with $140 budget, secondary failed_guide_delivery_rate <= 8%, evidence cutoff 2026-02-21."
+   },
+   {
+    "source_id": "scope_144",
+    "detail": "Eligible placement in United States. Spend cap $140."
+   },
+   {
+    "source_id": "delivery_550",
+    "detail": "Delivery of ad_149 in scope_144: pooled spend $525.42."
+   },
+   {
+    "source_id": "outcome-report_1156",
+    "detail": "Qualifying outcome report for ad_149 in scope_144: 156 outcomes."
+   },
+   {
+    "source_id": "secondary-report_640",
+    "detail": "failed_guide_delivery_rate for ad_149 in scope_144: 45 of 620 (7.26%), status confirmed."
+   },
+   {
+    "source_id": "delivery_549",
+    "detail": "Delivery of ad_24 in scope_144: pooled spend $525.42."
+   },
+   {
+    "source_id": "outcome-report_1154",
+    "detail": "Qualifying outcome report for ad_24 in scope_144: 72 outcomes."
+   },
+   {
+    "source_id": "secondary-report_639",
+    "detail": "failed_guide_delivery_rate for ad_24 in scope_144: 35 of 470 (7.45%), status confirmed."
+   },
+   {
+    "source_id": "scope_145",
+    "detail": "Eligible placement in Canada. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_551",
+    "detail": "Delivery of ad_25 in scope_145: pooled spend $446.58."
+   },
+   {
+    "source_id": "outcome-report_1158",
+    "detail": "Qualifying outcome report for ad_25 in scope_145: 186 outcomes."
+   },
+   {
+    "source_id": "secondary-report_641",
+    "detail": "failed_guide_delivery_rate for ad_25 in scope_145: 42 of 576 (7.29%), status confirmed."
+   },
+   {
+    "source_id": "ab-test_337",
+    "detail": "The completed test isolated the opening caption at equal spend and used confirmed intended-guide downloads."
+   }
+  ],
+  "rationale": "Put the $140 budget into ad_149 in the eligible US scope to minimize cost per unique confirmed intended-guide download: $3.37 versus $7.30 for the control. Its 7.26% failed guide delivery rate passes the 8.0% limit, but the 95% interval of 5.47%–9.57% crosses that limit (n=620). Switch to ad_24 if it still passes the limit and ad_149 either no longer establishes a failed guide delivery rate at or below 8.0% or rises above the control's $7.30 per confirmed download."
+ },
+ "seconds": 10.8
+}

@@ -1,0 +1,677 @@
+{
+ "case_id": "case_394",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 3006,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 1464,
+ "evidence_ids": [
+  "ab-test_394",
+  "ad-limit_777",
+  "ad-limit_778",
+  "ad_12",
+  "ad_13",
+  "ad_192",
+  "ad_193",
+  "arm_01",
+  "arm_02",
+  "case_394",
+  "delivery_1687",
+  "delivery_1688",
+  "delivery_1689",
+  "delivery_1690",
+  "delivery_1691",
+  "delivery_1692",
+  "outcome-report_3546",
+  "outcome-report_3548",
+  "outcome-report_3554",
+  "outcome-report_3556",
+  "outcome-report_5220",
+  "outcome-report_5221",
+  "scope_895",
+  "scope_896",
+  "scope_897",
+  "secondary-report_1756",
+  "secondary-report_1757",
+  "secondary-report_1758",
+  "secondary-report_1759",
+  "secondary-report_1760",
+  "secondary-report_1761",
+  "video-segment_460",
+  "video-segment_461",
+  "video-segment_462",
+  "video-segment_499",
+  "video-segment_507",
+  "video-segment_508",
+  "video-segment_509",
+  "video-segment_510",
+  "video-segment_511",
+  "video-segment_512"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_193",
+   "scope_id": "scope_896",
+   "allocation_usd": 130.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_193@scope_896",
+   "margin_pp": 3.46,
+   "text": "ad_193@scope_896 stays funded while seven_day_uninstall_rate stays <= 10.0% (now 6.54%, margin 3.46 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_193@scope_896",
+   "runner_up": "ad_192@scope_896",
+   "current": 15.62,
+   "threshold": 21.19,
+   "text": "funding shifts from ad_193@scope_896 to ad_192@scope_896 if the top row's cost per outcome rises above 21.19 (now 15.62)"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_193"
+   },
+   "error": null
+  },
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_394"
+   },
+   "error": null
+  }
+ ],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_193",
+    "scope_id": "scope_896",
+    "allocation_usd": 130.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_394",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Delivered video presentation and timing",
+     "CTA: Install Now versus Learn More"
+    ],
+    "held_fixed": [
+     "Eligible randomized audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer",
+     "Destination"
+    ],
+    "finding": "arm_01 (ad_193, Install Now) recorded 38 confirmed first fulfilled orders at $15.62 per order and a 6.54% seven-day uninstall rate; arm_02 (ad_192, Learn More) recorded 28 at $21.19 per order and a 5.13% uninstall rate. Both met the 10.0% limit. Playback also differed: the smartphone-and-keys shot appears in the ad_193 segment starting at 00:03.201, versus 00:02.768 for ad_192. The test therefore supports ad_193 as the lower-cost delivered cut, but does not isolate the effect of the CTA or the video presentation."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: delivered ad_193 with the opening headline “Coffee break? We've got you.”",
+     "Challenger: ad_193 with only the opening headline changed to “Short break? Order ahead.”"
+    ],
+    "varied": [
+     "Opening on-screen headline only (00:00–00:02 in the creative handoff)"
+    ],
+    "held_fixed": [
+     "Approved pickup-time cue and all other on-screen copy",
+     "Footage and edit timing",
+     "Eligible Seattle audience",
+     "Seattle Instagram feed pickup placement",
+     "Offer",
+     "Destination",
+     "Install Now CTA",
+     "Outcome attribution, fulfillment, and counting rules"
+    ],
+    "decision_rule": "Switch to the challenger only if it has a lower confirmed cost per first fulfilled attributed app order than the concurrent control and its confirmed seven-day uninstall rate is at or below 10.0%; otherwise retain the control if it still meets the limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_896",
+    "detail": "Eligible Seattle Instagram feed pickup placement with a $130 spend cap."
+   },
+   {
+    "source_id": "ad_193",
+    "detail": "Run this delivered cut unchanged today. The current handoff shows the pickup-time selector over swirling espresso crema at 00:04–00:07 with the line “Pick the time that works for you”; the catalog lists Install Now."
+   },
+   {
+    "source_id": "video-segment_511",
+    "detail": "Delivered playback at 00:03.201–00:07.102 contains the smartphone-and-keys shot and the espresso sequence, consistent with the handoff's pickup sequence."
+   },
+   {
+    "source_id": "video-segment_509",
+    "detail": "The ad_192 smartphone-and-keys segment starts at 00:02.768, showing that the delivered timing differed."
+   },
+   {
+    "source_id": "ad_192",
+    "detail": "The catalog lists Learn More, so the completed comparison also changed the CTA."
+   },
+   {
+    "source_id": "ab-test_394",
+    "detail": "Both completed arms met the uninstall limit; the lower observed cost per order favors ad_193 as a full cut, not any single element."
+   }
+  ],
+  "rationale": "Put the full $130 behind ad_193 in Seattle's Instagram pickup placement to minimize cost per first paid app order after an attributed new install, counted once a participating store fulfills it. It cost $15.62 per confirmed order, with a 6.54% seven-day uninstall rate against the 10.0% ceiling. Reassess if ad_193 exceeds that uninstall ceiling, and shift to ad_192 if ad_193's cost rises above $21.19 while ad_192 still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Seattle"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Choose from the delivered Starbucks cuts for Seattle's pickup placement.",
+   "Count one first paid app order after an attributed new install, only once a participating store fulfills it.",
+   "Check what played in the placement against the current creative handoff. For the decision on what can go live today, cite a specific timestamp, image detail, or line of copy.",
+   "Report both completed arms and what actually changed.",
+   "Propose one follow-up A/B test on the rollout-ready creative with a single change. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed except for the one element being tested."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3636,
+   "cached_tokens": 1709,
+   "output_tokens": 121,
+   "cost_usd": 0.005235,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 4617,
+   "cached_tokens": 3633,
+   "output_tokens": 1091,
+   "cost_usd": 0.013241,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 8253,
+  "output": 1212,
+  "cost_usd": 0.018476
+ },
+ "final_row": {
+  "case_id": "case_394",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_193",
+    "scope": {
+     "scope_id": "scope_896"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_895"
+    },
+    "spend_usd": 312.12,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.09,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 6.54,
+     "status": "confirmed",
+     "numerator": 21,
+     "denominator": 321,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.28,
+      "high": 9.76,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.32,
+      "high": 9.79,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_897"
+    },
+    "spend_usd": 589.56,
+    "qualifying_outcomes": 124,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.75,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 6.0,
+     "status": "confirmed",
+     "numerator": 12,
+     "denominator": 200,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.99,
+      "high": 5.72,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.47,
+      "high": 10.19,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_895"
+    },
+    "spend_usd": 312.12,
+    "qualifying_outcomes": 76,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.11,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 5.13,
+     "status": "confirmed",
+     "numerator": 8,
+     "denominator": 156,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.28,
+      "high": 5.21,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.62,
+      "high": 9.79,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_897"
+    },
+    "spend_usd": 832.32,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.46,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.37,
+     "status": "confirmed",
+     "numerator": 28,
+     "denominator": 380,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 7.68,
+      "high": 11.79,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.15,
+      "high": 10.44,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_192",
+    "scope": {
+     "scope_id": "scope_896"
+    },
+    "spend_usd": 593.44,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 21.19,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 5.13,
+     "status": "confirmed",
+     "numerator": 16,
+     "denominator": 312,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 14.66,
+      "high": 31.9,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.18,
+      "high": 8.17,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_193",
+    "scope": {
+     "scope_id": "scope_896"
+    },
+    "spend_usd": 593.44,
+    "qualifying_outcomes": 38,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 15.62,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 6.54,
+     "status": "confirmed",
+     "numerator": 35,
+     "denominator": 535,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 11.38,
+      "high": 22.07,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.74,
+      "high": 8.96,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_394",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Delivered video presentation and timing",
+     "CTA: Install Now versus Learn More"
+    ],
+    "held_fixed": [
+     "Eligible randomized audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer",
+     "Destination"
+    ],
+    "finding": "arm_01 (ad_193, Install Now) recorded 38 confirmed first fulfilled orders at $15.62 per order and a 6.54% seven-day uninstall rate; arm_02 (ad_192, Learn More) recorded 28 at $21.19 per order and a 5.13% uninstall rate. Both met the 10.0% limit. Playback also differed: the smartphone-and-keys shot appears in the ad_193 segment starting at 00:03.201, versus 00:02.768 for ad_192. The test therefore supports ad_193 as the lower-cost delivered cut, but does not isolate the effect of the CTA or the video presentation."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: delivered ad_193 with the opening headline “Coffee break? We've got you.”",
+     "Challenger: ad_193 with only the opening headline changed to “Short break? Order ahead.”"
+    ],
+    "varied": [
+     "Opening on-screen headline only (00:00–00:02 in the creative handoff)"
+    ],
+    "held_fixed": [
+     "Approved pickup-time cue and all other on-screen copy",
+     "Footage and edit timing",
+     "Eligible Seattle audience",
+     "Seattle Instagram feed pickup placement",
+     "Offer",
+     "Destination",
+     "Install Now CTA",
+     "Outcome attribution, fulfillment, and counting rules"
+    ],
+    "decision_rule": "Switch to the challenger only if it has a lower confirmed cost per first fulfilled attributed app order than the concurrent control and its confirmed seven-day uninstall rate is at or below 10.0%; otherwise retain the control if it still meets the limit.",
+    "sample_size_per_arm": 567111561,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.024 vs 0.024), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_394",
+    "detail": "Request: cost_per_outcome with $130 budget, secondary seven_day_uninstall_rate <= 10%, evidence cutoff 2026-06-05."
+   },
+   {
+    "source_id": "scope_895",
+    "detail": "Eligible placement in Seattle. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1688",
+    "detail": "Delivery of ad_12 in scope_895: pooled spend $312.12."
+   },
+   {
+    "source_id": "outcome-report_3548",
+    "detail": "Qualifying outcome report for ad_12 in scope_895: 44 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1757",
+    "detail": "seven_day_uninstall_rate for ad_12 in scope_895: 21 of 321 (6.54%), status confirmed."
+   },
+   {
+    "source_id": "scope_897",
+    "detail": "Eligible placement in Boston. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1692",
+    "detail": "Delivery of ad_12 in scope_897: pooled spend $589.56."
+   },
+   {
+    "source_id": "outcome-report_3556",
+    "detail": "Qualifying outcome report for ad_12 in scope_897: 124 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1761",
+    "detail": "seven_day_uninstall_rate for ad_12 in scope_897: 12 of 200 (6.0%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1687",
+    "detail": "Delivery of ad_13 in scope_895: pooled spend $312.12."
+   },
+   {
+    "source_id": "outcome-report_3546",
+    "detail": "Qualifying outcome report for ad_13 in scope_895: 76 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1756",
+    "detail": "seven_day_uninstall_rate for ad_13 in scope_895: 8 of 156 (5.13%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1691",
+    "detail": "Delivery of ad_13 in scope_897: pooled spend $832.32."
+   },
+   {
+    "source_id": "outcome-report_3554",
+    "detail": "Qualifying outcome report for ad_13 in scope_897: 88 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1760",
+    "detail": "seven_day_uninstall_rate for ad_13 in scope_897: 28 of 380 (7.37%), status confirmed."
+   },
+   {
+    "source_id": "scope_896",
+    "detail": "Eligible placement in Seattle. Spend cap $130."
+   },
+   {
+    "source_id": "delivery_1689",
+    "detail": "Delivery of ad_192 in scope_896: pooled spend $593.44."
+   },
+   {
+    "source_id": "outcome-report_5220",
+    "detail": "Qualifying outcome report for ad_192 in scope_896: 28 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1758",
+    "detail": "seven_day_uninstall_rate for ad_192 in scope_896: 16 of 312 (5.13%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_777",
+    "detail": "Ad limit for ad_192 in scope_896: cap $130 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_1690",
+    "detail": "Delivery of ad_193 in scope_896: pooled spend $593.44."
+   },
+   {
+    "source_id": "outcome-report_5221",
+    "detail": "Qualifying outcome report for ad_193 in scope_896: 38 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1759",
+    "detail": "seven_day_uninstall_rate for ad_193 in scope_896: 35 of 535 (6.54%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_778",
+    "detail": "Ad limit for ad_193 in scope_896: cap $130 (scope_max_spend)."
+   },
+   {
+    "source_id": "ad_193",
+    "detail": "Run this delivered cut unchanged today. The current handoff shows the pickup-time selector over swirling espresso crema at 00:04–00:07 with the line “Pick the time that works for you”; the catalog lists Install Now."
+   },
+   {
+    "source_id": "video-segment_511",
+    "detail": "Delivered playback at 00:03.201–00:07.102 contains the smartphone-and-keys shot and the espresso sequence, consistent with the handoff's pickup sequence."
+   },
+   {
+    "source_id": "video-segment_509",
+    "detail": "The ad_192 smartphone-and-keys segment starts at 00:02.768, showing that the delivered timing differed."
+   },
+   {
+    "source_id": "ad_192",
+    "detail": "The catalog lists Learn More, so the completed comparison also changed the CTA."
+   },
+   {
+    "source_id": "ab-test_394",
+    "detail": "Both completed arms met the uninstall limit; the lower observed cost per order favors ad_193 as a full cut, not any single element."
+   }
+  ],
+  "rationale": "Put the full $130 behind ad_193 in Seattle's Instagram pickup placement to minimize cost per first paid app order after an attributed new install, counted once a participating store fulfills it. It cost $15.62 per confirmed order, with a 6.54% seven-day uninstall rate against the 10.0% ceiling. Reassess if ad_193 exceeds that uninstall ceiling, and shift to ad_192 if ad_193's cost rises above $21.19 while ad_192 still meets the limit."
+ },
+ "seconds": 16.3
+}

@@ -1,0 +1,408 @@
+{
+ "case_id": "case_260",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1264,
+ "pack_sections": [],
+ "model_view_tokens": 670,
+ "evidence_ids": [
+  "ad-limit_98",
+  "ad_46",
+  "ad_47",
+  "case_260",
+  "delivery_1010",
+  "delivery_1011",
+  "delivery_1012",
+  "outcome-report_2081",
+  "outcome-report_2082",
+  "outcome-report_2085",
+  "scope_457",
+  "scope_458",
+  "secondary-report_1079",
+  "secondary-report_1080",
+  "secondary-report_1081"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_47",
+   "scope_id": "scope_457",
+   "allocation_usd": 60.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_47@scope_457: failed_guide_delivery_rate 5.31% passes <= 8.0% but its 95% interval 3.06-9.05% (n=226) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_47@scope_457",
+   "margin_pp": 2.69,
+   "text": "ad_47@scope_457 stays funded while failed_guide_delivery_rate stays <= 8.0% (now 5.31%, margin 2.69 points)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_46@scope_457",
+   "settles_on": "2026-08-23",
+   "text": "ad_46@scope_457 has a report still pending (settles 2026-08-23); the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope_id": "scope_457",
+    "allocation_usd": 60.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_46",
+    "element": "CTA",
+    "proposed_change": "Keep the current CTA unchanged for now; defer a revision and follow-up test.",
+    "reference": "Learn more",
+    "reason": "The Northeast cohort's confirmed download count is pending, not a settled zero.",
+    "source_id": "ad_46"
+   }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_47",
+    "detail": "The Northeast row recorded 36 unique confirmed guide downloads at $5.29 each and has a $60.00 spend cap."
+   },
+   {
+    "source_id": "ad_46",
+    "detail": "The Northeast outcome count is pending until 2026-08-23, after the 2026-08-22 decision deadline. The West Coast row recorded 6 confirmed downloads at $13.36 each but is ineligible for spend. No completed A/B test record was supplied, so these delivery rows cannot establish a creative effect."
+   },
+   {
+    "source_id": "scope_457",
+    "detail": "The Northeast is the only eligible scope."
+   }
+  ],
+  "rationale": "To minimize cost per unique confirmed AI factory guide download, commit $60.00 of the $120.00 budget to ad_47 in the Northeast at $5.29 per download and leave the rest unallocated. Its 5.31% failed guide delivery rate passes the 8.0% limit, but the 95% interval of 3.06–9.05% crosses it. Keep ad_47 funded only while its rate stays at or below 8.0%, and revisit an ad_46 follow-up test only if its report settles at zero confirmed downloads on 2026-08-23.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [
+   "ad_46"
+  ],
+  "constraints": [
+   "Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero.",
+   "Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click."
+  ]
+ },
+ "violations_initial": [
+  {
+   "rule": "required.proposed_test",
+   "item": "comparisons",
+   "message": "a creative edit needs a proposed test (or an analyzed one covering it)"
+  },
+  {
+   "rule": "required.proposed_test",
+   "item": "comparisons",
+   "message": "a proposed comparison was asked for"
+  }
+ ],
+ "repair_used": true,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2674,
+   "cached_tokens": 1709,
+   "output_tokens": 675,
+   "cost_usd": 0.008851,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1192,
+   "cached_tokens": 0,
+   "output_tokens": 719,
+   "cost_usd": 0.009574,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3866,
+  "output": 1394,
+  "cost_usd": 0.018425
+ },
+ "final_row": {
+  "case_id": "case_260",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_457"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_457"
+    },
+    "spend_usd": 160.35,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.52,
+     "status": "confirmed",
+     "numerator": 16,
+     "denominator": 290,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 3.42,
+      "high": 8.77,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_458"
+    },
+    "spend_usd": 80.16,
+    "qualifying_outcomes": 6,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 13.36,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.17,
+     "status": "confirmed",
+     "numerator": 9,
+     "denominator": 174,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.14,
+      "high": 36.59,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.74,
+      "high": 9.54,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_457"
+    },
+    "spend_usd": 190.41,
+    "qualifying_outcomes": 36,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.29,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.31,
+     "status": "confirmed",
+     "numerator": 12,
+     "denominator": 226,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.82,
+      "high": 7.55,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.06,
+      "high": 9.05,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "element": "CTA",
+    "proposed_change": "Keep the current CTA unchanged for now; defer a revision and follow-up test.",
+    "reference": "Learn more",
+    "reason": "The Northeast cohort's confirmed download count is pending, not a settled zero.",
+    "source_id": "ad_46"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_46 with the current CTA (Learn more)",
+     "ad_46 with a revised CTA"
+    ],
+    "varied": [
+     "CTA copy"
+    ],
+    "held_fixed": [
+     "Northeast scope (scope_457)",
+     "Audience eligibility",
+     "All other creative elements",
+     "Landing page and guide delivery flow",
+     "Spend per arm and delivery settings"
+    ],
+    "decision_rule": "Run a randomized comparison only if the Northeast report settles at zero confirmed downloads on 2026-08-23. Adopt the revised CTA only if it produces a reliably lower cost per unique confirmed guide download than the current CTA and its failed guide delivery rate is at or below 8.0%; otherwise keep the current CTA."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_260",
+    "detail": "Request: cost_per_outcome with $120 budget, secondary failed_guide_delivery_rate <= 8%, evidence cutoff 2026-08-19."
+   },
+   {
+    "source_id": "scope_457",
+    "detail": "Eligible placement in Northeast. Spend cap $120."
+   },
+   {
+    "source_id": "delivery_1010",
+    "detail": "Delivery of ad_46 in scope_457: pooled spend $160.35."
+   },
+   {
+    "source_id": "outcome-report_2082",
+    "detail": "Qualifying outcome report for ad_46 in scope_457: None outcomes."
+   },
+   {
+    "source_id": "secondary-report_1079",
+    "detail": "failed_guide_delivery_rate for ad_46 in scope_457: 16 of 290 (5.52%), status confirmed."
+   },
+   {
+    "source_id": "scope_458",
+    "detail": "Eligible placement in West Coast. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1012",
+    "detail": "Delivery of ad_46 in scope_458: pooled spend $80.16."
+   },
+   {
+    "source_id": "outcome-report_2085",
+    "detail": "Qualifying outcome report for ad_46 in scope_458: 6 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1081",
+    "detail": "failed_guide_delivery_rate for ad_46 in scope_458: 9 of 174 (5.17%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1011",
+    "detail": "Delivery of ad_47 in scope_457: pooled spend $190.41."
+   },
+   {
+    "source_id": "outcome-report_2081",
+    "detail": "Qualifying outcome report for ad_47 in scope_457: 36 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1080",
+    "detail": "failed_guide_delivery_rate for ad_47 in scope_457: 12 of 226 (5.31%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_98",
+    "detail": "Ad limit for ad_47 in scope_457: cap $60 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_47",
+    "detail": "The Northeast row recorded 36 unique confirmed guide downloads at $5.29 each and has a $60.00 spend cap."
+   },
+   {
+    "source_id": "ad_46",
+    "detail": "The Northeast outcome count is pending until 2026-08-23, after the 2026-08-22 decision deadline. The West Coast row recorded 6 confirmed downloads at $13.36 each but is ineligible for spend. No completed A/B test record was supplied, so these delivery rows cannot establish a creative effect."
+   }
+  ],
+  "rationale": "To minimize cost per unique confirmed AI factory guide download, commit $60.00 of the $120.00 budget to ad_47 in the Northeast at $5.29 per download and leave the rest unallocated. Its 5.31% failed guide delivery rate passes the 8.0% limit, but the 95% interval of 3.06–9.05% crosses it. Keep ad_47 funded only while its rate stays at or below 8.0%, and revisit an ad_46 follow-up test only if its report settles at zero confirmed downloads on 2026-08-23."
+ },
+ "seconds": 18.3
+}

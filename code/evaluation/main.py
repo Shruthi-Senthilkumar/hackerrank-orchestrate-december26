@@ -62,6 +62,19 @@ def _cited(row, prefix):
     return [e["source_id"] for e in row["evidence_refs_json"] if str(e["source_id"]).startswith(prefix)]
 
 
+def _uncited_secondary_problems(req, key, m, delivery_ids):
+    """No secondary report is cited for this pair. That is correct only when none exists for the requested metric at the
+    cutoff and the plan reports the secondary as unavailable (null)."""
+    marks = ",".join("?" * len(delivery_ids))
+    found = db.query("secondary_reports", f"select report_id from secondary_reports where metric=? and reported_on<=? "
+                     f"and delivery_id in ({marks})", (req["secondary_metric"], req["as_of"], *delivery_ids))
+    if found:
+        return [f"{key[0]}@{key[1]}: secondary report(s) exist at the cutoff but none is cited"]
+    if m["secondary"]["value"] is not None:
+        return [f"{key[0]}@{key[1]}: secondary {m['secondary']['value']} has no report behind it"]
+    return []
+
+
 def recompute_from_citations(req, row, parsed, ctx):
     """Independent recomputation of qualifying outcomes, primary and secondary values for every cited or funded row from
     the outcome and secondary reports the plan cites. Returns a list of problem strings."""
@@ -116,7 +129,7 @@ def recompute_from_citations(req, row, parsed, ctx):
             if m["secondary"]["value"] != want_s:
                 problems.append(f"{key[0]}@{key[1]}: secondary {m['secondary']['value']} != recomputed {want_s}")
         else:
-            problems.append(f"{key[0]}@{key[1]}: no cited secondary report to recompute from")
+            problems.extend(_uncited_secondary_problems(req, key, m, list(outs)))
     return problems
 
 
@@ -213,7 +226,7 @@ def judge(req, row, chain="judge"):
     msgs = [{"role": "system", "content": "Score 1-5 how well the plan's claims follow from the numbers given "
                                           "(5 = every claim supported, 1 = unsupported). JSON {\"score\",\"reason\"}."},
             {"role": "user", "content": llm.data_block("PLAN", body)}]
-    return llm.complete_json("judge", msgs, JudgeScore, case_id=req["case_id"], max_tokens=250, chain=chain)
+    return llm.complete_json("judge", msgs, JudgeScore, case_id=req["case_id"], max_tokens=1000, chain=chain)
 
 
 def verdict(steps, judge_score=None):

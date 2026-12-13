@@ -1,0 +1,328 @@
+{
+ "case_id": "case_535",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1026,
+ "pack_sections": [],
+ "model_view_tokens": 606,
+ "evidence_ids": [
+  "ad-limit_118",
+  "ad_63",
+  "ad_64",
+  "case_535",
+  "delivery_1235",
+  "delivery_1236",
+  "outcome-report_2589",
+  "outcome-report_2591",
+  "scope_605",
+  "secondary-report_1304",
+  "secondary-report_1305"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_63",
+   "scope_id": "scope_605",
+   "allocation_usd": 140.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "min_confirmed_outcomes rule",
+ "risk_notes": [
+  "ad_63@scope_605: install_eligibility_rejection_rate 2.31% passes <= 5.0% but its 95% interval 0.79-6.57% (n=130) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_63@scope_605",
+   "margin_pp": 2.69,
+   "text": "ad_63@scope_605 stays funded while install_eligibility_rejection_rate stays <= 5.0% (now 2.31%, margin 2.69 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_63@scope_605",
+   "runner_up": "ad_64@scope_605",
+   "current": 4.72,
+   "threshold": 8.26,
+   "text": "funding shifts from ad_63@scope_605 to ad_64@scope_605 if the top row's cost per outcome rises above 8.26 (now 4.72)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope_id": "scope_605",
+    "allocation_usd": 140.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_63",
+     "ad_64"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "scope_605 audience and placement",
+     "Delivery window",
+     "Attribution and eligibility rules"
+    ],
+    "decision_rule": "Shift funding to ad_64 within its cap if follow-up confirms at least 10 eligible attributed first app opens and an install eligibility rejection rate of 5.0% or less for ad_64, and ad_63 either costs more per confirmed eligible attributed first app open than ad_64 or no longer establishes that it meets the rejection-rate limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_63",
+    "detail": "21 confirmed eligible attributed first app opens at $4.72 each; 2.31% install eligibility rejection rate, with a 95% interval of 0.79–6.57% (n=130)."
+   },
+   {
+    "source_id": "ad_64",
+    "detail": "12 confirmed eligible attributed first app opens at $8.26 each; 2.0% install eligibility rejection rate and a $70 cap."
+   },
+   {
+    "source_id": "scope_605",
+    "detail": "Eligible scope with a $140 spend ceiling."
+   }
+  ],
+  "rationale": "Commit the remaining $140 today to ad_63 in scope_605: it has 21 confirmed eligible attributed first app opens at the lowest cost of $4.72 each. Its 2.31% install eligibility rejection rate passes the 5.0% limit, though the 95% interval of 0.79–6.57% crosses it. Shift funding to ad_64 within its cap if ad_63 exceeds the 5.0% rejection limit or its cost per eligible first open rises above ad_64’s $8.26, provided ad_64 still qualifies.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": 10.0,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Commit the remaining $140 today.",
+   "Provide a plan before the booking deadline.",
+   "Require at least 10 confirmed outcomes before funding an unproven option.",
+   "Count one eligible first app open following a new install attributed to the ad."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1118,
+   "cached_tokens": 0,
+   "output_tokens": 191,
+   "cost_usd": 0.004146,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2628,
+   "cached_tokens": 1709,
+   "output_tokens": 528,
+   "cost_usd": 0.007289,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3746,
+  "output": 719,
+  "cost_usd": 0.011435
+ },
+ "final_row": {
+  "case_id": "case_535",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_605"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_605"
+    },
+    "spend_usd": 99.16,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.72,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 2.31,
+     "status": "confirmed",
+     "numerator": 3,
+     "denominator": 130,
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.09,
+      "high": 7.63,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.79,
+      "high": 6.57,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_605"
+    },
+    "spend_usd": 99.16,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.26,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 2.0,
+     "status": "confirmed",
+     "numerator": 2,
+     "denominator": 100,
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.73,
+      "high": 16.01,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.55,
+      "high": 7.0,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_63",
+     "ad_64"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "scope_605 audience and placement",
+     "Delivery window",
+     "Attribution and eligibility rules"
+    ],
+    "decision_rule": "Shift funding to ad_64 within its cap if follow-up confirms at least 10 eligible attributed first app opens and an install eligibility rejection rate of 5.0% or less for ad_64, and ad_63 either costs more per confirmed eligible attributed first app open than ad_64 or no longer establishes that it meets the rejection-rate limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_535",
+    "detail": "Request: cost_per_outcome with $140 budget, secondary install_eligibility_rejection_rate <= 5%, evidence cutoff 2026-09-15."
+   },
+   {
+    "source_id": "scope_605",
+    "detail": "Eligible placement in designated area A. Spend cap $140."
+   },
+   {
+    "source_id": "delivery_1235",
+    "detail": "Delivery of ad_63 in scope_605: pooled spend $99.16."
+   },
+   {
+    "source_id": "outcome-report_2591",
+    "detail": "Qualifying outcome report for ad_63 in scope_605: 21 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1304",
+    "detail": "install_eligibility_rejection_rate for ad_63 in scope_605: 3 of 130 (2.31%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1236",
+    "detail": "Delivery of ad_64 in scope_605: pooled spend $99.16."
+   },
+   {
+    "source_id": "outcome-report_2589",
+    "detail": "Qualifying outcome report for ad_64 in scope_605: 12 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1305",
+    "detail": "install_eligibility_rejection_rate for ad_64 in scope_605: 2 of 100 (2.0%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_118",
+    "detail": "Ad limit for ad_64 in scope_605: cap $70 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_63",
+    "detail": "21 confirmed eligible attributed first app opens at $4.72 each; 2.31% install eligibility rejection rate, with a 95% interval of 0.79–6.57% (n=130)."
+   },
+   {
+    "source_id": "ad_64",
+    "detail": "12 confirmed eligible attributed first app opens at $8.26 each; 2.0% install eligibility rejection rate and a $70 cap."
+   }
+  ],
+  "rationale": "Commit the remaining $140 today to ad_63 in scope_605: it has 21 confirmed eligible attributed first app opens at the lowest cost of $4.72 each. Its 2.31% install eligibility rejection rate passes the 5.0% limit, though the 95% interval of 0.79–6.57% crosses it. Shift funding to ad_64 within its cap if ad_63 exceeds the 5.0% rejection limit or its cost per eligible first open rises above ad_64’s $8.26, provided ad_64 still qualifies."
+ },
+ "seconds": 10.6
+}

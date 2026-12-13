@@ -1,0 +1,446 @@
+{
+ "case_id": "case_643",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [
+  "ad 'English' not valid",
+  "ad 'Spanish' not valid"
+ ],
+ "pack_tokens": 2097,
+ "pack_sections": [],
+ "model_view_tokens": 1128,
+ "evidence_ids": [
+  "ab-test_643",
+  "ad_107",
+  "ad_108",
+  "ad_191",
+  "arm_01",
+  "arm_02",
+  "case_643",
+  "delivery_2485",
+  "delivery_2486",
+  "delivery_2487",
+  "outcome-report_5206",
+  "outcome-report_5208",
+  "outcome-report_5210",
+  "scope_1464",
+  "scope_1465",
+  "secondary-report_2496",
+  "secondary-report_2497",
+  "secondary-report_2498"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_107",
+   "scope_id": "scope_1464",
+   "allocation_usd": 140.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "completed comparison to report",
+ "risk_notes": [
+  "ad_107@scope_1464: live_mode_misrouting_rate 0.99% passes <= 2.0% but its 95% interval 0.17-5.4% (n=101) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_107@scope_1464",
+   "margin_pp": 1.01,
+   "text": "ad_107@scope_1464 stays funded while live_mode_misrouting_rate stays <= 2.0% (now 0.99%, margin 1.01 points)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_191@scope_1464",
+   "settles_on": "2026-10-26",
+   "text": "ad_191@scope_1464 has a report still pending (settles 2026-10-26); the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope_id": "scope_1464",
+    "allocation_usd": 140.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_643",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Primary ad copy language: English versus Spanish"
+    ],
+    "held_fixed": [
+     "Video",
+     "Audience eligibility",
+     "Facebook feed placement in US Eastern",
+     "Delivery dates",
+     "Offer",
+     "Destination",
+     "CTA label"
+    ],
+    "finding": "The English arm, ad_107, confirmed 14 first completed assigned test-mode checkouts at $8.05 each and met the 2.0% misrouting limit at 0.99% (1 of 101). The Spanish arm, ad_191, confirmed 28 at $4.03 each, but its misrouting report is pending and the latest audit does not establish a pass under the worst-case rule. The test isolated copy language, not video."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "English copy control (ad_107)",
+     "Spanish copy treatment (ad_191)"
+    ],
+    "varied": [
+     "Primary ad copy language"
+    ],
+    "held_fixed": [
+     "Video",
+     "US Eastern audience eligibility",
+     "Facebook feed placement",
+     "Delivery window",
+     "Offer",
+     "Destination",
+     "CTA",
+     "Outcome and routing definitions"
+    ],
+    "decision_rule": "For a future allocation, switch to Spanish if its confirmed cost per first completed assigned test-mode checkout is lower than English's and its audited worst-case live-mode misrouting rate is at or below 2.0%."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_191",
+    "detail": "The Spanish audit has a fixed denominator of 100 checkouts: 98 adjudicated, one recorded misroute, and two unresolved. Best case: 1 misroute per 100 if neither unresolved checkout was misrouted. Worst case: the recorded misroute plus both unresolved checkouts per 100, above 2%. Spanish can tolerate at most one additional misroute."
+   },
+   {
+    "source_id": "ad_107",
+    "detail": "The English control passes on its observed 0.99% misrouting rate, but its 95% interval of 0.17–5.4% (n=101) crosses the limit."
+   },
+   {
+    "source_id": "scope_1464",
+    "detail": "US Eastern is eligible and its $140 cap supports the full allocation."
+   },
+   {
+    "source_id": "ab-test_643",
+    "detail": "The two arms used the same video; the isolated change was primary copy language."
+   }
+  ],
+  "rationale": "Commit the $140 US Eastern budget to ad_107 to minimize cost per first completed assigned test-mode checkout while keeping live-mode misrouting at or below 2.0%. English passes at 0.99%, though its 95% interval crosses the limit; Spanish is not authorized at today's cutoff because its audit allows a worst case above 2.0%. For a future allocation, reconsider English if its rate rises above 2.0%, or switch to Spanish if routing evidence clears at least one unresolved checkout, establishing a worst case at or below 2.0%, and Spanish retains its lower confirmed cost.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": 2,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "US Eastern"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Commit today's budget for the Payment Link rollout.",
+   "Both language arms used the same video.",
+   "Use the latest Spanish routing audit: the cohort denominator is fixed at 100 checkouts, 98 have been adjudicated, one misroute was recorded among those adjudicated, and two checkouts remain unresolved.",
+   "Each unresolved checkout can add at most one misroute.",
+   "Authorize Spanish spend today only if the worst-case misrouting rate is at or below 2%."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1237,
+   "cached_tokens": 0,
+   "output_tokens": 548,
+   "cost_usd": 0.007954,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3207,
+   "cached_tokens": 1709,
+   "output_tokens": 991,
+   "cost_usd": 0.013077,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4444,
+  "output": 1539,
+  "cost_usd": 0.021031
+ },
+ "final_row": {
+  "case_id": "case_643",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_1464"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_1464"
+    },
+    "spend_usd": 112.7,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.05,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "unit": "percent",
+     "value": 0.99,
+     "status": "confirmed",
+     "numerator": 1,
+     "denominator": 101,
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.8,
+      "high": 14.74,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.17,
+      "high": 5.4,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_1465"
+    },
+    "spend_usd": 95.79,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.9,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "unit": "percent",
+     "value": 1.12,
+     "status": "confirmed",
+     "numerator": 1,
+     "denominator": 89,
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.07,
+      "high": 4.22,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.2,
+      "high": 6.09,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_191",
+    "scope": {
+     "scope_id": "scope_1464"
+    },
+    "spend_usd": 112.7,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.03,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "numerator": null,
+     "denominator": null,
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": null
+    },
+    "interval": {
+     "primary": {
+      "low": 2.78,
+      "high": 6.06,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_643",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Primary ad copy language: English versus Spanish"
+    ],
+    "held_fixed": [
+     "Video",
+     "Audience eligibility",
+     "Facebook feed placement in US Eastern",
+     "Delivery dates",
+     "Offer",
+     "Destination",
+     "CTA label"
+    ],
+    "finding": "The English arm, ad_107, confirmed 14 first completed assigned test-mode checkouts at $8.05 each and met the 2.0% misrouting limit at 0.99% (1 of 101). The Spanish arm, ad_191, confirmed 28 at $4.03 each, but its misrouting report is pending and the latest audit does not establish a pass under the worst-case rule. The test isolated copy language, not video."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "English copy control (ad_107)",
+     "Spanish copy treatment (ad_191)"
+    ],
+    "varied": [
+     "Primary ad copy language"
+    ],
+    "held_fixed": [
+     "Video",
+     "US Eastern audience eligibility",
+     "Facebook feed placement",
+     "Delivery window",
+     "Offer",
+     "Destination",
+     "CTA",
+     "Outcome and routing definitions"
+    ],
+    "decision_rule": "For a future allocation, switch to Spanish if its confirmed cost per first completed assigned test-mode checkout is lower than English's and its audited worst-case live-mode misrouting rate is at or below 2.0%.",
+    "sample_size_per_arm": 778,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.053 vs 0.090), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_643",
+    "detail": "Request: cost_per_outcome with $140 budget, secondary live_mode_misrouting_rate <= 2%, evidence cutoff 2026-10-24."
+   },
+   {
+    "source_id": "scope_1464",
+    "detail": "Eligible placement in US Eastern. Spend cap $140."
+   },
+   {
+    "source_id": "delivery_2485",
+    "detail": "Delivery of ad_107 in scope_1464: pooled spend $112.7."
+   },
+   {
+    "source_id": "outcome-report_5206",
+    "detail": "Qualifying outcome report for ad_107 in scope_1464: 14 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2496",
+    "detail": "live_mode_misrouting_rate for ad_107 in scope_1464: 1 of 101 (0.99%), status confirmed."
+   },
+   {
+    "source_id": "scope_1465",
+    "detail": "Eligible placement in US Pacific. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2487",
+    "detail": "Delivery of ad_108 in scope_1465: pooled spend $95.79."
+   },
+   {
+    "source_id": "outcome-report_5210",
+    "detail": "Qualifying outcome report for ad_108 in scope_1465: 33 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2498",
+    "detail": "live_mode_misrouting_rate for ad_108 in scope_1465: 1 of 89 (1.12%), status confirmed."
+   },
+   {
+    "source_id": "delivery_2486",
+    "detail": "Delivery of ad_191 in scope_1464: pooled spend $112.7."
+   },
+   {
+    "source_id": "outcome-report_5208",
+    "detail": "Qualifying outcome report for ad_191 in scope_1464: 28 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2497",
+    "detail": "live_mode_misrouting_rate for ad_191 in scope_1464: None of None (None%), status pending."
+   },
+   {
+    "source_id": "ad_191",
+    "detail": "The Spanish audit has a fixed denominator of 100 checkouts: 98 adjudicated, one recorded misroute, and two unresolved. Best case: 1 misroute per 100 if neither unresolved checkout was misrouted. Worst case: the recorded misroute plus both unresolved checkouts per 100, above 2%. Spanish can tolerate at most one additional misroute."
+   },
+   {
+    "source_id": "ad_107",
+    "detail": "The English control passes on its observed 0.99% misrouting rate, but its 95% interval of 0.17–5.4% (n=101) crosses the limit."
+   },
+   {
+    "source_id": "ab-test_643",
+    "detail": "The two arms used the same video; the isolated change was primary copy language."
+   }
+  ],
+  "rationale": "Commit the $140 US Eastern budget to ad_107 to minimize cost per first completed assigned test-mode checkout while keeping live-mode misrouting at or below 2.0%. English passes at 0.99%, though its 95% interval crosses the limit; Spanish is not authorized at today's cutoff because its audit allows a worst case above 2.0%. For a future allocation, reconsider English if its rate rises above 2.0%, or switch to Spanish if routing evidence clears at least one unresolved checkout, establishing a worst case at or below 2.0%, and Spanish retains its lower confirmed cost."
+ },
+ "seconds": 19.4
+}

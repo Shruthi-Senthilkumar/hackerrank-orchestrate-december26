@@ -1,0 +1,280 @@
+{
+ "case_id": "case_370",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1064,
+ "pack_sections": [],
+ "model_view_tokens": 622,
+ "evidence_ids": [
+  "ad-limit_309",
+  "ad-limit_311",
+  "ad_41",
+  "ad_42",
+  "case_370",
+  "delivery_1668",
+  "delivery_1669",
+  "outcome-report_3507",
+  "outcome-report_3509",
+  "scope_883",
+  "scope_884",
+  "secondary-report_1737",
+  "secondary-report_1738"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_42",
+   "scope_id": "scope_884",
+   "allocation_usd": 80.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_42@scope_884",
+   "margin_pp": 5.12,
+   "text": "ad_42@scope_884 stays funded while eligible_fold8_return_rate stays <= 10.0% (now 4.88%, margin 5.12 points)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope_id": "scope_884",
+    "allocation_usd": 80.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "The goal is to minimize cost per retained eligible Fold8 switcher order within the $160 budget. The secondary limit is an eligible Fold8 return rate of no more than 10%; ad_42 is at 4.88%, with 5.12 percentage points of margin. The plan funds ad_42 at $80, leaving $80 unallocated. ad_42 stays funded while its return rate remains at or below 10.0%.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "capacity_check",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Additional spend must be usable before the next operating cutoff.",
+   "Count one paid and fulfilled Fold8 switcher order per eligible household only if it is kept through the return window."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1106,
+   "cached_tokens": 0,
+   "output_tokens": 274,
+   "cost_usd": 0.004952,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "parse_question/reask",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1194,
+   "cached_tokens": 1103,
+   "output_tokens": 271,
+   "cost_usd": 0.003002,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 670,
+   "cached_tokens": 0,
+   "output_tokens": 356,
+   "cost_usd": 0.000245,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2970,
+  "output": 901,
+  "cost_usd": 0.008199
+ },
+ "final_row": {
+  "case_id": "case_370",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_884"
+    },
+    "allocation_usd": 80
+   }
+  ],
+  "unallocated_budget_usd": 80,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_883"
+    },
+    "spend_usd": 679.84,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.05,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 7.94,
+     "status": "confirmed",
+     "numerator": 25,
+     "denominator": 315,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.48,
+      "high": 4.74,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.43,
+      "high": 11.45,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_884"
+    },
+    "spend_usd": 679.84,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.67,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 4.88,
+     "status": "confirmed",
+     "numerator": 16,
+     "denominator": 328,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.74,
+      "high": 6.83,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.02,
+      "high": 7.78,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_370",
+    "detail": "Request: cost_per_outcome with $160 budget, secondary eligible_fold8_return_rate <= 10%, evidence cutoff 2026-03-25."
+   },
+   {
+    "source_id": "scope_883",
+    "detail": "Eligible placement in California. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1668",
+    "detail": "Delivery of ad_41 in scope_883: pooled spend $679.84."
+   },
+   {
+    "source_id": "outcome-report_3507",
+    "detail": "Qualifying outcome report for ad_41 in scope_883: 168 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1737",
+    "detail": "eligible_fold8_return_rate for ad_41 in scope_883: 25 of 315 (7.94%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_309",
+    "detail": "Ad limit for ad_41 in scope_883: cap $0 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "scope_884",
+    "detail": "Eligible placement in Texas. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1669",
+    "detail": "Delivery of ad_42 in scope_884: pooled spend $679.84."
+   },
+   {
+    "source_id": "outcome-report_3509",
+    "detail": "Qualifying outcome report for ad_42 in scope_884: 120 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1738",
+    "detail": "eligible_fold8_return_rate for ad_42 in scope_884: 16 of 328 (4.88%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_311",
+    "detail": "Ad limit for ad_42 in scope_884: cap $80 (ad_limit_max_spend)."
+   }
+  ],
+  "rationale": "The goal is to minimize cost per retained eligible Fold8 switcher order within the $160 budget. The secondary limit is an eligible Fold8 return rate of no more than 10%; ad_42 is at 4.88%, with 5.12 percentage points of margin. The plan funds ad_42 at $80, leaving $80 unallocated. ad_42 stays funded while its return rate remains at or below 10.0%."
+ },
+ "seconds": 11.6
+}

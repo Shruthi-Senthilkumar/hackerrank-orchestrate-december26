@@ -1,0 +1,443 @@
+{
+ "case_id": "case_625",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1376,
+ "pack_sections": [],
+ "model_view_tokens": 781,
+ "evidence_ids": [
+  "ad-limit_692",
+  "ad-limit_695",
+  "ad_169",
+  "ad_75",
+  "ad_76",
+  "case_625",
+  "delivery_2366",
+  "delivery_2367",
+  "delivery_2368",
+  "outcome-report_4968",
+  "outcome-report_4970",
+  "outcome-report_4972",
+  "scope_1375",
+  "scope_1376",
+  "secondary-report_2377",
+  "secondary-report_2378",
+  "secondary-report_2379"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_75",
+   "scope_id": "scope_1375",
+   "allocation_usd": 155.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_75@scope_1375: dealer_no_show_rate 14.0% passes <= 18.0% but its 95% interval 10.24-18.85% (n=250) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_75@scope_1375",
+   "margin_pp": 4.0,
+   "text": "ad_75@scope_1375 stays funded while dealer_no_show_rate stays <= 18.0% (now 14.0%, margin 4.0 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_75@scope_1375",
+   "runner_up": "ad_76@scope_1375",
+   "current": 6.27,
+   "threshold": 6.27,
+   "text": "funding shifts from ad_75@scope_1375 to ad_76@scope_1375 if the top row's cost per outcome rises above 6.27 (now 6.27)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope_id": "scope_1375",
+    "allocation_usd": 128.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_76",
+    "element": "On-art electric-trim label",
+    "proposed_change": "Use the exact cue “E-TECH ELECTRIC” next to “RENAULT KANGOO” in future dealer-calendar artwork. Replace generic “KANGOO VAN” artwork text rather than relying on the body copy to identify the trim.",
+    "reference": "ad_76 artwork: “RENAULT KANGOO | E-TECH ELECTRIC”; ad_75 artwork: “RENAULT | KANGOO VAN | KANGOO VAN”.",
+    "reason": "The artwork should identify the electric trim that qualifies for the attended test drive. Keep the participating-dealer booking request in the copy.",
+    "source_id": "ad_76"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Generic artwork label: KANGOO VAN",
+     "Exact trim artwork label: E-TECH ELECTRIC"
+    ],
+    "varied": [
+     "Artwork label only"
+    ],
+    "held_fixed": [
+     "Vehicle image and layout",
+     "Participating-dealer booking copy and Book Now CTA",
+     "Greater London audience, delivery settings and reporting window",
+     "One attended Kangoo E-Tech electric test drive per eligible business"
+    ],
+    "decision_rule": "Test outside the signed dealer-calendar placement. Roll out the exact-label edit to other placements if it lowers cost per confirmed attended eligible Kangoo E-Tech electric test drive versus the generic label and its dealer no-show rate is confirmed at or below 18.0%; keep the exact cue on signed dealer-calendar artwork regardless."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_75",
+    "detail": "The copy names the Kangoo E-Tech electric but asks readers to get a closer look before booking; the CTA is “Learn More” and the artwork says only “KANGOO VAN.” Cost per outcome is $6.27 and the 14.0% no-show rate passes on the point estimate, but the 95% interval of 10.24–18.85% crosses the 18.0% limit."
+   },
+   {
+    "source_id": "ad_76",
+    "detail": "The copy asks small fleets to book a Kangoo E-Tech electric test drive with a participating Renault dealer, the CTA is “Book Now,” and the artwork explicitly reads “RENAULT KANGOO | E-TECH ELECTRIC.” Cost per outcome is $6.27, confirmed dealer no-show rate is 14.29%, and the row cap is $128."
+   },
+   {
+    "source_id": "scope_1375",
+    "detail": "Eligible Greater London scope for the requested reservation."
+   }
+  ],
+  "rationale": "Minimize cost per attended Kangoo E-Tech electric test drive, counting one per eligible business, within the $155 Greater London budget and the 18.0% dealer no-show limit. Reserve ad_76 at its $128 cap and leave the rest unallocated: it costs $6.27 per outcome, passes at 14.29%, and explicitly identifies the electric trim in both copy and artwork. Ad_75 ties on cost and passes at 14.0%, but its 95% interval of 10.24–18.85% crosses the limit and its artwork does not name the electric trim. Revisit the reservation if ad_76 no longer confirms a no-show rate at or below 18.0%; an edited ad_75 could compete only once it meets the placement conditions, confirms that limit, and beats $6.27 per outcome.",
+  "override_reason": "The suggested ad_75 passes the numeric limit, but its look-before-booking copy, Learn More CTA, and generic KANGOO VAN artwork do not support the signed dealer-calendar placement. Ad_76 directly asks for a participating-dealer booking and names the electric trim in the artwork, so reserve it up to its row cap.",
+  "override_evidence": [
+   "ad_75",
+   "ad_76",
+   "scope_1375"
+  ],
+  "asks_for": [
+   "allocation",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Greater London"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Book the Renault dealer-calendar placement on 2026-04-24.",
+   "Compare both units' copy and artwork against the signed conditions.",
+   "Count one attended test drive in the featured electric trim per eligible business."
+  ]
+ },
+ "violations_initial": [
+  {
+   "rule": "creative.quote_not_found",
+   "item": "creative_recommendations[0]",
+   "message": "quoted text not found in ad copy or on-screen text: RENAULT KANGOO | E-TECH ELECTRIC"
+  },
+  {
+   "rule": "creative.quote_not_found",
+   "item": "creative_recommendations[0]",
+   "message": "quoted text not found in ad copy or on-screen text: RENAULT | KANGOO VAN | KANGOO VAN"
+  }
+ ],
+ "repair_used": true,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "override_accepted: The suggested ad_75 passes the numeric limit, but its look-before-booking copy, Learn More CTA, and generic KANGOO VAN artwork do not support the signed dealer- (cites ['ad_75', 'ad_76', 'scope_1375'])"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1125,
+   "cached_tokens": 0,
+   "output_tokens": 261,
+   "cost_usd": 0.00486,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2817,
+   "cached_tokens": 1709,
+   "output_tokens": 1118,
+   "cost_usd": 0.013567,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1659,
+   "cached_tokens": 0,
+   "output_tokens": 1020,
+   "cost_usd": 0.013518,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 5601,
+  "output": 2399,
+  "cost_usd": 0.031945
+ },
+ "final_row": {
+  "case_id": "case_625",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_1375"
+    },
+    "allocation_usd": 128
+   }
+  ],
+  "unallocated_budget_usd": 27,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_169",
+    "scope": {
+     "scope_id": "scope_1376"
+    },
+    "spend_usd": 425.55,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.73,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "unit": "percent",
+     "value": 16.04,
+     "status": "confirmed",
+     "numerator": 85,
+     "denominator": 530,
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.85,
+      "high": 5.88,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 13.16,
+      "high": 19.4,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1375"
+    },
+    "spend_usd": 376.3,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.27,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "unit": "percent",
+     "value": 14.0,
+     "status": "confirmed",
+     "numerator": 35,
+     "denominator": 250,
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.87,
+      "high": 8.22,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 10.24,
+      "high": 18.85,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_1375"
+    },
+    "spend_usd": 376.3,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.27,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "unit": "percent",
+     "value": 14.29,
+     "status": "confirmed",
+     "numerator": 29,
+     "denominator": 203,
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.87,
+      "high": 8.22,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 10.13,
+      "high": 19.76,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_76",
+    "element": "On-art electric-trim label",
+    "proposed_change": "Use the exact cue “E-TECH ELECTRIC” next to “RENAULT KANGOO” in future dealer-calendar artwork. Replace generic “KANGOO VAN” artwork text rather than relying on the body copy to identify the trim.",
+    "reference": "ad_76 artwork: “RENAULT KANGOO” and “E-TECH ELECTRIC”; ad_75 artwork: “KANGOO VAN”.",
+    "reason": "The artwork should identify the electric trim that qualifies for the attended test drive. Keep the participating-dealer booking request in the copy.",
+    "source_id": "ad_76"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Generic artwork label: KANGOO VAN",
+     "Exact trim artwork label: E-TECH ELECTRIC"
+    ],
+    "varied": [
+     "Artwork label only"
+    ],
+    "held_fixed": [
+     "Vehicle image and layout",
+     "Participating-dealer booking copy and Book Now CTA",
+     "Greater London audience, delivery settings and reporting window",
+     "One attended Kangoo E-Tech electric test drive per eligible business"
+    ],
+    "decision_rule": "Test outside the signed dealer-calendar placement. Roll out the exact-label edit to other placements if it lowers cost per confirmed attended eligible Kangoo E-Tech electric test drive versus the generic label and its dealer no-show rate is confirmed at or below 18.0%; keep the exact cue on signed dealer-calendar artwork regardless."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_625",
+    "detail": "Request: cost_per_outcome with $155 budget, secondary dealer_no_show_rate <= 18%, evidence cutoff 2026-04-24."
+   },
+   {
+    "source_id": "scope_1376",
+    "detail": "Eligible placement in West Midlands. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2368",
+    "detail": "Delivery of ad_169 in scope_1376: pooled spend $425.55."
+   },
+   {
+    "source_id": "outcome-report_4972",
+    "detail": "Qualifying outcome report for ad_169 in scope_1376: 90 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2379",
+    "detail": "dealer_no_show_rate for ad_169 in scope_1376: 85 of 530 (16.04%), status confirmed."
+   },
+   {
+    "source_id": "scope_1375",
+    "detail": "Eligible placement in Greater London. Spend cap $155."
+   },
+   {
+    "source_id": "delivery_2366",
+    "detail": "Delivery of ad_75 in scope_1375: pooled spend $376.3."
+   },
+   {
+    "source_id": "outcome-report_4968",
+    "detail": "Qualifying outcome report for ad_75 in scope_1375: 60 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2377",
+    "detail": "dealer_no_show_rate for ad_75 in scope_1375: 35 of 250 (14.0%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_695",
+    "detail": "Ad limit for ad_75 in scope_1375: cap $155 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_2367",
+    "detail": "Delivery of ad_76 in scope_1375: pooled spend $376.3."
+   },
+   {
+    "source_id": "outcome-report_4970",
+    "detail": "Qualifying outcome report for ad_76 in scope_1375: 60 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2378",
+    "detail": "dealer_no_show_rate for ad_76 in scope_1375: 29 of 203 (14.29%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_692",
+    "detail": "Ad limit for ad_76 in scope_1375: cap $128 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_75",
+    "detail": "The copy names the Kangoo E-Tech electric but asks readers to get a closer look before booking; the CTA is “Learn More” and the artwork says only “KANGOO VAN.” Cost per outcome is $6.27 and the 14.0% no-show rate passes on the point estimate, but the 95% interval of 10.24–18.85% crosses the 18.0% limit."
+   },
+   {
+    "source_id": "ad_76",
+    "detail": "The copy asks small fleets to book a Kangoo E-Tech electric test drive with a participating Renault dealer, the CTA is “Book Now,” and the artwork explicitly reads “RENAULT KANGOO | E-TECH ELECTRIC.” Cost per outcome is $6.27, confirmed dealer no-show rate is 14.29%, and the row cap is $128."
+   }
+  ],
+  "rationale": "Minimize cost per attended Kangoo E-Tech electric test drive, counting one per eligible business, within the $155 Greater London budget and the 18.0% dealer no-show limit. Reserve ad_76 at its $128 cap and leave the rest unallocated: it costs $6.27 per outcome, passes at 14.29%, and explicitly identifies the electric trim in both copy and artwork. Ad_75 ties on cost and passes at 14.0%, but its 95% interval of 10.24–18.85% crosses the limit and its artwork does not name the electric trim. Revisit the reservation if ad_76 no longer confirms a no-show rate at or below 18.0%; an edited ad_75 could compete only once it meets the placement conditions, confirms that limit, and beats $6.27 per outcome."
+ },
+ "seconds": 30.5
+}

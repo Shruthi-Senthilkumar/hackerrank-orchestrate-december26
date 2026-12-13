@@ -1,0 +1,453 @@
+{
+ "case_id": "case_91",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1212,
+ "pack_sections": [],
+ "model_view_tokens": 602,
+ "evidence_ids": [
+  "ad-limit_49",
+  "ad_58",
+  "ad_61",
+  "case_91",
+  "delivery_789",
+  "delivery_790",
+  "delivery_791",
+  "outcome-report_1577",
+  "outcome-report_1579",
+  "outcome-report_1581",
+  "scope_313",
+  "scope_314",
+  "secondary-report_858",
+  "secondary-report_859",
+  "secondary-report_860"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_58",
+   "scope_id": "scope_313",
+   "allocation_usd": 83.0
+  },
+  {
+   "ad_variant_id": "ad_61",
+   "scope_id": "scope_314",
+   "allocation_usd": 64.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_58@scope_313: two_channel_publication_failure_rate 9.43% passes <= 12.0% but its 95% interval 4.1-20.25% (n=53) crosses the limit",
+  "ad_61@scope_314: two_channel_publication_failure_rate 10.0% passes <= 12.0% but its 95% interval 4.35-21.36% (n=50) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_58@scope_313",
+   "margin_pp": 2.57,
+   "text": "ad_58@scope_313 stays funded while two_channel_publication_failure_rate stays <= 12.0% (now 9.43%, margin 2.57 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_61@scope_314",
+   "margin_pp": 2.0,
+   "text": "ad_61@scope_314 stays funded while two_channel_publication_failure_rate stays <= 12.0% (now 10.0%, margin 2.0 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_58@scope_313",
+   "runner_up": "ad_61@scope_314",
+   "current": 4.19,
+   "threshold": 5.45,
+   "text": "funding shifts from ad_58@scope_313 to ad_61@scope_314 if the top row's cost per outcome rises above 5.45 (now 4.19)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_61@scope_313",
+   "secondary_pct": 14.75,
+   "limit_pct": 12.0,
+   "text": "ad_61@scope_313 has a better cost_per_outcome (3.3) but its two_channel_publication_failure_rate 14.75% misses <= 12.0%; it would win if that reached 12.0% or better"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope_id": "scope_313",
+    "allocation_usd": 83.0
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope_id": "scope_314",
+    "allocation_usd": 64.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_58",
+    "element": "Workspace prompt helper line",
+    "proposed_change": "Replace “Open on the calendar” with “Before scheduling, check that both assigned channels are selected.” Keep the “Schedule a test post” CTA and the calendar destination unchanged.",
+    "reference": "“Open on the calendar”",
+    "reason": "The revised line makes the two-channel requirement explicit before scheduling. Test whether it lowers the cost of a confirmed two-channel publication without exceeding the failure-rate limit.",
+    "source_id": "ad_58"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: US Eastern ad_58 with “Open on the calendar”",
+     "Challenger: US Eastern ad_58 with “Before scheduling, check that both assigned channels are selected.”"
+    ],
+    "varied": [
+     "Workspace prompt helper text only"
+    ],
+    "held_fixed": [
+     "US Eastern eligible workspace audience and workspace prompt placement",
+     "Prompt layout, “Schedule a test post” CTA, and calendar destination",
+     "Delivery window, equal media per arm, and outcome confirmation rules"
+    ],
+    "finding": "Do not launch from this allocation: the post-rollout balance cannot fund two arms at the required minimum of $24 each. The April 10, 2026 review date is not supported for a switch because the pack does not establish that scheduled posts from the follow-up would settle by then.",
+    "decision_rule": "Once both arms have mature results from at least $24 of media per arm, switch the US Eastern prompt only if the challenger has a lower cost per workspace with a first confirmed two-channel cross-post than the concurrent control and a confirmed two-channel publication failure rate of 12.0% or less. Count each workspace once, only when its first announcement is confirmed live on both assigned channels; do not switch on pending results."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_58",
+    "detail": "US Eastern: $4.19 per confirmed outcome and 9.43% publication failure; meets the limit."
+   },
+   {
+    "source_id": "ad_61",
+    "detail": "US Eastern: $3.30 per confirmed outcome and 14.75% failure; misses the limit. US Pacific: $5.45 per confirmed outcome and 10.0% failure; meets the limit. No completed A/B record is supplied, so the mature US Eastern rows support a comparison of the full prompts, not attribution to a single line."
+   },
+   {
+    "source_id": "scope_313",
+    "detail": "US Eastern is eligible; fund ad_58 to its $83 ad cap and do not reserve media for an underfunded test."
+   },
+   {
+    "source_id": "scope_314",
+    "detail": "US Pacific is eligible; fund ad_61 to the $64 scope cap."
+   }
+  ],
+  "rationale": "Use the $174 budget to minimize cost per first confirmed two-channel cross-post while keeping publication failure at or below 12.0%. Fund US Eastern at $83 and US Pacific at $64: their observed failure rates pass at 9.43% and 10.0%, respectively, but both 95% intervals cross the limit. The remaining budget cannot support the $24-per-arm test, and mature results are not assured by April 10. Revisit the rollout if either funded row exceeds 12.0%, if Eastern ad_58 rises above Pacific's $5.45 per outcome, or if Eastern ad_61 reaches 12.0% failure or less at its current $3.30 per outcome.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": 24.0,
+  "one_time_fees": [],
+  "number_of_arms": 2,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "US Eastern",
+   "US Pacific"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "The workspace prompt test must be text-only.",
+   "Use mature evidence to fund approved rollout placements in US Eastern and US Pacific up to their applicable caps.",
+   "Assess a separate test slot in US Eastern using only the balance after rollout allocations.",
+   "The comparison requires at least $24 of media per arm.",
+   "Count a workspace once its first announcement is confirmed live on both assigned channels."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "test cost: 2 arms x 24.0 + fees 0 = 48.0 vs available 27.0"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1174,
+   "cached_tokens": 0,
+   "output_tokens": 504,
+   "cost_usd": 0.007388,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2842,
+   "cached_tokens": 1709,
+   "output_tokens": 1029,
+   "cost_usd": 0.012727,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4016,
+  "output": 1533,
+  "cost_usd": 0.020115
+ },
+ "final_row": {
+  "case_id": "case_91",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_313"
+    },
+    "allocation_usd": 83
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_314"
+    },
+    "allocation_usd": 64
+   }
+  ],
+  "unallocated_budget_usd": 27,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_313"
+    },
+    "spend_usd": 109.0,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.19,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "unit": "percent",
+     "value": 9.43,
+     "status": "confirmed",
+     "numerator": 5,
+     "denominator": 53,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.86,
+      "high": 6.42,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.1,
+      "high": 20.25,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_313"
+    },
+    "spend_usd": 109.0,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.3,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "unit": "percent",
+     "value": 14.75,
+     "status": "confirmed",
+     "numerator": 9,
+     "denominator": 61,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 2.35,
+      "high": 4.8,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.96,
+      "high": 25.72,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_314"
+    },
+    "spend_usd": 109.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.45,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "unit": "percent",
+     "value": 10.0,
+     "status": "confirmed",
+     "numerator": 5,
+     "denominator": 50,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.53,
+      "high": 8.93,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.35,
+      "high": 21.36,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "element": "Workspace prompt helper line",
+    "proposed_change": "Replace “Open on the calendar” with “Before scheduling, check that both assigned channels are selected.” Keep the “Schedule a test post” CTA and the calendar destination unchanged.",
+    "reference": "“Open on the calendar”",
+    "reason": "The revised line makes the two-channel requirement explicit before scheduling. Test whether it lowers the cost of a confirmed two-channel publication without exceeding the failure-rate limit.",
+    "source_id": "ad_58"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: US Eastern ad_58 with “Open on the calendar”",
+     "Challenger: US Eastern ad_58 with “Before scheduling, check that both assigned channels are selected.”"
+    ],
+    "varied": [
+     "Workspace prompt helper text only"
+    ],
+    "held_fixed": [
+     "US Eastern eligible workspace audience and workspace prompt placement",
+     "Prompt layout, “Schedule a test post” CTA, and calendar destination",
+     "Delivery window, equal media per arm, and outcome confirmation rules"
+    ],
+    "finding": "Do not launch from this allocation: the post-rollout balance cannot fund two arms at the required minimum of $24 each. The April 10, 2026 review date is not supported for a switch because the pack does not establish that scheduled posts from the follow-up would settle by then.",
+    "decision_rule": "Once both arms have mature results from at least $24 of media per arm, switch the US Eastern prompt only if the challenger has a lower cost per workspace with a first confirmed two-channel cross-post than the concurrent control and a confirmed two-channel publication failure rate of 12.0% or less. Count each workspace once, only when its first announcement is confirmed live on both assigned channels; do not switch on pending results.",
+    "estimated_cost_usd": 48,
+    "available_for_test_usd": 27,
+    "fits_budget": false
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_91",
+    "detail": "Request: cost_per_outcome with $174 budget, secondary two_channel_publication_failure_rate <= 12%, evidence cutoff 2026-04-07."
+   },
+   {
+    "source_id": "scope_313",
+    "detail": "Eligible placement in US Eastern. Spend cap $101."
+   },
+   {
+    "source_id": "delivery_789",
+    "detail": "Delivery of ad_58 in scope_313: pooled spend $109.0."
+   },
+   {
+    "source_id": "outcome-report_1577",
+    "detail": "Qualifying outcome report for ad_58 in scope_313: 26 outcomes."
+   },
+   {
+    "source_id": "secondary-report_858",
+    "detail": "two_channel_publication_failure_rate for ad_58 in scope_313: 5 of 53 (9.43%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_49",
+    "detail": "Ad limit for ad_58 in scope_313: cap $83 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "delivery_791",
+    "detail": "Delivery of ad_61 in scope_313: pooled spend $109.0."
+   },
+   {
+    "source_id": "outcome-report_1581",
+    "detail": "Qualifying outcome report for ad_61 in scope_313: 33 outcomes."
+   },
+   {
+    "source_id": "secondary-report_860",
+    "detail": "two_channel_publication_failure_rate for ad_61 in scope_313: 9 of 61 (14.75%), status confirmed."
+   },
+   {
+    "source_id": "scope_314",
+    "detail": "Eligible placement in US Pacific. Spend cap $64."
+   },
+   {
+    "source_id": "delivery_790",
+    "detail": "Delivery of ad_61 in scope_314: pooled spend $109.0."
+   },
+   {
+    "source_id": "outcome-report_1579",
+    "detail": "Qualifying outcome report for ad_61 in scope_314: 20 outcomes."
+   },
+   {
+    "source_id": "secondary-report_859",
+    "detail": "two_channel_publication_failure_rate for ad_61 in scope_314: 5 of 50 (10.0%), status confirmed."
+   },
+   {
+    "source_id": "ad_58",
+    "detail": "US Eastern: $4.19 per confirmed outcome and 9.43% publication failure; meets the limit."
+   },
+   {
+    "source_id": "ad_61",
+    "detail": "US Eastern: $3.30 per confirmed outcome and 14.75% failure; misses the limit. US Pacific: $5.45 per confirmed outcome and 10.0% failure; meets the limit. No completed A/B record is supplied, so the mature US Eastern rows support a comparison of the full prompts, not attribution to a single line."
+   }
+  ],
+  "rationale": "Use the $174 budget to minimize cost per first confirmed two-channel cross-post while keeping publication failure at or below 12.0%. Fund US Eastern at $83 and US Pacific at $64: their observed failure rates pass at 9.43% and 10.0%, respectively, but both 95% intervals cross the limit. The remaining budget cannot support the $24-per-arm test, and mature results are not assured by April 10. Revisit the rollout if either funded row exceeds 12.0%, if Eastern ad_58 rises above Pacific's $5.45 per outcome, or if Eastern ad_61 reaches 12.0% failure or less at its current $3.30 per outcome."
+ },
+ "seconds": 19.6
+}

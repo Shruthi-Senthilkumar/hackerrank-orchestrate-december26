@@ -1,0 +1,322 @@
+{
+ "case_id": "case_382",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1353,
+ "pack_sections": [],
+ "model_view_tokens": 760,
+ "evidence_ids": [
+  "ad_107",
+  "ad_108",
+  "case_382",
+  "delivery_1113",
+  "delivery_1114",
+  "delivery_1115",
+  "outcome-report_2319",
+  "outcome-report_2320",
+  "outcome-report_2322",
+  "scope_525",
+  "scope_526",
+  "secondary-report_2522",
+  "secondary-report_2523"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_107",
+   "scope_id": "scope_525",
+   "allocation_usd": 140.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [
+  "ad_107@scope_525: first_attempt_assigned_test_link_share 95.0% passes >= 95.0% but its 95% interval 88.82-97.85% (n=100) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_107@scope_525",
+   "margin_pp": 0.0,
+   "text": "ad_107@scope_525 stays funded while first_attempt_assigned_test_link_share stays >= 95.0% (now 95.0%, margin 0.0 points)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_108@scope_525",
+   "secondary_pct": 91.0,
+   "limit_pct": 95.0,
+   "text": "ad_108@scope_525 has a better cost_per_outcome (5.31) but its first_attempt_assigned_test_link_share 91.0% misses >= 95.0%; it would win if that reached 95.0% or better"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_107@scope_526",
+   "settles_on": null,
+   "text": "ad_107@scope_526 has a report still pending; the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope_id": "scope_525",
+    "allocation_usd": 140.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "The goal is to minimize cost per first completed assigned test-mode checkout; the full $140 budget goes to ad_107 in scope_525 at $6.95 per outcome. Its first-attempt assigned test-link share is 95.0%, meeting the ≥95% secondary limit, though the 95% interval crosses the floor (88.82–97.85%, n=100). Ad_107 stays funded while its share remains ≥95.0%; ad_108 would win if its share reached 95.0% or better.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "US Eastern"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Make one US Eastern Payment Link booking.",
+   "Minimize cost per merchant’s first completed checkout on the assigned test-mode link.",
+   "Require an audited first-attempt assigned test-mode link rate of at least 95%, measured as audited merchants whose first checkout attempt used their assigned test-mode link divided by all audited merchants who attempted a checkout.",
+   "A corrected retry can count as an eventual qualifying checkout but cannot count toward the first-attempt routing floor.",
+   "Require zero live-mode misroutes in a separate live-mode routing audit; this requirement and the first-attempt routing floor apply independently."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1186,
+   "cached_tokens": 0,
+   "output_tokens": 262,
+   "cost_usd": 0.004992,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 841,
+   "cached_tokens": 0,
+   "output_tokens": 373,
+   "cost_usd": 0.000271,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2027,
+  "output": 635,
+  "cost_usd": 0.005263
+ },
+ "final_row": {
+  "case_id": "case_382",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_525"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_525"
+    },
+    "spend_usd": 632.03,
+    "qualifying_outcomes": 91,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.95,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_attempt_assigned_test_link_share",
+     "unit": "percent",
+     "value": 95.0,
+     "status": "confirmed",
+     "numerator": 95,
+     "denominator": 100,
+     "operator": ">=",
+     "limit": 95.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.66,
+      "high": 8.63,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 88.82,
+      "high": 97.85,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_526"
+    },
+    "spend_usd": 632.03,
+    "qualifying_outcomes": 196,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.22,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_attempt_assigned_test_link_share",
+     "unit": "percent",
+     "value": null,
+     "status": "unavailable",
+     "numerator": null,
+     "denominator": null,
+     "operator": ">=",
+     "limit": 95.0,
+     "meets_limit": null
+    },
+    "interval": {
+     "primary": {
+      "low": 2.8,
+      "high": 3.73,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_525"
+    },
+    "spend_usd": 632.03,
+    "qualifying_outcomes": 119,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.31,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_attempt_assigned_test_link_share",
+     "unit": "percent",
+     "value": 91.0,
+     "status": "confirmed",
+     "numerator": 91,
+     "denominator": 100,
+     "operator": ">=",
+     "limit": 95.0,
+     "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 4.44,
+      "high": 6.41,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 83.77,
+      "high": 95.19,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_382",
+    "detail": "Request: cost_per_outcome with $140 budget, secondary first_attempt_assigned_test_link_share >= 95%, evidence cutoff 2026-10-23."
+   },
+   {
+    "source_id": "scope_525",
+    "detail": "Eligible placement in US Eastern. Spend cap $140."
+   },
+   {
+    "source_id": "delivery_1113",
+    "detail": "Delivery of ad_107 in scope_525: pooled spend $632.03."
+   },
+   {
+    "source_id": "outcome-report_2320",
+    "detail": "Qualifying outcome report for ad_107 in scope_525: 91 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2522",
+    "detail": "first_attempt_assigned_test_link_share for ad_107 in scope_525: 95 of 100 (95.0%), status confirmed."
+   },
+   {
+    "source_id": "scope_526",
+    "detail": "Eligible placement in São Paulo. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1115",
+    "detail": "Delivery of ad_107 in scope_526: pooled spend $632.03."
+   },
+   {
+    "source_id": "outcome-report_2322",
+    "detail": "Qualifying outcome report for ad_107 in scope_526: 196 outcomes."
+   },
+   {
+    "source_id": "delivery_1114",
+    "detail": "Delivery of ad_108 in scope_525: pooled spend $632.03."
+   },
+   {
+    "source_id": "outcome-report_2319",
+    "detail": "Qualifying outcome report for ad_108 in scope_525: 119 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2523",
+    "detail": "first_attempt_assigned_test_link_share for ad_108 in scope_525: 91 of 100 (91.0%), status confirmed."
+   }
+  ],
+  "rationale": "The goal is to minimize cost per first completed assigned test-mode checkout; the full $140 budget goes to ad_107 in scope_525 at $6.95 per outcome. Its first-attempt assigned test-link share is 95.0%, meeting the ≥95% secondary limit, though the 95% interval crosses the floor (88.82–97.85%, n=100). Ad_107 stays funded while its share remains ≥95.0%; ad_108 would win if its share reached 95.0% or better."
+ },
+ "seconds": 7.5
+}

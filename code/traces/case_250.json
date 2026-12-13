@@ -1,0 +1,461 @@
+{
+ "case_id": "case_250",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 2002,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 1019,
+ "evidence_ids": [
+  "ab-test_250",
+  "ad_161",
+  "ad_54",
+  "ad_55",
+  "arm_01",
+  "arm_02",
+  "case_250",
+  "delivery_596",
+  "delivery_597",
+  "delivery_598",
+  "outcome-report_1248",
+  "outcome-report_1250",
+  "outcome-report_1252",
+  "scope_175",
+  "scope_176",
+  "secondary-report_688",
+  "secondary-report_689",
+  "secondary-report_690"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_161",
+   "scope_id": "scope_175",
+   "allocation_usd": 130.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_161@scope_175: qualified_demo_no_show_rate 19.09% passes <= 20.0% but its 95% interval 12.84-27.43% (n=110) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_161@scope_175",
+   "margin_pp": 0.91,
+   "text": "ad_161@scope_175 stays funded while qualified_demo_no_show_rate stays <= 20.0% (now 19.09%, margin 0.91 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_161@scope_175",
+   "runner_up": "ad_54@scope_175",
+   "current": 3.88,
+   "threshold": 8.82,
+   "text": "funding shifts from ad_161@scope_175 to ad_54@scope_175 if the top row's cost per outcome rises above 8.82 (now 3.88)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_161",
+    "scope_id": "scope_175",
+    "allocation_usd": 130.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_250",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opening: ownership question versus “See which team owns a charge before your next AI-spend review.”"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "LinkedIn feed placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Total arm spend"
+    ],
+    "finding": "At equal spend in the Northeast, control arm_01 recorded 33 attended qualified demos at $8.82 each and an 18.75% qualified-demo no-show rate; treatment arm_02 recorded 75 at $3.88 each and a 19.09% no-show rate. Both met the 20.0% no-show limit. The test record identifies the caption opening as the isolated edit, so it supports crediting that opening for the lower observed cost in this test, not for lowering no-shows or for a lift in other markets. The ad records list different CTA labels; verify what actually ran before making an unqualified single-edit claim."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "West Coast control: ownership-question opening",
+     "West Coast treatment: charge-owner-before-review opening"
+    ],
+    "varied": [
+     "Caption opening only"
+    ],
+    "held_fixed": [
+     "West Coast finance-lead audience eligibility",
+     "LinkedIn feed placement",
+     "Delivery window",
+     "Media asset",
+     "Offer",
+     "Remaining body copy",
+     "Served CTA",
+     "Arm spend",
+     "One confirmed attended Token Spend Management demo per qualifying company"
+    ],
+    "finding": "The West Coast is a candidate for replication once it becomes eligible. Its existing ad does not isolate the caption edit and is not a comparable benchmark for the edit’s effect.",
+    "decision_rule": "Once the West Coast is eligible, switch from the control opening to the treatment only if the treatment has a lower cost per confirmed attended qualified demo than the control and a confirmed qualified-demo no-show rate of 20.0% or less. Do not fund either arm if it cannot establish that it meets the no-show limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_250",
+    "detail": "Completed Northeast test identifies the caption opening as the isolated edit and reports confirmed results for both arms."
+   },
+   {
+    "source_id": "ad_161",
+    "detail": "Northeast treatment is the lowest-cost eligible row that meets the no-show limit; its listed CTA is See Details."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "Northeast control is the eligible fallback; its listed CTA is Learn More."
+   },
+   {
+    "source_id": "scope_175",
+    "detail": "Eligible Northeast LinkedIn feed scope with a $130 spend cap."
+   },
+   {
+    "source_id": "scope_176",
+    "detail": "West Coast LinkedIn feed scope is currently ineligible."
+   },
+   {
+    "source_id": "ad_55",
+    "detail": "The existing West Coast ad is a different creative, not a replication of the caption-opening test."
+   }
+  ],
+  "rationale": "Put the $130 budget into ad_161 in the Northeast to minimize cost per attended Token Spend Management demo, counting one per qualifying company; its confirmed cost is $3.88. Its 19.09% qualified-demo no-show rate passes the 20.0% limit, but the 95% interval of 12.84–27.43% crosses that limit. Shift funding to ad_54 if ad_161 exceeds the no-show limit or its cost per demo rises above $8.82, provided ad_54 still meets the no-show limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "claim_check",
+  "asks_for": [
+   "completed_test_analysis"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Count one attended Token Spend Management demo per qualifying company."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3008,
+   "cached_tokens": 1709,
+   "output_tokens": 1050,
+   "cost_usd": 0.013269,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3008,
+  "output": 1050,
+  "cost_usd": 0.013269
+ },
+ "final_row": {
+  "case_id": "case_250",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_161",
+    "scope": {
+     "scope_id": "scope_175"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_161",
+    "scope": {
+     "scope_id": "scope_175"
+    },
+    "spend_usd": 291.06,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.88,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 19.09,
+     "status": "confirmed",
+     "numerator": 21,
+     "denominator": 110,
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.1,
+      "high": 4.93,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 12.84,
+      "high": 27.43,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_175"
+    },
+    "spend_usd": 291.06,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.82,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 18.75,
+     "status": "confirmed",
+     "numerator": 39,
+     "denominator": 208,
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.28,
+      "high": 12.82,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 14.03,
+      "high": 24.6,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_176"
+    },
+    "spend_usd": 247.41,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.75,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 19.54,
+     "status": "confirmed",
+     "numerator": 34,
+     "denominator": 174,
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.24,
+      "high": 3.42,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 14.33,
+      "high": 26.06,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_250",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opening: ownership question versus “See which team owns a charge before your next AI-spend review.”"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "LinkedIn feed placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Total arm spend"
+    ],
+    "finding": "At equal spend in the Northeast, control arm_01 recorded 33 attended qualified demos at $8.82 each and an 18.75% qualified-demo no-show rate; treatment arm_02 recorded 75 at $3.88 each and a 19.09% no-show rate. Both met the 20.0% no-show limit. The test record identifies the caption opening as the isolated edit, so it supports crediting that opening for the lower observed cost in this test, not for lowering no-shows or for a lift in other markets. The ad records list different CTA labels; verify what actually ran before making an unqualified single-edit claim."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "West Coast control: ownership-question opening",
+     "West Coast treatment: charge-owner-before-review opening"
+    ],
+    "varied": [
+     "Caption opening only"
+    ],
+    "held_fixed": [
+     "West Coast finance-lead audience eligibility",
+     "LinkedIn feed placement",
+     "Delivery window",
+     "Media asset",
+     "Offer",
+     "Remaining body copy",
+     "Served CTA",
+     "Arm spend",
+     "One confirmed attended Token Spend Management demo per qualifying company"
+    ],
+    "finding": "The West Coast is a candidate for replication once it becomes eligible. Its existing ad does not isolate the caption edit and is not a comparable benchmark for the edit’s effect.",
+    "decision_rule": "Once the West Coast is eligible, switch from the control opening to the treatment only if the treatment has a lower cost per confirmed attended qualified demo than the control and a confirmed qualified-demo no-show rate of 20.0% or less. Do not fund either arm if it cannot establish that it meets the no-show limit.",
+    "sample_size_per_arm": 760,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.044 vs 0.078), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_250",
+    "detail": "Request: cost_per_outcome with $130 budget, secondary qualified_demo_no_show_rate <= 20%, evidence cutoff 2026-01-16."
+   },
+   {
+    "source_id": "scope_175",
+    "detail": "Eligible placement in Northeast. Spend cap $130."
+   },
+   {
+    "source_id": "delivery_597",
+    "detail": "Delivery of ad_161 in scope_175: pooled spend $291.06."
+   },
+   {
+    "source_id": "outcome-report_1250",
+    "detail": "Qualifying outcome report for ad_161 in scope_175: 75 outcomes."
+   },
+   {
+    "source_id": "secondary-report_689",
+    "detail": "qualified_demo_no_show_rate for ad_161 in scope_175: 21 of 110 (19.09%), status confirmed."
+   },
+   {
+    "source_id": "delivery_596",
+    "detail": "Delivery of ad_54 in scope_175: pooled spend $291.06."
+   },
+   {
+    "source_id": "outcome-report_1248",
+    "detail": "Qualifying outcome report for ad_54 in scope_175: 33 outcomes."
+   },
+   {
+    "source_id": "secondary-report_688",
+    "detail": "qualified_demo_no_show_rate for ad_54 in scope_175: 39 of 208 (18.75%), status confirmed."
+   },
+   {
+    "source_id": "scope_176",
+    "detail": "Eligible placement in West Coast. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_598",
+    "detail": "Delivery of ad_55 in scope_176: pooled spend $247.41."
+   },
+   {
+    "source_id": "outcome-report_1252",
+    "detail": "Qualifying outcome report for ad_55 in scope_176: 90 outcomes."
+   },
+   {
+    "source_id": "secondary-report_690",
+    "detail": "qualified_demo_no_show_rate for ad_55 in scope_176: 34 of 174 (19.54%), status confirmed."
+   },
+   {
+    "source_id": "ab-test_250",
+    "detail": "Completed Northeast test identifies the caption opening as the isolated edit and reports confirmed results for both arms."
+   },
+   {
+    "source_id": "ad_161",
+    "detail": "Northeast treatment is the lowest-cost eligible row that meets the no-show limit; its listed CTA is See Details."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "Northeast control is the eligible fallback; its listed CTA is Learn More."
+   },
+   {
+    "source_id": "ad_55",
+    "detail": "The existing West Coast ad is a different creative, not a replication of the caption-opening test."
+   }
+  ],
+  "rationale": "Put the $130 budget into ad_161 in the Northeast to minimize cost per attended Token Spend Management demo, counting one per qualifying company; its confirmed cost is $3.88. Its 19.09% qualified-demo no-show rate passes the 20.0% limit, but the 95% interval of 12.84–27.43% crosses that limit. Shift funding to ad_54 if ad_161 exceeds the no-show limit or its cost per demo rises above $8.82, provided ad_54 still meets the no-show limit."
+ },
+ "seconds": 13.8
+}

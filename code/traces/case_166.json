@@ -1,0 +1,451 @@
+{
+ "case_id": "case_166",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 2090,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 1082,
+ "evidence_ids": [
+  "ab-test_166",
+  "ad_113",
+  "ad_114",
+  "ad_179",
+  "arm_01",
+  "arm_02",
+  "case_166",
+  "delivery_669",
+  "delivery_670",
+  "delivery_671",
+  "outcome-report_1394",
+  "outcome-report_1396",
+  "outcome-report_1398",
+  "scope_223",
+  "scope_224",
+  "secondary-report_764",
+  "secondary-report_765",
+  "secondary-report_766",
+  "video-segment_279",
+  "video-segment_280",
+  "video-segment_293",
+  "video-segment_294"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_179",
+   "scope_id": "scope_223",
+   "allocation_usd": 145.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_179@scope_223: post_publish_verification_failure_rate 8.54% passes <= 10.0% but its 95% interval 6.73-10.77% (n=738) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_179@scope_223",
+   "margin_pp": 1.46,
+   "text": "ad_179@scope_223 stays funded while post_publish_verification_failure_rate stays <= 10.0% (now 8.54%, margin 1.46 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_179@scope_223",
+   "runner_up": "ad_113@scope_223",
+   "current": 4.67,
+   "threshold": 10.61,
+   "text": "funding shifts from ad_179@scope_223 to ad_113@scope_223 if the top row's cost per outcome rises above 10.61 (now 4.67)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_179",
+    "scope_id": "scope_223",
+    "allocation_usd": 145.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_166",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opening: the control asks if the builder is ready to share; the treatment leads with a reminder to run the required workflow before publishing."
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "The Northeast test isolated the caption opening. At $1,050.30 per arm, arm_01 (ad_113) recorded 99 confirmed outcomes at $10.61 each and an 8.8% post-publish verification failure rate; arm_02 (ad_179) recorded 225 at $4.67 each and an 8.54% failure rate. Both met the 10.0% limit on their observed rates. The test supports crediting the opening line for the lower observed cost in this placement, not assuming the lift will carry over to other markets or devices. Count only one first published project per builder after verifying its URL and prescribed workflow."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: original ad_113 caption opening",
+     "Treatment: ad_179 workflow-first caption opening"
+    ],
+    "varied": [
+     "Caption opening only"
+    ],
+    "held_fixed": [
+     "Northeast new-builder audience on YouTube in-feed for iOS",
+     "Starter brief",
+     "Delivery window",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Equal arm spend",
+     "One first published project per builder after URL and workflow verification"
+    ],
+    "finding": "Repeat in the eligible Northeast placement to check whether the cost advantage holds and clarify uncertainty around the failure-rate limit. West Coast Android is ineligible for this spend and does not replicate the caption test.",
+    "decision_rule": "Keep the workflow-first opening if it has lower cost per confirmed verified first published working project and establishes a post-publish verification failure rate at or below 10.0%. Switch to the control if it establishes the same limit and is cheaper, or if it is the only arm that establishes the limit; fund neither if neither establishes the limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_166",
+    "detail": "The completed Northeast test isolated the caption opening and reported confirmed cost and verification failure rates for both arms."
+   },
+   {
+    "source_id": "scope_223",
+    "detail": "Eligible Northeast YouTube in-feed iOS placement for new builders; supports a repeat under matching conditions."
+   },
+   {
+    "source_id": "scope_224",
+    "detail": "West Coast YouTube in-feed Android is ineligible and is not a same-setting replication."
+   },
+   {
+    "source_id": "ad_179",
+    "detail": "Lowest eligible confirmed cost per outcome; its observed failure rate passes, but the 95% interval crosses the limit."
+   }
+  ],
+  "rationale": "Put the $145 budget on ad_179 in the Northeast to minimize cost per verified first published working project: $4.67 versus $10.61 for ad_113. Its 8.54% post-publish verification failure rate passes the 10.0% limit, but the 95% interval of 6.73–10.77% (n=738) crosses it. Stop funding ad_179 if it no longer meets the limit, and shift to ad_113 if ad_179’s cost rises above $10.61 while ad_113 still qualifies.",
+  "override_evidence": [],
+  "asks_for": [
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "claim_check",
+  "asks_for": [
+   "completed_test_analysis"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Count one first published project per builder after its URL and prescribed workflow are verified."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1107,
+   "cached_tokens": 0,
+   "output_tokens": 230,
+   "cost_usd": 0.004514,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3132,
+   "cached_tokens": 1709,
+   "output_tokens": 891,
+   "cost_usd": 0.011927,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4239,
+  "output": 1121,
+  "cost_usd": 0.016441
+ },
+ "final_row": {
+  "case_id": "case_166",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_179",
+    "scope": {
+     "scope_id": "scope_223"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_223"
+    },
+    "spend_usd": 1050.3,
+    "qualifying_outcomes": 99,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 10.61,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 8.8,
+     "status": "confirmed",
+     "numerator": 99,
+     "denominator": 1125,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 8.71,
+      "high": 13.05,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.28,
+      "high": 10.6,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_224"
+    },
+    "spend_usd": 892.71,
+    "qualifying_outcomes": 270,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.31,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 8.62,
+     "status": "confirmed",
+     "numerator": 90,
+     "denominator": 1044,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.93,
+      "high": 3.74,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.07,
+      "high": 10.48,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_179",
+    "scope": {
+     "scope_id": "scope_223"
+    },
+    "spend_usd": 1050.3,
+    "qualifying_outcomes": 225,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.67,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 8.54,
+     "status": "confirmed",
+     "numerator": 63,
+     "denominator": 738,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.1,
+      "high": 5.34,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.73,
+      "high": 10.77,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_166",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opening: the control asks if the builder is ready to share; the treatment leads with a reminder to run the required workflow before publishing."
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "The Northeast test isolated the caption opening. At $1,050.30 per arm, arm_01 (ad_113) recorded 99 confirmed outcomes at $10.61 each and an 8.8% post-publish verification failure rate; arm_02 (ad_179) recorded 225 at $4.67 each and an 8.54% failure rate. Both met the 10.0% limit on their observed rates. The test supports crediting the opening line for the lower observed cost in this placement, not assuming the lift will carry over to other markets or devices. Count only one first published project per builder after verifying its URL and prescribed workflow."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: original ad_113 caption opening",
+     "Treatment: ad_179 workflow-first caption opening"
+    ],
+    "varied": [
+     "Caption opening only"
+    ],
+    "held_fixed": [
+     "Northeast new-builder audience on YouTube in-feed for iOS",
+     "Starter brief",
+     "Delivery window",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Equal arm spend",
+     "One first published project per builder after URL and workflow verification"
+    ],
+    "finding": "Repeat in the eligible Northeast placement to check whether the cost advantage holds and clarify uncertainty around the failure-rate limit. West Coast Android is ineligible for this spend and does not replicate the caption test.",
+    "decision_rule": "Keep the workflow-first opening if it has lower cost per confirmed verified first published working project and establishes a post-publish verification failure rate at or below 10.0%. Switch to the control if it establishes the same limit and is cheaper, or if it is the only arm that establishes the limit; fund neither if neither establishes the limit.",
+    "sample_size_per_arm": 815,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.026 vs 0.054), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_166",
+    "detail": "Request: cost_per_outcome with $145 budget, secondary post_publish_verification_failure_rate <= 10%, evidence cutoff 2026-02-07."
+   },
+   {
+    "source_id": "scope_223",
+    "detail": "Eligible placement in Northeast. Spend cap $145."
+   },
+   {
+    "source_id": "delivery_669",
+    "detail": "Delivery of ad_113 in scope_223: pooled spend $1050.3."
+   },
+   {
+    "source_id": "outcome-report_1394",
+    "detail": "Qualifying outcome report for ad_113 in scope_223: 99 outcomes."
+   },
+   {
+    "source_id": "secondary-report_764",
+    "detail": "post_publish_verification_failure_rate for ad_113 in scope_223: 99 of 1125 (8.8%), status confirmed."
+   },
+   {
+    "source_id": "scope_224",
+    "detail": "Eligible placement in West Coast. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_671",
+    "detail": "Delivery of ad_114 in scope_224: pooled spend $892.71."
+   },
+   {
+    "source_id": "outcome-report_1398",
+    "detail": "Qualifying outcome report for ad_114 in scope_224: 270 outcomes."
+   },
+   {
+    "source_id": "secondary-report_766",
+    "detail": "post_publish_verification_failure_rate for ad_114 in scope_224: 90 of 1044 (8.62%), status confirmed."
+   },
+   {
+    "source_id": "delivery_670",
+    "detail": "Delivery of ad_179 in scope_223: pooled spend $1050.3."
+   },
+   {
+    "source_id": "outcome-report_1396",
+    "detail": "Qualifying outcome report for ad_179 in scope_223: 225 outcomes."
+   },
+   {
+    "source_id": "secondary-report_765",
+    "detail": "post_publish_verification_failure_rate for ad_179 in scope_223: 63 of 738 (8.54%), status confirmed."
+   },
+   {
+    "source_id": "ab-test_166",
+    "detail": "The completed Northeast test isolated the caption opening and reported confirmed cost and verification failure rates for both arms."
+   },
+   {
+    "source_id": "ad_179",
+    "detail": "Lowest eligible confirmed cost per outcome; its observed failure rate passes, but the 95% interval crosses the limit."
+   }
+  ],
+  "rationale": "Put the $145 budget on ad_179 in the Northeast to minimize cost per verified first published working project: $4.67 versus $10.61 for ad_113. Its 8.54% post-publish verification failure rate passes the 10.0% limit, but the 95% interval of 6.73–10.77% (n=738) crosses it. Stop funding ad_179 if it no longer meets the limit, and shift to ad_113 if ad_179’s cost rises above $10.61 while ad_113 still qualifies."
+ },
+ "seconds": 15.8
+}

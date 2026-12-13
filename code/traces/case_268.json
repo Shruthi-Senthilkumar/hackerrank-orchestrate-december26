@@ -1,0 +1,522 @@
+{
+ "case_id": "case_268",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 2220,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 1232,
+ "evidence_ids": [
+  "ab-test_268",
+  "ad-limit_831",
+  "ad-limit_832",
+  "ad_141",
+  "ad_202",
+  "ad_203",
+  "arm_01",
+  "arm_02",
+  "case_268",
+  "delivery_2122",
+  "delivery_2123",
+  "delivery_2124",
+  "outcome-report_4461",
+  "outcome-report_5238",
+  "outcome-report_5239",
+  "scope_1196",
+  "scope_1197",
+  "secondary-report_2170",
+  "secondary-report_2171",
+  "secondary-report_2172",
+  "video-segment_567",
+  "video-segment_568",
+  "video-segment_569",
+  "video-segment_570",
+  "video-segment_571",
+  "video-segment_572"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_203",
+   "scope_id": "scope_1196",
+   "allocation_usd": 130.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_203@scope_1196",
+   "margin_pp": 3.84,
+   "text": "ad_203@scope_1196 stays funded while workflow_verification_failure_rate stays <= 12.0% (now 8.16%, margin 3.84 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_203@scope_1196",
+   "runner_up": "ad_202@scope_1196",
+   "current": 6.55,
+   "threshold": 8.92,
+   "text": "funding shifts from ad_203@scope_1196 to ad_202@scope_1196 if the top row's cost per outcome rises above 8.92 (now 6.55)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_203",
+    "scope_id": "scope_1196",
+    "allocation_usd": 130.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_203",
+    "element": "Completed release-notes result screen",
+    "proposed_change": "Run the served cut unchanged today. For the next edit, keep the completed result screen visible and add one caption in a clear area: “Verify the result in your practice organization.”",
+    "reference": "00:08.700–00:11.600, where the completed, formatted release notes appear.",
+    "reason": "The completed-result screen matches the brief’s focus on verifying the assigned workflow after installation. The caption prompts that next step without replacing or obscuring the approved screen.",
+    "source_id": "video-segment_567"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_268",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Workflow screen shown: completed release-notes result in ad_203 versus New automation setup and run in ad_202"
+    ],
+    "held_fixed": [
+     "Eligible randomized audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer",
+     "Destination",
+     "Ad copy",
+     "Download CTA"
+    ],
+    "finding": "arm_01 (ad_203) showed the completed release-notes result and delivered 64 confirmed outcomes at $6.55 each, with an 8.16% workflow verification failure rate (24/294). arm_02 (ad_202) showed the New automation setup and run and delivered 47 confirmed outcomes at $8.92 each, with an 8.2% failure rate (25/305). Both met the 12.0% limit; the completed-result screen won on cost per confirmed outcome."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: approved ad_203 cut",
+     "Variant: ad_203 with verification caption"
+    ],
+    "varied": [
+     "Presence of the caption “Verify the result in your practice organization.”"
+    ],
+    "held_fixed": [
+     "Approved completed-result screen and its timing",
+     "Rest of the cut and existing ad copy",
+     "Eligible Northeast audience",
+     "YouTube in-feed placement",
+     "Offer",
+     "Destination",
+     "Download CTA",
+     "Outcome counting: first verified assigned workflow result after installation, once per eligible developer"
+    ],
+    "decision_rule": "Switch to the captioned cut only if it has a lower confirmed cost per first verified assigned workflow result than the control and a confirmed workflow verification failure rate of 12.0% or less. Otherwise retain the control if it still meets the limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_1196",
+    "detail": "Eligible Northeast YouTube in-feed scope with a $130 spend cap."
+   },
+   {
+    "source_id": "ab-test_268",
+    "detail": "Both arms met the failure-rate limit; ad_203 had the lower confirmed cost per outcome."
+   },
+   {
+    "source_id": "video-segment_567",
+    "detail": "The served ad_203 cut shows the completed, formatted release-notes result starting at 00:08.700."
+   },
+   {
+    "source_id": "video-segment_569",
+    "detail": "The completed result remains visible through 00:11.600."
+   },
+   {
+    "source_id": "video-segment_570",
+    "detail": "The ad_202 cut shows the cursor opening New automation."
+   },
+   {
+    "source_id": "video-segment_572",
+    "detail": "The ad_202 cut then shows the newly created automation running."
+   }
+  ],
+  "rationale": "Put the full $130 Northeast budget behind the served ad_203 cut to minimize cost per first verified assigned workflow result after installation, counted once per eligible developer. It costs $6.55 per confirmed outcome and has an 8.16% workflow verification failure rate, below the 12.0% limit. Shift funding to ad_202 if ad_203 exceeds the failure-rate limit or its cost per confirmed outcome rises above $8.92, provided ad_202 still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "creative_edit",
+   "completed_test_analysis",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "creative_edit",
+  "asks_for": [
+   "creative_edit",
+   "completed_test_analysis",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Northeast"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Keep the required screen in the next edit.",
+   "Credit the first verified assigned workflow result after installation, once per eligible developer.",
+   "Decide what can go live today and cite a specific timestamp, image detail, or line of copy.",
+   "Report both completed arms and what actually changed.",
+   "Propose one follow-up A/B test on the rollout-ready creative with a single change."
+  ]
+ },
+ "violations_initial": [
+  {
+   "rule": "creative.timestamp_beyond_video",
+   "item": "creative_recommendations[0]",
+   "message": "00:11.600 is beyond 11.0s"
+  }
+ ],
+ "repair_used": true,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1186,
+   "cached_tokens": 0,
+   "output_tokens": 388,
+   "cost_usd": 0.006252,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3270,
+   "cached_tokens": 1709,
+   "output_tokens": 1142,
+   "cost_usd": 0.014713,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1580,
+   "cached_tokens": 0,
+   "output_tokens": 1023,
+   "cost_usd": 0.01339,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 6036,
+  "output": 2553,
+  "cost_usd": 0.034355
+ },
+ "final_row": {
+  "case_id": "case_268",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_203",
+    "scope": {
+     "scope_id": "scope_1196"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_141",
+    "scope": {
+     "scope_id": "scope_1197"
+    },
+    "spend_usd": 485.94,
+    "qualifying_outcomes": 102,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.76,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "unit": "percent",
+     "value": 10.09,
+     "status": "confirmed",
+     "numerator": 55,
+     "denominator": 545,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.92,
+      "high": 5.84,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.84,
+      "high": 12.91,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_202",
+    "scope": {
+     "scope_id": "scope_1196"
+    },
+    "spend_usd": 419.46,
+    "qualifying_outcomes": 47,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.92,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "unit": "percent",
+     "value": 8.2,
+     "status": "confirmed",
+     "numerator": 25,
+     "denominator": 305,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.71,
+      "high": 12.15,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.61,
+      "high": 11.82,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_203",
+    "scope": {
+     "scope_id": "scope_1196"
+    },
+    "spend_usd": 419.46,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.55,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "unit": "percent",
+     "value": 8.16,
+     "status": "confirmed",
+     "numerator": 24,
+     "denominator": 294,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.13,
+      "high": 8.51,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.55,
+      "high": 11.86,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_203",
+    "element": "Completed release-notes result screen",
+    "proposed_change": "Run the served cut unchanged today. For the next edit, keep the completed result screen visible and add one caption in a clear area: “Verify the result in your practice organization.”",
+    "reference": "00:08.700, where the completed, formatted release notes appear.",
+    "reason": "The completed-result screen matches the brief’s focus on verifying the assigned workflow after installation. The caption prompts that next step without replacing or obscuring the approved screen.",
+    "source_id": "video-segment_567"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_268",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Workflow screen shown: completed release-notes result in ad_203 versus New automation setup and run in ad_202"
+    ],
+    "held_fixed": [
+     "Eligible randomized audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer",
+     "Destination",
+     "Ad copy",
+     "Download CTA"
+    ],
+    "finding": "arm_01 (ad_203) showed the completed release-notes result and delivered 64 confirmed outcomes at $6.55 each, with an 8.16% workflow verification failure rate (24/294). arm_02 (ad_202) showed the New automation setup and run and delivered 47 confirmed outcomes at $8.92 each, with an 8.2% failure rate (25/305). Both met the 12.0% limit; the completed-result screen won on cost per confirmed outcome."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: approved ad_203 cut",
+     "Variant: ad_203 with verification caption"
+    ],
+    "varied": [
+     "Presence of the caption “Verify the result in your practice organization.”"
+    ],
+    "held_fixed": [
+     "Approved completed-result screen and its timing",
+     "Rest of the cut and existing ad copy",
+     "Eligible Northeast audience",
+     "YouTube in-feed placement",
+     "Offer",
+     "Destination",
+     "Download CTA",
+     "Outcome counting: first verified assigned workflow result after installation, once per eligible developer"
+    ],
+    "decision_rule": "Switch to the captioned cut only if it has a lower confirmed cost per first verified assigned workflow result than the control and a confirmed workflow verification failure rate of 12.0% or less. Otherwise retain the control if it still meets the limit.",
+    "sample_size_per_arm": 6524,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.064 vs 0.052), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_268",
+    "detail": "Request: cost_per_outcome with $130 budget, secondary workflow_verification_failure_rate <= 12%, evidence cutoff 2026-11-13."
+   },
+   {
+    "source_id": "scope_1197",
+    "detail": "Eligible placement in West Coast. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2124",
+    "detail": "Delivery of ad_141 in scope_1197: pooled spend $485.94."
+   },
+   {
+    "source_id": "outcome-report_4461",
+    "detail": "Qualifying outcome report for ad_141 in scope_1197: 102 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2172",
+    "detail": "workflow_verification_failure_rate for ad_141 in scope_1197: 55 of 545 (10.09%), status confirmed."
+   },
+   {
+    "source_id": "scope_1196",
+    "detail": "Eligible placement in Northeast. Spend cap $130."
+   },
+   {
+    "source_id": "delivery_2122",
+    "detail": "Delivery of ad_202 in scope_1196: pooled spend $419.46."
+   },
+   {
+    "source_id": "outcome-report_5238",
+    "detail": "Qualifying outcome report for ad_202 in scope_1196: 47 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2170",
+    "detail": "workflow_verification_failure_rate for ad_202 in scope_1196: 25 of 305 (8.2%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_831",
+    "detail": "Ad limit for ad_202 in scope_1196: cap $130 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_2123",
+    "detail": "Delivery of ad_203 in scope_1196: pooled spend $419.46."
+   },
+   {
+    "source_id": "outcome-report_5239",
+    "detail": "Qualifying outcome report for ad_203 in scope_1196: 64 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2171",
+    "detail": "workflow_verification_failure_rate for ad_203 in scope_1196: 24 of 294 (8.16%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_832",
+    "detail": "Ad limit for ad_203 in scope_1196: cap $130 (scope_max_spend)."
+   },
+   {
+    "source_id": "ab-test_268",
+    "detail": "Both arms met the failure-rate limit; ad_203 had the lower confirmed cost per outcome."
+   },
+   {
+    "source_id": "video-segment_567",
+    "detail": "The served ad_203 cut shows the completed, formatted release-notes result starting at 00:08.700."
+   },
+   {
+    "source_id": "video-segment_569",
+    "detail": "The completed result remains visible through 00:11.600."
+   },
+   {
+    "source_id": "video-segment_570",
+    "detail": "The ad_202 cut shows the cursor opening New automation."
+   },
+   {
+    "source_id": "video-segment_572",
+    "detail": "The ad_202 cut then shows the newly created automation running."
+   }
+  ],
+  "rationale": "Put the full $130 Northeast budget behind the served ad_203 cut to minimize cost per first verified assigned workflow result after installation, counted once per eligible developer. It costs $6.55 per confirmed outcome and has an 8.16% workflow verification failure rate, below the 12.0% limit. Shift funding to ad_202 if ad_203 exceeds the failure-rate limit or its cost per confirmed outcome rises above $8.92, provided ad_202 still meets the limit."
+ },
+ "seconds": 32.3
+}

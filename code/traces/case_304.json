@@ -1,0 +1,400 @@
+{
+ "case_id": "case_304",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1344,
+ "pack_sections": [],
+ "model_view_tokens": 784,
+ "evidence_ids": [
+  "ad_123",
+  "ad_124",
+  "ad_126",
+  "case_304",
+  "delivery_2163",
+  "delivery_2164",
+  "delivery_2165",
+  "outcome-report_4544",
+  "outcome-report_4546",
+  "outcome-report_4548",
+  "scope_1227",
+  "scope_1228",
+  "secondary-report_2203",
+  "secondary-report_2204",
+  "secondary-report_2205"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_123",
+   "scope_id": "scope_1227",
+   "allocation_usd": 155.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_123@scope_1227",
+   "margin_pp": 3.0,
+   "text": "ad_123@scope_1227 stays funded while coastal_collection_return_rate stays <= 8.0% (now 5.0%, margin 3.0 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_123@scope_1227",
+   "runner_up": "ad_124@scope_1227",
+   "current": 7.927,
+   "threshold": 7.927,
+   "text": "funding shifts from ad_123@scope_1227 to ad_124@scope_1227 if the top row's net value per dollar falls below 7.927 (now 7.927)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope_id": "scope_1227",
+    "allocation_usd": 155.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_124",
+    "element": "Opening product shot and copy order",
+    "proposed_change": "Keep the QuietComfort Headphones (2nd Gen) product shot visible from the opening frame, retain the Coastal Collection name, and keep the “Check availability” CTA. In the test version, show the exact headphone SKU and its verified New York availability before “Limited-edition Coastal Collection.” Do not state that a SKU is in stock unless verified.",
+    "reference": "00:00 product shot; copy: “QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection”",
+    "reason": "The headphone shot keeps the ad aligned with placement approval. Leading with verified SKU availability answers the audience’s delivery question sooner, but whether it improves net value is unproven.",
+    "source_id": "ad_124"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_124 with the Coastal Collection message before verified SKU availability",
+     "Challenger: ad_124 with verified SKU availability before the Coastal Collection message"
+    ],
+    "varied": [
+     "Order of the verified SKU availability line and the Coastal Collection message"
+    ],
+    "held_fixed": [
+     "QuietComfort Headphones (2nd Gen) opening shot",
+     "Copy wording and verified SKU availability",
+     "Check availability CTA",
+     "New York Facebook Feed iOS audience",
+     "Landing page, delivery window, and measurement rules"
+    ],
+    "decision_rule": "Adopt the availability-first edit only if it produces higher net value than the control on paid, fulfilled featured Coastal Collection orders after returns, and its confirmed Coastal Collection return rate is at or below 8.0%."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_124",
+    "detail": "The QuietComfort headphones video opens on the product at 00:00 and uses a “Check availability” CTA. In New York it recorded 84 confirmed retained orders, $3,132.78 in net value, and a 4.84% return rate."
+   },
+   {
+    "source_id": "ad_123",
+    "detail": "The suggested row promotes Bose Sport Open Earbuds, not the required QuietComfort Coastal Collection headphones."
+   },
+   {
+    "source_id": "scope_1227",
+    "detail": "New York is eligible and capped at $155."
+   },
+   {
+    "source_id": "scope_1228",
+    "detail": "Massachusetts is ineligible, so ad_126 cannot be funded there."
+   }
+  ],
+  "rationale": "Put the full $155 into ad_124 in New York to maximize net value from paid, fulfilled featured Coastal Collection orders after returns. It meets the headphone placement requirement and recorded $3,132.78 in net value with a 4.84% return rate, below the 8.0% limit. The suggested earbuds ad does not qualify for placement. Pause funding if ad_124 no longer meets the return-rate limit, and switch to the availability-first edit only if it delivers higher net value while meeting that limit.",
+  "override_reason": "Placement approval requires QuietComfort Coastal Collection headphones creative, so the suggested Sport Open Earbuds ad cannot ship. Fund ad_124 instead: it meets the creative requirement and the return-rate limit in the eligible New York scope.",
+  "override_evidence": [
+   "ad_123",
+   "ad_124",
+   "scope_1227"
+  ],
+  "asks_for": [
+   "allocation",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Placement approval requires the shipped ad to use QuietComfort Coastal Collection headphones creative.",
+   "Count only paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "override_accepted: Placement approval requires QuietComfort Coastal Collection headphones creative, so the suggested Sport Open Earbuds ad cannot ship. Fund ad_124 instead: it mee (cites ['ad_123', 'ad_124', 'scope_1227'])"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1121,
+   "cached_tokens": 0,
+   "output_tokens": 395,
+   "cost_usd": 0.006192,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2712,
+   "cached_tokens": 1709,
+   "output_tokens": 894,
+   "cost_usd": 0.011117,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3833,
+  "output": 1289,
+  "cost_usd": 0.017309
+ },
+ "final_row": {
+  "case_id": "case_304",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1227"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1227"
+    },
+    "spend_usd": 395.22,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 3132.78,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 5.0,
+     "status": "confirmed",
+     "numerator": 18,
+     "denominator": 360,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 3.19,
+      "high": 7.76,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1227"
+    },
+    "spend_usd": 395.22,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 3132.78,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 4.84,
+     "status": "confirmed",
+     "numerator": 15,
+     "denominator": 310,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 2.95,
+      "high": 7.83,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_126",
+    "scope": {
+     "scope_id": "scope_1228"
+    },
+    "spend_usd": 426.72,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 4613.28,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 5.65,
+     "status": "confirmed",
+     "numerator": 42,
+     "denominator": 744,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 4.2,
+      "high": 7.54,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "element": "Opening product shot and copy order",
+    "proposed_change": "Keep the QuietComfort Headphones (2nd Gen) product shot visible from the opening frame, retain the Coastal Collection name, and keep the “Check availability” CTA. In the test version, show the exact headphone SKU and its verified New York availability before “Limited-edition Coastal Collection.” Do not state that a SKU is in stock unless verified.",
+    "reference": "00:00 product shot; copy: “QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection”",
+    "reason": "The headphone shot keeps the ad aligned with placement approval. Leading with verified SKU availability answers the audience’s delivery question sooner, but whether it improves net value is unproven.",
+    "source_id": "ad_124"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_124 with the Coastal Collection message before verified SKU availability",
+     "Challenger: ad_124 with verified SKU availability before the Coastal Collection message"
+    ],
+    "varied": [
+     "Order of the verified SKU availability line and the Coastal Collection message"
+    ],
+    "held_fixed": [
+     "QuietComfort Headphones (2nd Gen) opening shot",
+     "Copy wording and verified SKU availability",
+     "Check availability CTA",
+     "New York Facebook Feed iOS audience",
+     "Landing page, delivery window, and measurement rules"
+    ],
+    "decision_rule": "Adopt the availability-first edit only if it produces higher net value than the control on paid, fulfilled featured Coastal Collection orders after returns, and its confirmed Coastal Collection return rate is at or below 8.0%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_304",
+    "detail": "Request: net_value with $155 budget, secondary coastal_collection_return_rate <= 8%, evidence cutoff 2026-06-19."
+   },
+   {
+    "source_id": "scope_1227",
+    "detail": "Eligible placement in New York. Spend cap $155."
+   },
+   {
+    "source_id": "delivery_2163",
+    "detail": "Delivery of ad_123 in scope_1227: pooled spend $395.22."
+   },
+   {
+    "source_id": "outcome-report_4544",
+    "detail": "Qualifying outcome report for ad_123 in scope_1227: 84 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2203",
+    "detail": "coastal_collection_return_rate for ad_123 in scope_1227: 18 of 360 (5.0%), status confirmed."
+   },
+   {
+    "source_id": "delivery_2164",
+    "detail": "Delivery of ad_124 in scope_1227: pooled spend $395.22."
+   },
+   {
+    "source_id": "outcome-report_4546",
+    "detail": "Qualifying outcome report for ad_124 in scope_1227: 84 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2204",
+    "detail": "coastal_collection_return_rate for ad_124 in scope_1227: 15 of 310 (4.84%), status confirmed."
+   },
+   {
+    "source_id": "scope_1228",
+    "detail": "Eligible placement in Massachusetts. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2165",
+    "detail": "Delivery of ad_126 in scope_1228: pooled spend $426.72."
+   },
+   {
+    "source_id": "outcome-report_4548",
+    "detail": "Qualifying outcome report for ad_126 in scope_1228: 120 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2205",
+    "detail": "coastal_collection_return_rate for ad_126 in scope_1228: 42 of 744 (5.65%), status confirmed."
+   },
+   {
+    "source_id": "ad_124",
+    "detail": "The QuietComfort headphones video opens on the product at 00:00 and uses a “Check availability” CTA. In New York it recorded 84 confirmed retained orders, $3,132.78 in net value, and a 4.84% return rate."
+   },
+   {
+    "source_id": "ad_123",
+    "detail": "The suggested row promotes Bose Sport Open Earbuds, not the required QuietComfort Coastal Collection headphones."
+   }
+  ],
+  "rationale": "Put the full $155 into ad_124 in New York to maximize net value from paid, fulfilled featured Coastal Collection orders after returns. It meets the headphone placement requirement and recorded $3,132.78 in net value with a 4.84% return rate, below the 8.0% limit. The suggested earbuds ad does not qualify for placement. Pause funding if ad_124 no longer meets the return-rate limit, and switch to the availability-first edit only if it delivers higher net value while meeting that limit."
+ },
+ "seconds": 17.0
+}

@@ -1,0 +1,453 @@
+{
+ "case_id": "case_632",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1945,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 972,
+ "evidence_ids": [
+  "ab-test_632",
+  "ad_168",
+  "ad_75",
+  "ad_76",
+  "arm_01",
+  "arm_02",
+  "case_632",
+  "delivery_625",
+  "delivery_626",
+  "delivery_627",
+  "outcome-report_1306",
+  "outcome-report_1308",
+  "outcome-report_1310",
+  "scope_194",
+  "scope_195",
+  "secondary-report_718",
+  "secondary-report_719",
+  "secondary-report_720"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_168",
+   "scope_id": "scope_194",
+   "allocation_usd": 155.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_168@scope_194: dealer_no_show_rate 17.14% passes <= 18.0% but its 95% interval 13.84-21.04% (n=420) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_168@scope_194",
+   "margin_pp": 0.86,
+   "text": "ad_168@scope_194 stays funded while dealer_no_show_rate stays <= 18.0% (now 17.14%, margin 0.86 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_168@scope_194",
+   "runner_up": "ad_75@scope_194",
+   "current": 4.44,
+   "threshold": 9.61,
+   "text": "funding shifts from ad_168@scope_194 to ad_75@scope_194 if the top row's cost per outcome rises above 9.61 (now 4.44)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_168",
+    "scope_id": "scope_194",
+    "allocation_usd": 155.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_168",
+    "element": "Caption opener",
+    "proposed_change": "Use the tested dealer-booking opener in Greater London and repeat the test against the original route-question opener.",
+    "reference": "“Ask a participating dealer to book a Kangoo E-Tech electric test drive.”",
+    "reason": "The completed test isolated the caption opener. The dealer-booking opener delivered more confirmed eligible test drives at a lower cost, and both arms met the no-show limit.",
+    "source_id": "ab-test_632"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_632",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opener: route question versus direct dealer-booking prompt"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "At $461.32 per arm, the route-question control (ad_75) recorded 48 confirmed eligible test drives at $9.61 each, with a 16.67% dealer no-show rate (63/378). The dealer-booking treatment (ad_168) recorded 104 at $4.44 each, with a 17.14% no-show rate (72/420). Both met the 18.0% limit. The test supports crediting the opener for the observed improvement in Greater London, but does not establish that the same improvement would carry over to another market."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Route-question opener (ad_75)",
+     "Dealer-booking opener (ad_168)"
+    ],
+    "varied": [
+     "Caption opener only"
+    ],
+    "held_fixed": [
+     "Greater London small-fleet audience on Instagram Feed for iOS",
+     "Delivery window",
+     "Media asset",
+     "Offer",
+     "Body copy after the opener",
+     "CTA label",
+     "Equal arm spend",
+     "Outcome counting: one attended test drive in the featured Kangoo E-Tech trim per eligible business"
+    ],
+    "decision_rule": "Keep the dealer-booking opener if it has the lower confirmed cost per eligible attended test drive among arms with a confirmed dealer no-show rate at or below 18.0%. Switch to the route-question opener if it meets that limit and is cheaper or the dealer-booking opener no longer establishes that it meets the limit; fund neither if neither establishes that it meets the limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_632",
+    "detail": "The completed Greater London comparison isolated the caption opener."
+   },
+   {
+    "source_id": "scope_194",
+    "detail": "Repeat first with eligible Greater London small-fleet buyers on Instagram Feed for iOS."
+   },
+   {
+    "source_id": "scope_195",
+    "detail": "West Midlands Android is currently ineligible; validate the opener separately there only if the scope becomes eligible. No comparable peer benchmark was supplied."
+   }
+  ],
+  "rationale": "Put the $155 budget into ad_168 in Greater London to minimize cost per confirmed eligible attended test drive, counting one in the featured trim per eligible business. It cost $4.44 per drive and met the 18.0% dealer no-show limit at 17.14%, though its 95% interval (13.84–21.04%) crosses the limit. Switch to ad_75 if ad_168 no longer meets the no-show limit or its cost rises above $9.61 per drive, provided ad_75 still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "claim_check",
+  "asks_for": [
+   "completed_test_analysis"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Count one attended Kangoo E-Tech test drive in the featured trim per eligible business."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3002,
+   "cached_tokens": 1709,
+   "output_tokens": 997,
+   "cost_usd": 0.012727,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3002,
+  "output": 997,
+  "cost_usd": 0.012727
+ },
+ "final_row": {
+  "case_id": "case_632",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_168",
+    "scope": {
+     "scope_id": "scope_194"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_168",
+    "scope": {
+     "scope_id": "scope_194"
+    },
+    "spend_usd": 461.32,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.44,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "unit": "percent",
+     "value": 17.14,
+     "status": "confirmed",
+     "numerator": 72,
+     "denominator": 420,
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.66,
+      "high": 5.43,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 13.84,
+      "high": 21.04,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_194"
+    },
+    "spend_usd": 461.32,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.61,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "unit": "percent",
+     "value": 16.67,
+     "status": "confirmed",
+     "numerator": 63,
+     "denominator": 378,
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 7.25,
+      "high": 13.04,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 13.25,
+      "high": 20.76,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_195"
+    },
+    "spend_usd": 392.16,
+    "qualifying_outcomes": 124,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.16,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "unit": "percent",
+     "value": 17.19,
+     "status": "confirmed",
+     "numerator": 55,
+     "denominator": 320,
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.65,
+      "high": 3.8,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 13.45,
+      "high": 21.7,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_168",
+    "element": "Caption opener",
+    "proposed_change": "Use the tested dealer-booking opener in Greater London and repeat the test against the original route-question opener.",
+    "reference": "“Ask a participating dealer to book a Kangoo E-Tech electric test drive.”",
+    "reason": "The completed test isolated the caption opener. The dealer-booking opener delivered more confirmed eligible test drives at a lower cost, and both arms met the no-show limit.",
+    "source_id": "ab-test_632"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_632",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opener: route question versus direct dealer-booking prompt"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "At $461.32 per arm, the route-question control (ad_75) recorded 48 confirmed eligible test drives at $9.61 each, with a 16.67% dealer no-show rate (63/378). The dealer-booking treatment (ad_168) recorded 104 at $4.44 each, with a 17.14% no-show rate (72/420). Both met the 18.0% limit. The test supports crediting the opener for the observed improvement in Greater London, but does not establish that the same improvement would carry over to another market."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Route-question opener (ad_75)",
+     "Dealer-booking opener (ad_168)"
+    ],
+    "varied": [
+     "Caption opener only"
+    ],
+    "held_fixed": [
+     "Greater London small-fleet audience on Instagram Feed for iOS",
+     "Delivery window",
+     "Media asset",
+     "Offer",
+     "Body copy after the opener",
+     "CTA label",
+     "Equal arm spend",
+     "Outcome counting: one attended test drive in the featured Kangoo E-Tech trim per eligible business"
+    ],
+    "decision_rule": "Keep the dealer-booking opener if it has the lower confirmed cost per eligible attended test drive among arms with a confirmed dealer no-show rate at or below 18.0%. Switch to the route-question opener if it meets that limit and is cheaper or the dealer-booking opener no longer establishes that it meets the limit; fund neither if neither establishes that it meets the limit.",
+    "sample_size_per_arm": 589,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.037 vs 0.074), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_632",
+    "detail": "Request: cost_per_outcome with $155 budget, secondary dealer_no_show_rate <= 18%, evidence cutoff 2026-04-25."
+   },
+   {
+    "source_id": "scope_194",
+    "detail": "Eligible placement in Greater London. Spend cap $155."
+   },
+   {
+    "source_id": "delivery_626",
+    "detail": "Delivery of ad_168 in scope_194: pooled spend $461.32."
+   },
+   {
+    "source_id": "outcome-report_1308",
+    "detail": "Qualifying outcome report for ad_168 in scope_194: 104 outcomes."
+   },
+   {
+    "source_id": "secondary-report_719",
+    "detail": "dealer_no_show_rate for ad_168 in scope_194: 72 of 420 (17.14%), status confirmed."
+   },
+   {
+    "source_id": "delivery_625",
+    "detail": "Delivery of ad_75 in scope_194: pooled spend $461.32."
+   },
+   {
+    "source_id": "outcome-report_1306",
+    "detail": "Qualifying outcome report for ad_75 in scope_194: 48 outcomes."
+   },
+   {
+    "source_id": "secondary-report_718",
+    "detail": "dealer_no_show_rate for ad_75 in scope_194: 63 of 378 (16.67%), status confirmed."
+   },
+   {
+    "source_id": "scope_195",
+    "detail": "Eligible placement in West Midlands. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_627",
+    "detail": "Delivery of ad_76 in scope_195: pooled spend $392.16."
+   },
+   {
+    "source_id": "outcome-report_1310",
+    "detail": "Qualifying outcome report for ad_76 in scope_195: 124 outcomes."
+   },
+   {
+    "source_id": "secondary-report_720",
+    "detail": "dealer_no_show_rate for ad_76 in scope_195: 55 of 320 (17.19%), status confirmed."
+   },
+   {
+    "source_id": "ab-test_632",
+    "detail": "The completed Greater London comparison isolated the caption opener."
+   }
+  ],
+  "rationale": "Put the $155 budget into ad_168 in Greater London to minimize cost per confirmed eligible attended test drive, counting one in the featured trim per eligible business. It cost $4.44 per drive and met the 18.0% dealer no-show limit at 17.14%, though its 95% interval (13.84–21.04%) crosses the limit. Switch to ad_75 if ad_168 no longer meets the no-show limit or its cost rises above $9.61 per drive, provided ad_75 still meets the limit."
+ },
+ "seconds": 12.6
+}

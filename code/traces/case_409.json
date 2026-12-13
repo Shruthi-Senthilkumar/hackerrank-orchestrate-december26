@@ -1,0 +1,493 @@
+{
+ "case_id": "case_409",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1956,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 987,
+ "evidence_ids": [
+  "ab-test_409",
+  "ad-limit_897",
+  "ad-limit_898",
+  "ad_02",
+  "ad_212",
+  "ad_213",
+  "arm_01",
+  "arm_02",
+  "case_409",
+  "delivery_2238",
+  "delivery_2239",
+  "delivery_2240",
+  "outcome-report_4707",
+  "outcome-report_5260",
+  "outcome-report_5261",
+  "scope_1281",
+  "scope_1282",
+  "secondary-report_2266",
+  "secondary-report_2267",
+  "secondary-report_2268"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_213",
+   "scope_id": "scope_1281",
+   "allocation_usd": 120.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_213@scope_1281",
+   "margin_pp": 3.18,
+   "text": "ad_213@scope_1281 stays funded while kit_eligibility_rejection_rate stays <= 12.0% (now 8.82%, margin 3.18 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_213@scope_1281",
+   "runner_up": "ad_212@scope_1281",
+   "current": 14.07,
+   "threshold": 19.15,
+   "text": "funding shifts from ad_213@scope_1281 to ad_212@scope_1281 if the top row's cost per outcome rises above 19.15 (now 14.07)"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_213"
+   },
+   "error": null
+  },
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_409"
+   },
+   "error": null
+  }
+ ],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_213",
+    "scope_id": "scope_1281",
+    "allocation_usd": 120.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_213",
+    "element": "Primary ad copy",
+    "proposed_change": "Test this reordering of the existing copy: “Before requesting IKEA’s free wall-anchoring kit, check your dresser model.” Leave the delivered artwork, its safety cue, and the Learn More CTA unchanged.",
+    "reference": "Current ad copy: “Check your dresser model before you request IKEA’s free wall-anchoring kit.” Delivered image text: “Anchoring furniture” / “keeps homes safer”.",
+    "reason": "This tests wording alone without changing the eligibility instruction, safety message, or offer. Do not traffic the edit until its wording is checked against the current clearance.",
+    "source_id": "ad_213"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_409",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Image artwork: arm_01 (ad_213) used the studio home-safety artwork with “Anchoring furniture” / “keeps homes safer”; arm_02 (ad_212) used the studio image of a woman gesturing toward a white chest of drawers."
+    ],
+    "held_fixed": [
+     "Eligible randomized audience and qualifying cohort",
+     "Placement and delivery dates",
+     "Offer and destination",
+     "Primary ad copy and Learn More CTA"
+    ],
+    "finding": "Arm_01 recorded 49 confirmed eligible kit requests at $14.07 each and 8.82% eligibility rejection (42 of 476). Arm_02 recorded 36 at $19.15 each and 9.8% rejection (35 of 357). Both met the 12.0% rejection limit. The observed cost favors arm_01's image artwork as a whole; the test does not separate the effect of the safety text from the rest of the image."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control — ad_213 with current copy",
+     "Variant — ad_213 with reordered copy"
+    ],
+    "varied": [
+     "Primary ad copy only: “Check your dresser model before you request IKEA’s free wall-anchoring kit.” versus “Before requesting IKEA’s free wall-anchoring kit, check your dresser model.”"
+    ],
+    "held_fixed": [
+     "Delivered artwork, including the on-image safety cue",
+     "Eligible New York City audience and placement",
+     "Free kit offer, destination, and Learn More CTA",
+     "Outcome counting: each eligible kit request counted once, only after fulfillment confirms it"
+    ],
+    "decision_rule": "Switch to the variant only if it has a lower confirmed cost per eligible kit request than the concurrent control and a confirmed kit eligibility rejection rate of 12.0% or less. Otherwise keep the control if it still meets the rejection limit; do not fund either arm without a confirmed passing result."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_213",
+    "detail": "Delivered image reads “Anchoring furniture” / “keeps homes safer”; primary copy asks viewers to check their dresser model before requesting the kit."
+   },
+   {
+    "source_id": "ad_212",
+    "detail": "The comparison image shows a woman gesturing toward a white chest of drawers, with the same primary copy and Learn More CTA."
+   },
+   {
+    "source_id": "ab-test_409",
+    "detail": "The completed randomized comparison supports the lower observed cost of ad_213's artwork; both arms met the rejection limit."
+   },
+   {
+    "source_id": "scope_1281",
+    "detail": "Eligible New York City placement with a $120 spend cap."
+   }
+  ],
+  "rationale": "Allocate the $120 New York budget to unchanged ad_213 to minimize cost per confirmed eligible kit request ($14.07), counting each request once after fulfillment confirms it. Its 8.82% rejection rate meets the 12.0% limit; the current trafficking note is not in the supplied evidence, so verify clearance before sending the unchanged ad live today. Keep ad_213 funded while rejection stays at or below 12.0% and cost stays at or below $19.15; if either threshold is crossed, shift to ad_212 only if it still meets the rejection limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "completed_test_analysis",
+   "creative_edit",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "completed_test_analysis",
+   "creative_edit",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "New York"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Review the delivered safety artwork for the single wall-anchoring placement and apply the current trafficking note.",
+   "Count each eligible wall-anchoring kit request only once, after fulfillment confirms it.",
+   "Decide what can go live today and cite a specific timestamp, image detail, or line of copy.",
+   "Report both completed arms and what actually changed.",
+   "Propose one follow-up A/B test on the rollout-ready creative, with a single change that stays within the clearance."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3015,
+   "cached_tokens": 1709,
+   "output_tokens": 126,
+   "cost_usd": 0.004043,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3758,
+   "cached_tokens": 3012,
+   "output_tokens": 1166,
+   "cost_usd": 0.013453,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 6773,
+  "output": 1292,
+  "cost_usd": 0.017496
+ },
+ "final_row": {
+  "case_id": "case_409",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_213",
+    "scope": {
+     "scope_id": "scope_1281"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_02",
+    "scope": {
+     "scope_id": "scope_1282"
+    },
+    "spend_usd": 301.59,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.37,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 10.1,
+     "status": "confirmed",
+     "numerator": 30,
+     "denominator": 297,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.45,
+      "high": 5.62,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.17,
+      "high": 14.05,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_212",
+    "scope": {
+     "scope_id": "scope_1281"
+    },
+    "spend_usd": 689.43,
+    "qualifying_outcomes": 36,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 19.15,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 9.8,
+     "status": "confirmed",
+     "numerator": 35,
+     "denominator": 357,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 13.83,
+      "high": 27.35,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.13,
+      "high": 13.33,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_213",
+    "scope": {
+     "scope_id": "scope_1281"
+    },
+    "spend_usd": 689.43,
+    "qualifying_outcomes": 49,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 14.07,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 8.82,
+     "status": "confirmed",
+     "numerator": 42,
+     "denominator": 476,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 10.64,
+      "high": 19.02,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.59,
+      "high": 11.71,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_213",
+    "element": "Primary ad copy",
+    "proposed_change": "Test this reordering of the existing copy: “Before requesting IKEA’s free wall-anchoring kit, check your dresser model.” Leave the delivered artwork, its safety cue, and the Learn More CTA unchanged.",
+    "reference": "Current ad copy: “Check your dresser model before you request IKEA’s free wall-anchoring kit.” Delivered image text: “Anchoring furniture” / “keeps homes safer”.",
+    "reason": "This tests wording alone without changing the eligibility instruction, safety message, or offer. Do not traffic the edit until its wording is checked against the current clearance.",
+    "source_id": "ad_213"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_409",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Image artwork: arm_01 (ad_213) used the studio home-safety artwork with “Anchoring furniture” / “keeps homes safer”; arm_02 (ad_212) used the studio image of a woman gesturing toward a white chest of drawers."
+    ],
+    "held_fixed": [
+     "Eligible randomized audience and qualifying cohort",
+     "Placement and delivery dates",
+     "Offer and destination",
+     "Primary ad copy and Learn More CTA"
+    ],
+    "finding": "Arm_01 recorded 49 confirmed eligible kit requests at $14.07 each and 8.82% eligibility rejection (42 of 476). Arm_02 recorded 36 at $19.15 each and 9.8% rejection (35 of 357). Both met the 12.0% rejection limit. The observed cost favors arm_01's image artwork as a whole; the test does not separate the effect of the safety text from the rest of the image."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control — ad_213 with current copy",
+     "Variant — ad_213 with reordered copy"
+    ],
+    "varied": [
+     "Primary ad copy only: “Check your dresser model before you request IKEA’s free wall-anchoring kit.” versus “Before requesting IKEA’s free wall-anchoring kit, check your dresser model.”"
+    ],
+    "held_fixed": [
+     "Delivered artwork, including the on-image safety cue",
+     "Eligible New York City audience and placement",
+     "Free kit offer, destination, and Learn More CTA",
+     "Outcome counting: each eligible kit request counted once, only after fulfillment confirms it"
+    ],
+    "decision_rule": "Switch to the variant only if it has a lower confirmed cost per eligible kit request than the concurrent control and a confirmed kit eligibility rejection rate of 12.0% or less. Otherwise keep the control if it still meets the rejection limit; do not fund either arm without a confirmed passing result.",
+    "sample_size_per_arm": 3382,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.041 vs 0.029), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_409",
+    "detail": "Request: cost_per_outcome with $120 budget, secondary kit_eligibility_rejection_rate <= 12%, evidence cutoff 2026-01-29."
+   },
+   {
+    "source_id": "scope_1282",
+    "detail": "Eligible placement in Chicago. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2240",
+    "detail": "Delivery of ad_02 in scope_1282: pooled spend $301.59."
+   },
+   {
+    "source_id": "outcome-report_4707",
+    "detail": "Qualifying outcome report for ad_02 in scope_1282: 69 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2268",
+    "detail": "kit_eligibility_rejection_rate for ad_02 in scope_1282: 30 of 297 (10.1%), status confirmed."
+   },
+   {
+    "source_id": "scope_1281",
+    "detail": "Eligible placement in New York City. Spend cap $120."
+   },
+   {
+    "source_id": "delivery_2239",
+    "detail": "Delivery of ad_212 in scope_1281: pooled spend $689.43."
+   },
+   {
+    "source_id": "outcome-report_5261",
+    "detail": "Qualifying outcome report for ad_212 in scope_1281: 36 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2267",
+    "detail": "kit_eligibility_rejection_rate for ad_212 in scope_1281: 35 of 357 (9.8%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_898",
+    "detail": "Ad limit for ad_212 in scope_1281: cap $120 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_2238",
+    "detail": "Delivery of ad_213 in scope_1281: pooled spend $689.43."
+   },
+   {
+    "source_id": "outcome-report_5260",
+    "detail": "Qualifying outcome report for ad_213 in scope_1281: 49 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2266",
+    "detail": "kit_eligibility_rejection_rate for ad_213 in scope_1281: 42 of 476 (8.82%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_897",
+    "detail": "Ad limit for ad_213 in scope_1281: cap $120 (scope_max_spend)."
+   },
+   {
+    "source_id": "ad_213",
+    "detail": "Delivered image reads “Anchoring furniture” / “keeps homes safer”; primary copy asks viewers to check their dresser model before requesting the kit."
+   },
+   {
+    "source_id": "ad_212",
+    "detail": "The comparison image shows a woman gesturing toward a white chest of drawers, with the same primary copy and Learn More CTA."
+   },
+   {
+    "source_id": "ab-test_409",
+    "detail": "The completed randomized comparison supports the lower observed cost of ad_213's artwork; both arms met the rejection limit."
+   }
+  ],
+  "rationale": "Allocate the $120 New York budget to unchanged ad_213 to minimize cost per confirmed eligible kit request ($14.07), counting each request once after fulfillment confirms it. Its 8.82% rejection rate meets the 12.0% limit; the current trafficking note is not in the supplied evidence, so verify clearance before sending the unchanged ad live today. Keep ad_213 funded while rejection stays at or below 12.0% and cost stays at or below $19.15; if either threshold is crossed, shift to ad_212 only if it still meets the rejection limit."
+ },
+ "seconds": 17.2
+}

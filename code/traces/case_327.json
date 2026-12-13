@@ -1,0 +1,328 @@
+{
+ "case_id": "case_327",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 958,
+ "pack_sections": [],
+ "model_view_tokens": 547,
+ "evidence_ids": [
+  "ad-limit_104",
+  "ad_85",
+  "ad_86",
+  "case_327",
+  "delivery_1064",
+  "delivery_1065",
+  "outcome-report_2205",
+  "outcome-report_2206",
+  "scope_492",
+  "secondary-report_1133",
+  "secondary-report_1134"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_86",
+   "scope_id": "scope_492",
+   "allocation_usd": 60.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "min_confirmed_outcomes rule",
+ "risk_notes": [
+  "ad_86@scope_492: first_order_delivery_failure_rate 8.22% passes <= 10.0% but its 95% interval 3.82-16.79% (n=73) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_86@scope_492",
+   "margin_pp": 1.78,
+   "text": "ad_86@scope_492 stays funded while first_order_delivery_failure_rate stays <= 10.0% (now 8.22%, margin 1.78 points)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_85@scope_492",
+   "settles_on": "2026-11-21",
+   "text": "ad_85@scope_492 has a report still pending (settles 2026-11-21); the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope_id": "scope_492",
+    "allocation_usd": 60.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_86 (current funded ad)",
+     "ad_85 (challenger)"
+    ],
+    "varied": [
+     "Full ad creative and copy"
+    ],
+    "held_fixed": [
+     "Hyderabad audience",
+     "Facebook Feed placement",
+     "iOS",
+     "Offer",
+     "Click attribution and order eligibility rules",
+     "Measurement window"
+    ],
+    "decision_rule": "For a future booking, favor ad_85 if it records at least 11 confirmed first paid, delivered, eligible app orders after an attributed click, beats ad_86 on cost per confirmed order (current benchmark: $6.33), and has a confirmed first-order delivery failure rate of 10.0% or less."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_86",
+    "detail": "13 confirmed qualifying orders at $6.33 each; first-order delivery failure rate is 8.22%; spend cap is $60."
+   },
+   {
+    "source_id": "ad_85",
+    "detail": "First-order delivery failure rate is 7.08%, but the qualifying-order report is pending and settles after the booking deadline."
+   },
+   {
+    "source_id": "scope_492",
+    "detail": "Eligible Hyderabad Facebook Feed scope on iOS."
+   }
+  ],
+  "rationale": "To minimize cost per qualifying first app order, commit $60 of the $120 budget to ad_86 at its cap and leave the rest unallocated. It has 13 confirmed orders at $6.33 each and passes the 10.0% delivery-failure limit at 8.22%, though its 95% interval of 3.82–16.79% crosses the limit. Ad_85 is still pending at the booking deadline and cannot establish the 11-order minimum. Revisit the plan if ad_86 exceeds the 10.0% limit or if ad_85’s November 21 report confirms at least 11 qualifying orders at a lower cost while meeting the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": 11.0,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "$120 remaining to commit today.",
+   "Provide a plan before the booking deadline.",
+   "Require at least 11 confirmed outcomes before funding an unproven option.",
+   "Count only first app orders placed after an attributed ad click that are paid, delivered, and eligible."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1125,
+   "cached_tokens": 0,
+   "output_tokens": 195,
+   "cost_usd": 0.0042,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2571,
+   "cached_tokens": 1709,
+   "output_tokens": 589,
+   "cost_usd": 0.007785,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3696,
+  "output": 784,
+  "cost_usd": 0.011985
+ },
+ "final_row": {
+  "case_id": "case_327",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_492"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_492"
+    },
+    "spend_usd": 82.23,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 7.08,
+     "status": "confirmed",
+     "numerator": 8,
+     "denominator": 113,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 3.63,
+      "high": 13.35,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_492"
+    },
+    "spend_usd": 82.23,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.33,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 8.22,
+     "status": "confirmed",
+     "numerator": 6,
+     "denominator": 73,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.7,
+      "high": 11.89,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.82,
+      "high": 16.79,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_86 (current funded ad)",
+     "ad_85 (challenger)"
+    ],
+    "varied": [
+     "Full ad creative and copy"
+    ],
+    "held_fixed": [
+     "Hyderabad audience",
+     "Facebook Feed placement",
+     "iOS",
+     "Offer",
+     "Click attribution and order eligibility rules",
+     "Measurement window"
+    ],
+    "decision_rule": "For a future booking, favor ad_85 if it records at least 11 confirmed first paid, delivered, eligible app orders after an attributed click, beats ad_86 on cost per confirmed order (current benchmark: $6.33), and has a confirmed first-order delivery failure rate of 10.0% or less."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_327",
+    "detail": "Request: cost_per_outcome with $120 budget, secondary first_order_delivery_failure_rate <= 10%, evidence cutoff 2026-11-17."
+   },
+   {
+    "source_id": "scope_492",
+    "detail": "Eligible placement in Hyderabad. Spend cap $120."
+   },
+   {
+    "source_id": "delivery_1064",
+    "detail": "Delivery of ad_85 in scope_492: pooled spend $82.23."
+   },
+   {
+    "source_id": "outcome-report_2206",
+    "detail": "Qualifying outcome report for ad_85 in scope_492: None outcomes."
+   },
+   {
+    "source_id": "secondary-report_1133",
+    "detail": "first_order_delivery_failure_rate for ad_85 in scope_492: 8 of 113 (7.08%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1065",
+    "detail": "Delivery of ad_86 in scope_492: pooled spend $82.23."
+   },
+   {
+    "source_id": "outcome-report_2205",
+    "detail": "Qualifying outcome report for ad_86 in scope_492: 13 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1134",
+    "detail": "first_order_delivery_failure_rate for ad_86 in scope_492: 6 of 73 (8.22%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_104",
+    "detail": "Ad limit for ad_86 in scope_492: cap $60 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_86",
+    "detail": "13 confirmed qualifying orders at $6.33 each; first-order delivery failure rate is 8.22%; spend cap is $60."
+   },
+   {
+    "source_id": "ad_85",
+    "detail": "First-order delivery failure rate is 7.08%, but the qualifying-order report is pending and settles after the booking deadline."
+   }
+  ],
+  "rationale": "To minimize cost per qualifying first app order, commit $60 of the $120 budget to ad_86 at its cap and leave the rest unallocated. It has 13 confirmed orders at $6.33 each and passes the 10.0% delivery-failure limit at 8.22%, though its 95% interval of 3.82–16.79% crosses the limit. Ad_85 is still pending at the booking deadline and cannot establish the 11-order minimum. Revisit the plan if ad_86 exceeds the 10.0% limit or if ad_85’s November 21 report confirms at least 11 qualifying orders at a lower cost while meeting the limit."
+ },
+ "seconds": 11.4
+}

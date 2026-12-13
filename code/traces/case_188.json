@@ -1,0 +1,434 @@
+{
+ "case_id": "case_188",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1372,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 765,
+ "evidence_ids": [
+  "ad-limit_662",
+  "ad-limit_665",
+  "ad_153",
+  "ad_33",
+  "ad_34",
+  "case_188",
+  "delivery_2065",
+  "delivery_2066",
+  "delivery_2067",
+  "outcome-report_4340",
+  "outcome-report_4342",
+  "outcome-report_4344",
+  "scope_1156",
+  "scope_1157",
+  "secondary-report_2119",
+  "secondary-report_2120",
+  "secondary-report_2121"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_33",
+   "scope_id": "scope_1156",
+   "allocation_usd": 150.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_33@scope_1156: eligible_case_return_rate 8.0% passes <= 10.0% but its 95% interval 5.72-11.08% (n=400) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_33@scope_1156",
+   "margin_pp": 2.0,
+   "text": "ad_33@scope_1156 stays funded while eligible_case_return_rate stays <= 10.0% (now 8.0%, margin 2.0 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_33@scope_1156",
+   "runner_up": "ad_34@scope_1156",
+   "current": 4.21,
+   "threshold": 4.21,
+   "text": "funding shifts from ad_33@scope_1156 to ad_34@scope_1156 if the top row's cost per outcome rises above 4.21 (now 4.21)"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_33"
+   },
+   "error": null
+  }
+ ],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope_id": "scope_1156",
+    "allocation_usd": 150.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_33",
+    "element": "Diagonal, overlapping case arrangement",
+    "proposed_change": "Keep the diagonal case cascade as the hero of the new still. Test a tighter crop for the Mumbai mobile feed without changing the product or caption.",
+    "reference": "Signed render: the top wide shot shows overlapping cases in a diagonal cascade on white; the two close-ups below show the camera cutouts and material texture.",
+    "reason": "The cascade is the product arrangement in the funded render. Preserve it and test the crop separately; the current results do not show that the arrangement itself drove performance.",
+    "source_id": "ad_33"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_33 signed still with original framing",
+     "Challenger: ad_33 still with a tighter mobile crop that preserves the diagonal case cascade"
+    ],
+    "varied": [
+     "Image crop"
+    ],
+    "held_fixed": [
+     "Stack Leatherette product and diagonal case arrangement",
+     "Caption, on-image copy, and CTA configuration",
+     "Mumbai Instagram iOS feed audience and placement",
+     "Delivery window, attribution, and order and return eligibility rules"
+    ],
+    "decision_rule": "Switch to the tighter crop only if its confirmed cost per retained eligible Stack Leatherette order is lower than the control's and its confirmed eligible case return rate is at or below 10.0%. Count only eligible orders that were paid, fulfilled, and kept after the return window closed."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_33",
+    "detail": "Signed render shows the diagonal case cascade and two product close-ups. The Mumbai row reports $4.21 per retained eligible order and an 8.0% eligible case return rate."
+   },
+   {
+    "source_id": "ad_34",
+    "detail": "Mumbai fallback at $4.21 per retained eligible order and a 7.55% eligible case return rate, with a $118 cap."
+   },
+   {
+    "source_id": "scope_1156",
+    "detail": "Eligible Mumbai Instagram iOS feed placement with a $150 spending cap."
+   }
+  ],
+  "rationale": "Put the $150 Mumbai mobile budget into ad_33 to minimize cost per eligible Stack Leatherette order paid, fulfilled, and kept after the return window closes. It ties ad_34 at $4.21 per retained order, can take the full budget, and passes the 10.0% return-rate limit at 8.0%. Its 95% return-rate interval of 5.72–11.08% (n=400) crosses the limit. Shift funding to ad_34 within its cap if ad_33's cost rises above $4.21 or its return rate exceeds 10.0%, provided ad_34 still passes the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "creative_edit",
+  "asks_for": [
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Mumbai"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Make the recommendation for the mobile placement before trafficking.",
+   "The product and caption are shared.",
+   "Use the signed render to identify what should stay if design creates a new still.",
+   "Count only eligible Stack Leatherette orders that were paid, fulfilled, and kept after the return window closed."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1115,
+   "cached_tokens": 0,
+   "output_tokens": 295,
+   "cost_usd": 0.00518,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2799,
+   "cached_tokens": 1709,
+   "output_tokens": 93,
+   "cost_usd": 0.003281,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3000,
+   "cached_tokens": 2796,
+   "output_tokens": 806,
+   "cost_usd": 0.008748,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 6914,
+  "output": 1194,
+  "cost_usd": 0.017209
+ },
+ "final_row": {
+  "case_id": "case_188",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1156"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_153",
+    "scope": {
+     "scope_id": "scope_1157"
+    },
+    "spend_usd": 657.2,
+    "qualifying_outcomes": 176,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.73,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 7.19,
+     "status": "confirmed",
+     "numerator": 80,
+     "denominator": 1112,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.22,
+      "high": 4.35,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.82,
+      "high": 8.86,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1156"
+    },
+    "spend_usd": 539.52,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.21,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "numerator": 32,
+     "denominator": 400,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.54,
+      "high": 5.05,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.72,
+      "high": 11.08,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1156"
+    },
+    "spend_usd": 539.52,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.21,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 7.55,
+     "status": "confirmed",
+     "numerator": 32,
+     "denominator": 424,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.54,
+      "high": 5.05,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.4,
+      "high": 10.46,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "element": "Diagonal, overlapping case arrangement",
+    "proposed_change": "Keep the diagonal case cascade as the hero of the new still. Test a tighter crop for the Mumbai mobile feed without changing the product or caption.",
+    "reference": "Signed render: the top wide shot shows overlapping cases in a diagonal cascade on white; the two close-ups below show the camera cutouts and material texture.",
+    "reason": "The cascade is the product arrangement in the funded render. Preserve it and test the crop separately; the current results do not show that the arrangement itself drove performance.",
+    "source_id": "ad_33"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_33 signed still with original framing",
+     "Challenger: ad_33 still with a tighter mobile crop that preserves the diagonal case cascade"
+    ],
+    "varied": [
+     "Image crop"
+    ],
+    "held_fixed": [
+     "Stack Leatherette product and diagonal case arrangement",
+     "Caption, on-image copy, and CTA configuration",
+     "Mumbai Instagram iOS feed audience and placement",
+     "Delivery window, attribution, and order and return eligibility rules"
+    ],
+    "decision_rule": "Switch to the tighter crop only if its confirmed cost per retained eligible Stack Leatherette order is lower than the control's and its confirmed eligible case return rate is at or below 10.0%. Count only eligible orders that were paid, fulfilled, and kept after the return window closed."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_188",
+    "detail": "Request: cost_per_outcome with $150 budget, secondary eligible_case_return_rate <= 10%, evidence cutoff 2026-05-15."
+   },
+   {
+    "source_id": "scope_1157",
+    "detail": "Eligible placement in Delhi NCR. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2067",
+    "detail": "Delivery of ad_153 in scope_1157: pooled spend $657.2."
+   },
+   {
+    "source_id": "outcome-report_4344",
+    "detail": "Qualifying outcome report for ad_153 in scope_1157: 176 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2121",
+    "detail": "eligible_case_return_rate for ad_153 in scope_1157: 80 of 1112 (7.19%), status confirmed."
+   },
+   {
+    "source_id": "scope_1156",
+    "detail": "Eligible placement in Mumbai. Spend cap $150."
+   },
+   {
+    "source_id": "delivery_2065",
+    "detail": "Delivery of ad_33 in scope_1156: pooled spend $539.52."
+   },
+   {
+    "source_id": "outcome-report_4340",
+    "detail": "Qualifying outcome report for ad_33 in scope_1156: 128 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2119",
+    "detail": "eligible_case_return_rate for ad_33 in scope_1156: 32 of 400 (8.0%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_665",
+    "detail": "Ad limit for ad_33 in scope_1156: cap $150 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_2066",
+    "detail": "Delivery of ad_34 in scope_1156: pooled spend $539.52."
+   },
+   {
+    "source_id": "outcome-report_4342",
+    "detail": "Qualifying outcome report for ad_34 in scope_1156: 128 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2120",
+    "detail": "eligible_case_return_rate for ad_34 in scope_1156: 32 of 424 (7.55%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_662",
+    "detail": "Ad limit for ad_34 in scope_1156: cap $118 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_33",
+    "detail": "Signed render shows the diagonal case cascade and two product close-ups. The Mumbai row reports $4.21 per retained eligible order and an 8.0% eligible case return rate."
+   },
+   {
+    "source_id": "ad_34",
+    "detail": "Mumbai fallback at $4.21 per retained eligible order and a 7.55% eligible case return rate, with a $118 cap."
+   }
+  ],
+  "rationale": "Put the $150 Mumbai mobile budget into ad_33 to minimize cost per eligible Stack Leatherette order paid, fulfilled, and kept after the return window closes. It ties ad_34 at $4.21 per retained order, can take the full budget, and passes the 10.0% return-rate limit at 8.0%. Its 95% return-rate interval of 5.72–11.08% (n=400) crosses the limit. Shift funding to ad_34 within its cap if ad_33's cost rises above $4.21 or its return rate exceeds 10.0%, provided ad_34 still passes the limit."
+ },
+ "seconds": 17.4
+}

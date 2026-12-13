@@ -1,0 +1,464 @@
+{
+ "case_id": "case_561",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 2039,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 1075,
+ "evidence_ids": [
+  "ab-test_561",
+  "ad_166",
+  "ad_67",
+  "ad_68",
+  "arm_01",
+  "arm_02",
+  "case_561",
+  "delivery_614",
+  "delivery_615",
+  "delivery_616",
+  "outcome-report_1284",
+  "outcome-report_1286",
+  "outcome-report_1288",
+  "scope_187",
+  "scope_188",
+  "secondary-report_706",
+  "secondary-report_707",
+  "secondary-report_709",
+  "video-segment_175",
+  "video-segment_176",
+  "video-segment_183",
+  "video-segment_184"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_67",
+   "scope_id": "scope_187",
+   "allocation_usd": 145.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_67@scope_187: stock_related_cancellation_rate 7.29% passes <= 8.0% but its 95% interval 5.56-9.51% (n=672) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_67@scope_187",
+   "margin_pp": 0.71,
+   "text": "ad_67@scope_187 stays funded while stock_related_cancellation_rate stays <= 8.0% (now 7.29%, margin 0.71 points)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_166@scope_187",
+   "settles_on": "2026-12-23",
+   "text": "ad_166@scope_187 has a report still pending (settles 2026-12-23); the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_166",
+    "element": "Caption opening line",
+    "proposed_change": "Prepare the treatment caption by adding the retailer-check line before the original body copy. Keep the video, offer, original body copy and “Learn more” CTA unchanged. Do not launch the edit until the cancellation limit is confirmed.",
+    "reference": "“Check participating retailers for the featured multipack before the holidays.”",
+    "reason": "The A/B test isolated this opening line. The treatment lowered the cost per fulfilled featured multipack order from $6.54 to $3.98, but its stock-related cancellation rate is still pending.",
+    "source_id": "ad_166"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_561",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added retailer-check line at the start of the caption"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Video asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "Control arm_01 (ad_67) recorded 98 fulfilled featured multipack orders at $6.54 each and met the 8.0% stock-related cancellation limit at 7.29% (49 of 672). Treatment arm_02 (ad_166) recorded 161 fulfilled featured multipack orders at $3.98 each, but its stock-related cancellation rate is pending, so it has not established that it meets the limit. The opening line was the only change."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: original ad_67 caption",
+     "Treatment: original caption plus the ad_166 retailer-check opening line"
+    ],
+    "varied": [
+     "Presence of the retailer-check opening line"
+    ],
+    "held_fixed": [
+     "Greater London audience eligibility",
+     "Instagram feed placement on iOS",
+     "Delivery window",
+     "Video asset",
+     "Offer",
+     "Original body copy",
+     "Learn more CTA",
+     "Equal arm spend",
+     "Count each paid featured multipack order once it is fulfilled"
+    ],
+    "decision_rule": "Switch from holding spend to funding the edited caption if it has a lower confirmed cost per fulfilled featured multipack order than the control and a confirmed stock-related cancellation rate of 8.0% or less. A pending rate does not qualify."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_561",
+    "detail": "The caption opening line was the only difference between the control and treatment."
+   },
+   {
+    "source_id": "ad_166",
+    "detail": "The edited caption has a lower confirmed cost per fulfilled order, but its cancellation report is pending and settles on 2026-12-23."
+   },
+   {
+    "source_id": "ad_67",
+    "detail": "The unedited control is the only Greater London ad with a confirmed cancellation rate within the limit; its 95% interval of 5.56%–9.51% crosses the limit."
+   },
+   {
+    "source_id": "scope_187",
+    "detail": "Greater London is eligible and has a $145 spend cap."
+   }
+  ],
+  "rationale": "Hold the $145 Greater London budget: the goal is to minimise cost per fulfilled featured multipack order, counting each paid order once it is fulfilled. The edited ad costs $3.98 per order versus $6.54 for the control, but its stock-related cancellation rate is pending against the 8.0% limit. The unedited control passes at 7.29%, although its 95% interval of 5.56%–9.51% crosses the limit. Fund the edit if its report, due 2026-12-23, confirms a pass; fund the control only if the edit requirement is lifted and its rate remains at or below 8.0%.",
+  "override_reason": "The next flight requires the caption edit, so the suggested spend on the unedited control does not fit. The edited ad has not confirmed that it meets the cancellation limit and cannot be funded yet.",
+  "override_evidence": [
+   "ad_67",
+   "ad_166",
+   "ab-test_561",
+   "scope_187"
+  ],
+  "asks_for": [
+   "creative_edit",
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "creative_edit",
+  "asks_for": [
+   "creative_edit",
+   "completed_test_analysis"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Greater London"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Apply the proposed creative edit before the next flight.",
+   "Count each paid order for the featured multipack once it is fulfilled."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "override_accepted: The next flight requires the caption edit, so the suggested spend on the unedited control does not fit. The edited ad has not confirmed that it meets the cancel (cites ['ad_67', 'ad_166', 'ab-test_561', 'scope_187'])"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3111,
+   "cached_tokens": 1709,
+   "output_tokens": 1210,
+   "cost_usd": 0.015075,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3111,
+  "output": 1210,
+  "cost_usd": 0.015075
+ },
+ "final_row": {
+  "case_id": "case_561",
+  "allocations_json": [],
+  "unallocated_budget_usd": 145,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_166",
+    "scope": {
+     "scope_id": "scope_187"
+    },
+    "spend_usd": 641.41,
+    "qualifying_outcomes": 161,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.98,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "numerator": null,
+     "denominator": null,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": null
+    },
+    "interval": {
+     "primary": {
+      "low": 3.41,
+      "high": 4.68,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_187"
+    },
+    "spend_usd": 641.41,
+    "qualifying_outcomes": 98,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.54,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 7.29,
+     "status": "confirmed",
+     "numerator": 49,
+     "denominator": 672,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.37,
+      "high": 8.06,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.56,
+      "high": 9.51,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_188"
+    },
+    "spend_usd": 545.16,
+    "qualifying_outcomes": 196,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.78,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 6.54,
+     "status": "confirmed",
+     "numerator": 49,
+     "denominator": 749,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.42,
+      "high": 3.22,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.98,
+      "high": 8.54,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_166",
+    "element": "Caption opening line",
+    "proposed_change": "Prepare the treatment caption by adding the retailer-check line before the original body copy. Keep the video, offer, original body copy and “Learn more” CTA unchanged. Do not launch the edit until the cancellation limit is confirmed.",
+    "reference": "“Check participating retailers for the featured multipack before the holidays.”",
+    "reason": "The A/B test isolated this opening line. The treatment lowered the cost per fulfilled featured multipack order from $6.54 to $3.98, but its stock-related cancellation rate is still pending.",
+    "source_id": "ad_166"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_561",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added retailer-check line at the start of the caption"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Video asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "Control arm_01 (ad_67) recorded 98 fulfilled featured multipack orders at $6.54 each and met the 8.0% stock-related cancellation limit at 7.29% (49 of 672). Treatment arm_02 (ad_166) recorded 161 fulfilled featured multipack orders at $3.98 each, but its stock-related cancellation rate is pending, so it has not established that it meets the limit. The opening line was the only change."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: original ad_67 caption",
+     "Treatment: original caption plus the ad_166 retailer-check opening line"
+    ],
+    "varied": [
+     "Presence of the retailer-check opening line"
+    ],
+    "held_fixed": [
+     "Greater London audience eligibility",
+     "Instagram feed placement on iOS",
+     "Delivery window",
+     "Video asset",
+     "Offer",
+     "Original body copy",
+     "Learn more CTA",
+     "Equal arm spend",
+     "Count each paid featured multipack order once it is fulfilled"
+    ],
+    "decision_rule": "Switch from holding spend to funding the edited caption if it has a lower confirmed cost per fulfilled featured multipack order than the control and a confirmed stock-related cancellation rate of 8.0% or less. A pending rate does not qualify.",
+    "sample_size_per_arm": 3264,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.048 vs 0.064), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_561",
+    "detail": "Request: cost_per_outcome with $145 budget, secondary stock_related_cancellation_rate <= 8%, evidence cutoff 2026-12-19."
+   },
+   {
+    "source_id": "scope_187",
+    "detail": "Eligible placement in Greater London. Spend cap $145."
+   },
+   {
+    "source_id": "delivery_615",
+    "detail": "Delivery of ad_166 in scope_187: pooled spend $641.41."
+   },
+   {
+    "source_id": "outcome-report_1286",
+    "detail": "Qualifying outcome report for ad_166 in scope_187: 161 outcomes."
+   },
+   {
+    "source_id": "secondary-report_707",
+    "detail": "stock_related_cancellation_rate for ad_166 in scope_187: None of None (None%), status pending."
+   },
+   {
+    "source_id": "delivery_614",
+    "detail": "Delivery of ad_67 in scope_187: pooled spend $641.41."
+   },
+   {
+    "source_id": "outcome-report_1284",
+    "detail": "Qualifying outcome report for ad_67 in scope_187: 98 outcomes."
+   },
+   {
+    "source_id": "secondary-report_706",
+    "detail": "stock_related_cancellation_rate for ad_67 in scope_187: 49 of 672 (7.29%), status confirmed."
+   },
+   {
+    "source_id": "scope_188",
+    "detail": "Eligible placement in West Midlands. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_616",
+    "detail": "Delivery of ad_68 in scope_188: pooled spend $545.16."
+   },
+   {
+    "source_id": "outcome-report_1288",
+    "detail": "Qualifying outcome report for ad_68 in scope_188: 196 outcomes."
+   },
+   {
+    "source_id": "secondary-report_709",
+    "detail": "stock_related_cancellation_rate for ad_68 in scope_188: 49 of 749 (6.54%), status confirmed."
+   },
+   {
+    "source_id": "ab-test_561",
+    "detail": "The caption opening line was the only difference between the control and treatment."
+   },
+   {
+    "source_id": "ad_166",
+    "detail": "The edited caption has a lower confirmed cost per fulfilled order, but its cancellation report is pending and settles on 2026-12-23."
+   },
+   {
+    "source_id": "ad_67",
+    "detail": "The unedited control is the only Greater London ad with a confirmed cancellation rate within the limit; its 95% interval of 5.56%–9.51% crosses the limit."
+   }
+  ],
+  "rationale": "Hold the $145 Greater London budget: the goal is to minimise cost per fulfilled featured multipack order, counting each paid order once it is fulfilled. The edited ad costs $3.98 per order versus $6.54 for the control, but its stock-related cancellation rate is pending against the 8.0% limit. The unedited control passes at 7.29%, although its 95% interval of 5.56%–9.51% crosses the limit. Fund the edit if its report, due 2026-12-23, confirms a pass; fund the control only if the edit requirement is lifted and its rate remains at or below 8.0%."
+ },
+ "seconds": 15.3
+}

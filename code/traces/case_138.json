@@ -1,0 +1,464 @@
+{
+ "case_id": "case_138",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [
+  "ad 'ad_21' not valid"
+ ],
+ "pack_tokens": 1306,
+ "pack_sections": [],
+ "model_view_tokens": 663,
+ "evidence_ids": [
+  "ad-limit_22",
+  "ad_21",
+  "ad_23",
+  "case_138",
+  "delivery_762",
+  "delivery_763",
+  "delivery_764",
+  "outcome-report_1523",
+  "outcome-report_1525",
+  "outcome-report_1527",
+  "scope_295",
+  "scope_296",
+  "secondary-report_831",
+  "secondary-report_832",
+  "secondary-report_833"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_21",
+   "scope_id": "scope_295",
+   "allocation_usd": 58.0
+  },
+  {
+   "ad_variant_id": "ad_23",
+   "scope_id": "scope_296",
+   "allocation_usd": 77.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_21@scope_295: rejected_eligible_area_claim_rate 5.88% passes <= 8.0% but its 95% interval 2.02-15.92% (n=51) crosses the limit",
+  "ad_23@scope_296: rejected_eligible_area_claim_rate 6.25% passes <= 8.0% but its 95% interval 2.15-16.84% (n=48) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_21@scope_295",
+   "margin_pp": 2.12,
+   "text": "ad_21@scope_295 stays funded while rejected_eligible_area_claim_rate stays <= 8.0% (now 5.88%, margin 2.12 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_23@scope_296",
+   "margin_pp": 1.75,
+   "text": "ad_23@scope_296 stays funded while rejected_eligible_area_claim_rate stays <= 8.0% (now 6.25%, margin 1.75 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_21@scope_295",
+   "runner_up": "ad_23@scope_296",
+   "current": 4.67,
+   "threshold": 6.22,
+   "text": "funding shifts from ad_21@scope_295 to ad_23@scope_296 if the top row's cost per outcome rises above 6.22 (now 4.67)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_23@scope_295",
+   "secondary_pct": 10.17,
+   "limit_pct": 8.0,
+   "text": "ad_23@scope_295 has a better cost_per_outcome (3.61) but its rejected_eligible_area_claim_rate 10.17% misses <= 8.0%; it would win if that reached 8.0% or better"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope_id": "scope_295",
+    "allocation_usd": 58.0
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope_id": "scope_296",
+    "allocation_usd": 77.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_21",
+    "element": "Participating-poster prompt",
+    "proposed_change": "Add the overlay “Find a participating Secret Santa poster” to the opening booth shot, before the existing Learn More CTA.",
+    "reference": "Opening purple postal-service window; existing CTA at 00:01.",
+    "reason": "This tests whether telling viewers where to start sooner lowers the cost per confirmed eligible gift claim, while keeping the approved booth cut available for rollout.",
+    "source_id": "ad_21"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: approved London booth cut",
+     "Challenger: London booth cut with the earlier participating-poster overlay"
+    ],
+    "varied": [
+     "Early participating-poster overlay"
+    ],
+    "held_fixed": [
+     "London Facebook Feed iOS audience",
+     "Underlying booth footage and audio",
+     "Existing ad copy and Learn More CTA",
+     "Delivery window and per-arm budget",
+     "Claim eligibility and confirmation rules"
+    ],
+    "finding": "The parsed production terms give a price of $23 per arm. Both arms can settle by December 13 if the overlay launches when clearance begins on December 10 and capacity holds: each arm needs 19, has 24 available, can handle 21 per day, and requires 2 days for review. No completed A/B test or arm-level results were supplied; the rollout rows are not a controlled comparison.",
+    "decision_rule": "Switch London to the overlay only if it beats the concurrent control on cost per confirmed eligible gift claim and its rejected eligible-area claim rate is at or below 8.0%. Count a claim only once the eligible participant receives confirmation that their bar will be sent; pending claims do not count."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_21",
+    "detail": "The approved London booth cut costs $4.67 per confirmed eligible gift claim and passes the rejection limit at 5.88%; its 95% interval is 2.02%–15.92% (n=51)."
+   },
+   {
+    "source_id": "ad_23",
+    "detail": "West Midlands costs $6.22 per confirmed eligible gift claim and passes at 6.25%; its 95% interval is 2.15%–16.84% (n=48). The London row is cheaper at $3.61 but fails at 10.17%."
+   },
+   {
+    "source_id": "scope_295",
+    "detail": "Greater London is eligible; the supported booth cut is capped at $58."
+   },
+   {
+    "source_id": "scope_296",
+    "detail": "West Midlands is eligible; the supported row is capped at $77."
+   }
+  ],
+  "rationale": "Use the $181 budget to minimize cost per confirmed eligible gift claim while keeping rejected eligible-area claims at or below 8.0%. Fund the supported rollout first: $58 in London at $4.67 per claim and $77 in West Midlands at $6.22 per claim. Both pass at 5.88% and 6.25%, respectively, but both 95% intervals cross the limit. Drop either row if it exceeds 8.0%, prioritize West Midlands if the booth cut rises above $6.22 per claim, or prioritize the $3.61 London alternative if its rejection rate falls to 8.0% or lower.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit",
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": 23.0,
+  "one_time_fees": [],
+  "number_of_arms": 2,
+  "test_start_date": null,
+  "required_per_arm": 19.0,
+  "available_per_arm": 24.0,
+  "daily_capacity_per_arm": 21.0,
+  "review_days": 2.0,
+  "result_needed_by": "2026-12-13",
+  "markets_named": [
+   "London",
+   "West Midlands"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Fund the supported London and West Midlands rollout first.",
+   "Test an earlier prompt to find a participating poster in the London video.",
+   "Count a gift claim once an eligible participant receives confirmation that their bar will be sent.",
+   "London talent clearance for the new overlay begins on 2026-12-10.",
+   "The existing booth cut remains approved for rollout."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "test cost: 2 arms x 23.0 + fees 0 = 46.0 vs available 46.0",
+  "result_needed_by given but start date, sample size, capacity or review days are missing: fits_deadline left unset"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1273,
+   "cached_tokens": 0,
+   "output_tokens": 409,
+   "cost_usd": 0.006636,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2962,
+   "cached_tokens": 1709,
+   "output_tokens": 1149,
+   "cost_usd": 0.014167,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4235,
+  "output": 1558,
+  "cost_usd": 0.020803
+ },
+ "final_row": {
+  "case_id": "case_138",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_295"
+    },
+    "allocation_usd": 58
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_296"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 46,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_295"
+    },
+    "spend_usd": 112.0,
+    "qualifying_outcomes": 24,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.67,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 5.88,
+     "status": "confirmed",
+     "numerator": 3,
+     "denominator": 51,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.14,
+      "high": 7.29,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.02,
+      "high": 15.92,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_295"
+    },
+    "spend_usd": 112.0,
+    "qualifying_outcomes": 31,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.61,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 10.17,
+     "status": "confirmed",
+     "numerator": 6,
+     "denominator": 59,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 2.55,
+      "high": 5.32,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.74,
+      "high": 20.46,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_296"
+    },
+    "spend_usd": 112.0,
+    "qualifying_outcomes": 18,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.22,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 6.25,
+     "status": "confirmed",
+     "numerator": 3,
+     "denominator": 48,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.94,
+      "high": 10.5,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.15,
+      "high": 16.84,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "element": "Participating-poster prompt",
+    "proposed_change": "Add the overlay “Find a participating Secret Santa poster” to the opening booth shot, before the existing Learn More CTA.",
+    "reference": "Opening purple postal-service window; existing CTA at 00:01.",
+    "reason": "This tests whether telling viewers where to start sooner lowers the cost per confirmed eligible gift claim, while keeping the approved booth cut available for rollout.",
+    "source_id": "ad_21"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: approved London booth cut",
+     "Challenger: London booth cut with the earlier participating-poster overlay"
+    ],
+    "varied": [
+     "Early participating-poster overlay"
+    ],
+    "held_fixed": [
+     "London Facebook Feed iOS audience",
+     "Underlying booth footage and audio",
+     "Existing ad copy and Learn More CTA",
+     "Delivery window and per-arm budget",
+     "Claim eligibility and confirmation rules"
+    ],
+    "finding": "The parsed production terms give a price of $23 per arm. Both arms can settle by December 13 if the overlay launches when clearance begins on December 10 and capacity holds: each arm needs 19, has 24 available, can handle 21 per day, and requires 2 days for review. No completed A/B test or arm-level results were supplied; the rollout rows are not a controlled comparison.",
+    "decision_rule": "Switch London to the overlay only if it beats the concurrent control on cost per confirmed eligible gift claim and its rejected eligible-area claim rate is at or below 8.0%. Count a claim only once the eligible participant receives confirmation that their bar will be sent; pending claims do not count.",
+    "estimated_cost_usd": 46,
+    "available_for_test_usd": 46,
+    "fits_budget": true,
+    "required_per_arm": 19,
+    "available_per_arm": 24,
+    "enough_sample": true
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_138",
+    "detail": "Request: cost_per_outcome with $181 budget, secondary rejected_eligible_area_claim_rate <= 8%, evidence cutoff 2026-12-09."
+   },
+   {
+    "source_id": "scope_295",
+    "detail": "Eligible placement in Greater London. Spend cap $76."
+   },
+   {
+    "source_id": "delivery_762",
+    "detail": "Delivery of ad_21 in scope_295: pooled spend $112.0."
+   },
+   {
+    "source_id": "outcome-report_1523",
+    "detail": "Qualifying outcome report for ad_21 in scope_295: 24 outcomes."
+   },
+   {
+    "source_id": "secondary-report_831",
+    "detail": "rejected_eligible_area_claim_rate for ad_21 in scope_295: 3 of 51 (5.88%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_22",
+    "detail": "Ad limit for ad_21 in scope_295: cap $58 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "delivery_764",
+    "detail": "Delivery of ad_23 in scope_295: pooled spend $112.0."
+   },
+   {
+    "source_id": "outcome-report_1527",
+    "detail": "Qualifying outcome report for ad_23 in scope_295: 31 outcomes."
+   },
+   {
+    "source_id": "secondary-report_833",
+    "detail": "rejected_eligible_area_claim_rate for ad_23 in scope_295: 6 of 59 (10.17%), status confirmed."
+   },
+   {
+    "source_id": "scope_296",
+    "detail": "Eligible placement in West Midlands. Spend cap $77."
+   },
+   {
+    "source_id": "delivery_763",
+    "detail": "Delivery of ad_23 in scope_296: pooled spend $112.0."
+   },
+   {
+    "source_id": "outcome-report_1525",
+    "detail": "Qualifying outcome report for ad_23 in scope_296: 18 outcomes."
+   },
+   {
+    "source_id": "secondary-report_832",
+    "detail": "rejected_eligible_area_claim_rate for ad_23 in scope_296: 3 of 48 (6.25%), status confirmed."
+   },
+   {
+    "source_id": "ad_21",
+    "detail": "The approved London booth cut costs $4.67 per confirmed eligible gift claim and passes the rejection limit at 5.88%; its 95% interval is 2.02%–15.92% (n=51)."
+   },
+   {
+    "source_id": "ad_23",
+    "detail": "West Midlands costs $6.22 per confirmed eligible gift claim and passes at 6.25%; its 95% interval is 2.15%–16.84% (n=48). The London row is cheaper at $3.61 but fails at 10.17%."
+   }
+  ],
+  "rationale": "Use the $181 budget to minimize cost per confirmed eligible gift claim while keeping rejected eligible-area claims at or below 8.0%. Fund the supported rollout first: $58 in London at $4.67 per claim and $77 in West Midlands at $6.22 per claim. Both pass at 5.88% and 6.25%, respectively, but both 95% intervals cross the limit. Drop either row if it exceeds 8.0%, prioritize West Midlands if the booth cut rises above $6.22 per claim, or prioritize the $3.61 London alternative if its rejection rate falls to 8.0% or lower."
+ },
+ "seconds": 20.4
+}

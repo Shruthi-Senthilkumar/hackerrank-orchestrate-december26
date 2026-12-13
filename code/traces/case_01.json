@@ -1,43 +1,23 @@
 {
  "case_id": "case_01",
  "input": "sample_marketing_requests.csv",
+ "run_id": "5b-smoke8",
  "model_config": {
-  "reasoning": "openai/gpt-oss-120b",
-  "fallbacks": [
-   "openai/gpt-oss-120b",
-   "openai/gpt-oss-20b"
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
   ]
  },
- "parsed": {
-  "question_type": "allocation",
-  "asks_for": [
-   "allocation",
-   "creative_edit"
-  ],
-  "per_ad_unit_values": [],
-  "min_confirmed_outcomes": null,
-  "per_arm_test_cost_usd": null,
-  "one_time_fees": [],
-  "number_of_arms": null,
-  "test_start_date": null,
-  "required_per_arm": null,
-  "available_per_arm": null,
-  "daily_capacity_per_arm": null,
-  "review_days": null,
-  "result_needed_by": null,
-  "markets_named": [
-   "Boston",
-   "Seattle"
-  ],
-  "ads_named": [],
-  "constraints": []
- },
  "parser_drops": [
-  "ad 'Boston video' not valid",
+  "ad 'Boston's cheaper Starbucks video' not valid",
   "ad 'Seattle video' not valid",
-  "ad 'Seattle text' not valid"
+  "ad 'Seattle text ad' not valid"
  ],
- "pack_tokens": 1839,
+ "pack_tokens": 2133,
  "pack_sections": [
   "video"
  ],
@@ -83,6 +63,38 @@
  ],
  "path": "full",
  "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_13@scope_29: seven_day_uninstall_rate 3.33% passes <= 10.0% but its 95% interval 0.59-16.67% (n=30) crosses the limit",
+  "ad_12@scope_110: seven_day_uninstall_rate 4.0% passes <= 10.0% but its 95% interval 0.71-19.54% (n=25) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_13@scope_29",
+   "margin_pp": 6.67,
+   "text": "ad_13@scope_29 stays funded while seven_day_uninstall_rate stays <= 10.0% (now 3.33%, margin 6.67 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_12@scope_110",
+   "margin_pp": 6.0,
+   "text": "ad_12@scope_110 stays funded while seven_day_uninstall_rate stays <= 10.0% (now 4.0%, margin 6.0 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_13@scope_29",
+   "runner_up": "ad_12@scope_110",
+   "current": 6.0,
+   "threshold": 9.0,
+   "text": "funding shifts from ad_13@scope_29 to ad_12@scope_110 if the top row's cost per outcome rises above 9.0 (now 6.0)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_12@scope_29",
+   "settles_on": "2026-06-08",
+   "text": "ad_12@scope_29 has a report still pending (settles 2026-06-08); the plan could change once it posts"
+  }
+ ],
  "tool_calls": [],
  "raw_plan": {
   "allocations": [
@@ -97,7 +109,16 @@
     "allocation_usd": 55.0
    }
   ],
-  "creative_recommendations": [],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "Opening shot",
+    "proposed_change": "Replace the drink handoff with a close-up of a customer selecting a pickup time in the Starbucks app. Leave the opening text and the rest of the video unchanged.",
+    "reference": "00:00–00:03: a woman is handed an iced green Starbucks drink.",
+    "reason": "Test whether showing how pickup works up front lowers the cost per confirmed first fulfilled app order.",
+    "source_id": "video-segment_460"
+   }
+  ],
   "comparisons": [
    {
     "status": "analyzed",
@@ -106,109 +127,140 @@
      "arm_01",
      "arm_02"
     ],
-    "varied": [],
-    "held_fixed": [
-     "Both arms shared copy, CTA label, offer, audience, placement, delivery dates, and total arm spend."
+    "varied": [
+     "Creative treatment; the test is marked as isolating one element, but the supplied descriptions do not identify it."
     ],
-    "finding": "Arm_02 (ad_12, Boston) met the limit with 9 primary outcomes and 4% uninstall rate; Arm_01 (ad_13, Boston) failed the limit despite more outcomes."
+    "held_fixed": [
+     "Copy",
+     "CTA label",
+     "Offer",
+     "Audience",
+     "Placement",
+     "Delivery dates",
+     "Total arm spend"
+    ],
+    "finding": "Boston’s arm_01 (ad_13) cost $6 per confirmed first fulfilled app order but failed the 10.0% seven-day uninstall limit at 12.0%. Arm_02 (ad_12) cost $9 per order and passed at 4.0%, making it the only bookable Boston arm despite its higher cost."
    },
    {
     "status": "proposed",
     "arms": [
-     "ad_13"
+     "Control: current ad_13 drink handoff",
+     "Treatment: ad_13 with pickup-time selection"
     ],
     "varied": [
-     "opening_shot"
+     "Opening shot only, 00:00–00:03"
     ],
-    "held_fixed": [],
-    "decision_rule": "If the opening‑shot variant yields a primary outcome cost ≤ $9 per order and a seven‑day uninstall rate ≤ 10%, it would replace the current Seattle allocation."
+    "held_fixed": [
+     "Opening text and audio",
+     "Remaining video",
+     "Caption",
+     "CTA",
+     "Offer",
+     "Seattle iPhone audience",
+     "Facebook feed placement",
+     "Delivery window",
+     "Arm spend",
+     "Outcome counting and reporting window"
+    ],
+    "decision_rule": "Switch Seattle video funding to the edited opener if its confirmed cost per first fulfilled app order is below both the concurrent control’s cost and the current $6 benchmark, with a confirmed seven-day uninstall rate of 10.0% or less. Count only one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it."
    }
   ],
   "evidence_refs": [
    {
-    "source_id": "request",
-    "detail": "Budget $180, objective cost_per_outcome, secondary limit uninstall ≤10%."
+    "source_id": "ab-test_01",
+    "detail": "The cheaper Boston arm failed the uninstall limit; the other arm passed."
    },
    {
-    "source_id": "row_ad_13_scope_29",
-    "detail": "Meets limit true, cap $110, primary outcomes 15, sec 3.33%."
+    "source_id": "scope_29",
+    "detail": "Seattle’s eligible scope caps spend at $110; the video passes and the text ad’s uninstall result is pending."
    },
    {
-    "source_id": "row_ad_12_scope_110",
-    "detail": "Meets limit true, cap $55, primary outcomes 8, sec 4%."
+    "source_id": "ad_12",
+    "detail": "The Boston row passes and is capped at $55; the Seattle text result does not establish eligibility at cutoff."
    },
    {
     "source_id": "video-segment_460",
-    "detail": "Opening shot 00:00‑00:03 shows woman receiving iced green Starbucks drink."
+    "detail": "Shows the drink handoff targeted by the opening-shot test."
    }
   ],
-  "rationale": "The client wants to spend $180 to acquire first‑fulfilled app orders in Boston and Seattle while keeping uninstall ≤10%. The suggested allocations (ad_13‑Seattle $110, ad_12‑Boston $55) meet all caps and limits, using $165 of the budget.",
-  "override_evidence": []
+  "rationale": "Minimize cost per first paid app order per new customer after an ad-attributed install, counted only after a participating store fulfills it: book $110 in Seattle at $6 per order and $55 in Boston at $9 from the $180 budget, leaving the rest unallocated. Both bookings pass the 10.0% seven-day uninstall limit at 3.33% and 4.0%, respectively, but both 95% intervals cross the limit. Seattle’s pending text-ad uninstall report cannot establish eligibility at cutoff and settles June 8, after the June 7 deadline. Revisit funding if either booked row exceeds the uninstall limit, Seattle video cost rises above $9 per order, or the Seattle text report posts.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "ab_test_proposal",
+   "creative_edit"
+  ]
  },
- "violations_initial": [
-  {
-   "rule": "cite.unknown_id",
-   "item": "evidence_refs[8]",
-   "message": "request does not exist"
-  },
-  {
-   "rule": "cite.unknown_id",
-   "item": "evidence_refs[9]",
-   "message": "row_ad_13_scope_29 does not exist"
-  },
-  {
-   "rule": "cite.unknown_id",
-   "item": "evidence_refs[10]",
-   "message": "row_ad_12_scope_110 does not exist"
-  },
-  {
-   "rule": "cmp.proposed_incomplete",
-   "item": "comparisons[1]",
-   "message": "proposed test needs non-empty held_fixed"
-  },
-  {
-   "rule": "required.creative",
-   "item": "creative_recommendations",
-   "message": "a creative edit or brief was asked for"
-  }
- ],
- "repair_used": true,
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "ab_test_proposal",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Boston",
+   "Seattle"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Allocate the $180 budget using the completed Boston comparison and Seattle reports visible at cutoff.",
+   "The pending Seattle text result cannot affect today's booking.",
+   "Propose a single opening-shot test and specify a timestamp.",
+   "Count only the first paid app order per new customer after an ad-attributed install, and only once a participating store fulfills it."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
  "fallback_used": false,
- "auto_cleaned": 3,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
  "violations_after_repair": [],
  "violations_final": [],
- "notes": [
-  "auto-cleaned 3 unverifiable model-written citation(s)"
- ],
+ "notes": [],
  "calls": [
   {
    "purpose": "parse_question",
-   "model": "openai/gpt-oss-120b",
-   "input_tokens": 0,
-   "output_tokens": 0,
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1147,
+   "cached_tokens": 0,
+   "output_tokens": 348,
+   "cost_usd": 0.005774,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
-   "model": "openai/gpt-oss-120b",
-   "input_tokens": 0,
-   "output_tokens": 0,
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3238,
+   "cached_tokens": 1709,
+   "output_tokens": 1036,
+   "cost_usd": 0.013589,
    "fallback_used": false,
-   "cache_hit": true
-  },
-  {
-   "purpose": "repair",
-   "model": "openai/gpt-oss-120b",
-   "input_tokens": 0,
-   "output_tokens": 0,
-   "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 0,
-  "output": 0
+  "input": 4385,
+  "output": 1384,
+  "cost_usd": 0.019363
  },
  "final_row": {
   "case_id": "case_01",
@@ -253,6 +305,18 @@
      "operator": "<=",
      "limit": 10.0,
      "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.57,
+      "high": 20.9,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.71,
+      "high": 19.54,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -278,6 +342,14 @@
      "operator": "<=",
      "limit": 10.0,
      "meets_limit": null
+    },
+    "interval": {
+     "primary": {
+      "low": 5.27,
+      "high": 21.91,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": null
     }
    },
    {
@@ -303,6 +375,18 @@
      "operator": "<=",
      "limit": 10.0,
      "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 3.43,
+      "high": 11.63,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.17,
+      "high": 29.96,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -328,16 +412,28 @@
      "operator": "<=",
      "limit": 10.0,
      "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.64,
+      "high": 10.73,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.59,
+      "high": 16.67,
+      "method": "wilson 95%"
+     }
     }
    }
   ],
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_13",
-    "element": "opening_shot",
-    "proposed_change": "Add a dynamic text overlay highlighting the limited‑time offer",
-    "reference": "video-segment_460",
-    "reason": "Improves clarity of the offer and can boost primary outcome conversion",
+    "element": "Opening shot",
+    "proposed_change": "Replace the drink handoff with a close-up of a customer selecting a pickup time in the Starbucks app. Leave the opening text and the rest of the video unchanged.",
+    "reference": "00:00–00:03: a woman is handed an iced green Starbucks drink.",
+    "reason": "Test whether showing how pickup works up front lowers the cost per confirmed first fulfilled app order.",
     "source_id": "video-segment_460"
    }
   ],
@@ -349,24 +445,44 @@
      "arm_01",
      "arm_02"
     ],
-    "varied": [],
-    "held_fixed": [
-     "Both arms shared copy, CTA label, offer, audience, placement, delivery dates, and total arm spend."
+    "varied": [
+     "Creative treatment; the test is marked as isolating one element, but the supplied descriptions do not identify it."
     ],
-    "finding": "Arm_02 (ad_12, Boston) met the limit with 9 primary outcomes and 4% uninstall rate; Arm_01 (ad_13, Boston) failed the limit despite more outcomes."
+    "held_fixed": [
+     "Copy",
+     "CTA label",
+     "Offer",
+     "Audience",
+     "Placement",
+     "Delivery dates",
+     "Total arm spend"
+    ],
+    "finding": "Boston’s arm_01 (ad_13) cost $6 per confirmed first fulfilled app order but failed the 10.0% seven-day uninstall limit at 12.0%. Arm_02 (ad_12) cost $9 per order and passed at 4.0%, making it the only bookable Boston arm despite its higher cost."
    },
    {
     "status": "proposed",
     "arms": [
-     "ad_13"
+     "Control: current ad_13 drink handoff",
+     "Treatment: ad_13 with pickup-time selection"
     ],
     "varied": [
-     "opening_shot"
+     "Opening shot only, 00:00–00:03"
     ],
     "held_fixed": [
-     "Both arms share the same audience, placement, budget cap, and overall creative theme."
+     "Opening text and audio",
+     "Remaining video",
+     "Caption",
+     "CTA",
+     "Offer",
+     "Seattle iPhone audience",
+     "Facebook feed placement",
+     "Delivery window",
+     "Arm spend",
+     "Outcome counting and reporting window"
     ],
-    "decision_rule": "If the opening‑shot variant yields a primary outcome cost ≤ $9 per order and a seven‑day uninstall rate ≤ 10%, it would replace the current Seattle allocation."
+    "decision_rule": "Switch Seattle video funding to the edited opener if its confirmed cost per first fulfilled app order is below both the concurrent control’s cost and the current $6 benchmark, with a confirmed seven-day uninstall rate of 10.0% or less. Count only one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+    "sample_size_per_arm": 8260,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.071 vs 0.061), alpha 0.05, power 0.8"
    }
   ],
   "evidence_refs_json": [
@@ -375,20 +491,12 @@
     "detail": "Request: cost_per_outcome with $180 budget, secondary seven_day_uninstall_rate <= 10%, evidence cutoff 2026-06-05."
    },
    {
-    "source_id": "scope_29",
-    "detail": "Eligible placement in Seattle. Spend cap $110."
-   },
-   {
-    "source_id": "outcome-report_06",
-    "detail": "Qualifying outcome report for ad_13 in scope_29: 15 outcomes."
-   },
-   {
-    "source_id": "secondary-report_03",
-    "detail": "seven_day_uninstall_rate for ad_13 in scope_29: 1 of 30 (3.33%), status confirmed."
-   },
-   {
     "source_id": "scope_110",
     "detail": "Eligible placement in Boston. Spend cap $70."
+   },
+   {
+    "source_id": "delivery_02",
+    "detail": "Delivery of ad_12 in scope_110: pooled spend $72.0."
    },
    {
     "source_id": "outcome-report_04",
@@ -403,11 +511,59 @@
     "detail": "Ad limit for ad_12 in scope_110: cap $55 (ad_limit_max_spend)."
    },
    {
+    "source_id": "scope_29",
+    "detail": "Eligible placement in Seattle. Spend cap $110."
+   },
+   {
+    "source_id": "delivery_04",
+    "detail": "Delivery of ad_12 in scope_29: pooled spend $90.0."
+   },
+   {
+    "source_id": "outcome-report_08",
+    "detail": "Qualifying outcome report for ad_12 in scope_29: 9 outcomes."
+   },
+   {
+    "source_id": "secondary-report_04",
+    "detail": "seven_day_uninstall_rate for ad_12 in scope_29: None of None (None%), status pending."
+   },
+   {
+    "source_id": "delivery_01",
+    "detail": "Delivery of ad_13 in scope_110: pooled spend $72.0."
+   },
+   {
+    "source_id": "outcome-report_02",
+    "detail": "Qualifying outcome report for ad_13 in scope_110: 12 outcomes."
+   },
+   {
+    "source_id": "secondary-report_01",
+    "detail": "seven_day_uninstall_rate for ad_13 in scope_110: 3 of 25 (12.0%), status confirmed."
+   },
+   {
+    "source_id": "delivery_03",
+    "detail": "Delivery of ad_13 in scope_29: pooled spend $90.0."
+   },
+   {
+    "source_id": "outcome-report_06",
+    "detail": "Qualifying outcome report for ad_13 in scope_29: 15 outcomes."
+   },
+   {
+    "source_id": "secondary-report_03",
+    "detail": "seven_day_uninstall_rate for ad_13 in scope_29: 1 of 30 (3.33%), status confirmed."
+   },
+   {
+    "source_id": "ab-test_01",
+    "detail": "The cheaper Boston arm failed the uninstall limit; the other arm passed."
+   },
+   {
+    "source_id": "ad_12",
+    "detail": "The Boston row passes and is capped at $55; the Seattle text result does not establish eligibility at cutoff."
+   },
+   {
     "source_id": "video-segment_460",
-    "detail": "Opening shot 00:00‑00:03 shows woman receiving iced green Starbucks drink."
+    "detail": "Shows the drink handoff targeted by the opening-shot test."
    }
   ],
-  "rationale": "The client wants to spend $180 to acquire first‑fulfilled app orders in Boston and Seattle while keeping uninstall ≤10%. The suggested allocations (ad_13‑Seattle $110, ad_12‑Boston $55) meet all caps and limits, using $165 of the budget."
+  "rationale": "Minimize cost per first paid app order per new customer after an ad-attributed install, counted only after a participating store fulfills it: book $110 in Seattle at $6 per order and $55 in Boston at $9 from the $180 budget, leaving the rest unallocated. Both bookings pass the 10.0% seven-day uninstall limit at 3.33% and 4.0%, respectively, but both 95% intervals cross the limit. Seattle’s pending text-ad uninstall report cannot establish eligibility at cutoff and settles June 8, after the June 7 deadline. Revisit funding if either booked row exceeds the uninstall limit, Seattle video cost rises above $9 per order, or the Seattle text report posts."
  },
- "seconds": 0.0
+ "seconds": 21.3
 }

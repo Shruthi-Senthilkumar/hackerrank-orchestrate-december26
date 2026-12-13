@@ -1,0 +1,449 @@
+{
+ "case_id": "case_465",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1389,
+ "pack_sections": [],
+ "model_view_tokens": 782,
+ "evidence_ids": [
+  "ad-limit_586",
+  "ad-limit_587",
+  "ad_154",
+  "ad_37",
+  "ad_38",
+  "case_465",
+  "delivery_2438",
+  "delivery_2439",
+  "delivery_2440",
+  "outcome-report_5112",
+  "outcome-report_5114",
+  "outcome-report_5116",
+  "scope_1431",
+  "scope_1432",
+  "secondary-report_2449",
+  "secondary-report_2450",
+  "secondary-report_2451"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_37",
+   "scope_id": "scope_1431",
+   "allocation_usd": 57.0
+  },
+  {
+   "ad_variant_id": "ad_38",
+   "scope_id": "scope_1432",
+   "allocation_usd": 88.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_37@scope_1431: invalid_estimate_rate 6.25% passes <= 8.0% but its 95% interval 4.62-8.4% (n=640) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_37@scope_1431",
+   "margin_pp": 1.75,
+   "text": "ad_37@scope_1431 stays funded while invalid_estimate_rate stays <= 8.0% (now 6.25%, margin 1.75 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_38@scope_1432",
+   "margin_pp": 2.41,
+   "text": "ad_38@scope_1432 stays funded while invalid_estimate_rate stays <= 8.0% (now 5.59%, margin 2.41 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_37@scope_1431",
+   "runner_up": "ad_38@scope_1432",
+   "current": 7.04,
+   "threshold": 11.14,
+   "text": "funding shifts from ad_37@scope_1431 to ad_38@scope_1432 if the top row's cost per outcome rises above 11.14 (now 7.04)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_154@scope_1431",
+   "secondary_pct": 13.4,
+   "limit_pct": 8.0,
+   "text": "ad_154@scope_1431 has a better cost_per_outcome (4.95) but its invalid_estimate_rate 13.4% misses <= 8.0%; it would win if that reached 8.0% or better"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope_id": "scope_1431",
+    "allocation_usd": 57.0
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope_id": "scope_1432",
+    "allocation_usd": 88.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_37",
+    "element": "Opening copy",
+    "proposed_change": "For the proposed test only, add this opening line: “Before you start, check that your exact phone model and its condition qualify for trade-in.” Keep the existing copy, image and CTA unchanged.",
+    "reference": "Save on a new iPhone 18 Pro by trading in your Android phone.",
+    "reason": "An explicit eligibility check before the estimate may filter out unsupported devices and conditions. The observed results do not establish that the wording will reduce invalid estimates.",
+    "source_id": "ad_37"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: current ad_37",
+     "Variant: ad_37 with the upfront exact-model and condition eligibility check"
+    ],
+    "varied": [
+     "Opening line prompting an eligibility check before starting an estimate"
+    ],
+    "held_fixed": [
+     "Remaining copy, image and CTA",
+     "California audience and Facebook Feed placement",
+     "Randomized delivery during the same test window",
+     "Outcome counting: only the first completed estimate for a supported device and condition"
+    ],
+    "finding": "Awaiting approval; this proposal does not affect today's spend. No completed A/B test record was supplied, so the observed ad_154 and ad_37 results do not isolate the effect of an explicit model check.",
+    "decision_rule": "Switch to the edited ad in California only if the approved test confirms a lower cost per first completed eligible trade-in estimate than the control and a lower invalid estimate rate that is also at or below 8.0%. A pending or unavailable result does not qualify."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_37",
+    "detail": "California: $7.04 per confirmed eligible estimate and 6.25% invalid estimates; fund to the $57 cap. The 95% interval of 4.62%–8.4% crosses the 8.0% limit."
+   },
+   {
+    "source_id": "ad_38",
+    "detail": "New York: $11.14 per confirmed eligible estimate and 5.59% invalid estimates; fund to the $88 cap."
+   },
+   {
+    "source_id": "ad_154",
+    "detail": "The existing model-check ad cost $4.95 per confirmed eligible estimate but missed the limit at 13.4% invalid estimates. This is an observed ad result, not an isolated copy test."
+   }
+  ],
+  "rationale": "Spend the $155 budget to minimize cost per first completed eligible trade-in estimate: $57 in California at $7.04 per outcome and $88 in New York at $11.14. Both pass the 8.0% invalid-estimate limit at 6.25% and 5.59%, respectively, though California’s 95% interval of 4.62%–8.4% crosses the limit. The comparison is awaiting approval and does not affect today’s spend. Revisit the split if either funded row exceeds 8.0%, California’s cost rises above $11.14, or ad_154 brings its 13.4% invalid-estimate rate down to 8.0% or less.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Allocate $155 across the two approved markets.",
+   "The proposed creative comparison is awaiting approval.",
+   "Recommend a comparison only if it addresses whether a more explicit model check would avoid low-quality starts.",
+   "Count only the first completed trade-in estimate for a supported device and condition."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2904,
+   "cached_tokens": 1709,
+   "output_tokens": 877,
+   "cost_usd": 0.011331,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2904,
+  "output": 877,
+  "cost_usd": 0.011331
+ },
+ "final_row": {
+  "case_id": "case_465",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1431"
+    },
+    "allocation_usd": 57
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_1432"
+    },
+    "allocation_usd": 88
+   }
+  ],
+  "unallocated_budget_usd": 10,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_154",
+    "scope": {
+     "scope_id": "scope_1431"
+    },
+    "spend_usd": 1336.8,
+    "qualifying_outcomes": 270,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.95,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 13.4,
+     "status": "confirmed",
+     "numerator": 117,
+     "denominator": 873,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 4.39,
+      "high": 5.6,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 11.3,
+      "high": 15.82,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1431"
+    },
+    "spend_usd": 1336.8,
+    "qualifying_outcomes": 190,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.04,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 6.25,
+     "status": "confirmed",
+     "numerator": 40,
+     "denominator": 640,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.1,
+      "high": 8.15,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.62,
+      "high": 8.4,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_1432"
+    },
+    "spend_usd": 1336.8,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 11.14,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 5.59,
+     "status": "confirmed",
+     "numerator": 72,
+     "denominator": 1288,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 9.32,
+      "high": 13.44,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.46,
+      "high": 6.98,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_37",
+    "element": "Opening copy",
+    "proposed_change": "For the proposed test only, add this opening line: “Before you start, check that your exact phone model and its condition qualify for trade-in.” Keep the existing copy, image and CTA unchanged.",
+    "reference": "Save on a new iPhone 18 Pro by trading in your Android phone.",
+    "reason": "An explicit eligibility check before the estimate may filter out unsupported devices and conditions. The observed results do not establish that the wording will reduce invalid estimates.",
+    "source_id": "ad_37"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: current ad_37",
+     "Variant: ad_37 with the upfront exact-model and condition eligibility check"
+    ],
+    "varied": [
+     "Opening line prompting an eligibility check before starting an estimate"
+    ],
+    "held_fixed": [
+     "Remaining copy, image and CTA",
+     "California audience and Facebook Feed placement",
+     "Randomized delivery during the same test window",
+     "Outcome counting: only the first completed estimate for a supported device and condition"
+    ],
+    "finding": "Awaiting approval; this proposal does not affect today's spend. No completed A/B test record was supplied, so the observed ad_154 and ad_37 results do not isolate the effect of an explicit model check.",
+    "decision_rule": "Switch to the edited ad in California only if the approved test confirms a lower cost per first completed eligible trade-in estimate than the control and a lower invalid estimate rate that is also at or below 8.0%. A pending or unavailable result does not qualify."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_465",
+    "detail": "Request: cost_per_outcome with $155 budget, secondary invalid_estimate_rate <= 8%, evidence cutoff 2026-11-04."
+   },
+   {
+    "source_id": "scope_1431",
+    "detail": "Eligible placement in California. Spend cap $155."
+   },
+   {
+    "source_id": "delivery_2440",
+    "detail": "Delivery of ad_154 in scope_1431: pooled spend $1336.8."
+   },
+   {
+    "source_id": "outcome-report_5116",
+    "detail": "Qualifying outcome report for ad_154 in scope_1431: 270 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2451",
+    "detail": "invalid_estimate_rate for ad_154 in scope_1431: 117 of 873 (13.4%), status confirmed."
+   },
+   {
+    "source_id": "delivery_2438",
+    "detail": "Delivery of ad_37 in scope_1431: pooled spend $1336.8."
+   },
+   {
+    "source_id": "outcome-report_5112",
+    "detail": "Qualifying outcome report for ad_37 in scope_1431: 190 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2449",
+    "detail": "invalid_estimate_rate for ad_37 in scope_1431: 40 of 640 (6.25%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_586",
+    "detail": "Ad limit for ad_37 in scope_1431: cap $57 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "scope_1432",
+    "detail": "Eligible placement in New York. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2439",
+    "detail": "Delivery of ad_38 in scope_1432: pooled spend $1336.8."
+   },
+   {
+    "source_id": "outcome-report_5114",
+    "detail": "Qualifying outcome report for ad_38 in scope_1432: 120 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2450",
+    "detail": "invalid_estimate_rate for ad_38 in scope_1432: 72 of 1288 (5.59%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_587",
+    "detail": "Ad limit for ad_38 in scope_1432: cap $88 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_37",
+    "detail": "California: $7.04 per confirmed eligible estimate and 6.25% invalid estimates; fund to the $57 cap. The 95% interval of 4.62%–8.4% crosses the 8.0% limit."
+   },
+   {
+    "source_id": "ad_38",
+    "detail": "New York: $11.14 per confirmed eligible estimate and 5.59% invalid estimates; fund to the $88 cap."
+   },
+   {
+    "source_id": "ad_154",
+    "detail": "The existing model-check ad cost $4.95 per confirmed eligible estimate but missed the limit at 13.4% invalid estimates. This is an observed ad result, not an isolated copy test."
+   }
+  ],
+  "rationale": "Spend the $155 budget to minimize cost per first completed eligible trade-in estimate: $57 in California at $7.04 per outcome and $88 in New York at $11.14. Both pass the 8.0% invalid-estimate limit at 6.25% and 5.59%, respectively, though California’s 95% interval of 4.62%–8.4% crosses the limit. The comparison is awaiting approval and does not affect today’s spend. Revisit the split if either funded row exceeds 8.0%, California’s cost rises above $11.14, or ad_154 brings its 13.4% invalid-estimate rate down to 8.0% or less."
+ },
+ "seconds": 11.2
+}

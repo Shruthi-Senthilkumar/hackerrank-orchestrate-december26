@@ -1,0 +1,480 @@
+{
+ "case_id": "case_342",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1897,
+ "pack_sections": [],
+ "model_view_tokens": 787,
+ "evidence_ids": [
+  "ad_101",
+  "ad_102",
+  "case_342",
+  "delivery_1630",
+  "delivery_1631",
+  "delivery_1632",
+  "delivery_1633",
+  "delivery_1634",
+  "delivery_1635",
+  "outcome-report_3429",
+  "outcome-report_3431",
+  "outcome-report_3433",
+  "outcome-report_3435",
+  "outcome-report_3437",
+  "outcome-report_3439",
+  "scope_859",
+  "scope_860",
+  "scope_861",
+  "secondary-report_1699",
+  "secondary-report_1700",
+  "secondary-report_1701",
+  "secondary-report_1702",
+  "secondary-report_1703",
+  "secondary-report_1704"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_101",
+   "scope_id": "scope_860",
+   "allocation_usd": 135.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_101@scope_860",
+   "margin_pp": 2.42,
+   "text": "ad_101@scope_860 stays funded while paid_pickup_cancellation_rate stays <= 8.0% (now 5.58%, margin 2.42 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_101@scope_860",
+   "runner_up": "ad_102@scope_860",
+   "current": 6.62,
+   "threshold": 20.97,
+   "text": "funding shifts from ad_101@scope_860 to ad_102@scope_860 if the top row's cost per outcome rises above 20.97 (now 6.62)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope_id": "scope_860",
+    "allocation_usd": 135.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "The goal is to minimize cost per fulfilled paid featured tiramisu drink order, with a $135 budget allocated to ad_101 at scope_860. The paid pickup cancellation limit is 8%; this allocation is at 5.58% and costs $6.62 per outcome. Funding shifts to ad_102 at scope_860 if the top row’s cost per outcome rises above $20.97.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Count only paid orders for a featured tiramisu drink that have been fulfilled.",
+   "Count each order ID once."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 826,
+   "cached_tokens": 0,
+   "output_tokens": 347,
+   "cost_usd": 0.000256,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 826,
+  "output": 347,
+  "cost_usd": 0.000256
+ },
+ "final_row": {
+  "case_id": "case_342",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_860"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_859"
+    },
+    "spend_usd": 1006.48,
+    "qualifying_outcomes": 56,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 17.97,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.5,
+     "status": "confirmed",
+     "numerator": 66,
+     "denominator": 1200,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 13.84,
+      "high": 23.79,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.35,
+      "high": 6.94,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_860"
+    },
+    "spend_usd": 1006.48,
+    "qualifying_outcomes": 152,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.62,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.58,
+     "status": "confirmed",
+     "numerator": 65,
+     "denominator": 1165,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.65,
+      "high": 7.81,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.4,
+      "high": 7.05,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_861"
+    },
+    "spend_usd": 1901.04,
+    "qualifying_outcomes": 216,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.8,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 3.92,
+     "status": "confirmed",
+     "numerator": 16,
+     "denominator": 408,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 7.7,
+      "high": 10.1,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.43,
+      "high": 6.27,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_859"
+    },
+    "spend_usd": 1006.48,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.39,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.08,
+     "status": "confirmed",
+     "numerator": 24,
+     "denominator": 472,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 7.01,
+      "high": 10.12,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.44,
+      "high": 7.45,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_860"
+    },
+    "spend_usd": 1006.48,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 20.97,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.17,
+     "status": "confirmed",
+     "numerator": 24,
+     "denominator": 464,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 15.81,
+      "high": 28.44,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.5,
+      "high": 7.58,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_861"
+    },
+    "spend_usd": 2683.84,
+    "qualifying_outcomes": 144,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 18.64,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 4.76,
+     "status": "confirmed",
+     "numerator": 24,
+     "denominator": 504,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 15.83,
+      "high": 22.1,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.22,
+      "high": 6.99,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_342",
+    "detail": "Request: cost_per_outcome with $135 budget, secondary paid_pickup_cancellation_rate <= 8%, evidence cutoff 2026-07-25."
+   },
+   {
+    "source_id": "scope_859",
+    "detail": "Eligible placement in Los Angeles. Spend cap $0."
+   },
+   {
+    "source_id": "delivery_1631",
+    "detail": "Delivery of ad_101 in scope_859: pooled spend $1006.48."
+   },
+   {
+    "source_id": "outcome-report_3431",
+    "detail": "Qualifying outcome report for ad_101 in scope_859: 56 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1700",
+    "detail": "paid_pickup_cancellation_rate for ad_101 in scope_859: 66 of 1200 (5.5%), status confirmed."
+   },
+   {
+    "source_id": "scope_860",
+    "detail": "Eligible placement in Los Angeles. Spend cap $135."
+   },
+   {
+    "source_id": "delivery_1633",
+    "detail": "Delivery of ad_101 in scope_860: pooled spend $1006.48."
+   },
+   {
+    "source_id": "outcome-report_3435",
+    "detail": "Qualifying outcome report for ad_101 in scope_860: 152 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1702",
+    "detail": "paid_pickup_cancellation_rate for ad_101 in scope_860: 65 of 1165 (5.58%), status confirmed."
+   },
+   {
+    "source_id": "scope_861",
+    "detail": "Eligible placement in Orange County. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1635",
+    "detail": "Delivery of ad_101 in scope_861: pooled spend $1901.04."
+   },
+   {
+    "source_id": "outcome-report_3439",
+    "detail": "Qualifying outcome report for ad_101 in scope_861: 216 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1704",
+    "detail": "paid_pickup_cancellation_rate for ad_101 in scope_861: 16 of 408 (3.92%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1630",
+    "detail": "Delivery of ad_102 in scope_859: pooled spend $1006.48."
+   },
+   {
+    "source_id": "outcome-report_3429",
+    "detail": "Qualifying outcome report for ad_102 in scope_859: 120 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1699",
+    "detail": "paid_pickup_cancellation_rate for ad_102 in scope_859: 24 of 472 (5.08%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1632",
+    "detail": "Delivery of ad_102 in scope_860: pooled spend $1006.48."
+   },
+   {
+    "source_id": "outcome-report_3433",
+    "detail": "Qualifying outcome report for ad_102 in scope_860: 48 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1701",
+    "detail": "paid_pickup_cancellation_rate for ad_102 in scope_860: 24 of 464 (5.17%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1634",
+    "detail": "Delivery of ad_102 in scope_861: pooled spend $2683.84."
+   },
+   {
+    "source_id": "outcome-report_3437",
+    "detail": "Qualifying outcome report for ad_102 in scope_861: 144 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1703",
+    "detail": "paid_pickup_cancellation_rate for ad_102 in scope_861: 24 of 504 (4.76%), status confirmed."
+   }
+  ],
+  "rationale": "The goal is to minimize cost per fulfilled paid featured tiramisu drink order, with a $135 budget allocated to ad_101 at scope_860. The paid pickup cancellation limit is 8%; this allocation is at 5.58% and costs $6.62 per outcome. Funding shifts to ad_102 at scope_860 if the top row’s cost per outcome rises above $20.97."
+ },
+ "seconds": 3.1
+}

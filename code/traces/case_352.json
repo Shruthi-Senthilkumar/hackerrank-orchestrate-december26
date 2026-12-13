@@ -1,0 +1,450 @@
+{
+ "case_id": "case_352",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1406,
+ "pack_sections": [],
+ "model_view_tokens": 764,
+ "evidence_ids": [
+  "ad-limit_28",
+  "ad_28",
+  "ad_29",
+  "case_352",
+  "delivery_768",
+  "delivery_769",
+  "delivery_770",
+  "outcome-report_1535",
+  "outcome-report_1537",
+  "outcome-report_1539",
+  "scope_299",
+  "scope_300",
+  "secondary-report_837",
+  "secondary-report_838",
+  "secondary-report_839"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_28",
+   "scope_id": "scope_299",
+   "allocation_usd": 69.0
+  },
+  {
+   "ad_variant_id": "ad_29",
+   "scope_id": "scope_300",
+   "allocation_usd": 75.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_28@scope_299: number_transfer_failure_rate 7.55% passes <= 10.0% but its 95% interval 2.97-17.86% (n=53) crosses the limit",
+  "ad_29@scope_300: number_transfer_failure_rate 7.84% passes <= 10.0% but its 95% interval 3.09-18.5% (n=51) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_28@scope_299",
+   "margin_pp": 2.45,
+   "text": "ad_28@scope_299 stays funded while number_transfer_failure_rate stays <= 10.0% (now 7.55%, margin 2.45 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_29@scope_300",
+   "margin_pp": 2.16,
+   "text": "ad_29@scope_300 stays funded while number_transfer_failure_rate stays <= 10.0% (now 7.84%, margin 2.16 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_28@scope_299",
+   "runner_up": "ad_29@scope_300",
+   "current": 3.58,
+   "threshold": 4.43,
+   "text": "funding shifts from ad_28@scope_299 to ad_29@scope_300 if the top row's cost per outcome rises above 4.43 (now 3.58)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_29@scope_299",
+   "secondary_pct": 13.11,
+   "limit_pct": 10.0,
+   "text": "ad_29@scope_299 has a better cost_per_outcome (2.82) but its number_transfer_failure_rate 13.11% misses <= 10.0%; it would win if that reached 10.0% or better"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope_id": "scope_299",
+    "allocation_usd": 69.0
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope_id": "scope_300",
+    "allocation_usd": 75.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_28",
+    "element": "Opening copy",
+    "proposed_change": "Lead with: “Have four compatible, unlocked phones? Check all four before you switch to AT&T.” Keep the image and Shop Now CTA unchanged.",
+    "reference": "Opening copy: “Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.”",
+    "reason": "Spells out eligibility before the click so households with fewer than four qualifying phones can self-screen.",
+    "source_id": "ad_28"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: current ad_28",
+     "Variant: ad_28 with the eligibility-first opening copy"
+    ],
+    "varied": [
+     "Opening copy only"
+    ],
+    "held_fixed": [
+     "Image, remaining copy, offer, and Shop Now CTA",
+     "Dallas–Fort Worth Facebook Feed iOS audience, delivery settings, and test window",
+     "Equal media budgets of at least $32 per arm and the same seven-day post-click measurement window"
+    ],
+    "finding": "Do not book the test now. The overall balance can cover the per-arm minimums, but the $114 Dallas–Fort Worth scope cap leaves too little room after its approved rollout to fund both arms. A test launched at the March 11 cutoff would not have mature seven-day results by the March 15 review. No completed A/B test record is supplied; the mature placement rows support rollout decisions but do not isolate a creative effect.",
+    "decision_rule": "Switch Dallas–Fort Worth to the eligibility-first copy only if it delivers a lower confirmed cost per eligible household than the concurrent control and a confirmed number-transfer failure rate of 10.0% or less. Count each household once, only when four distinct lines are active and the required transfers are complete within seven days of the ad click. Do not switch on pending results."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_28",
+    "detail": "Dallas–Fort Worth rollout reaches its $69 ad cap at $3.58 per confirmed household and 7.55% transfer failures."
+   },
+   {
+    "source_id": "ad_29",
+    "detail": "Houston rollout reaches its $75 scope cap at $4.43 per confirmed household and 7.84% transfer failures. In Dallas–Fort Worth, the same ad costs $2.82 per confirmed household but fails the limit at 13.11%."
+   },
+   {
+    "source_id": "scope_299",
+    "detail": "The $114 Dallas–Fort Worth scope cap prevents funding both test arms at $32 each after the approved rollout."
+   },
+   {
+    "source_id": "scope_300",
+    "detail": "Houston is eligible and its $75 scope cap is fully allocated."
+   }
+  ],
+  "rationale": "To minimize cost per confirmed eligible household within the $215 budget, commit $69 to Dallas–Fort Worth at $3.58 per household and $75 to Houston at $4.43. Their transfer failure rates of 7.55% and 7.84% pass the 10.0% limit, but both 95% intervals cross it. Revisit funding if either placement exceeds 10.0%, Houston takes priority if Dallas–Fort Worth’s funded cost rises above $4.43 while both still pass, and the $2.82 Dallas–Fort Worth alternative ranks first if its failure rate falls to 10.0% or less.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": 32.0,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Dallas–Fort Worth",
+   "Houston"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Use mature evidence to fund approved rollout placements in Dallas–Fort Worth and Houston up to their applicable caps.",
+   "Assess a separate Dallas–Fort Worth test slot using only the balance after rollout allocations.",
+   "The test must aim to qualify households earlier and requires at least $32 of media per arm.",
+   "Credit one eligible household only when four distinct lines are active and the required transfers are complete within seven days of the ad click."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "test cost: 2 arms x 32.0 + fees 0 = 64.0 vs available 71.0"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2974,
+   "cached_tokens": 1709,
+   "output_tokens": 1030,
+   "cost_usd": 0.013001,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2974,
+  "output": 1030,
+  "cost_usd": 0.013001
+ },
+ "final_row": {
+  "case_id": "case_352",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_299"
+    },
+    "allocation_usd": 69
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_300"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 71,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_299"
+    },
+    "spend_usd": 93.0,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.58,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 7.55,
+     "status": "confirmed",
+     "numerator": 4,
+     "denominator": 53,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.44,
+      "high": 5.48,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.97,
+      "high": 17.86,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_299"
+    },
+    "spend_usd": 93.0,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.82,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 13.11,
+     "status": "confirmed",
+     "numerator": 8,
+     "denominator": 61,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 2.01,
+      "high": 4.09,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.8,
+      "high": 23.8,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_300"
+    },
+    "spend_usd": 93.0,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.43,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 7.84,
+     "status": "confirmed",
+     "numerator": 4,
+     "denominator": 51,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.9,
+      "high": 7.16,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.09,
+      "high": 18.5,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "element": "Opening copy",
+    "proposed_change": "Lead with: “Have four compatible, unlocked phones? Check all four before you switch to AT&T.” Keep the image and Shop Now CTA unchanged.",
+    "reference": "Opening copy: “Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.”",
+    "reason": "Spells out eligibility before the click so households with fewer than four qualifying phones can self-screen.",
+    "source_id": "ad_28"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: current ad_28",
+     "Variant: ad_28 with the eligibility-first opening copy"
+    ],
+    "varied": [
+     "Opening copy only"
+    ],
+    "held_fixed": [
+     "Image, remaining copy, offer, and Shop Now CTA",
+     "Dallas–Fort Worth Facebook Feed iOS audience, delivery settings, and test window",
+     "Equal media budgets of at least $32 per arm and the same seven-day post-click measurement window"
+    ],
+    "finding": "Do not book the test now. The overall balance can cover the per-arm minimums, but the $114 Dallas–Fort Worth scope cap leaves too little room after its approved rollout to fund both arms. A test launched at the March 11 cutoff would not have mature seven-day results by the March 15 review. No completed A/B test record is supplied; the mature placement rows support rollout decisions but do not isolate a creative effect.",
+    "decision_rule": "Switch Dallas–Fort Worth to the eligibility-first copy only if it delivers a lower confirmed cost per eligible household than the concurrent control and a confirmed number-transfer failure rate of 10.0% or less. Count each household once, only when four distinct lines are active and the required transfers are complete within seven days of the ad click. Do not switch on pending results.",
+    "estimated_cost_usd": 64,
+    "available_for_test_usd": 71,
+    "fits_budget": true
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_352",
+    "detail": "Request: cost_per_outcome with $215 budget, secondary number_transfer_failure_rate <= 10%, evidence cutoff 2026-03-11."
+   },
+   {
+    "source_id": "scope_299",
+    "detail": "Eligible placement in Dallas–Fort Worth. Spend cap $114."
+   },
+   {
+    "source_id": "delivery_768",
+    "detail": "Delivery of ad_28 in scope_299: pooled spend $93.0."
+   },
+   {
+    "source_id": "outcome-report_1535",
+    "detail": "Qualifying outcome report for ad_28 in scope_299: 26 outcomes."
+   },
+   {
+    "source_id": "secondary-report_837",
+    "detail": "number_transfer_failure_rate for ad_28 in scope_299: 4 of 53 (7.55%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_28",
+    "detail": "Ad limit for ad_28 in scope_299: cap $69 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "delivery_770",
+    "detail": "Delivery of ad_29 in scope_299: pooled spend $93.0."
+   },
+   {
+    "source_id": "outcome-report_1539",
+    "detail": "Qualifying outcome report for ad_29 in scope_299: 33 outcomes."
+   },
+   {
+    "source_id": "secondary-report_839",
+    "detail": "number_transfer_failure_rate for ad_29 in scope_299: 8 of 61 (13.11%), status confirmed."
+   },
+   {
+    "source_id": "scope_300",
+    "detail": "Eligible placement in Houston. Spend cap $75."
+   },
+   {
+    "source_id": "delivery_769",
+    "detail": "Delivery of ad_29 in scope_300: pooled spend $93.0."
+   },
+   {
+    "source_id": "outcome-report_1537",
+    "detail": "Qualifying outcome report for ad_29 in scope_300: 21 outcomes."
+   },
+   {
+    "source_id": "secondary-report_838",
+    "detail": "number_transfer_failure_rate for ad_29 in scope_300: 4 of 51 (7.84%), status confirmed."
+   },
+   {
+    "source_id": "ad_28",
+    "detail": "Dallas–Fort Worth rollout reaches its $69 ad cap at $3.58 per confirmed household and 7.55% transfer failures."
+   },
+   {
+    "source_id": "ad_29",
+    "detail": "Houston rollout reaches its $75 scope cap at $4.43 per confirmed household and 7.84% transfer failures. In Dallas–Fort Worth, the same ad costs $2.82 per confirmed household but fails the limit at 13.11%."
+   }
+  ],
+  "rationale": "To minimize cost per confirmed eligible household within the $215 budget, commit $69 to Dallas–Fort Worth at $3.58 per household and $75 to Houston at $4.43. Their transfer failure rates of 7.55% and 7.84% pass the 10.0% limit, but both 95% intervals cross it. Revisit funding if either placement exceeds 10.0%, Houston takes priority if Dallas–Fort Worth’s funded cost rises above $4.43 while both still pass, and the $2.82 Dallas–Fort Worth alternative ranks first if its failure rate falls to 10.0% or less."
+ },
+ "seconds": 12.8
+}

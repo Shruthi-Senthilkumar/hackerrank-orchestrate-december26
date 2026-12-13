@@ -1,0 +1,325 @@
+{
+ "case_id": "case_225",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1053,
+ "pack_sections": [],
+ "model_view_tokens": 638,
+ "evidence_ids": [
+  "ad-limit_91",
+  "ad_71",
+  "ad_72",
+  "case_225",
+  "delivery_970",
+  "delivery_971",
+  "outcome-report_1988",
+  "outcome-report_1989",
+  "scope_431",
+  "scope_432",
+  "secondary-report_1039",
+  "secondary-report_1040"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_71",
+   "scope_id": "scope_432",
+   "allocation_usd": 75.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "min_confirmed_outcomes rule",
+ "risk_notes": [
+  "ad_71@scope_432: invalid_campaign_code_rate 7.96% passes <= 10.0% but its 95% interval 4.25-14.45% (n=113) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_71@scope_432",
+   "margin_pp": 2.04,
+   "text": "ad_71@scope_432 stays funded while invalid_campaign_code_rate stays <= 10.0% (now 7.96%, margin 2.04 points)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_72@scope_431",
+   "settles_on": "2026-05-22",
+   "text": "ad_72@scope_431 has a report still pending (settles 2026-05-22); the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope_id": "scope_432",
+    "allocation_usd": 75.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_71 in Nashik (scope_432)",
+     "ad_72 in Parbhani (scope_431)"
+    ],
+    "varied": [
+     "Full ad and delivery scope, including market and device OS"
+    ],
+    "held_fixed": [
+     "Google Display channel",
+     "Receipt verification and one eligible paid in-store parlour purchase per campaign code",
+     "Cost per verified purchase and invalid campaign code rate definitions"
+    ],
+    "finding": "Compare the existing ad-and-scope results after Parbhani's report settles; do not commit new spend to collect this evidence before the booking deadline.",
+    "decision_rule": "For the next booking, rank Parbhani ahead of Nashik if Parbhani reports at least 8 confirmed receipt-verified eligible purchases at a cost per verified purchase below Nashik's $6.79 and an invalid campaign code rate at or below 10.0%. Stop funding Nashik if its invalid campaign code rate exceeds 10.0%."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_71",
+    "detail": "In Nashik, 10 confirmed eligible purchases at $6.79 each; invalid campaign code rate is 7.96%, and the ad cap is $75."
+   },
+   {
+    "source_id": "ad_72",
+    "detail": "In Parbhani, the invalid campaign code rate is 7.56%, but purchase outcomes and cost per verified purchase are pending until 2026-05-22."
+   }
+  ],
+  "rationale": "To minimize cost per receipt-verified eligible purchase, commit $75 of the $150 budget to Nashik at its cap and leave the rest unallocated. Nashik delivered 10 confirmed purchases at $6.79 each and passes the 10.0% invalid campaign code limit at 7.96%, though its 95% interval of 4.25–14.45% crosses the limit. Parbhani cannot establish the 8-purchase minimum before the May 21 booking deadline. Stop funding Nashik if its invalid code rate rises above 10.0%, and revisit Parbhani once its report settles on May 22.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": 8.0,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Decide whether to commit the remaining $150 today.",
+   "Provide a plan before the booking deadline.",
+   "Require at least 8 confirmed outcomes before funding an unproven option.",
+   "Count only one eligible paid in-store parlour purchase per campaign code, verified by the store receipt."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1119,
+   "cached_tokens": 0,
+   "output_tokens": 200,
+   "cost_usd": 0.004238,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2683,
+   "cached_tokens": 1709,
+   "output_tokens": 647,
+   "cost_usd": 0.008589,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3802,
+  "output": 847,
+  "cost_usd": 0.012827
+ },
+ "final_row": {
+  "case_id": "case_225",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_432"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 75,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_432"
+    },
+    "spend_usd": 67.94,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.79,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 7.96,
+     "status": "confirmed",
+     "numerator": 9,
+     "denominator": 113,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.69,
+      "high": 14.19,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.25,
+      "high": 14.45,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_431"
+    },
+    "spend_usd": 67.94,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 7.56,
+     "status": "confirmed",
+     "numerator": 9,
+     "denominator": 119,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 4.03,
+      "high": 13.75,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_71 in Nashik (scope_432)",
+     "ad_72 in Parbhani (scope_431)"
+    ],
+    "varied": [
+     "Full ad and delivery scope, including market and device OS"
+    ],
+    "held_fixed": [
+     "Google Display channel",
+     "Receipt verification and one eligible paid in-store parlour purchase per campaign code",
+     "Cost per verified purchase and invalid campaign code rate definitions"
+    ],
+    "finding": "Compare the existing ad-and-scope results after Parbhani's report settles; do not commit new spend to collect this evidence before the booking deadline.",
+    "decision_rule": "For the next booking, rank Parbhani ahead of Nashik if Parbhani reports at least 8 confirmed receipt-verified eligible purchases at a cost per verified purchase below Nashik's $6.79 and an invalid campaign code rate at or below 10.0%. Stop funding Nashik if its invalid campaign code rate exceeds 10.0%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_225",
+    "detail": "Request: cost_per_outcome with $150 budget, secondary invalid_campaign_code_rate <= 10%, evidence cutoff 2026-05-19."
+   },
+   {
+    "source_id": "scope_432",
+    "detail": "Eligible placement in Nashik. Spend cap $150."
+   },
+   {
+    "source_id": "delivery_971",
+    "detail": "Delivery of ad_71 in scope_432: pooled spend $67.94."
+   },
+   {
+    "source_id": "outcome-report_1988",
+    "detail": "Qualifying outcome report for ad_71 in scope_432: 10 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1040",
+    "detail": "invalid_campaign_code_rate for ad_71 in scope_432: 9 of 113 (7.96%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_91",
+    "detail": "Ad limit for ad_71 in scope_432: cap $75 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "scope_431",
+    "detail": "Eligible placement in Parbhani. Spend cap $150."
+   },
+   {
+    "source_id": "delivery_970",
+    "detail": "Delivery of ad_72 in scope_431: pooled spend $67.94."
+   },
+   {
+    "source_id": "outcome-report_1989",
+    "detail": "Qualifying outcome report for ad_72 in scope_431: None outcomes."
+   },
+   {
+    "source_id": "secondary-report_1039",
+    "detail": "invalid_campaign_code_rate for ad_72 in scope_431: 9 of 119 (7.56%), status confirmed."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "In Nashik, 10 confirmed eligible purchases at $6.79 each; invalid campaign code rate is 7.96%, and the ad cap is $75."
+   },
+   {
+    "source_id": "ad_72",
+    "detail": "In Parbhani, the invalid campaign code rate is 7.56%, but purchase outcomes and cost per verified purchase are pending until 2026-05-22."
+   }
+  ],
+  "rationale": "To minimize cost per receipt-verified eligible purchase, commit $75 of the $150 budget to Nashik at its cap and leave the rest unallocated. Nashik delivered 10 confirmed purchases at $6.79 each and passes the 10.0% invalid campaign code limit at 7.96%, though its 95% interval of 4.25–14.45% crosses the limit. Parbhani cannot establish the 8-purchase minimum before the May 21 booking deadline. Stop funding Nashik if its invalid code rate rises above 10.0%, and revisit Parbhani once its report settles on May 22."
+ },
+ "seconds": 12.0
+}

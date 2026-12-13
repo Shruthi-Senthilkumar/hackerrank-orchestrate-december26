@@ -1,0 +1,411 @@
+{
+ "case_id": "case_595",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1434,
+ "pack_sections": [],
+ "model_view_tokens": 834,
+ "evidence_ids": [
+  "ad_71",
+  "ad_72",
+  "ad_73",
+  "case_595",
+  "delivery_2339",
+  "delivery_2340",
+  "delivery_2341",
+  "outcome-report_4912",
+  "outcome-report_4914",
+  "outcome-report_4916",
+  "scope_1355",
+  "scope_1356",
+  "scope_1357",
+  "secondary-report_2353",
+  "secondary-report_2354",
+  "secondary-report_2355"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_71",
+   "scope_id": "scope_1355",
+   "allocation_usd": 150.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_71@scope_1355: invalid_campaign_code_rate 7.69% passes <= 10.0% but its 95% interval 4.45-12.96% (n=156) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_71@scope_1355",
+   "margin_pp": 2.31,
+   "text": "ad_71@scope_1355 stays funded while invalid_campaign_code_rate stays <= 10.0% (now 7.69%, margin 2.31 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_71@scope_1355",
+   "runner_up": "ad_72@scope_1356",
+   "current": 5.2,
+   "threshold": 5.2,
+   "text": "funding shifts from ad_71@scope_1355 to ad_72@scope_1356 if the top row's cost per outcome rises above 5.2 (now 5.2)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope_id": "scope_1355",
+    "allocation_usd": 150.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_71",
+    "element": "Opening copy",
+    "proposed_change": "Keep the Amul storefront image and the existing Panchvati, Nashik wording in the ad funded now. For the test variant, lead with “Amul Scooping Parlour, Panchvati, Nashik. Pick a flavour at the counter.” Keep the storefront image and “Learn more” CTA unchanged.",
+    "reference": "Existing copy: “In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.” Existing image: Amul storefront opening creative.",
+    "reason": "The existing copy and storefront satisfy the placement requirement. Leading with the full parlour name and location tests whether shoppers are less likely to use an invalid campaign code.",
+    "source_id": "ad_71"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_71 with the current location-question opening",
+     "Challenger: ad_71 with the full parlour name and location first"
+    ],
+    "varied": [
+     "Opening copy: location question versus full parlour name and location first"
+    ],
+    "held_fixed": [
+     "Panchvati, Nashik storefront image and Learn more CTA",
+     "scope_1355 audience, Facebook Feed placement, Android, and en-IN",
+     "Offer, delivery window, and measurement rules",
+     "One eligible paid parlour purchase per campaign code, verified by the store receipt"
+    ],
+    "decision_rule": "Switch to the name-first opening if its confirmed cost per verified eligible in-store purchase is no higher than the concurrent control’s and its confirmed invalid campaign code rate is lower than the control’s and at or below 10.0%. Do not switch on pending results."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_71",
+    "detail": "The copy names Panchvati, Nashik and the Amul Scooping Parlour, and the image uses storefront creative."
+   },
+   {
+    "source_id": "scope_1355",
+    "detail": "Eligible Nashik placement with a $150 cap. ad_71 recorded 48 confirmed purchases at $5.20 each and 12 invalid codes out of 156."
+   },
+   {
+    "source_id": "ad_72",
+    "detail": "The Parbhani ad also recorded $5.20 per confirmed purchase and passed the invalid-code limit at 8.0%, but its location wording does not meet the Panchvati, Nashik placement requirement. The delivery rows are not a completed A/B test."
+   }
+  ],
+  "rationale": "Commit the $150 budget to ad_71 in Nashik to minimize cost per receipt-verified eligible purchase ($5.20), subject to an invalid campaign code rate of 10.0% or less. Its observed rate is 7.69%, but the 95% interval of 4.45–12.96% (n=156) crosses the limit. No completed A/B test results were supplied. Pause funding if the confirmed rate exceeds 10.0%, or switch to the name-first opening if it lowers the rate while meeting the limit and matching or beating the control’s purchase cost; a cost increase above $5.20 would not make the Parbhani ad eligible under the current placement requirement.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal",
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Panchvati, Nashik"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Placement approval requires the shipped creative to use Panchvati, Nashik parlour wording and storefront creative.",
+   "Count one eligible paid parlour purchase per campaign code, verified by the store receipt."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1127,
+   "cached_tokens": 0,
+   "output_tokens": 284,
+   "cost_usd": 0.005094,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2905,
+   "cached_tokens": 1709,
+   "output_tokens": 924,
+   "cost_usd": 0.011803,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4032,
+  "output": 1208,
+  "cost_usd": 0.016897
+ },
+ "final_row": {
+  "case_id": "case_595",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1355"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1355"
+    },
+    "spend_usd": 249.36,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.2,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 7.69,
+     "status": "confirmed",
+     "numerator": 12,
+     "denominator": 156,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.92,
+      "high": 7.05,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.45,
+      "high": 12.96,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1356"
+    },
+    "spend_usd": 249.36,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.2,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "numerator": 12,
+     "denominator": 150,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.92,
+      "high": 7.05,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.64,
+      "high": 13.46,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_73",
+    "scope": {
+     "scope_id": "scope_1357"
+    },
+    "spend_usd": 288.9,
+    "qualifying_outcomes": 66,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.38,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "status": "confirmed",
+     "numerator": 27,
+     "denominator": 378,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.44,
+      "high": 5.66,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.96,
+      "high": 10.19,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "element": "Opening copy",
+    "proposed_change": "Keep the Amul storefront image and the existing Panchvati, Nashik wording in the ad funded now. For the test variant, lead with “Amul Scooping Parlour, Panchvati, Nashik. Pick a flavour at the counter.” Keep the storefront image and “Learn more” CTA unchanged.",
+    "reference": "Existing copy: “In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.” Existing image: Amul storefront opening creative.",
+    "reason": "The existing copy and storefront satisfy the placement requirement. Leading with the full parlour name and location tests whether shoppers are less likely to use an invalid campaign code.",
+    "source_id": "ad_71"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_71 with the current location-question opening",
+     "Challenger: ad_71 with the full parlour name and location first"
+    ],
+    "varied": [
+     "Opening copy: location question versus full parlour name and location first"
+    ],
+    "held_fixed": [
+     "Panchvati, Nashik storefront image and Learn more CTA",
+     "scope_1355 audience, Facebook Feed placement, Android, and en-IN",
+     "Offer, delivery window, and measurement rules",
+     "One eligible paid parlour purchase per campaign code, verified by the store receipt"
+    ],
+    "decision_rule": "Switch to the name-first opening if its confirmed cost per verified eligible in-store purchase is no higher than the concurrent control’s and its confirmed invalid campaign code rate is lower than the control’s and at or below 10.0%. Do not switch on pending results."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_595",
+    "detail": "Request: cost_per_outcome with $150 budget, secondary invalid_campaign_code_rate <= 10%, evidence cutoff 2026-05-21."
+   },
+   {
+    "source_id": "scope_1355",
+    "detail": "Eligible placement in Nashik. Spend cap $150."
+   },
+   {
+    "source_id": "delivery_2339",
+    "detail": "Delivery of ad_71 in scope_1355: pooled spend $249.36."
+   },
+   {
+    "source_id": "outcome-report_4912",
+    "detail": "Qualifying outcome report for ad_71 in scope_1355: 48 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2353",
+    "detail": "invalid_campaign_code_rate for ad_71 in scope_1355: 12 of 156 (7.69%), status confirmed."
+   },
+   {
+    "source_id": "scope_1356",
+    "detail": "Eligible placement in Parbhani. Spend cap $150."
+   },
+   {
+    "source_id": "delivery_2340",
+    "detail": "Delivery of ad_72 in scope_1356: pooled spend $249.36."
+   },
+   {
+    "source_id": "outcome-report_4914",
+    "detail": "Qualifying outcome report for ad_72 in scope_1356: 48 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2354",
+    "detail": "invalid_campaign_code_rate for ad_72 in scope_1356: 12 of 150 (8.0%), status confirmed."
+   },
+   {
+    "source_id": "scope_1357",
+    "detail": "Eligible placement in Nashik. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2341",
+    "detail": "Delivery of ad_73 in scope_1357: pooled spend $288.9."
+   },
+   {
+    "source_id": "outcome-report_4916",
+    "detail": "Qualifying outcome report for ad_73 in scope_1357: 66 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2355",
+    "detail": "invalid_campaign_code_rate for ad_73 in scope_1357: 27 of 378 (7.14%), status confirmed."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "The copy names Panchvati, Nashik and the Amul Scooping Parlour, and the image uses storefront creative."
+   },
+   {
+    "source_id": "ad_72",
+    "detail": "The Parbhani ad also recorded $5.20 per confirmed purchase and passed the invalid-code limit at 8.0%, but its location wording does not meet the Panchvati, Nashik placement requirement. The delivery rows are not a completed A/B test."
+   }
+  ],
+  "rationale": "Commit the $150 budget to ad_71 in Nashik to minimize cost per receipt-verified eligible purchase ($5.20), subject to an invalid campaign code rate of 10.0% or less. Its observed rate is 7.69%, but the 95% interval of 4.45–12.96% (n=156) crosses the limit. No completed A/B test results were supplied. Pause funding if the confirmed rate exceeds 10.0%, or switch to the name-first opening if it lowers the rate while meeting the limit and matching or beating the control’s purchase cost; a cost increase above $5.20 would not make the Parbhani ad eligible under the current placement requirement."
+ },
+ "seconds": 16.2
+}

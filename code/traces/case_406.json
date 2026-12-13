@@ -1,0 +1,397 @@
+{
+ "case_id": "case_406",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1273,
+ "pack_sections": [],
+ "model_view_tokens": 670,
+ "evidence_ids": [
+  "ad-limit_108",
+  "ad_113",
+  "ad_114",
+  "case_406",
+  "delivery_1127",
+  "delivery_1128",
+  "delivery_1129",
+  "outcome-report_2349",
+  "outcome-report_2350",
+  "outcome-report_2353",
+  "scope_534",
+  "scope_535",
+  "secondary-report_1196",
+  "secondary-report_1197",
+  "secondary-report_1198"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_114",
+   "scope_id": "scope_534",
+   "allocation_usd": 72.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_114@scope_534: post_publish_verification_failure_rate 7.48% passes <= 10.0% but its 95% interval 5.08-10.88% (n=321) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_114@scope_534",
+   "margin_pp": 2.52,
+   "text": "ad_114@scope_534 stays funded while post_publish_verification_failure_rate stays <= 10.0% (now 7.48%, margin 2.52 points)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_113@scope_534",
+   "settles_on": "2026-02-08",
+   "text": "ad_113@scope_534 has a report still pending (settles 2026-02-08); the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope_id": "scope_534",
+    "allocation_usd": 72.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_114",
+    "detail": "In the eligible Northeast scope, ad_114 recorded 50 confirmed outcomes at $8.37 each and reached its $72 spend cap; the rest of the budget stays unallocated."
+   },
+   {
+    "source_id": "ad_113",
+    "detail": "The eligible Northeast cohort is pending, not a confirmed zero, and is due to settle on 2026-02-08, after the decision deadline. The confirmed West Coast result is ineligible and does not satisfy the follow-up condition."
+   },
+   {
+    "source_id": "scope_534",
+    "detail": "The pack contains no completed A/B test record, so the delivery rows do not establish a test winner or justify crediting a specific creative element."
+   }
+  ],
+  "rationale": "To minimize cost per verified first published working project, commit $72 of the $145 budget to ad_114 in the Northeast at $8.37 per outcome. Its 7.48% post-publish verification failure rate passes the 10.0% limit, but the 95% interval of 5.08–10.88% crosses it. Defer the ad_113 edit and follow-up while its count is pending. Revisit funding if ad_114 exceeds the limit, and recommend an ad_113 follow-up only if the February 8 report settles at zero after counting one first project per builder with both URL and workflow verified.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [
+   "ad_113"
+  ],
+  "constraints": [
+   "Recommend a follow-up creative test for ad_113 only if the current cohort has a settled count of zero.",
+   "Count one first published project per builder after its URL and prescribed workflow are verified."
+  ]
+ },
+ "violations_initial": [
+  {
+   "rule": "required.creative",
+   "item": "creative_recommendations",
+   "message": "a creative edit or brief was asked for"
+  },
+  {
+   "rule": "required.proposed_test",
+   "item": "comparisons",
+   "message": "a proposed comparison was asked for"
+  }
+ ],
+ "repair_used": true,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2692,
+   "cached_tokens": 1709,
+   "output_tokens": 504,
+   "cost_usd": 0.007177,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1141,
+   "cached_tokens": 0,
+   "output_tokens": 869,
+   "cost_usd": 0.010972,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3833,
+  "output": 1373,
+  "cost_usd": 0.018149
+ },
+ "final_row": {
+  "case_id": "case_406",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_534"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_534"
+    },
+    "spend_usd": 352.45,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 7.41,
+     "status": "confirmed",
+     "numerator": 34,
+     "denominator": 459,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 5.35,
+      "high": 10.17,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_535"
+    },
+    "spend_usd": 176.25,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 17.62,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 7.27,
+     "status": "confirmed",
+     "numerator": 16,
+     "denominator": 220,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 9.58,
+      "high": 36.82,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.53,
+      "high": 11.49,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_534"
+    },
+    "spend_usd": 418.5,
+    "qualifying_outcomes": 50,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.37,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 7.48,
+     "status": "confirmed",
+     "numerator": 24,
+     "denominator": 321,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.35,
+      "high": 11.28,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.08,
+      "high": 10.88,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "element": "Call to action",
+    "proposed_change": "Draft a call to action that asks builders to publish their first working project and verify both its URL and workflow. Defer the edit until the eligible Northeast report confirms zero qualifying outcomes.",
+    "reason": "The edit makes the qualifying action explicit without treating the pending count as zero or attributing past performance to the existing call to action.",
+    "source_id": "ad_113"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_113 (current call to action)",
+     "ad_113 (revised call to action)"
+    ],
+    "varied": [
+     "Call to action"
+    ],
+    "held_fixed": [
+     "All other creative elements",
+     "Eligible Northeast audience and placements",
+     "Delivery settings and measurement window",
+     "Outcome definition: one first project per builder with both URL and workflow verified"
+    ],
+    "decision_rule": "Recommend the follow-up only if the eligible Northeast report on 2026-02-08 settles at zero qualifying outcomes. In the follow-up, favor the revised call to action only if it lowers cost per verified first published working project and stays within the 10.0% post-publish verification failure limit; otherwise retain the current call to action."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_406",
+    "detail": "Request: cost_per_outcome with $145 budget, secondary post_publish_verification_failure_rate <= 10%, evidence cutoff 2026-02-04."
+   },
+   {
+    "source_id": "scope_534",
+    "detail": "Eligible placement in Northeast. Spend cap $145."
+   },
+   {
+    "source_id": "delivery_1127",
+    "detail": "Delivery of ad_113 in scope_534: pooled spend $352.45."
+   },
+   {
+    "source_id": "outcome-report_2350",
+    "detail": "Qualifying outcome report for ad_113 in scope_534: None outcomes."
+   },
+   {
+    "source_id": "secondary-report_1196",
+    "detail": "post_publish_verification_failure_rate for ad_113 in scope_534: 34 of 459 (7.41%), status confirmed."
+   },
+   {
+    "source_id": "scope_535",
+    "detail": "Eligible placement in West Coast. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1129",
+    "detail": "Delivery of ad_113 in scope_535: pooled spend $176.25."
+   },
+   {
+    "source_id": "outcome-report_2353",
+    "detail": "Qualifying outcome report for ad_113 in scope_535: 10 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1198",
+    "detail": "post_publish_verification_failure_rate for ad_113 in scope_535: 16 of 220 (7.27%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1128",
+    "detail": "Delivery of ad_114 in scope_534: pooled spend $418.5."
+   },
+   {
+    "source_id": "outcome-report_2349",
+    "detail": "Qualifying outcome report for ad_114 in scope_534: 50 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1197",
+    "detail": "post_publish_verification_failure_rate for ad_114 in scope_534: 24 of 321 (7.48%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_108",
+    "detail": "Ad limit for ad_114 in scope_534: cap $72 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_114",
+    "detail": "In the eligible Northeast scope, ad_114 recorded 50 confirmed outcomes at $8.37 each and reached its $72 spend cap; the rest of the budget stays unallocated."
+   },
+   {
+    "source_id": "ad_113",
+    "detail": "The eligible Northeast cohort is pending, not a confirmed zero, and is due to settle on 2026-02-08, after the decision deadline. The confirmed West Coast result is ineligible and does not satisfy the follow-up condition."
+   }
+  ],
+  "rationale": "To minimize cost per verified first published working project, commit $72 of the $145 budget to ad_114 in the Northeast at $8.37 per outcome. Its 7.48% post-publish verification failure rate passes the 10.0% limit, but the 95% interval of 5.08–10.88% crosses it. Defer the ad_113 edit and follow-up while its count is pending. Revisit funding if ad_114 exceeds the limit, and recommend an ad_113 follow-up only if the February 8 report settles at zero after counting one first project per builder with both URL and workflow verified."
+ },
+ "seconds": 17.6
+}

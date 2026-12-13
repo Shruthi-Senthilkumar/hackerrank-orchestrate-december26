@@ -1,0 +1,326 @@
+{
+ "case_id": "case_597",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1070,
+ "pack_sections": [],
+ "model_view_tokens": 635,
+ "evidence_ids": [
+  "ad-limit_125",
+  "ad_09",
+  "ad_11",
+  "case_597",
+  "delivery_1293",
+  "delivery_1294",
+  "outcome-report_2719",
+  "outcome-report_2720",
+  "scope_642",
+  "secondary-report_1362",
+  "secondary-report_1363"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_11",
+   "scope_id": "scope_642",
+   "allocation_usd": 62.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "min_confirmed_outcomes rule",
+ "risk_notes": [
+  "ad_11@scope_642: late_gift_fulfillment_rate 3.54% passes <= 6.0% but its 95% interval 1.38-8.75% (n=113) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_11@scope_642",
+   "margin_pp": 2.46,
+   "text": "ad_11@scope_642 stays funded while late_gift_fulfillment_rate stays <= 6.0% (now 3.54%, margin 2.46 points)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_09@scope_642",
+   "settles_on": "2026-12-20",
+   "text": "ad_09@scope_642 has a report still pending (settles 2026-12-20); the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope_id": "scope_642",
+    "allocation_usd": 62.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_11 (AirPods Max 2)",
+     "ad_09 (Apple Watch Series 12)"
+    ],
+    "varied": [
+     "Full ad, including the featured product, image, and copy"
+    ],
+    "held_fixed": [
+     "Twin Cities Target Circle audience",
+     "Instagram Feed placement",
+     "Spend per arm",
+     "Delivery and reporting windows",
+     "Outcome and late-fulfillment definitions"
+    ],
+    "decision_rule": "For a future booking, favor ad_09 if it delivers more confirmed net fulfilled featured Apple units than ad_11 at equal spend, reaches at least 10 confirmed units, and has a confirmed late gift fulfillment rate of 6.0% or less."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_11",
+    "detail": "12 confirmed net fulfilled featured Apple units, 3.54% late gift fulfillment, and a $62 cap."
+   },
+   {
+    "source_id": "ad_09",
+    "detail": "Late gift fulfillment is 2.96%, but the unit count is pending and settles after the booking deadline."
+   },
+   {
+    "source_id": "scope_642",
+    "detail": "Eligible Twin Cities Instagram Feed scope with a $125 spend limit."
+   }
+  ],
+  "rationale": "To maximize confirmed net fulfilled featured Apple units, commit $62 of the $125 budget to ad_11 in the Twin Cities and leave the rest unallocated. Ad_11 has 12 confirmed units and passes the 6.0% late gift fulfillment limit at 3.54%, though its 95% interval of 1.38–8.75% crosses the limit. Revisit the plan if ad_11 exceeds 6.0% or when ad_09’s pending unit count posts on December 20, after the December 19 booking deadline.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": 10.0,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Only $125 remains to commit today.",
+   "Provide a plan before the booking deadline.",
+   "Require at least 10 confirmed outcomes before funding an unproven option.",
+   "Count individual featured Apple units that were paid for and fulfilled, deducting canceled or returned units."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2651,
+   "cached_tokens": 1709,
+   "output_tokens": 586,
+   "cost_usd": 0.007915,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2651,
+  "output": 586,
+  "cost_usd": 0.007915
+ },
+ "final_row": {
+  "case_id": "case_597",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_642"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_642"
+    },
+    "spend_usd": 87.76,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 2.96,
+     "status": "confirmed",
+     "numerator": 4,
+     "denominator": 135,
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 1.16,
+      "high": 7.37,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_642"
+    },
+    "spend_usd": 87.76,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 12,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 3.54,
+     "status": "confirmed",
+     "numerator": 4,
+     "denominator": 113,
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.19,
+      "high": 20.96,
+      "method": "poisson"
+     },
+     "secondary": {
+      "low": 1.38,
+      "high": 8.75,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_11 (AirPods Max 2)",
+     "ad_09 (Apple Watch Series 12)"
+    ],
+    "varied": [
+     "Full ad, including the featured product, image, and copy"
+    ],
+    "held_fixed": [
+     "Twin Cities Target Circle audience",
+     "Instagram Feed placement",
+     "Spend per arm",
+     "Delivery and reporting windows",
+     "Outcome and late-fulfillment definitions"
+    ],
+    "decision_rule": "For a future booking, favor ad_09 if it delivers more confirmed net fulfilled featured Apple units than ad_11 at equal spend, reaches at least 10 confirmed units, and has a confirmed late gift fulfillment rate of 6.0% or less."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_597",
+    "detail": "Request: max_confirmed_outcomes with $125 budget, secondary late_gift_fulfillment_rate <= 6%, evidence cutoff 2026-12-16."
+   },
+   {
+    "source_id": "scope_642",
+    "detail": "Eligible placement in Twin Cities. Spend cap $125."
+   },
+   {
+    "source_id": "delivery_1293",
+    "detail": "Delivery of ad_09 in scope_642: pooled spend $87.76."
+   },
+   {
+    "source_id": "outcome-report_2720",
+    "detail": "Qualifying outcome report for ad_09 in scope_642: None outcomes."
+   },
+   {
+    "source_id": "secondary-report_1362",
+    "detail": "late_gift_fulfillment_rate for ad_09 in scope_642: 4 of 135 (2.96%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1294",
+    "detail": "Delivery of ad_11 in scope_642: pooled spend $87.76."
+   },
+   {
+    "source_id": "outcome-report_2719",
+    "detail": "Qualifying outcome report for ad_11 in scope_642: 12 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1363",
+    "detail": "late_gift_fulfillment_rate for ad_11 in scope_642: 4 of 113 (3.54%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_125",
+    "detail": "Ad limit for ad_11 in scope_642: cap $62 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_11",
+    "detail": "12 confirmed net fulfilled featured Apple units, 3.54% late gift fulfillment, and a $62 cap."
+   },
+   {
+    "source_id": "ad_09",
+    "detail": "Late gift fulfillment is 2.96%, but the unit count is pending and settles after the booking deadline."
+   }
+  ],
+  "rationale": "To maximize confirmed net fulfilled featured Apple units, commit $62 of the $125 budget to ad_11 in the Twin Cities and leave the rest unallocated. Ad_11 has 12 confirmed units and passes the 6.0% late gift fulfillment limit at 3.54%, though its 95% interval of 1.38–8.75% crosses the limit. Revisit the plan if ad_11 exceeds 6.0% or when ad_09’s pending unit count posts on December 20, after the December 19 booking deadline."
+ },
+ "seconds": 7.8
+}

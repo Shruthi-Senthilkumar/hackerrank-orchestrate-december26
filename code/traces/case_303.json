@@ -1,0 +1,414 @@
+{
+ "case_id": "case_303",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1378,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 770,
+ "evidence_ids": [
+  "ad-limit_668",
+  "ad-limit_671",
+  "ad_153",
+  "ad_33",
+  "ad_34",
+  "case_303",
+  "delivery_2160",
+  "delivery_2161",
+  "delivery_2162",
+  "outcome-report_4538",
+  "outcome-report_4540",
+  "outcome-report_4542",
+  "scope_1225",
+  "scope_1226",
+  "secondary-report_2200",
+  "secondary-report_2201",
+  "secondary-report_2202"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_33",
+   "scope_id": "scope_1225",
+   "allocation_usd": 150.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_33@scope_1225: eligible_case_return_rate 8.0% passes <= 10.0% but its 95% interval 5.59-11.32% (n=350) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_33@scope_1225",
+   "margin_pp": 2.0,
+   "text": "ad_33@scope_1225 stays funded while eligible_case_return_rate stays <= 10.0% (now 8.0%, margin 2.0 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_33@scope_1225",
+   "runner_up": "ad_34@scope_1225",
+   "current": 4.42,
+   "threshold": 4.42,
+   "text": "funding shifts from ad_33@scope_1225 to ad_34@scope_1225 if the top row's cost per outcome rises above 4.42 (now 4.42)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope_id": "scope_1225",
+    "allocation_usd": 150.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_33",
+    "element": "Gallery opening and fit message",
+    "proposed_change": "Keep the existing multi-case product composition and use it as the lead card. Keep the iPhone-model fit detail on a later card, and revise the caption to match: “Pick your Stack Leatherette colour, then check the fit for your iPhone model.”",
+    "reference": "Multi-case diagonal product composition; current copy: “Find the Stack Leatherette case for your phone model and pick the colour that suits you.”",
+    "reason": "The existing gallery can show colour choices before fit without replacing it with the in-hand shot or dropping the compatibility message.",
+    "source_id": "ad_33"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_33 current gallery and caption",
+     "ad_33 colour-first gallery and caption"
+    ],
+    "varied": [
+     "Order of the colour and fit messages in the gallery and caption"
+    ],
+    "held_fixed": [
+     "Existing gallery assets and product offer",
+     "Mumbai Instagram Feed placement and audience",
+     "Delivery window, success-event definition and return-rate measurement"
+    ],
+    "decision_rule": "Switch to the colour-first gallery if its confirmed cost per kept, eligible, paid and fulfilled Stack Leatherette order is lower than the current gallery’s and its confirmed eligible case return rate is at or below 10.0%; otherwise, do not switch on this test."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_33",
+    "detail": "Existing gallery with a multi-case composition and fit-first copy; $4.42 per confirmed order and an 8.0% eligible case return rate in Mumbai."
+   },
+   {
+    "source_id": "ad_34",
+    "detail": "In-hand alternative in Mumbai; $4.42 per confirmed order and a 7.55% eligible case return rate."
+   },
+   {
+    "source_id": "scope_1225",
+    "detail": "Eligible Mumbai Instagram Feed slot with a $150 spend cap."
+   }
+  ],
+  "rationale": "Use the existing Mumbai gallery and fund it with the full $150 to minimize cost per kept, eligible, paid and fulfilled order; it ties the in-hand shot at $4.42. The gallery’s 8.0% eligible case return rate passes the 10.0% limit, but its 95% interval of 5.59–11.32% (n=350) crosses it. Keep the gallery funded while it meets the return limit; shift to the in-hand shot if the gallery no longer meets the limit or its cost per order rises above $4.42, provided the in-hand shot still qualifies.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "creative_edit",
+  "asks_for": [
+   "allocation",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Mumbai"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Show DailyObjects shoppers the color choices before the fit detail.",
+   "Use the Mumbai slot in the current placement note.",
+   "One kept, eligible, paid, and fulfilled Stack Leatherette order counts as one success."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1123,
+   "cached_tokens": 0,
+   "output_tokens": 338,
+   "cost_usd": 0.005626,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2793,
+   "cached_tokens": 1709,
+   "output_tokens": 816,
+   "cost_usd": 0.010499,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3916,
+  "output": 1154,
+  "cost_usd": 0.016125
+ },
+ "final_row": {
+  "case_id": "case_303",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1225"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_153",
+    "scope": {
+     "scope_id": "scope_1226"
+    },
+    "spend_usd": 603.47,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.92,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 7.19,
+     "status": "confirmed",
+     "numerator": 70,
+     "denominator": 973,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.35,
+      "high": 4.62,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.73,
+      "high": 8.99,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1225"
+    },
+    "spend_usd": 495.46,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.42,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "numerator": 28,
+     "denominator": 350,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.68,
+      "high": 5.37,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.59,
+      "high": 11.32,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1225"
+    },
+    "spend_usd": 495.46,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.42,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 7.55,
+     "status": "confirmed",
+     "numerator": 28,
+     "denominator": 371,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.68,
+      "high": 5.37,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.27,
+      "high": 10.69,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "element": "Gallery opening and fit message",
+    "proposed_change": "Keep the existing multi-case product composition and use it as the lead card. Keep the iPhone-model fit detail on a later card, and revise the caption to match: “Pick your Stack Leatherette colour, then check the fit for your iPhone model.”",
+    "reference": "Multi-case diagonal product composition; current copy: “Find the Stack Leatherette case for your phone model and pick the colour that suits you.”",
+    "reason": "The existing gallery can show colour choices before fit without replacing it with the in-hand shot or dropping the compatibility message.",
+    "source_id": "ad_33"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_33 current gallery and caption",
+     "ad_33 colour-first gallery and caption"
+    ],
+    "varied": [
+     "Order of the colour and fit messages in the gallery and caption"
+    ],
+    "held_fixed": [
+     "Existing gallery assets and product offer",
+     "Mumbai Instagram Feed placement and audience",
+     "Delivery window, success-event definition and return-rate measurement"
+    ],
+    "decision_rule": "Switch to the colour-first gallery if its confirmed cost per kept, eligible, paid and fulfilled Stack Leatherette order is lower than the current gallery’s and its confirmed eligible case return rate is at or below 10.0%; otherwise, do not switch on this test."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_303",
+    "detail": "Request: cost_per_outcome with $150 budget, secondary eligible_case_return_rate <= 10%, evidence cutoff 2026-05-15."
+   },
+   {
+    "source_id": "scope_1226",
+    "detail": "Eligible placement in Delhi NCR. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2162",
+    "detail": "Delivery of ad_153 in scope_1226: pooled spend $603.47."
+   },
+   {
+    "source_id": "outcome-report_4542",
+    "detail": "Qualifying outcome report for ad_153 in scope_1226: 154 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2202",
+    "detail": "eligible_case_return_rate for ad_153 in scope_1226: 70 of 973 (7.19%), status confirmed."
+   },
+   {
+    "source_id": "scope_1225",
+    "detail": "Eligible placement in Mumbai. Spend cap $150."
+   },
+   {
+    "source_id": "delivery_2160",
+    "detail": "Delivery of ad_33 in scope_1225: pooled spend $495.46."
+   },
+   {
+    "source_id": "outcome-report_4538",
+    "detail": "Qualifying outcome report for ad_33 in scope_1225: 112 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2200",
+    "detail": "eligible_case_return_rate for ad_33 in scope_1225: 28 of 350 (8.0%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_668",
+    "detail": "Ad limit for ad_33 in scope_1225: cap $150 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_2161",
+    "detail": "Delivery of ad_34 in scope_1225: pooled spend $495.46."
+   },
+   {
+    "source_id": "outcome-report_4540",
+    "detail": "Qualifying outcome report for ad_34 in scope_1225: 112 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2201",
+    "detail": "eligible_case_return_rate for ad_34 in scope_1225: 28 of 371 (7.55%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_671",
+    "detail": "Ad limit for ad_34 in scope_1225: cap $150 (scope_max_spend)."
+   },
+   {
+    "source_id": "ad_33",
+    "detail": "Existing gallery with a multi-case composition and fit-first copy; $4.42 per confirmed order and an 8.0% eligible case return rate in Mumbai."
+   },
+   {
+    "source_id": "ad_34",
+    "detail": "In-hand alternative in Mumbai; $4.42 per confirmed order and a 7.55% eligible case return rate."
+   }
+  ],
+  "rationale": "Use the existing Mumbai gallery and fund it with the full $150 to minimize cost per kept, eligible, paid and fulfilled order; it ties the in-hand shot at $4.42. The gallery’s 8.0% eligible case return rate passes the 10.0% limit, but its 95% interval of 5.59–11.32% (n=350) crosses it. Keep the gallery funded while it meets the return limit; shift to the in-hand shot if the gallery no longer meets the limit or its cost per order rises above $4.42, provided the in-hand shot still qualifies."
+ },
+ "seconds": 15.5
+}

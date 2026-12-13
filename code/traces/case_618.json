@@ -1,0 +1,449 @@
+{
+ "case_id": "case_618",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1426,
+ "pack_sections": [],
+ "model_view_tokens": 815,
+ "evidence_ids": [
+  "ad-limit_614",
+  "ad-limit_615",
+  "ad_41",
+  "ad_42",
+  "ad_45",
+  "case_618",
+  "delivery_2459",
+  "delivery_2460",
+  "delivery_2461",
+  "outcome-report_5154",
+  "outcome-report_5156",
+  "outcome-report_5158",
+  "scope_1447",
+  "scope_1448",
+  "secondary-report_2470",
+  "secondary-report_2471",
+  "secondary-report_2472"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_41",
+   "scope_id": "scope_1447",
+   "allocation_usd": 95.0
+  },
+  {
+   "ad_variant_id": "ad_42",
+   "scope_id": "scope_1448",
+   "allocation_usd": 65.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_41@scope_1447",
+   "margin_pp": 4.44,
+   "text": "ad_41@scope_1447 stays funded while eligible_fold8_return_rate stays <= 10.0% (now 5.56%, margin 4.44 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_42@scope_1448",
+   "margin_pp": 3.33,
+   "text": "ad_42@scope_1448 stays funded while eligible_fold8_return_rate stays <= 10.0% (now 6.67%, margin 3.33 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_41@scope_1447",
+   "runner_up": "ad_42@scope_1448",
+   "current": 5.43,
+   "threshold": 7.96,
+   "text": "funding shifts from ad_41@scope_1447 to ad_42@scope_1448 if the top row's cost per outcome rises above 7.96 (now 5.43)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_45@scope_1447",
+   "secondary_pct": 15.0,
+   "limit_pct": 10.0,
+   "text": "ad_45@scope_1447 has a better cost_per_outcome (3.98) but its eligible_fold8_return_rate 15.0% misses <= 10.0%; it would win if that reached 10.0% or better"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope_id": "scope_1447",
+    "allocation_usd": 95.0
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope_id": "scope_1448",
+    "allocation_usd": 65.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_41",
+    "element": "Chat-transfer demo timing",
+    "proposed_change": "Test showing the exact chat-transfer steps before the therapist setup rather than after it. Use the same demo in both test versions so the comparison isolates timing.",
+    "reference": "The product first appears at 00:11; the copy says, “See how conversations carry over to the Galaxy Z Fold8.”",
+    "reason": "Showing the steps first lets viewers see how their chats carry over before the setup and tests whether that lowers the cost of a retained order.",
+    "source_id": "ad_41"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Setup first: therapist setup, then the chat-transfer demo",
+     "Workflow first: the same chat-transfer demo, then the therapist setup"
+    ],
+    "varied": [
+     "Placement of the chat-transfer demo relative to the therapist setup"
+    ],
+    "held_fixed": [
+     "Demo steps, footage, and duration",
+     "Total runtime, ad copy, and Learn More CTA",
+     "California eligible iOS Instagram Stories audience and offer",
+     "Randomized delivery during the same test window and identical return-window measurement"
+    ],
+    "finding": "The follow-up is awaiting approval and should not affect today's spend. No completed A/B test results were supplied.",
+    "decision_rule": "After the return window closes, switch the California rollout to Workflow first only if it has a confirmed lower cost per retained eligible Fold8 switcher order than Setup first and a confirmed eligible Fold8 return rate of 10.0% or less. Count one paid, fulfilled order per eligible household only if it is kept through the return window."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_41",
+    "detail": "California gets $95 first: $5.43 per retained order and a 5.56% eligible Fold8 return rate."
+   },
+   {
+    "source_id": "ad_42",
+    "detail": "Texas gets the remaining $65: $7.96 per retained order and a 6.67% eligible Fold8 return rate."
+   },
+   {
+    "source_id": "ad_45",
+    "detail": "The $3.98 cost per retained order does not qualify for funding because the eligible Fold8 return rate is 15.0%."
+   }
+  ],
+  "rationale": "To minimize cost per retained Fold8 switcher order, put $95 of the $160 budget into California and $65 into Texas. Both funded ads meet the 10.0% return-rate limit, at 5.56% and 6.67%, respectively. The follow-up is awaiting approval, and no completed A/B results were supplied, so it does not affect today's spend. Re-rank if California's funded ad rises above $7.96 per retained order or if California's $3.98 alternative brings its return rate down to 10.0% or less, and stop funding either current ad if it exceeds the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "$160 rollout budget across the two approved markets.",
+   "Eligible Fold8 return rate must not exceed 10.0%.",
+   "The proposed creative test is awaiting approval.",
+   "Count one paid and fulfilled Fold8 switcher order per eligible household only if the order is kept through the return window."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2906,
+   "cached_tokens": 1709,
+   "output_tokens": 957,
+   "cost_usd": 0.012135,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2906,
+  "output": 957,
+  "cost_usd": 0.012135
+ },
+ "final_row": {
+  "case_id": "case_618",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1447"
+    },
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1448"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1447"
+    },
+    "spend_usd": 1671.74,
+    "qualifying_outcomes": 308,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.43,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 5.56,
+     "status": "confirmed",
+     "numerator": 28,
+     "denominator": 504,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.85,
+      "high": 6.09,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.87,
+      "high": 7.91,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1448"
+    },
+    "spend_usd": 1671.74,
+    "qualifying_outcomes": 210,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.96,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 6.67,
+     "status": "confirmed",
+     "numerator": 70,
+     "denominator": 1050,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.95,
+      "high": 9.16,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.31,
+      "high": 8.34,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_45",
+    "scope": {
+     "scope_id": "scope_1447"
+    },
+    "spend_usd": 1671.74,
+    "qualifying_outcomes": 420,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.98,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 15.0,
+     "status": "confirmed",
+     "numerator": 168,
+     "denominator": 1120,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 3.62,
+      "high": 4.39,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 13.03,
+      "high": 17.21,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "element": "Chat-transfer demo timing",
+    "proposed_change": "Test showing the exact chat-transfer steps before the therapist setup rather than after it. Use the same demo in both test versions so the comparison isolates timing.",
+    "reference": "The product first appears at 00:11; the copy says, “See how conversations carry over to the Galaxy Z Fold8.”",
+    "reason": "Showing the steps first lets viewers see how their chats carry over before the setup and tests whether that lowers the cost of a retained order.",
+    "source_id": "ad_41"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Setup first: therapist setup, then the chat-transfer demo",
+     "Workflow first: the same chat-transfer demo, then the therapist setup"
+    ],
+    "varied": [
+     "Placement of the chat-transfer demo relative to the therapist setup"
+    ],
+    "held_fixed": [
+     "Demo steps, footage, and duration",
+     "Total runtime, ad copy, and Learn More CTA",
+     "California eligible iOS Instagram Stories audience and offer",
+     "Randomized delivery during the same test window and identical return-window measurement"
+    ],
+    "finding": "The follow-up is awaiting approval and should not affect today's spend. No completed A/B test results were supplied.",
+    "decision_rule": "After the return window closes, switch the California rollout to Workflow first only if it has a confirmed lower cost per retained eligible Fold8 switcher order than Setup first and a confirmed eligible Fold8 return rate of 10.0% or less. Count one paid, fulfilled order per eligible household only if it is kept through the return window."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_618",
+    "detail": "Request: cost_per_outcome with $160 budget, secondary eligible_fold8_return_rate <= 10%, evidence cutoff 2026-03-24."
+   },
+   {
+    "source_id": "scope_1447",
+    "detail": "Eligible placement in California. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2459",
+    "detail": "Delivery of ad_41 in scope_1447: pooled spend $1671.74."
+   },
+   {
+    "source_id": "outcome-report_5154",
+    "detail": "Qualifying outcome report for ad_41 in scope_1447: 308 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2470",
+    "detail": "eligible_fold8_return_rate for ad_41 in scope_1447: 28 of 504 (5.56%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_614",
+    "detail": "Ad limit for ad_41 in scope_1447: cap $95 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "scope_1448",
+    "detail": "Eligible placement in Texas. Spend cap $135."
+   },
+   {
+    "source_id": "delivery_2460",
+    "detail": "Delivery of ad_42 in scope_1448: pooled spend $1671.74."
+   },
+   {
+    "source_id": "outcome-report_5156",
+    "detail": "Qualifying outcome report for ad_42 in scope_1448: 210 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2471",
+    "detail": "eligible_fold8_return_rate for ad_42 in scope_1448: 70 of 1050 (6.67%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_615",
+    "detail": "Ad limit for ad_42 in scope_1448: cap $90 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "delivery_2461",
+    "detail": "Delivery of ad_45 in scope_1447: pooled spend $1671.74."
+   },
+   {
+    "source_id": "outcome-report_5158",
+    "detail": "Qualifying outcome report for ad_45 in scope_1447: 420 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2472",
+    "detail": "eligible_fold8_return_rate for ad_45 in scope_1447: 168 of 1120 (15.0%), status confirmed."
+   },
+   {
+    "source_id": "ad_41",
+    "detail": "California gets $95 first: $5.43 per retained order and a 5.56% eligible Fold8 return rate."
+   },
+   {
+    "source_id": "ad_42",
+    "detail": "Texas gets the remaining $65: $7.96 per retained order and a 6.67% eligible Fold8 return rate."
+   },
+   {
+    "source_id": "ad_45",
+    "detail": "The $3.98 cost per retained order does not qualify for funding because the eligible Fold8 return rate is 15.0%."
+   }
+  ],
+  "rationale": "To minimize cost per retained Fold8 switcher order, put $95 of the $160 budget into California and $65 into Texas. Both funded ads meet the 10.0% return-rate limit, at 5.56% and 6.67%, respectively. The follow-up is awaiting approval, and no completed A/B results were supplied, so it does not affect today's spend. Re-rank if California's funded ad rises above $7.96 per retained order or if California's $3.98 alternative brings its return rate down to 10.0% or less, and stop funding either current ad if it exceeds the limit."
+ },
+ "seconds": 12.1
+}

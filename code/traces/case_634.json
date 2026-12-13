@@ -1,0 +1,294 @@
+{
+ "case_id": "case_634",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 975,
+ "pack_sections": [],
+ "model_view_tokens": 551,
+ "evidence_ids": [
+  "ad-limit_129",
+  "ad_37",
+  "ad_38",
+  "case_634",
+  "delivery_1310",
+  "delivery_1311",
+  "outcome-report_2759",
+  "outcome-report_2761",
+  "scope_653",
+  "secondary-report_1379",
+  "secondary-report_1380"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_37",
+   "scope_id": "scope_653",
+   "allocation_usd": 155.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "min_confirmed_outcomes rule",
+ "risk_notes": [
+  "ad_37@scope_653: invalid_estimate_rate 6.19% passes <= 8.0% but its 95% interval 2.87-12.84% (n=97) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_37@scope_653",
+   "margin_pp": 1.81,
+   "text": "ad_37@scope_653 stays funded while invalid_estimate_rate stays <= 8.0% (now 6.19%, margin 1.81 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_37@scope_653",
+   "runner_up": "ad_38@scope_653",
+   "current": 4.97,
+   "threshold": 9.44,
+   "text": "funding shifts from ad_37@scope_653 to ad_38@scope_653 if the top row's cost per outcome rises above 9.44 (now 4.97)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope_id": "scope_653",
+    "allocation_usd": 155.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_37",
+    "detail": "19 confirmed first completed eligible trade-in estimates at $4.97 each; invalid estimate rate was 6.19%, with a 95% interval of 2.87%–12.84% (n=97)."
+   },
+   {
+    "source_id": "ad_38",
+    "detail": "10 confirmed first completed eligible trade-in estimates at $9.44 each; invalid estimate rate was 5.49%, and the spending cap is $77."
+   },
+   {
+    "source_id": "scope_653",
+    "detail": "Eligible California Google Display scope."
+   }
+  ],
+  "rationale": "Commit the remaining $155 today to ad_37 in California: it has the lowest cost per first completed eligible trade-in estimate at $4.97, with 19 confirmed estimates against the minimum of 8. Its 6.19% invalid estimate rate passes the 8.0% limit, but the 95% interval of 2.87%–12.84% crosses it. Stop funding ad_37 if its invalid estimate rate exceeds 8.0%, and shift spend to ad_38 up to its cap if ad_37’s cost per estimate rises above $9.44 and ad_38 still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": 8.0,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Commit the remaining $155 today.",
+   "Provide a plan before the booking deadline.",
+   "Require at least 8 confirmed outcomes before funding an unproven option.",
+   "Count only the first completed trade-in estimate for a supported device and condition."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2566,
+   "cached_tokens": 1709,
+   "output_tokens": 387,
+   "cost_usd": 0.005755,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2566,
+  "output": 387,
+  "cost_usd": 0.005755
+ },
+ "final_row": {
+  "case_id": "case_634",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_653"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_653"
+    },
+    "spend_usd": 94.36,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.97,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 6.19,
+     "status": "confirmed",
+     "numerator": 6,
+     "denominator": 97,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.18,
+      "high": 8.25,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.87,
+      "high": 12.84,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_653"
+    },
+    "spend_usd": 94.36,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.44,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "unit": "percent",
+     "value": 5.49,
+     "status": "confirmed",
+     "numerator": 5,
+     "denominator": 91,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.13,
+      "high": 19.71,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.37,
+      "high": 12.22,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_634",
+    "detail": "Request: cost_per_outcome with $155 budget, secondary invalid_estimate_rate <= 8%, evidence cutoff 2026-11-04."
+   },
+   {
+    "source_id": "scope_653",
+    "detail": "Eligible placement in California. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1310",
+    "detail": "Delivery of ad_37 in scope_653: pooled spend $94.36."
+   },
+   {
+    "source_id": "outcome-report_2761",
+    "detail": "Qualifying outcome report for ad_37 in scope_653: 19 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1379",
+    "detail": "invalid_estimate_rate for ad_37 in scope_653: 6 of 97 (6.19%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1311",
+    "detail": "Delivery of ad_38 in scope_653: pooled spend $94.36."
+   },
+   {
+    "source_id": "outcome-report_2759",
+    "detail": "Qualifying outcome report for ad_38 in scope_653: 10 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1380",
+    "detail": "invalid_estimate_rate for ad_38 in scope_653: 5 of 91 (5.49%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_129",
+    "detail": "Ad limit for ad_38 in scope_653: cap $77 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_37",
+    "detail": "19 confirmed first completed eligible trade-in estimates at $4.97 each; invalid estimate rate was 6.19%, with a 95% interval of 2.87%–12.84% (n=97)."
+   },
+   {
+    "source_id": "ad_38",
+    "detail": "10 confirmed first completed eligible trade-in estimates at $9.44 each; invalid estimate rate was 5.49%, and the spending cap is $77."
+   }
+  ],
+  "rationale": "Commit the remaining $155 today to ad_37 in California: it has the lowest cost per first completed eligible trade-in estimate at $4.97, with 19 confirmed estimates against the minimum of 8. Its 6.19% invalid estimate rate passes the 8.0% limit, but the 95% interval of 2.87%–12.84% crosses it. Stop funding ad_37 if its invalid estimate rate exceeds 8.0%, and shift spend to ad_38 up to its cap if ad_37’s cost per estimate rises above $9.44 and ad_38 still meets the limit."
+ },
+ "seconds": 6.2
+}

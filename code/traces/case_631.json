@@ -1,0 +1,457 @@
+{
+ "case_id": "case_631",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1364,
+ "pack_sections": [],
+ "model_view_tokens": 765,
+ "evidence_ids": [
+  "ad-limit_622",
+  "ad-limit_623",
+  "ad_97",
+  "ad_98",
+  "ad_99",
+  "case_631",
+  "delivery_2465",
+  "delivery_2466",
+  "delivery_2467",
+  "outcome-report_5166",
+  "outcome-report_5168",
+  "outcome-report_5170",
+  "scope_1451",
+  "scope_1452",
+  "secondary-report_2476",
+  "secondary-report_2477",
+  "secondary-report_2478"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_97",
+   "scope_id": "scope_1451",
+   "allocation_usd": 80.0
+  },
+  {
+   "ad_variant_id": "ad_98",
+   "scope_id": "scope_1452",
+   "allocation_usd": 50.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_97@scope_1451: seven_day_uninstall_rate 7.69% passes <= 10.0% but its 95% interval 4.92-11.83% (n=234) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_97@scope_1451",
+   "margin_pp": 2.31,
+   "text": "ad_97@scope_1451 stays funded while seven_day_uninstall_rate stays <= 10.0% (now 7.69%, margin 2.31 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_98@scope_1452",
+   "margin_pp": 3.24,
+   "text": "ad_98@scope_1452 stays funded while seven_day_uninstall_rate stays <= 10.0% (now 6.76%, margin 3.24 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_97@scope_1451",
+   "runner_up": "ad_98@scope_1452",
+   "current": 5.36,
+   "threshold": 8.24,
+   "text": "funding shifts from ad_97@scope_1451 to ad_98@scope_1452 if the top row's cost per outcome rises above 8.24 (now 5.36)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_99@scope_1451",
+   "secondary_pct": 15.0,
+   "limit_pct": 10.0,
+   "text": "ad_99@scope_1451 has a better cost_per_outcome (3.83) but its seven_day_uninstall_rate 15.0% misses <= 10.0%; it would win if that reached 10.0% or better"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope_id": "scope_1451",
+    "allocation_usd": 80.0
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope_id": "scope_1452",
+    "allocation_usd": 50.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_97",
+    "element": "Opening copy",
+    "proposed_change": "Move the first-order cue to the opening question: “Planning to place your first order? Check what’s available in the PUMA app for early-access drops.” Keep the image and “Install Now” CTA unchanged.",
+    "reference": "“Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.”",
+    "reason": "Test whether leading with the first-order cue reduces seven-day uninstalls, a proxy for low-intent installs, without sacrificing cost efficiency.",
+    "source_id": "ad_97"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Current ad_97: first-order cue at the end",
+     "Edited ad_97: first-order cue in the opening question"
+    ],
+    "varied": [
+     "Placement of the first-order cue in the ad copy"
+    ],
+    "held_fixed": [
+     "Image and Install Now CTA",
+     "Colorado iOS Instagram Feed audience and placement",
+     "Concurrent randomized delivery and the same outcome and uninstall measurement windows"
+    ],
+    "finding": "Awaiting approval; do not fund the test from today's rollout. No completed A/B test results were supplied for analysis.",
+    "decision_rule": "After approval and once both arms have confirmed results, switch the Colorado rollout to the edit only if it has a lower cost per fulfilled first app order and a lower seven-day uninstall rate than the control, and its uninstall rate is at or below 10.0%. Count only the first paid app order after an ad-attributed new install, and only once fulfilled."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_97",
+    "detail": "Colorado: $5.36 per fulfilled first app order and 7.69% seven-day uninstalls; the 95% interval of 4.92–11.83% (n=234) crosses the limit."
+   },
+   {
+    "source_id": "ad_98",
+    "detail": "Texas: $8.24 per fulfilled first app order and 6.76% seven-day uninstalls."
+   },
+   {
+    "source_id": "ad_99",
+    "detail": "Colorado: the lower $3.83 cost per fulfilled first app order does not qualify because seven-day uninstalls are 15.0%."
+   },
+   {
+    "source_id": "scope_1451",
+    "detail": "Approved Colorado market."
+   },
+   {
+    "source_id": "scope_1452",
+    "detail": "Approved Texas market."
+   }
+  ],
+  "rationale": "To minimize cost per fulfilled first app order, put $80 in Colorado and $50 in Texas from the $130 budget; their costs are $5.36 and $8.24, respectively. Both pass the 10.0% seven-day uninstall limit at 7.69% and 6.76%, but Colorado’s 95% interval (4.92–11.83%) crosses the limit. The pending test does not change today’s spend. Re-rank if Colorado’s funded ad exceeds the uninstall limit or its cost rises above $8.24, or if ad_99’s uninstall rate falls to 10.0% or less.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Split $130 across the two approved markets.",
+   "The proposed creative test is awaiting approval.",
+   "Recommend a comparison only if it addresses whether moving the first-order cue earlier reduces low-intent installs.",
+   "Count only the first paid app order after an ad-attributed new install, and only once the order is fulfilled."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2915,
+   "cached_tokens": 1709,
+   "output_tokens": 884,
+   "cost_usd": 0.011423,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2915,
+  "output": 884,
+  "cost_usd": 0.011423
+ },
+ "final_row": {
+  "case_id": "case_631",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1451"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1452"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1451"
+    },
+    "spend_usd": 642.6,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.36,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.69,
+     "status": "confirmed",
+     "numerator": 18,
+     "denominator": 234,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.48,
+      "high": 6.46,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.92,
+      "high": 11.83,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1452"
+    },
+    "spend_usd": 642.6,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.24,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 6.76,
+     "status": "confirmed",
+     "numerator": 30,
+     "denominator": 444,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.6,
+      "high": 10.42,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.77,
+      "high": 9.48,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_99",
+    "scope": {
+     "scope_id": "scope_1451"
+    },
+    "spend_usd": 642.6,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.83,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 15.0,
+     "status": "confirmed",
+     "numerator": 60,
+     "denominator": 400,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 3.29,
+      "high": 4.48,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 11.83,
+      "high": 18.83,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "element": "Opening copy",
+    "proposed_change": "Move the first-order cue to the opening question: “Planning to place your first order? Check what’s available in the PUMA app for early-access drops.” Keep the image and “Install Now” CTA unchanged.",
+    "reference": "“Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.”",
+    "reason": "Test whether leading with the first-order cue reduces seven-day uninstalls, a proxy for low-intent installs, without sacrificing cost efficiency.",
+    "source_id": "ad_97"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Current ad_97: first-order cue at the end",
+     "Edited ad_97: first-order cue in the opening question"
+    ],
+    "varied": [
+     "Placement of the first-order cue in the ad copy"
+    ],
+    "held_fixed": [
+     "Image and Install Now CTA",
+     "Colorado iOS Instagram Feed audience and placement",
+     "Concurrent randomized delivery and the same outcome and uninstall measurement windows"
+    ],
+    "finding": "Awaiting approval; do not fund the test from today's rollout. No completed A/B test results were supplied for analysis.",
+    "decision_rule": "After approval and once both arms have confirmed results, switch the Colorado rollout to the edit only if it has a lower cost per fulfilled first app order and a lower seven-day uninstall rate than the control, and its uninstall rate is at or below 10.0%. Count only the first paid app order after an ad-attributed new install, and only once fulfilled."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_631",
+    "detail": "Request: cost_per_outcome with $130 budget, secondary seven_day_uninstall_rate <= 10%, evidence cutoff 2026-10-14."
+   },
+   {
+    "source_id": "scope_1451",
+    "detail": "Eligible placement in Colorado. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2465",
+    "detail": "Delivery of ad_97 in scope_1451: pooled spend $642.6."
+   },
+   {
+    "source_id": "outcome-report_5166",
+    "detail": "Qualifying outcome report for ad_97 in scope_1451: 120 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2476",
+    "detail": "seven_day_uninstall_rate for ad_97 in scope_1451: 18 of 234 (7.69%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_622",
+    "detail": "Ad limit for ad_97 in scope_1451: cap $80 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "scope_1452",
+    "detail": "Eligible placement in Texas. Spend cap $110."
+   },
+   {
+    "source_id": "delivery_2466",
+    "detail": "Delivery of ad_98 in scope_1452: pooled spend $642.6."
+   },
+   {
+    "source_id": "outcome-report_5168",
+    "detail": "Qualifying outcome report for ad_98 in scope_1452: 78 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2477",
+    "detail": "seven_day_uninstall_rate for ad_98 in scope_1452: 30 of 444 (6.76%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_623",
+    "detail": "Ad limit for ad_98 in scope_1452: cap $75 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "delivery_2467",
+    "detail": "Delivery of ad_99 in scope_1451: pooled spend $642.6."
+   },
+   {
+    "source_id": "outcome-report_5170",
+    "detail": "Qualifying outcome report for ad_99 in scope_1451: 168 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2478",
+    "detail": "seven_day_uninstall_rate for ad_99 in scope_1451: 60 of 400 (15.0%), status confirmed."
+   },
+   {
+    "source_id": "ad_97",
+    "detail": "Colorado: $5.36 per fulfilled first app order and 7.69% seven-day uninstalls; the 95% interval of 4.92–11.83% (n=234) crosses the limit."
+   },
+   {
+    "source_id": "ad_98",
+    "detail": "Texas: $8.24 per fulfilled first app order and 6.76% seven-day uninstalls."
+   },
+   {
+    "source_id": "ad_99",
+    "detail": "Colorado: the lower $3.83 cost per fulfilled first app order does not qualify because seven-day uninstalls are 15.0%."
+   }
+  ],
+  "rationale": "To minimize cost per fulfilled first app order, put $80 in Colorado and $50 in Texas from the $130 budget; their costs are $5.36 and $8.24, respectively. Both pass the 10.0% seven-day uninstall limit at 7.69% and 6.76%, but Colorado’s 95% interval (4.92–11.83%) crosses the limit. The pending test does not change today’s spend. Re-rank if Colorado’s funded ad exceeds the uninstall limit or its cost rises above $8.24, or if ad_99’s uninstall rate falls to 10.0% or less."
+ },
+ "seconds": 11.1
+}

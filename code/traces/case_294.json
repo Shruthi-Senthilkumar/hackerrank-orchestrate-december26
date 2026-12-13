@@ -1,0 +1,453 @@
+{
+ "case_id": "case_294",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 2113,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 1080,
+ "evidence_ids": [
+  "ab-test_294",
+  "ad_152",
+  "ad_28",
+  "ad_29",
+  "arm_01",
+  "arm_02",
+  "case_294",
+  "delivery_558",
+  "delivery_559",
+  "delivery_560",
+  "outcome-report_1172",
+  "outcome-report_1174",
+  "outcome-report_1176",
+  "scope_150",
+  "scope_151",
+  "secondary-report_648",
+  "secondary-report_649",
+  "secondary-report_650",
+  "video-segment_83",
+  "video-segment_84"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_152",
+   "scope_id": "scope_150",
+   "allocation_usd": 145.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_152@scope_150: number_transfer_failure_rate 8.66% passes <= 10.0% but its 95% interval 6.23-11.91% (n=381) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_152@scope_150",
+   "margin_pp": 1.34,
+   "text": "ad_152@scope_150 stays funded while number_transfer_failure_rate stays <= 10.0% (now 8.66%, margin 1.34 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_152@scope_150",
+   "runner_up": "ad_28@scope_150",
+   "current": 3.84,
+   "threshold": 7.97,
+   "text": "funding shifts from ad_152@scope_150 to ad_28@scope_150 if the top row's cost per outcome rises above 7.97 (now 3.84)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_152",
+    "scope_id": "scope_150",
+    "allocation_usd": 145.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_294",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opening: eligibility-first in arm_01 versus device-check-first in arm_02",
+     "CTA differs in the ad records: Shop Now in arm_01 versus Learn More in arm_02"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Instagram Feed placement in Dallas–Fort Worth",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Total arm spend"
+    ],
+    "finding": "At $621.54 per arm, arm_01 recorded 78 confirmed households at $7.97 each and an 8.57% number transfer failure rate (21/245); arm_02 recorded 162 at $3.84 each and an 8.66% failure rate (33/381). Both met the 10.0% limit on observed rates. The treatment lowered observed cost per confirmed household, but although the test is marked as isolating the caption opening, the ad records list different CTAs. Verify the delivered CTAs before crediting the opening alone."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Eligibility-first opening + Learn More",
+     "Device-check-first opening + Learn More"
+    ],
+    "varied": [
+     "Caption opening only"
+    ],
+    "held_fixed": [
+     "Learn More CTA",
+     "Media asset",
+     "Remaining body copy",
+     "Offer",
+     "Dallas–Fort Worth Instagram Feed iOS audience",
+     "Delivery window",
+     "Equal arm spend",
+     "Seven-day household outcome definition"
+    ],
+    "decision_rule": "Switch to the eligibility-first opening if it meets the number transfer failure rate limit of 10.0% or less and either delivers a lower cost per confirmed household than the device-check-first opening or is the only arm that meets the limit. Credit the device-check-first opening only if it has a lower cost per confirmed household and meets the same limit. Fund neither arm if neither establishes compliance."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_294",
+    "detail": "The completed test supports an observed cost advantage for the treatment in Dallas–Fort Worth, not a claim that it reduced transfer failures."
+   },
+   {
+    "source_id": "ad_28",
+    "detail": "The control record lists Shop Now, so verify the delivered CTA before attributing the result to the caption alone."
+   },
+   {
+    "source_id": "ad_152",
+    "detail": "The treatment record lists Learn More and the device-check-first opening."
+   },
+   {
+    "source_id": "scope_150",
+    "detail": "Repeat in eligible Dallas–Fort Worth Instagram Feed on iOS, with the CTA held fixed."
+   },
+   {
+    "source_id": "scope_151",
+    "detail": "Houston is ineligible and uses Android, so its result is not a comparable benchmark for this test. No comparable peer benchmark is supplied."
+   }
+  ],
+  "rationale": "Allocate the $145 budget to ad_152 in Dallas–Fort Worth at $3.84 per confirmed household, counting each eligible household once when four distinct lines are active and required transfers are complete within seven days of the click. Its observed transfer failure rate of 8.66% meets the 10.0% limit, but the 95% interval of 6.23–11.91% (n=381) crosses it. Reconsider funding if the failure rate exceeds 10.0%; if ad_152's cost rises above $7.97 per confirmed household, shift to ad_28 provided it still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "claim_check",
+  "asks_for": [
+   "completed_test_analysis"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1117,
+   "cached_tokens": 0,
+   "output_tokens": 219,
+   "cost_usd": 0.004424,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3087,
+   "cached_tokens": 1709,
+   "output_tokens": 1001,
+   "cost_usd": 0.012937,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4204,
+  "output": 1220,
+  "cost_usd": 0.017361
+ },
+ "final_row": {
+  "case_id": "case_294",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_152",
+    "scope": {
+     "scope_id": "scope_150"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_152",
+    "scope": {
+     "scope_id": "scope_150"
+    },
+    "spend_usd": 621.54,
+    "qualifying_outcomes": 162,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.84,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 8.66,
+     "status": "confirmed",
+     "numerator": 33,
+     "denominator": 381,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.29,
+      "high": 4.5,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.23,
+      "high": 11.91,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_150"
+    },
+    "spend_usd": 621.54,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.97,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 8.57,
+     "status": "confirmed",
+     "numerator": 21,
+     "denominator": 245,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.38,
+      "high": 10.08,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.67,
+      "high": 12.75,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_151"
+    },
+    "spend_usd": 528.3,
+    "qualifying_outcomes": 192,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.75,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 8.51,
+     "status": "confirmed",
+     "numerator": 48,
+     "denominator": 564,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.39,
+      "high": 3.19,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.48,
+      "high": 11.1,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_294",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opening: eligibility-first in arm_01 versus device-check-first in arm_02",
+     "CTA differs in the ad records: Shop Now in arm_01 versus Learn More in arm_02"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Instagram Feed placement in Dallas–Fort Worth",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Total arm spend"
+    ],
+    "finding": "At $621.54 per arm, arm_01 recorded 78 confirmed households at $7.97 each and an 8.57% number transfer failure rate (21/245); arm_02 recorded 162 at $3.84 each and an 8.66% failure rate (33/381). Both met the 10.0% limit on observed rates. The treatment lowered observed cost per confirmed household, but although the test is marked as isolating the caption opening, the ad records list different CTAs. Verify the delivered CTAs before crediting the opening alone."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Eligibility-first opening + Learn More",
+     "Device-check-first opening + Learn More"
+    ],
+    "varied": [
+     "Caption opening only"
+    ],
+    "held_fixed": [
+     "Learn More CTA",
+     "Media asset",
+     "Remaining body copy",
+     "Offer",
+     "Dallas–Fort Worth Instagram Feed iOS audience",
+     "Delivery window",
+     "Equal arm spend",
+     "Seven-day household outcome definition"
+    ],
+    "decision_rule": "Switch to the eligibility-first opening if it meets the number transfer failure rate limit of 10.0% or less and either delivers a lower cost per confirmed household than the device-check-first opening or is the only arm that meets the limit. Credit the device-check-first opening only if it has a lower cost per confirmed household and meets the same limit. Fund neither arm if neither establishes compliance.",
+    "sample_size_per_arm": 930,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.057 vs 0.091), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_294",
+    "detail": "Request: cost_per_outcome with $145 budget, secondary number_transfer_failure_rate <= 10%, evidence cutoff 2026-03-14."
+   },
+   {
+    "source_id": "scope_150",
+    "detail": "Eligible placement in Dallas–Fort Worth. Spend cap $145."
+   },
+   {
+    "source_id": "delivery_559",
+    "detail": "Delivery of ad_152 in scope_150: pooled spend $621.54."
+   },
+   {
+    "source_id": "outcome-report_1174",
+    "detail": "Qualifying outcome report for ad_152 in scope_150: 162 outcomes."
+   },
+   {
+    "source_id": "secondary-report_649",
+    "detail": "number_transfer_failure_rate for ad_152 in scope_150: 33 of 381 (8.66%), status confirmed."
+   },
+   {
+    "source_id": "delivery_558",
+    "detail": "Delivery of ad_28 in scope_150: pooled spend $621.54."
+   },
+   {
+    "source_id": "outcome-report_1172",
+    "detail": "Qualifying outcome report for ad_28 in scope_150: 78 outcomes."
+   },
+   {
+    "source_id": "secondary-report_648",
+    "detail": "number_transfer_failure_rate for ad_28 in scope_150: 21 of 245 (8.57%), status confirmed."
+   },
+   {
+    "source_id": "scope_151",
+    "detail": "Eligible placement in Houston. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_560",
+    "detail": "Delivery of ad_29 in scope_151: pooled spend $528.3."
+   },
+   {
+    "source_id": "outcome-report_1176",
+    "detail": "Qualifying outcome report for ad_29 in scope_151: 192 outcomes."
+   },
+   {
+    "source_id": "secondary-report_650",
+    "detail": "number_transfer_failure_rate for ad_29 in scope_151: 48 of 564 (8.51%), status confirmed."
+   },
+   {
+    "source_id": "ab-test_294",
+    "detail": "The completed test supports an observed cost advantage for the treatment in Dallas–Fort Worth, not a claim that it reduced transfer failures."
+   },
+   {
+    "source_id": "ad_28",
+    "detail": "The control record lists Shop Now, so verify the delivered CTA before attributing the result to the caption alone."
+   },
+   {
+    "source_id": "ad_152",
+    "detail": "The treatment record lists Learn More and the device-check-first opening."
+   }
+  ],
+  "rationale": "Allocate the $145 budget to ad_152 in Dallas–Fort Worth at $3.84 per confirmed household, counting each eligible household once when four distinct lines are active and required transfers are complete within seven days of the click. Its observed transfer failure rate of 8.66% meets the 10.0% limit, but the 95% interval of 6.23–11.91% (n=381) crosses it. Reconsider funding if the failure rate exceeds 10.0%; if ad_152's cost rises above $7.97 per confirmed household, shift to ad_28 provided it still meets the limit."
+ },
+ "seconds": 15.9
+}

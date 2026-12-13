@@ -1,0 +1,523 @@
+{
+ "case_id": "case_192",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 2150,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 1177,
+ "evidence_ids": [
+  "ab-test_192",
+  "ad-limit_825",
+  "ad-limit_826",
+  "ad_181",
+  "ad_200",
+  "ad_201",
+  "arm_01",
+  "arm_02",
+  "case_192",
+  "delivery_2072",
+  "delivery_2073",
+  "delivery_2074",
+  "outcome-report_4358",
+  "outcome-report_5236",
+  "outcome-report_5237",
+  "scope_1161",
+  "scope_1162",
+  "secondary-report_2125",
+  "secondary-report_2126",
+  "secondary-report_2127",
+  "video-segment_555",
+  "video-segment_556",
+  "video-segment_557",
+  "video-segment_558",
+  "video-segment_559",
+  "video-segment_560"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_201",
+   "scope_id": "scope_1161",
+   "allocation_usd": 150.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_201@scope_1161",
+   "margin_pp": 3.65,
+   "text": "ad_201@scope_1161 stays funded while eligible_soundgear_clips_return_rate stays <= 10.0% (now 6.35%, margin 3.65 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_201@scope_1161",
+   "runner_up": "ad_200@scope_1161",
+   "current": 9.94,
+   "threshold": 13.45,
+   "text": "funding shifts from ad_201@scope_1161 to ad_200@scope_1161 if the top row's cost per outcome rises above 13.45 (now 9.94)"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_201"
+   },
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_200"
+   },
+   "error": null
+  }
+ ],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_201",
+    "scope_id": "scope_1161",
+    "allocation_usd": 150.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_201",
+    "element": "Primary ad copy",
+    "proposed_change": "Keep the current ad live. In the follow-up test only, replace the primary copy with “See how JBL Soundgear Clips sit on the ear during a 5K.” Leave the approved on-video cue and all footage unchanged.",
+    "reference": "Current copy: “See how JBL Soundgear Clips sit on the ear during an everyday workout.” The 00:29–00:36 race montage shows the sisters running with the earbuds.",
+    "reason": "Test whether naming the race shown in the footage lowers the cost per retained order without making a stock claim. The latest inventory note is not visible in the supplied evidence, so alignment with that note cannot be verified.",
+    "source_id": "ad_201"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_192",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Delivered playback cue: arm_01 (ad_201) used the 5K race footage with the sisters running in the earbuds; arm_02 (ad_200) used the residential-street training opener."
+    ],
+    "held_fixed": [
+     "Eligible randomized audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer",
+     "Destination",
+     "Primary copy",
+     "Shop now CTA"
+    ],
+    "finding": "Arm_01 (ad_201) recorded 69 retained eligible orders at $9.94 each, with 20 returns out of 315 (6.35%). Arm_02 (ad_200) recorded 51 retained eligible orders at $13.45 each, with 20 returns out of 300 (6.67%). Both met the 10.0% return-rate limit; the isolated race-footage cue had the lower observed cost per retained order."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_201 with current everyday-workout copy",
+     "Challenger: ad_201 with 5K-specific copy"
+    ],
+    "varied": [
+     "Primary ad copy only"
+    ],
+    "held_fixed": [
+     "Approved race-footage cue and all video footage",
+     "California eligible audience",
+     "Instagram feed placement",
+     "Offer",
+     "Destination",
+     "Shop now CTA",
+     "Order qualification and return window"
+    ],
+    "decision_rule": "Switch to the challenger only if it delivers a lower confirmed cost per retained eligible Soundgear Clips order than the concurrent control and its confirmed eligible Soundgear Clips return rate is at or below 10.0%. Count only paid, fulfilled orders kept through the return window; pending results do not qualify."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_1161",
+    "detail": "The eligible California Instagram feed placement supports the $150 allocation."
+   },
+   {
+    "source_id": "ab-test_192",
+    "detail": "The completed randomized comparison isolates the delivered playback cue and reports confirmed cost and return rate for both arms."
+   },
+   {
+    "source_id": "video-segment_558",
+    "detail": "The ad_201 delivery window shows the 5K race montage, including the sisters running with the earbuds."
+   },
+   {
+    "source_id": "video-segment_555",
+    "detail": "The ad_200 delivery window shows the residential-street training opener, with the runner holding sunglasses."
+   },
+   {
+    "source_id": "ad_201",
+    "detail": "The inspected 00:29–00:36 montage and the current everyday-workout copy anchor the proposed copy-only test."
+   }
+  ],
+  "rationale": "Put the full $150 California budget behind ad_201 today: it has the lowest eligible cost per retained order at $9.94, and its 6.35% return rate is below the 10.0% limit. The latest inventory note was not supplied, so the footage can be assessed but not verified against that note. Keep ad_201 while it meets the return-rate limit; reassess if it exceeds 10.0%, and shift to ad_200 if ad_201 rises above $13.45 per retained order and ad_200 still qualifies.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "ab_test_proposal",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "ab_test_proposal",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": 2,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "California"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "One California open-ear placement.",
+   "Assess the framing of the actual clips against the latest inventory note.",
+   "Count an eligible Soundgear Clips order once it is paid, fulfilled, and kept through the return window.",
+   "Decide what can go live today and cite the specific timestamp, image detail, or line of copy.",
+   "Report both completed arms and what actually changed."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3250,
+   "cached_tokens": 1709,
+   "output_tokens": 125,
+   "cost_usd": 0.004503,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 4195,
+   "cached_tokens": 3247,
+   "output_tokens": 1179,
+   "cost_usd": 0.014011,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 7445,
+  "output": 1304,
+  "cost_usd": 0.018514
+ },
+ "final_row": {
+  "case_id": "case_192",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_201",
+    "scope": {
+     "scope_id": "scope_1161"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_181",
+    "scope": {
+     "scope_id": "scope_1162"
+    },
+    "spend_usd": 512.52,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.75,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 7.08,
+     "status": "confirmed",
+     "numerator": 48,
+     "denominator": 678,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.93,
+      "high": 5.79,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.38,
+      "high": 9.26,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_200",
+    "scope": {
+     "scope_id": "scope_1161"
+    },
+    "spend_usd": 685.71,
+    "qualifying_outcomes": 51,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 13.45,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 6.67,
+     "status": "confirmed",
+     "numerator": 20,
+     "denominator": 300,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 10.23,
+      "high": 18.06,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.36,
+      "high": 10.07,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_201",
+    "scope": {
+     "scope_id": "scope_1161"
+    },
+    "spend_usd": 685.71,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.94,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 6.35,
+     "status": "confirmed",
+     "numerator": 20,
+     "denominator": 315,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 7.85,
+      "high": 12.77,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.15,
+      "high": 9.6,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_201",
+    "element": "Primary ad copy",
+    "proposed_change": "Keep the current ad live. In the follow-up test only, replace the primary copy with “See how JBL Soundgear Clips sit on the ear during a 5K.” Leave the approved on-video cue and all footage unchanged.",
+    "reference": "Current copy: “See how JBL Soundgear Clips sit on the ear during an everyday workout.” The 00:29–00:36 race montage shows the sisters running with the earbuds.",
+    "reason": "Test whether naming the race shown in the footage lowers the cost per retained order without making a stock claim. The latest inventory note is not visible in the supplied evidence, so alignment with that note cannot be verified.",
+    "source_id": "ad_201"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_192",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Delivered playback cue: arm_01 (ad_201) used the 5K race footage with the sisters running in the earbuds; arm_02 (ad_200) used the residential-street training opener."
+    ],
+    "held_fixed": [
+     "Eligible randomized audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer",
+     "Destination",
+     "Primary copy",
+     "Shop now CTA"
+    ],
+    "finding": "Arm_01 (ad_201) recorded 69 retained eligible orders at $9.94 each, with 20 returns out of 315 (6.35%). Arm_02 (ad_200) recorded 51 retained eligible orders at $13.45 each, with 20 returns out of 300 (6.67%). Both met the 10.0% return-rate limit; the isolated race-footage cue had the lower observed cost per retained order."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_201 with current everyday-workout copy",
+     "Challenger: ad_201 with 5K-specific copy"
+    ],
+    "varied": [
+     "Primary ad copy only"
+    ],
+    "held_fixed": [
+     "Approved race-footage cue and all video footage",
+     "California eligible audience",
+     "Instagram feed placement",
+     "Offer",
+     "Destination",
+     "Shop now CTA",
+     "Order qualification and return window"
+    ],
+    "decision_rule": "Switch to the challenger only if it delivers a lower confirmed cost per retained eligible Soundgear Clips order than the concurrent control and its confirmed eligible Soundgear Clips return rate is at or below 10.0%. Count only paid, fulfilled orders kept through the return window; pending results do not qualify.",
+    "sample_size_per_arm": 3308,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.044 vs 0.031), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_192",
+    "detail": "Request: cost_per_outcome with $150 budget, secondary eligible_soundgear_clips_return_rate <= 10%, evidence cutoff 2026-07-16."
+   },
+   {
+    "source_id": "scope_1162",
+    "detail": "Eligible placement in Florida. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2074",
+    "detail": "Delivery of ad_181 in scope_1162: pooled spend $512.52."
+   },
+   {
+    "source_id": "outcome-report_4358",
+    "detail": "Qualifying outcome report for ad_181 in scope_1162: 108 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2127",
+    "detail": "eligible_soundgear_clips_return_rate for ad_181 in scope_1162: 48 of 678 (7.08%), status confirmed."
+   },
+   {
+    "source_id": "scope_1161",
+    "detail": "Eligible placement in California. Spend cap $150."
+   },
+   {
+    "source_id": "delivery_2072",
+    "detail": "Delivery of ad_200 in scope_1161: pooled spend $685.71."
+   },
+   {
+    "source_id": "outcome-report_5236",
+    "detail": "Qualifying outcome report for ad_200 in scope_1161: 51 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2125",
+    "detail": "eligible_soundgear_clips_return_rate for ad_200 in scope_1161: 20 of 300 (6.67%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_825",
+    "detail": "Ad limit for ad_200 in scope_1161: cap $150 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_2073",
+    "detail": "Delivery of ad_201 in scope_1161: pooled spend $685.71."
+   },
+   {
+    "source_id": "outcome-report_5237",
+    "detail": "Qualifying outcome report for ad_201 in scope_1161: 69 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2126",
+    "detail": "eligible_soundgear_clips_return_rate for ad_201 in scope_1161: 20 of 315 (6.35%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_826",
+    "detail": "Ad limit for ad_201 in scope_1161: cap $150 (scope_max_spend)."
+   },
+   {
+    "source_id": "ab-test_192",
+    "detail": "The completed randomized comparison isolates the delivered playback cue and reports confirmed cost and return rate for both arms."
+   },
+   {
+    "source_id": "video-segment_558",
+    "detail": "The ad_201 delivery window shows the 5K race montage, including the sisters running with the earbuds."
+   },
+   {
+    "source_id": "video-segment_555",
+    "detail": "The ad_200 delivery window shows the residential-street training opener, with the runner holding sunglasses."
+   },
+   {
+    "source_id": "ad_201",
+    "detail": "The inspected 00:29–00:36 montage and the current everyday-workout copy anchor the proposed copy-only test."
+   }
+  ],
+  "rationale": "Put the full $150 California budget behind ad_201 today: it has the lowest eligible cost per retained order at $9.94, and its 6.35% return rate is below the 10.0% limit. The latest inventory note was not supplied, so the footage can be assessed but not verified against that note. Keep ad_201 while it meets the return-rate limit; reassess if it exceeds 10.0%, and shift to ad_200 if ad_201 rises above $13.45 per retained order and ad_200 still qualifies."
+ },
+ "seconds": 17.1
+}

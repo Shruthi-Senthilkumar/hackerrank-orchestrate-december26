@@ -1,0 +1,330 @@
+{
+ "case_id": "case_238",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 976,
+ "pack_sections": [],
+ "model_view_tokens": 558,
+ "evidence_ids": [
+  "ad-limit_95",
+  "ad_97",
+  "ad_98",
+  "case_238",
+  "delivery_989",
+  "delivery_990",
+  "outcome-report_2033",
+  "outcome-report_2035",
+  "scope_444",
+  "secondary-report_1058",
+  "secondary-report_1059"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_97",
+   "scope_id": "scope_444",
+   "allocation_usd": 130.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "min_confirmed_outcomes rule",
+ "risk_notes": [
+  "ad_97@scope_444: seven_day_uninstall_rate 7.25% passes <= 10.0% but its 95% interval 3.13-15.87% (n=69) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_97@scope_444",
+   "margin_pp": 2.75,
+   "text": "ad_97@scope_444 stays funded while seven_day_uninstall_rate stays <= 10.0% (now 7.25%, margin 2.75 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_97@scope_444",
+   "runner_up": "ad_98@scope_444",
+   "current": 6.01,
+   "threshold": 10.92,
+   "text": "funding shifts from ad_97@scope_444 to ad_98@scope_444 if the top row's cost per outcome rises above 10.92 (now 6.01)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope_id": "scope_444",
+    "allocation_usd": 130.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_97 (current choice)",
+     "ad_98 (challenger)"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "Colorado iOS audience",
+     "Google Display placement settings",
+     "Run window",
+     "Attribution and fulfillment rules"
+    ],
+    "decision_rule": "Shift funding to ad_98 if it has at least 9 confirmed fulfilled first paid app orders from ad-attributed new installs, its seven-day uninstall rate is at or below 10.0%, and it either has a lower cost per confirmed order than ad_97 or ad_97 no longer meets the uninstall limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_97",
+    "detail": "20 confirmed orders at $6.01 per order; seven-day uninstall rate was 7.25% (5 of 69)."
+   },
+   {
+    "source_id": "ad_98",
+    "detail": "11 confirmed orders at $10.92 per order; seven-day uninstall rate was 7.95% (7 of 88), with a $65 cap."
+   },
+   {
+    "source_id": "scope_444",
+    "detail": "Eligible Colorado iOS scope with a $130 spend cap."
+   }
+  ],
+  "rationale": "Commit the full $130 today to ad_97 in Colorado: it has the lowest confirmed cost per fulfilled first app order at $6.01, with 20 confirmed orders. Its seven-day uninstall rate is 7.25%, below the 10.0% limit, but the 95% interval of 3.13%–15.87% crosses that limit. Shift funding to ad_98 up to its cap if ad_97’s uninstall rate exceeds 10.0% or its cost per order rises above ad_98’s current $10.92, provided ad_98 still qualifies.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": 9.0,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Commit the remaining $130 today.",
+   "Provide a plan before the booking deadline.",
+   "Require at least 9 confirmed outcomes before funding an unproven option.",
+   "Count only the first paid app order after an ad-attributed new install, and only once the order is fulfilled."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1121,
+   "cached_tokens": 0,
+   "output_tokens": 199,
+   "cost_usd": 0.004232,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2593,
+   "cached_tokens": 1709,
+   "output_tokens": 525,
+   "cost_usd": 0.007189,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3714,
+  "output": 724,
+  "cost_usd": 0.011421
+ },
+ "final_row": {
+  "case_id": "case_238",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_444"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_444"
+    },
+    "spend_usd": 120.13,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.01,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.25,
+     "status": "confirmed",
+     "numerator": 5,
+     "denominator": 69,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.89,
+      "high": 9.84,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.13,
+      "high": 15.87,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_444"
+    },
+    "spend_usd": 120.13,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 10.92,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 7.95,
+     "status": "confirmed",
+     "numerator": 7,
+     "denominator": 88,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.1,
+      "high": 21.91,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.91,
+      "high": 15.52,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_97 (current choice)",
+     "ad_98 (challenger)"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "Colorado iOS audience",
+     "Google Display placement settings",
+     "Run window",
+     "Attribution and fulfillment rules"
+    ],
+    "decision_rule": "Shift funding to ad_98 if it has at least 9 confirmed fulfilled first paid app orders from ad-attributed new installs, its seven-day uninstall rate is at or below 10.0%, and it either has a lower cost per confirmed order than ad_97 or ad_97 no longer meets the uninstall limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_238",
+    "detail": "Request: cost_per_outcome with $130 budget, secondary seven_day_uninstall_rate <= 10%, evidence cutoff 2026-10-14."
+   },
+   {
+    "source_id": "scope_444",
+    "detail": "Eligible placement in Colorado. Spend cap $130."
+   },
+   {
+    "source_id": "delivery_989",
+    "detail": "Delivery of ad_97 in scope_444: pooled spend $120.13."
+   },
+   {
+    "source_id": "outcome-report_2035",
+    "detail": "Qualifying outcome report for ad_97 in scope_444: 20 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1058",
+    "detail": "seven_day_uninstall_rate for ad_97 in scope_444: 5 of 69 (7.25%), status confirmed."
+   },
+   {
+    "source_id": "delivery_990",
+    "detail": "Delivery of ad_98 in scope_444: pooled spend $120.13."
+   },
+   {
+    "source_id": "outcome-report_2033",
+    "detail": "Qualifying outcome report for ad_98 in scope_444: 11 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1059",
+    "detail": "seven_day_uninstall_rate for ad_98 in scope_444: 7 of 88 (7.95%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_95",
+    "detail": "Ad limit for ad_98 in scope_444: cap $65 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_97",
+    "detail": "20 confirmed orders at $6.01 per order; seven-day uninstall rate was 7.25% (5 of 69)."
+   },
+   {
+    "source_id": "ad_98",
+    "detail": "11 confirmed orders at $10.92 per order; seven-day uninstall rate was 7.95% (7 of 88), with a $65 cap."
+   }
+  ],
+  "rationale": "Commit the full $130 today to ad_97 in Colorado: it has the lowest confirmed cost per fulfilled first app order at $6.01, with 20 confirmed orders. Its seven-day uninstall rate is 7.25%, below the 10.0% limit, but the 95% interval of 3.13%–15.87% crosses that limit. Shift funding to ad_98 up to its cap if ad_97’s uninstall rate exceeds 10.0% or its cost per order rises above ad_98’s current $10.92, provided ad_98 still qualifies."
+ },
+ "seconds": 10.9
+}

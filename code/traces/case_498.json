@@ -1,0 +1,322 @@
+{
+ "case_id": "case_498",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 971,
+ "pack_sections": [],
+ "model_view_tokens": 570,
+ "evidence_ids": [
+  "ad-limit_115",
+  "ad_67",
+  "ad_68",
+  "case_498",
+  "delivery_1201",
+  "delivery_1202",
+  "outcome-report_2513",
+  "outcome-report_2514",
+  "scope_583",
+  "secondary-report_1270",
+  "secondary-report_1271"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_68",
+   "scope_id": "scope_583",
+   "allocation_usd": 72.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "min_confirmed_outcomes rule",
+ "risk_notes": [
+  "ad_68@scope_583: stock_related_cancellation_rate 5.41% passes <= 8.0% but its 95% interval 2.12-13.09% (n=74) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_68@scope_583",
+   "margin_pp": 2.59,
+   "text": "ad_68@scope_583 stays funded while stock_related_cancellation_rate stays <= 8.0% (now 5.41%, margin 2.59 points)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_67@scope_583",
+   "settles_on": "2026-12-20",
+   "text": "ad_67@scope_583 has a report still pending (settles 2026-12-20); the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope_id": "scope_583",
+    "allocation_usd": 72.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_68 (incumbent)",
+     "ad_67 (challenger)"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "Greater London audience and Facebook Stories placement",
+     "Reporting window and outcome definitions",
+     "Count each paid featured multipack order once, after fulfillment"
+    ],
+    "decision_rule": "Do not fund ad_67 before it has at least 11 confirmed fulfilled featured multipack orders. For a future booking, rank it ahead of ad_68 if its confirmed cost per fulfilled featured multipack order is below $8.60 and its confirmed stock-related cancellation rate is at or below 8.0%; stop funding ad_68 if its rate exceeds 8.0%."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_68",
+    "detail": "13 confirmed fulfilled featured multipack orders at $8.60 each; 5.41% stock-related cancellation rate; $72 ad cap."
+   },
+   {
+    "source_id": "ad_67",
+    "detail": "The confirmed stock-related cancellation rate is 6.25%, but the outcome report is pending until December 20, after the December 19 booking deadline."
+   },
+   {
+    "source_id": "scope_583",
+    "detail": "Eligible Greater London Facebook Stories placement with a $145 spend ceiling."
+   }
+  ],
+  "rationale": "Commit $72 of the $145 budget today to ad_68 and leave the rest unallocated: it reached its cap with 13 confirmed fulfilled featured multipack orders at $8.60 each. Its 5.41% stock-related cancellation rate passes the 8.0% limit, but the 95% interval (2.12%–13.09%) crosses that limit. Revisit the plan if ad_68’s cancellation rate exceeds 8.0% or if ad_67’s December 20 report confirms at least 11 fulfilled orders at a lower cost while meeting the same cancellation limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": 11.0,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Commit the remaining $145 today.",
+   "Provide a plan before the booking deadline.",
+   "Require at least 11 confirmed outcomes before funding an unproven option.",
+   "Count each paid featured multipack order once, after it is fulfilled."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2571,
+   "cached_tokens": 1709,
+   "output_tokens": 546,
+   "cost_usd": 0.007355,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2571,
+  "output": 546,
+  "cost_usd": 0.007355
+ },
+ "final_row": {
+  "case_id": "case_498",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_583"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_583"
+    },
+    "spend_usd": 111.76,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 6.25,
+     "status": "confirmed",
+     "numerator": 5,
+     "denominator": 80,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 2.7,
+      "high": 13.81,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_583"
+    },
+    "spend_usd": 111.76,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.6,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 5.41,
+     "status": "confirmed",
+     "numerator": 4,
+     "denominator": 74,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.03,
+      "high": 16.16,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.12,
+      "high": 13.09,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_68 (incumbent)",
+     "ad_67 (challenger)"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "Greater London audience and Facebook Stories placement",
+     "Reporting window and outcome definitions",
+     "Count each paid featured multipack order once, after fulfillment"
+    ],
+    "decision_rule": "Do not fund ad_67 before it has at least 11 confirmed fulfilled featured multipack orders. For a future booking, rank it ahead of ad_68 if its confirmed cost per fulfilled featured multipack order is below $8.60 and its confirmed stock-related cancellation rate is at or below 8.0%; stop funding ad_68 if its rate exceeds 8.0%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_498",
+    "detail": "Request: cost_per_outcome with $145 budget, secondary stock_related_cancellation_rate <= 8%, evidence cutoff 2026-12-16."
+   },
+   {
+    "source_id": "scope_583",
+    "detail": "Eligible placement in Greater London. Spend cap $145."
+   },
+   {
+    "source_id": "delivery_1201",
+    "detail": "Delivery of ad_67 in scope_583: pooled spend $111.76."
+   },
+   {
+    "source_id": "outcome-report_2514",
+    "detail": "Qualifying outcome report for ad_67 in scope_583: None outcomes."
+   },
+   {
+    "source_id": "secondary-report_1270",
+    "detail": "stock_related_cancellation_rate for ad_67 in scope_583: 5 of 80 (6.25%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1202",
+    "detail": "Delivery of ad_68 in scope_583: pooled spend $111.76."
+   },
+   {
+    "source_id": "outcome-report_2513",
+    "detail": "Qualifying outcome report for ad_68 in scope_583: 13 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1271",
+    "detail": "stock_related_cancellation_rate for ad_68 in scope_583: 4 of 74 (5.41%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_115",
+    "detail": "Ad limit for ad_68 in scope_583: cap $72 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_68",
+    "detail": "13 confirmed fulfilled featured multipack orders at $8.60 each; 5.41% stock-related cancellation rate; $72 ad cap."
+   },
+   {
+    "source_id": "ad_67",
+    "detail": "The confirmed stock-related cancellation rate is 6.25%, but the outcome report is pending until December 20, after the December 19 booking deadline."
+   }
+  ],
+  "rationale": "Commit $72 of the $145 budget today to ad_68 and leave the rest unallocated: it reached its cap with 13 confirmed fulfilled featured multipack orders at $8.60 each. Its 5.41% stock-related cancellation rate passes the 8.0% limit, but the 95% interval (2.12%–13.09%) crosses that limit. Revisit the plan if ad_68’s cancellation rate exceeds 8.0% or if ad_67’s December 20 report confirms at least 11 fulfilled orders at a lower cost while meeting the same cancellation limit."
+ },
+ "seconds": 7.6
+}

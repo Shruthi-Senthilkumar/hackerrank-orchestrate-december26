@@ -1,0 +1,453 @@
+{
+ "case_id": "case_58",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [
+  "ad 'newer LinkedIn sandbox ad' not valid"
+ ],
+ "pack_tokens": 2225,
+ "pack_sections": [],
+ "model_view_tokens": 1077,
+ "evidence_ids": [
+  "ab-test_58",
+  "ad_131",
+  "ad_132",
+  "ad_184",
+  "arm_01",
+  "arm_02",
+  "case_58",
+  "delivery_697",
+  "delivery_698",
+  "delivery_699",
+  "delivery_700",
+  "outcome-report_1450",
+  "outcome-report_1456",
+  "outcome-report_5213",
+  "outcome-report_5215",
+  "scope_241",
+  "scope_242",
+  "scope_243",
+  "secondary-report_795",
+  "secondary-report_796",
+  "secondary-report_797",
+  "secondary-report_798"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_131",
+   "scope_id": "scope_241",
+   "allocation_usd": 120.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_131@scope_241: first_sandbox_publish_failure_rate 8.89% passes <= 10.0% but its 95% interval 6.22-12.55% (n=315) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_131@scope_241",
+   "margin_pp": 1.11,
+   "text": "ad_131@scope_241 stays funded while first_sandbox_publish_failure_rate stays <= 10.0% (now 8.89%, margin 1.11 points)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_184@scope_241",
+   "settles_on": "2026-09-01",
+   "text": "ad_184@scope_241 has a report still pending (settles 2026-09-01); the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope_id": "scope_241",
+    "allocation_usd": 120.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_58",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Full ad variant: incumbent ad_131 versus newer ad_184; the test does not isolate the added opening sentence."
+    ],
+    "held_fixed": [
+     "Offer and CTA",
+     "Media and original body copy",
+     "Market, channel, and delivery dates",
+     "Mutually exclusive assignment roster and matched audit window"
+    ],
+    "finding": "Arm_01 spent $615.90 and recorded 55 verified first sandbox publications at $11.20 each; its first-publication failure rate was 28/315 (8.89%), which passed the 10.0% limit. Arm_02 is one assigned arm reported in two rows: $369.55 with 30/355 failures (8.45%) and $246.35 with 20/215 failures (9.3%). Its Texas rollup shows $615.90 spent and 50/570 failures (8.77%), which passed the limit, but its verified publication count and cost per verified publication are still pending, not zero. Both arms passed the failure-rate limit; only arm_01 has a confirmed primary result. The readout compares the full ads and does not establish the effect of the added sentence."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_131 original caption",
+     "Challenger: identical caption with only the draft-to-publish opening sentence added"
+    ],
+    "varied": [
+     "Presence of the opening sentence: “Create a draft in the sandbox, then publish your first test campaign.”"
+    ],
+    "held_fixed": [
+     "Image, original body copy, offer, and Learn More CTA",
+     "Eligible Texas LinkedIn feed audience and delivery window",
+     "Randomized, mutually exclusive assignment and matched publication-verification window",
+     "One verified first sandbox publication per eligible marketer"
+    ],
+    "finding": "If the caption-only test is not ready, wait for the existing challenger’s verified publication report scheduled for 2026-09-01, after the 2026-08-31 funding deadline.",
+    "decision_rule": "Once both arms’ results settle, switch Texas funding to the challenger only if its confirmed cost per verified first sandbox publication is lower than the control’s and its first_sandbox_publish_failure_rate is at or below 10.0%. Do not switch on a pending primary result."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_241",
+    "detail": "Eligible Texas LinkedIn feed placement with a $120 spend cap."
+   },
+   {
+    "source_id": "ad_131",
+    "detail": "55 verified first publications at $11.20 each; first-publication failure rate of 8.89%."
+   },
+   {
+    "source_id": "ad_184",
+    "detail": "Texas first-publication failure rate of 8.77% passes the limit, but verified outcomes and cost per outcome are pending."
+   },
+   {
+    "source_id": "ab-test_58",
+    "detail": "The two challenger rows share arm_02; the test compares full ads rather than isolating the opening sentence."
+   }
+  ],
+  "rationale": "Commit Texas’s $120 next-enrollment budget to ad_131 to minimize cost per verified first sandbox publication: $11.20 across 55 confirmed outcomes. Its 8.89% first-publication failure rate passes the 10.0% limit, though the 95% interval of 6.22–12.55% (n=315) crosses it. Ad_184’s primary report is due September 1, after the August 31 decision deadline. Revisit the plan if ad_131’s failure rate rises above 10.0% or the settled ad_184 report confirms a lower cost per verified publication while meeting that limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Texas"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Funding decision applies to the next enrollment.",
+   "Count one first sandbox campaign that passes publication verification per eligible marketer."
+  ]
+ },
+ "violations_initial": [
+  {
+   "rule": "cmp.element_not_isolated",
+   "item": "comparisons[0]",
+   "message": "test does not isolate one element (held_fixed lacks audience/placement/offer); compare full ads"
+  }
+ ],
+ "repair_used": true,
+ "fallback_used": true,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [
+  {
+   "rule": "cmp.element_not_isolated",
+   "item": "comparisons[0]",
+   "message": "test does not isolate one element (held_fixed lacks audience/placement/offer); compare full ads"
+  }
+ ],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1129,
+   "cached_tokens": 0,
+   "output_tokens": 404,
+   "cost_usd": 0.006298,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3090,
+   "cached_tokens": 1709,
+   "output_tokens": 1066,
+   "cost_usd": 0.013593,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1578,
+   "cached_tokens": 0,
+   "output_tokens": 1035,
+   "cost_usd": 0.013506,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 5797,
+  "output": 2505,
+  "cost_usd": 0.033397
+ },
+ "final_row": {
+  "case_id": "case_58",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_241"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_241"
+    },
+    "spend_usd": 615.9,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 11.2,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 8.89,
+     "status": "confirmed",
+     "numerator": 28,
+     "denominator": 315,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 8.6,
+      "high": 14.87,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.22,
+      "high": 12.55,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_242"
+    },
+    "spend_usd": 523.5,
+    "qualifying_outcomes": 135,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.88,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 8.54,
+     "status": "confirmed",
+     "numerator": 35,
+     "denominator": 410,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.28,
+      "high": 4.63,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.2,
+      "high": 11.64,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_184",
+    "scope": {
+     "scope_id": "scope_241"
+    },
+    "spend_usd": 615.9,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "unit": "percent",
+     "value": 8.77,
+     "status": "confirmed",
+     "numerator": 50,
+     "denominator": 570,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 6.72,
+      "high": 11.38,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_131 original caption",
+     "Challenger: identical caption with only the draft-to-publish opening sentence added"
+    ],
+    "varied": [
+     "Presence of the opening sentence: “Create a draft in the sandbox, then publish your first test campaign.”"
+    ],
+    "held_fixed": [
+     "Image, original body copy, offer, and Learn More CTA",
+     "Eligible Texas LinkedIn feed audience and delivery window",
+     "Randomized, mutually exclusive assignment and matched publication-verification window",
+     "One verified first sandbox publication per eligible marketer"
+    ],
+    "finding": "If the caption-only test is not ready, wait for the existing challenger’s verified publication report scheduled for 2026-09-01, after the 2026-08-31 funding deadline.",
+    "decision_rule": "Once both arms’ results settle, switch Texas funding to the challenger only if its confirmed cost per verified first sandbox publication is lower than the control’s and its first_sandbox_publish_failure_rate is at or below 10.0%. Do not switch on a pending primary result."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_58",
+    "detail": "Request: cost_per_outcome with $120 budget, secondary first_sandbox_publish_failure_rate <= 10%, evidence cutoff 2026-08-28."
+   },
+   {
+    "source_id": "scope_241",
+    "detail": "Eligible placement in Texas. Spend cap $120."
+   },
+   {
+    "source_id": "delivery_697",
+    "detail": "Delivery of ad_131 in scope_241: pooled spend $615.9."
+   },
+   {
+    "source_id": "outcome-report_1450",
+    "detail": "Qualifying outcome report for ad_131 in scope_241: 55 outcomes."
+   },
+   {
+    "source_id": "secondary-report_795",
+    "detail": "first_sandbox_publish_failure_rate for ad_131 in scope_241: 28 of 315 (8.89%), status confirmed."
+   },
+   {
+    "source_id": "scope_242",
+    "detail": "Eligible placement in New York. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_700",
+    "detail": "Delivery of ad_132 in scope_242: pooled spend $523.5."
+   },
+   {
+    "source_id": "outcome-report_1456",
+    "detail": "Qualifying outcome report for ad_132 in scope_242: 135 outcomes."
+   },
+   {
+    "source_id": "secondary-report_798",
+    "detail": "first_sandbox_publish_failure_rate for ad_132 in scope_242: 35 of 410 (8.54%), status confirmed."
+   },
+   {
+    "source_id": "delivery_698",
+    "detail": "Delivery of ad_184 in scope_241: pooled spend $615.9."
+   },
+   {
+    "source_id": "delivery_699",
+    "detail": "Delivery of ad_184 in scope_241: pooled spend $615.9."
+   },
+   {
+    "source_id": "outcome-report_5213",
+    "detail": "Qualifying outcome report for ad_184 in scope_241: None outcomes."
+   },
+   {
+    "source_id": "outcome-report_5215",
+    "detail": "Qualifying outcome report for ad_184 in scope_241: None outcomes."
+   },
+   {
+    "source_id": "secondary-report_796",
+    "detail": "first_sandbox_publish_failure_rate for ad_184 in scope_241: 50 of 570 (8.77%), status confirmed."
+   },
+   {
+    "source_id": "secondary-report_797",
+    "detail": "first_sandbox_publish_failure_rate for ad_184 in scope_241: 50 of 570 (8.77%), status confirmed."
+   },
+   {
+    "source_id": "ad_131",
+    "detail": "55 verified first publications at $11.20 each; first-publication failure rate of 8.89%."
+   },
+   {
+    "source_id": "ad_184",
+    "detail": "Texas first-publication failure rate of 8.77% passes the limit, but verified outcomes and cost per outcome are pending."
+   },
+   {
+    "source_id": "ab-test_58",
+    "detail": "The two challenger rows share arm_02; the test compares full ads rather than isolating the opening sentence."
+   }
+  ],
+  "rationale": "Commit Texas’s $120 next-enrollment budget to ad_131 to minimize cost per verified first sandbox publication: $11.20 across 55 confirmed outcomes. Its 8.89% first-publication failure rate passes the 10.0% limit, though the 95% interval of 6.22–12.55% (n=315) crosses it. Ad_184’s primary report is due September 1, after the August 31 decision deadline. Revisit the plan if ad_131’s failure rate rises above 10.0% or the settled ad_184 report confirms a lower cost per verified publication while meeting that limit. Note: 1 model-written item(s) failed verification and were removed."
+ },
+ "seconds": 31.9
+}

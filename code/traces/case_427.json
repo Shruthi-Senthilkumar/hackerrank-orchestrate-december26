@@ -1,0 +1,455 @@
+{
+ "case_id": "case_427",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1974,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 967,
+ "evidence_ids": [
+  "ab-test_427",
+  "ad_135",
+  "ad_136",
+  "ad_185",
+  "arm_01",
+  "arm_02",
+  "case_427",
+  "delivery_701",
+  "delivery_702",
+  "delivery_703",
+  "outcome-report_1458",
+  "outcome-report_1460",
+  "outcome-report_1462",
+  "scope_244",
+  "scope_245",
+  "secondary-report_799",
+  "secondary-report_800",
+  "secondary-report_801"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_185",
+   "scope_id": "scope_244",
+   "allocation_usd": 125.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_185@scope_244: first_exercise_test_failure_rate 10.87% passes <= 12.0% but its 95% interval 7.72-15.09% (n=276) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_185@scope_244",
+   "margin_pp": 1.13,
+   "text": "ad_185@scope_244 stays funded while first_exercise_test_failure_rate stays <= 12.0% (now 10.87%, margin 1.13 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_185@scope_244",
+   "runner_up": "ad_135@scope_244",
+   "current": 2.72,
+   "threshold": 5.9,
+   "text": "funding shifts from ad_185@scope_244 to ad_135@scope_244 if the top row's cost per outcome rises above 5.9 (now 2.72)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_185",
+    "scope_id": "scope_244",
+    "allocation_usd": 125.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_427",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opening: model-first control versus tests-first treatment"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "On Northeast LinkedIn feed, the model-first control (arm_01) recorded 36 confirmed reviews at $5.90 per review, with a 10.68% first-exercise test failure rate; the tests-first opening (arm_02) recorded 78 at $2.72 per review, with a 10.87% failure rate. Both met the 12.0% failure-rate limit on their observed results. Because the test isolated the opening line, the evidence supports crediting that edit for the lower cost and higher review count in this setting, but not for reducing failures or for results in other markets. Count only one review per eligible developer, after the assigned change passes its tests and the developer submits the review."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Model-first opening (ad_135)",
+     "Tests-first opening (ad_185)"
+    ],
+    "varied": [
+     "Caption opening only"
+    ],
+    "held_fixed": [
+     "Northeast LinkedIn feed placement",
+     "Eligible starter-repo developer audience",
+     "Media asset",
+     "Offer",
+     "Body copy",
+     "CTA label",
+     "Delivery window",
+     "Equal arm spend",
+     "One submitted review per eligible developer after the assigned change passes its tests"
+    ],
+    "finding": "Repeat the isolated comparison in the eligible Northeast scope. The West Coast is ineligible for this spend, and its separate ad result does not establish that the caption edit would work there.",
+    "decision_rule": "Keep the tests-first opening if it has the lower confirmed cost per first submitted review of a passing agent change and its confirmed first-exercise test failure rate is at or below 12.0%. Switch to the model-first opening if it meets the 12.0% limit and either has a lower confirmed cost per review or the tests-first opening cannot establish that it meets the limit. Fund neither arm if neither establishes that it meets the limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_427",
+    "detail": "The completed Northeast test isolated the caption opening and held total arm spend fixed."
+   },
+   {
+    "source_id": "ad_185",
+    "detail": "The tests-first opening led on confirmed cost per review in the eligible scope."
+   },
+   {
+    "source_id": "scope_244",
+    "detail": "The Northeast LinkedIn feed scope is eligible for the allocation and for a repeat test."
+   },
+   {
+    "source_id": "scope_245",
+    "detail": "The West Coast scope is ineligible for this allocation."
+   },
+   {
+    "source_id": "ad_136",
+    "detail": "The separate West Coast ad is not a comparable benchmark for the isolated caption edit."
+   }
+  ],
+  "rationale": "To minimize cost per confirmed first submitted review of a passing agent change, put the $125 budget into the Northeast tests-first ad at $2.72 per review versus $5.90 for the control. Its observed first-exercise test failure rate of 10.87% meets the 12.0% limit, but the 95% interval (7.72%–15.09%) crosses it. Shift to the control if the tests-first ad’s cost rises above $5.90 or it can no longer establish that it meets the 12.0% limit, provided the control still qualifies.",
+  "override_evidence": [],
+  "asks_for": [
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "claim_check",
+  "asks_for": [
+   "completed_test_analysis"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Credit one review per eligible developer only after the assigned change passes the tests and the developer submits the review."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1114,
+   "cached_tokens": 0,
+   "output_tokens": 238,
+   "cost_usd": 0.004608,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2975,
+   "cached_tokens": 1709,
+   "output_tokens": 968,
+   "cost_usd": 0.012383,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4089,
+  "output": 1206,
+  "cost_usd": 0.016991
+ },
+ "final_row": {
+  "case_id": "case_427",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_185",
+    "scope": {
+     "scope_id": "scope_244"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_244"
+    },
+    "spend_usd": 212.49,
+    "qualifying_outcomes": 36,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.9,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 10.68,
+     "status": "confirmed",
+     "numerator": 33,
+     "denominator": 309,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.26,
+      "high": 8.43,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.71,
+      "high": 14.62,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_245"
+    },
+    "spend_usd": 180.63,
+    "qualifying_outcomes": 93,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 1.94,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 11.2,
+     "status": "confirmed",
+     "numerator": 42,
+     "denominator": 375,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 1.59,
+      "high": 2.41,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 8.39,
+      "high": 14.79,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_185",
+    "scope": {
+     "scope_id": "scope_244"
+    },
+    "spend_usd": 212.49,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.72,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 10.87,
+     "status": "confirmed",
+     "numerator": 30,
+     "denominator": 276,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.18,
+      "high": 3.45,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.72,
+      "high": 15.09,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_427",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opening: model-first control versus tests-first treatment"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "On Northeast LinkedIn feed, the model-first control (arm_01) recorded 36 confirmed reviews at $5.90 per review, with a 10.68% first-exercise test failure rate; the tests-first opening (arm_02) recorded 78 at $2.72 per review, with a 10.87% failure rate. Both met the 12.0% failure-rate limit on their observed results. Because the test isolated the opening line, the evidence supports crediting that edit for the lower cost and higher review count in this setting, but not for reducing failures or for results in other markets. Count only one review per eligible developer, after the assigned change passes its tests and the developer submits the review."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Model-first opening (ad_135)",
+     "Tests-first opening (ad_185)"
+    ],
+    "varied": [
+     "Caption opening only"
+    ],
+    "held_fixed": [
+     "Northeast LinkedIn feed placement",
+     "Eligible starter-repo developer audience",
+     "Media asset",
+     "Offer",
+     "Body copy",
+     "CTA label",
+     "Delivery window",
+     "Equal arm spend",
+     "One submitted review per eligible developer after the assigned change passes its tests"
+    ],
+    "finding": "Repeat the isolated comparison in the eligible Northeast scope. The West Coast is ineligible for this spend, and its separate ad result does not establish that the caption edit would work there.",
+    "decision_rule": "Keep the tests-first opening if it has the lower confirmed cost per first submitted review of a passing agent change and its confirmed first-exercise test failure rate is at or below 12.0%. Switch to the model-first opening if it meets the 12.0% limit and either has a lower confirmed cost per review or the tests-first opening cannot establish that it meets the limit. Fund neither arm if neither establishes that it meets the limit.",
+    "sample_size_per_arm": 2479,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.070 vs 0.092), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_427",
+    "detail": "Request: cost_per_outcome with $125 budget, secondary first_exercise_test_failure_rate <= 12%, evidence cutoff 2026-10-09."
+   },
+   {
+    "source_id": "scope_244",
+    "detail": "Eligible placement in Northeast. Spend cap $125."
+   },
+   {
+    "source_id": "delivery_701",
+    "detail": "Delivery of ad_135 in scope_244: pooled spend $212.49."
+   },
+   {
+    "source_id": "outcome-report_1458",
+    "detail": "Qualifying outcome report for ad_135 in scope_244: 36 outcomes."
+   },
+   {
+    "source_id": "secondary-report_799",
+    "detail": "first_exercise_test_failure_rate for ad_135 in scope_244: 33 of 309 (10.68%), status confirmed."
+   },
+   {
+    "source_id": "scope_245",
+    "detail": "Eligible placement in West Coast. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_703",
+    "detail": "Delivery of ad_136 in scope_245: pooled spend $180.63."
+   },
+   {
+    "source_id": "outcome-report_1462",
+    "detail": "Qualifying outcome report for ad_136 in scope_245: 93 outcomes."
+   },
+   {
+    "source_id": "secondary-report_801",
+    "detail": "first_exercise_test_failure_rate for ad_136 in scope_245: 42 of 375 (11.2%), status confirmed."
+   },
+   {
+    "source_id": "delivery_702",
+    "detail": "Delivery of ad_185 in scope_244: pooled spend $212.49."
+   },
+   {
+    "source_id": "outcome-report_1460",
+    "detail": "Qualifying outcome report for ad_185 in scope_244: 78 outcomes."
+   },
+   {
+    "source_id": "secondary-report_800",
+    "detail": "first_exercise_test_failure_rate for ad_185 in scope_244: 30 of 276 (10.87%), status confirmed."
+   },
+   {
+    "source_id": "ab-test_427",
+    "detail": "The completed Northeast test isolated the caption opening and held total arm spend fixed."
+   },
+   {
+    "source_id": "ad_185",
+    "detail": "The tests-first opening led on confirmed cost per review in the eligible scope."
+   },
+   {
+    "source_id": "ad_136",
+    "detail": "The separate West Coast ad is not a comparable benchmark for the isolated caption edit."
+   }
+  ],
+  "rationale": "To minimize cost per confirmed first submitted review of a passing agent change, put the $125 budget into the Northeast tests-first ad at $2.72 per review versus $5.90 for the control. Its observed first-exercise test failure rate of 10.87% meets the 12.0% limit, but the 95% interval (7.72%–15.09%) crosses it. Shift to the control if the tests-first ad’s cost rises above $5.90 or it can no longer establish that it meets the 12.0% limit, provided the control still qualifies."
+ },
+ "seconds": 16.1
+}

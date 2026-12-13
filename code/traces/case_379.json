@@ -1,0 +1,536 @@
+{
+ "case_id": "case_379",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 2200,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 1195,
+ "evidence_ids": [
+  "ab-test_379",
+  "ad-limit_861",
+  "ad-limit_862",
+  "ad_137",
+  "ad_206",
+  "ad_207",
+  "arm_01",
+  "arm_02",
+  "case_379",
+  "delivery_2219",
+  "delivery_2220",
+  "delivery_2221",
+  "outcome-report_4668",
+  "outcome-report_5248",
+  "outcome-report_5249",
+  "scope_1268",
+  "scope_1269",
+  "secondary-report_2248",
+  "secondary-report_2249",
+  "secondary-report_2250",
+  "video-segment_591",
+  "video-segment_592",
+  "video-segment_593",
+  "video-segment_594",
+  "video-segment_595",
+  "video-segment_596"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_207",
+   "scope_id": "scope_1268",
+   "allocation_usd": 125.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_207@scope_1268",
+   "margin_pp": 3.3,
+   "text": "ad_207@scope_1268 stays funded while first_exercise_test_failure_rate stays <= 12.0% (now 8.7%, margin 3.3 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_207@scope_1268",
+   "runner_up": "ad_206@scope_1268",
+   "current": 11.27,
+   "threshold": 15.26,
+   "text": "funding shifts from ad_207@scope_1268 to ad_206@scope_1268 if the top row's cost per outcome rises above 15.26 (now 11.27)"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_207"
+   },
+   "error": null
+  },
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_379"
+   },
+   "error": null
+  },
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2220"
+   },
+   "error": null
+  }
+ ],
+ "raw_plan": {
+  "allocations": [],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_207",
+    "element": "Primary ad copy",
+    "proposed_change": "Once production clearance is verified, test replacing only the primary copy with: “Open the assigned starter repository. Once the starter tests pass, submit your first review of the agent’s change.” Keep the video, approved cue, and “Sign Up” CTA unchanged.",
+    "reference": "Current copy: “Open the assigned starter repository, run the tests, then submit your first review.”",
+    "reason": "The edit makes the passing-test requirement explicit without changing the video or CTA.",
+    "source_id": "ad_207"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_379",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Video presentation",
+     "CTA: “Open the starter exercise” vs. “Sign Up”"
+    ],
+    "held_fixed": [
+     "Eligible randomized audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer",
+     "Destination",
+     "Primary ad copy"
+    ],
+    "finding": "arm_01 (ad_206) had 31 confirmed outcomes at $15.26 per outcome and an 8.96% first-exercise test failure rate; arm_02 (ad_207) had 42 at $11.27 per outcome and an 8.7% failure rate. Both met the 12.0% limit. Although the experiment is labeled as isolating one element, the video presentation and the catalog CTA both differed, so ad_207 led as a complete ad; the result does not isolate either change."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_207 with current primary copy",
+     "ad_207 with passing-test requirement in primary copy"
+    ],
+    "varied": [
+     "Primary ad copy only"
+    ],
+    "held_fixed": [
+     "Video and currently approved cue",
+     "Northeast audience",
+     "LinkedIn feed placement",
+     "Offer",
+     "Destination",
+     "“Sign Up” CTA",
+     "Qualifying outcome definition"
+    ],
+    "finding": "Run only after verifying production clearance for the base creative and the copy edit.",
+    "decision_rule": "Switch to the edited copy only if its confirmed cost per first submitted review of the assigned agent change after the starter tests pass is lower than the control’s and its confirmed first-exercise test failure rate is at or below 12.0%."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_1268",
+    "detail": "Eligible Northeast scope with a $125 spend cap."
+   },
+   {
+    "source_id": "ad_207",
+    "detail": "Best eligible cost per confirmed outcome at $11.27, with an 8.7% failure rate. At 00:00–00:03, a dark-haired presenter sits at a wooden desk facing a laptop, with no on-screen text. The catalog lists “Sign Up”; it does not establish current production clearance."
+   },
+   {
+    "source_id": "video-segment_600",
+    "detail": "Delivery playback records the opening segment containing the 00:00–00:03 desk shot; playback evidence is not production clearance."
+   },
+   {
+    "source_id": "ad_206",
+    "detail": "Northeast fallback at $15.26 per confirmed outcome and an 8.96% failure rate; the catalog lists “Open the starter exercise,” a different CTA from ad_207."
+   },
+   {
+    "source_id": "ab-test_379",
+    "detail": "Both randomized arms met the failure-rate limit, but the CTA difference prevents attributing the result to presentation alone."
+   }
+  ],
+  "rationale": "The Northeast goal is to minimize the cost of the first submitted review of an assigned agent change after it passes the starter tests, within a $125 budget and a 12.0% failure-rate limit. ad_207 leads at $11.27 per confirmed review and an 8.7% failure rate, but no spend can be booked today because current production clearance is unverified. Once cleared, book ad_207 while it meets the limit; if its cost rises above $15.26 or its failure rate exceeds 12.0%, switch to ad_206 only if that ad is cleared and still meets the limit.",
+  "override_reason": "Hold the suggested $125 allocation: the client requires a current production-clearance check before booking, and the available catalog and playback evidence do not establish clearance for either Northeast ad.",
+  "override_evidence": [
+   "ad_207",
+   "video-segment_600",
+   "ad_206"
+  ],
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "ab_test_proposal",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "ab_test_proposal",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": 2,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Northeast"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Check the portion viewers saw and the current production clearance before deciding what can go live today.",
+   "Cite the specific timestamp, image detail, or line of copy that supports the rollout decision.",
+   "Count one first submitted review of the assigned agent change after it passes the starter tests.",
+   "Report both completed experiment arms and what actually changed.",
+   "Propose one follow-up A/B test with a single change to the rollout-ready creative."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "override_accepted: Hold the suggested $125 allocation: the client requires a current production-clearance check before booking, and the available catalog and playback evidence do  (cites ['ad_207', 'ad_206'])"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3269,
+   "cached_tokens": 1709,
+   "output_tokens": 129,
+   "cost_usd": 0.004581,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 4179,
+   "cached_tokens": 3266,
+   "output_tokens": 328,
+   "cost_usd": 0.005433,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 4332,
+   "cached_tokens": 4176,
+   "output_tokens": 1167,
+   "cost_usd": 0.0124,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 11780,
+  "output": 1624,
+  "cost_usd": 0.022414
+ },
+ "final_row": {
+  "case_id": "case_379",
+  "allocations_json": [],
+  "unallocated_budget_usd": 125,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_137",
+    "scope": {
+     "scope_id": "scope_1269"
+    },
+    "spend_usd": 360.92,
+    "qualifying_outcomes": 68,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.31,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 10.31,
+     "status": "confirmed",
+     "numerator": 40,
+     "denominator": 388,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.19,
+      "high": 6.84,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.66,
+      "high": 13.73,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_206",
+    "scope": {
+     "scope_id": "scope_1268"
+    },
+    "spend_usd": 473.16,
+    "qualifying_outcomes": 31,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 15.26,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 8.96,
+     "status": "confirmed",
+     "numerator": 36,
+     "denominator": 402,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 10.75,
+      "high": 22.47,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.54,
+      "high": 12.15,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_207",
+    "scope": {
+     "scope_id": "scope_1268"
+    },
+    "spend_usd": 473.16,
+    "qualifying_outcomes": 42,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 11.27,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "unit": "percent",
+     "value": 8.7,
+     "status": "confirmed",
+     "numerator": 36,
+     "denominator": 414,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 8.33,
+      "high": 15.63,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.35,
+      "high": 11.8,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_207",
+    "element": "Primary ad copy",
+    "proposed_change": "Once production clearance is verified, test replacing only the primary copy with: “Open the assigned starter repository. Once the starter tests pass, submit your first review of the agent’s change.” Keep the video, approved cue, and “Sign Up” CTA unchanged.",
+    "reference": "Current copy: “Open the assigned starter repository, run the tests, then submit your first review.”",
+    "reason": "The edit makes the passing-test requirement explicit without changing the video or CTA.",
+    "source_id": "ad_207"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_379",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Video presentation",
+     "CTA: “Open the starter exercise” vs. “Sign Up”"
+    ],
+    "held_fixed": [
+     "Eligible randomized audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer",
+     "Destination",
+     "Primary ad copy"
+    ],
+    "finding": "arm_01 (ad_206) had 31 confirmed outcomes at $15.26 per outcome and an 8.96% first-exercise test failure rate; arm_02 (ad_207) had 42 at $11.27 per outcome and an 8.7% failure rate. Both met the 12.0% limit. Although the experiment is labeled as isolating one element, the video presentation and the catalog CTA both differed, so ad_207 led as a complete ad; the result does not isolate either change."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_207 with current primary copy",
+     "ad_207 with passing-test requirement in primary copy"
+    ],
+    "varied": [
+     "Primary ad copy only"
+    ],
+    "held_fixed": [
+     "Video and currently approved cue",
+     "Northeast audience",
+     "LinkedIn feed placement",
+     "Offer",
+     "Destination",
+     "“Sign Up” CTA",
+     "Qualifying outcome definition"
+    ],
+    "finding": "Run only after verifying production clearance for the base creative and the copy edit.",
+    "decision_rule": "Switch to the edited copy only if its confirmed cost per first submitted review of the assigned agent change after the starter tests pass is lower than the control’s and its confirmed first-exercise test failure rate is at or below 12.0%.",
+    "sample_size_per_arm": 84669424,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.044 vs 0.044), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_379",
+    "detail": "Request: cost_per_outcome with $125 budget, secondary first_exercise_test_failure_rate <= 12%, evidence cutoff 2026-10-08."
+   },
+   {
+    "source_id": "scope_1269",
+    "detail": "Eligible placement in West Coast. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2221",
+    "detail": "Delivery of ad_137 in scope_1269: pooled spend $360.92."
+   },
+   {
+    "source_id": "outcome-report_4668",
+    "detail": "Qualifying outcome report for ad_137 in scope_1269: 68 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2250",
+    "detail": "first_exercise_test_failure_rate for ad_137 in scope_1269: 40 of 388 (10.31%), status confirmed."
+   },
+   {
+    "source_id": "scope_1268",
+    "detail": "Eligible placement in Northeast. Spend cap $125."
+   },
+   {
+    "source_id": "delivery_2219",
+    "detail": "Delivery of ad_206 in scope_1268: pooled spend $473.16."
+   },
+   {
+    "source_id": "outcome-report_5248",
+    "detail": "Qualifying outcome report for ad_206 in scope_1268: 31 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2248",
+    "detail": "first_exercise_test_failure_rate for ad_206 in scope_1268: 36 of 402 (8.96%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_861",
+    "detail": "Ad limit for ad_206 in scope_1268: cap $125 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_2220",
+    "detail": "Delivery of ad_207 in scope_1268: pooled spend $473.16."
+   },
+   {
+    "source_id": "outcome-report_5249",
+    "detail": "Qualifying outcome report for ad_207 in scope_1268: 42 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2249",
+    "detail": "first_exercise_test_failure_rate for ad_207 in scope_1268: 36 of 414 (8.7%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_862",
+    "detail": "Ad limit for ad_207 in scope_1268: cap $125 (scope_max_spend)."
+   },
+   {
+    "source_id": "ad_207",
+    "detail": "Best eligible cost per confirmed outcome at $11.27, with an 8.7% failure rate. At 00:00–00:03, a dark-haired presenter sits at a wooden desk facing a laptop, with no on-screen text. The catalog lists “Sign Up”; it does not establish current production clearance."
+   },
+   {
+    "source_id": "video-segment_600",
+    "detail": "Delivery playback records the opening segment containing the 00:00–00:03 desk shot; playback evidence is not production clearance."
+   },
+   {
+    "source_id": "ad_206",
+    "detail": "Northeast fallback at $15.26 per confirmed outcome and an 8.96% failure rate; the catalog lists “Open the starter exercise,” a different CTA from ad_207."
+   },
+   {
+    "source_id": "ab-test_379",
+    "detail": "Both randomized arms met the failure-rate limit, but the CTA difference prevents attributing the result to presentation alone."
+   }
+  ],
+  "rationale": "The Northeast goal is to minimize the cost of the first submitted review of an assigned agent change after it passes the starter tests, within a $125 budget and a 12.0% failure-rate limit. ad_207 leads at $11.27 per confirmed review and an 8.7% failure rate, but no spend can be booked today because current production clearance is unverified. Once cleared, book ad_207 while it meets the limit; if its cost rises above $15.26 or its failure rate exceeds 12.0%, switch to ad_206 only if that ad is cleared and still meets the limit."
+ },
+ "seconds": 22.6
+}

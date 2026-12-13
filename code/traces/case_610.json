@@ -1,0 +1,404 @@
+{
+ "case_id": "case_610",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1342,
+ "pack_sections": [],
+ "model_view_tokens": 782,
+ "evidence_ids": [
+  "ad_123",
+  "ad_124",
+  "ad_126",
+  "case_610",
+  "delivery_2357",
+  "delivery_2358",
+  "delivery_2359",
+  "outcome-report_4950",
+  "outcome-report_4952",
+  "outcome-report_4954",
+  "scope_1369",
+  "scope_1370",
+  "secondary-report_2368",
+  "secondary-report_2369",
+  "secondary-report_2370"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_123",
+   "scope_id": "scope_1369",
+   "allocation_usd": 155.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_123@scope_1369",
+   "margin_pp": 3.0,
+   "text": "ad_123@scope_1369 stays funded while coastal_collection_return_rate stays <= 8.0% (now 5.0%, margin 3.0 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_123@scope_1369",
+   "runner_up": "ad_124@scope_1369",
+   "current": 8.068,
+   "threshold": 8.068,
+   "text": "funding shifts from ad_123@scope_1369 to ad_124@scope_1369 if the top row's net value per dollar falls below 8.068 (now 8.068)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope_id": "scope_1369",
+    "allocation_usd": 155.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_123",
+    "element": "Opening copy",
+    "proposed_change": "Keep the Coastal Collection open-ear earbuds still, with the earbuds, BOSE branding, and “Sport Open Earbuds” label visible. Test leading the ad copy with the exact SKU and its verified New York availability before mentioning the Coastal Collection. Keep the Shop Now CTA unchanged.",
+    "reference": "Image text: “Flex a cool hue | BOSE | Sport Open Earbuds”; opening copy: “Looking for the open-ear option?”",
+    "reason": "The still satisfies placement review. Testing only the opening copy will show whether leading with verified availability improves net value without pushing returns over the limit.",
+    "source_id": "ad_123"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: current ad_123 copy",
+     "Challenger: verified SKU availability before the collection message"
+    ],
+    "varied": [
+     "Opening copy: whether verified SKU availability appears before the Coastal Collection message"
+    ],
+    "held_fixed": [
+     "Approved Coastal Collection open-ear earbuds still and its visible product labeling",
+     "Shop Now CTA and landing page",
+     "New York Facebook Feed on iOS, audience, and test window",
+     "Equal spend and the same order and return measurement rules"
+    ],
+    "decision_rule": "Switch to the challenger only if it produces higher confirmed net value at equal spend from paid, fulfilled orders for featured Coastal Collection products after returns, and its confirmed Coastal Collection return rate is at or below 8.0%."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_123",
+    "detail": "The Sport Open Earbuds still meets the placement requirement; the New York row has $4,185.28 in confirmed net value and a 5.0% return rate."
+   },
+   {
+    "source_id": "scope_1369",
+    "detail": "Eligible New York Facebook Feed placement on iOS, capped at $155."
+   },
+   {
+    "source_id": "ad_124",
+    "detail": "The headphones-led video does not establish that it uses the required open-ear earbuds still, so it is not a placement-approved fallback."
+   }
+  ],
+  "rationale": "To maximize net value from paid, fulfilled orders for featured Coastal Collection products after returns, commit the full $155 budget to ad_123 in New York. Its open-ear earbuds still meets placement review, and its 5.0% return rate is below the 8.0% limit. Pause funding if returns exceed 8.0%; if net value per dollar falls below 8.068, reconsider ad_124 only if it first meets the placement requirement.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Placement approval requires the shipped creative to use Coastal Collection open-ear earbuds still.",
+   "Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
+  ]
+ },
+ "violations_initial": [
+  {
+   "rule": "creative.quote_not_found",
+   "item": "creative_recommendations[0]",
+   "message": "quoted text not found in ad copy or on-screen text: Flex a cool hue | BOSE | Sport Open Earbuds"
+  }
+ ],
+ "repair_used": true,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1121,
+   "cached_tokens": 0,
+   "output_tokens": 289,
+   "cost_usd": 0.005132,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2711,
+   "cached_tokens": 1709,
+   "output_tokens": 766,
+   "cost_usd": 0.009835,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1341,
+   "cached_tokens": 0,
+   "output_tokens": 683,
+   "cost_usd": 0.009512,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 5173,
+  "output": 1738,
+  "cost_usd": 0.024479
+ },
+ "final_row": {
+  "case_id": "case_610",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1369"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1369"
+    },
+    "spend_usd": 518.72,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 4185.28,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 5.0,
+     "status": "confirmed",
+     "numerator": 18,
+     "denominator": 360,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 3.19,
+      "high": 7.76,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1369"
+    },
+    "spend_usd": 518.72,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 4185.28,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 4.84,
+     "status": "confirmed",
+     "numerator": 12,
+     "denominator": 248,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 2.79,
+      "high": 8.27,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_126",
+    "scope": {
+     "scope_id": "scope_1370"
+    },
+    "spend_usd": 560.0,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 6160.0,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 5.65,
+     "status": "confirmed",
+     "numerator": 28,
+     "denominator": 496,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 3.93,
+      "high": 8.04,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "element": "Opening copy",
+    "proposed_change": "Keep the Coastal Collection open-ear earbuds still, with the earbuds, BOSE branding, and “Sport Open Earbuds” label visible. Test leading the ad copy with the exact SKU and its verified New York availability before mentioning the Coastal Collection. Keep the Shop Now CTA unchanged.",
+    "reference": "Opening copy: “Looking for the open-ear option?”",
+    "reason": "The still satisfies placement review. Testing only the opening copy will show whether leading with verified availability improves net value without pushing returns over the limit.",
+    "source_id": "ad_123"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: current ad_123 copy",
+     "Challenger: verified SKU availability before the collection message"
+    ],
+    "varied": [
+     "Opening copy: whether verified SKU availability appears before the Coastal Collection message"
+    ],
+    "held_fixed": [
+     "Approved Coastal Collection open-ear earbuds still and its visible product labeling",
+     "Shop Now CTA and landing page",
+     "New York Facebook Feed on iOS, audience, and test window",
+     "Equal spend and the same order and return measurement rules"
+    ],
+    "decision_rule": "Switch to the challenger only if it produces higher confirmed net value at equal spend from paid, fulfilled orders for featured Coastal Collection products after returns, and its confirmed Coastal Collection return rate is at or below 8.0%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_610",
+    "detail": "Request: net_value with $155 budget, secondary coastal_collection_return_rate <= 8%, evidence cutoff 2026-06-19."
+   },
+   {
+    "source_id": "scope_1369",
+    "detail": "Eligible placement in New York. Spend cap $155."
+   },
+   {
+    "source_id": "delivery_2357",
+    "detail": "Delivery of ad_123 in scope_1369: pooled spend $518.72."
+   },
+   {
+    "source_id": "outcome-report_4950",
+    "detail": "Qualifying outcome report for ad_123 in scope_1369: 112 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2368",
+    "detail": "coastal_collection_return_rate for ad_123 in scope_1369: 18 of 360 (5.0%), status confirmed."
+   },
+   {
+    "source_id": "delivery_2358",
+    "detail": "Delivery of ad_124 in scope_1369: pooled spend $518.72."
+   },
+   {
+    "source_id": "outcome-report_4952",
+    "detail": "Qualifying outcome report for ad_124 in scope_1369: 112 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2369",
+    "detail": "coastal_collection_return_rate for ad_124 in scope_1369: 12 of 248 (4.84%), status confirmed."
+   },
+   {
+    "source_id": "scope_1370",
+    "detail": "Eligible placement in Massachusetts. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2359",
+    "detail": "Delivery of ad_126 in scope_1370: pooled spend $560.0."
+   },
+   {
+    "source_id": "outcome-report_4954",
+    "detail": "Qualifying outcome report for ad_126 in scope_1370: 160 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2370",
+    "detail": "coastal_collection_return_rate for ad_126 in scope_1370: 28 of 496 (5.65%), status confirmed."
+   },
+   {
+    "source_id": "ad_123",
+    "detail": "The Sport Open Earbuds still meets the placement requirement; the New York row has $4,185.28 in confirmed net value and a 5.0% return rate."
+   },
+   {
+    "source_id": "ad_124",
+    "detail": "The headphones-led video does not establish that it uses the required open-ear earbuds still, so it is not a placement-approved fallback."
+   }
+  ],
+  "rationale": "To maximize net value from paid, fulfilled orders for featured Coastal Collection products after returns, commit the full $155 budget to ad_123 in New York. Its open-ear earbuds still meets placement review, and its 5.0% return rate is below the 8.0% limit. Pause funding if returns exceed 8.0%; if net value per dollar falls below 8.068, reconsider ad_124 only if it first meets the placement requirement."
+ },
+ "seconds": 23.5
+}

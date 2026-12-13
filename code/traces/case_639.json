@@ -1,0 +1,435 @@
+{
+ "case_id": "case_639",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 2402,
+ "pack_sections": [],
+ "model_view_tokens": 1179,
+ "evidence_ids": [
+  "ab-test_639",
+  "ad_188",
+  "ad_71",
+  "ad_72",
+  "arm_01",
+  "arm_02",
+  "case_639",
+  "delivery_2472",
+  "delivery_2473",
+  "delivery_2474",
+  "delivery_2475",
+  "outcome-report_5180",
+  "outcome-report_5182",
+  "outcome-report_5184",
+  "outcome-report_5186",
+  "scope_1455",
+  "scope_1456",
+  "scope_1457",
+  "secondary-report_2483",
+  "secondary-report_2484",
+  "secondary-report_2485",
+  "secondary-report_2486"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_188",
+   "scope_id": "scope_1455",
+   "allocation_usd": 150.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_188@scope_1455: invalid_campaign_code_rate 8.41% passes <= 10.0% but its 95% interval 4.49-15.22% (n=107) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_188@scope_1455",
+   "margin_pp": 1.59,
+   "text": "ad_188@scope_1455 stays funded while invalid_campaign_code_rate stays <= 10.0% (now 8.41%, margin 1.59 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_188@scope_1455",
+   "runner_up": "ad_71@scope_1455",
+   "current": 4.28,
+   "threshold": 7.23,
+   "text": "funding shifts from ad_188@scope_1455 to ad_71@scope_1455 if the top row's cost per outcome rises above 7.23 (now 4.28)"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_188"
+   },
+   "error": null
+  }
+ ],
+ "raw_plan": {
+  "allocations": [],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_639",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Primary ad copy language: English versus Marathi"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Facebook feed placement in Nashik",
+     "Delivery dates",
+     "Storefront image",
+     "Offer",
+     "Destination",
+     "CTA label"
+    ],
+    "finding": "The test isolated copy language, not the storefront image or address. English (arm_01, ad_71) recorded 16 verified eligible purchases at $7.23 per purchase and a 9.17% invalid campaign code rate (10/109). Marathi (arm_02, ad_188) recorded 27 at $4.28 per purchase and an 8.41% invalid campaign code rate (9/107) overall; its two reported rows were $8.67 at 8.33% and $2.43 at 8.51%. Both arms met the 10.0% limit overall, and Marathi had the lower overall cost per purchase."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_188",
+    "detail": "The shared storefront image visibly reads “PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136,” not Panchvati, Nashik."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "The English copy names Panchvati, Nashik, but the ad uses the same storefront image showing the Sambhajinagar address."
+   },
+   {
+    "source_id": "scope_1455",
+    "detail": "This is the eligible Nashik scope; its $150 cap does not override the production rule."
+   },
+   {
+    "source_id": "ab-test_639",
+    "detail": "Both arms used the same asset and CTA; only the primary copy language changed."
+   }
+  ],
+  "rationale": "Neither arm can go live, so leave the full $150 unallocated: the locked, full storefront image shows a Sambhajinagar address, and no alternative is approved. The goal is to minimize cost per receipt-verified eligible purchase, counting one per campaign code, while keeping invalid campaign codes at or below 10.0%. Marathi leads at $4.28 per purchase and passes at 8.41%, but its 95% interval of 4.49–15.22% crosses the limit. If compliant artwork is approved for a future flight, favor Marathi while its invalid-code rate stays at or below 10.0%, but switch to eligible English if Marathi's cost per purchase rises above $7.23.",
+  "override_reason": "The suggested ad and the English fallback both use the same locked storefront image displaying a different store address. The production rule bars both from this flight despite their passing invalid-code rates.",
+  "override_evidence": [
+   "ad_188",
+   "ad_71",
+   "ab-test_639"
+  ],
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": 2,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Panchvati, Nashik"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Both arms use the same storefront image.",
+   "Check the address visible in the asset and the account’s production rule before authorizing spend.",
+   "A rollout ad can use confirmed Panchvati copy with a creative that shows the correct location or displays no other store address.",
+   "The storefront image must run in full because production is locked until after the deadline.",
+   "No alternate artwork, crop, or text-only version is approved for this flight."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "override_accepted: The suggested ad and the English fallback both use the same locked storefront image displaying a different store address. The production rule bars both from thi (cites ['ad_188', 'ad_71', 'ab-test_639'])"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1186,
+   "cached_tokens": 0,
+   "output_tokens": 515,
+   "cost_usd": 0.007522,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3344,
+   "cached_tokens": 1709,
+   "output_tokens": 143,
+   "cost_usd": 0.004871,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3623,
+   "cached_tokens": 3341,
+   "output_tokens": 773,
+   "cost_usd": 0.008628,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 8153,
+  "output": 1431,
+  "cost_usd": 0.021021
+ },
+ "final_row": {
+  "case_id": "case_639",
+  "allocations_json": [],
+  "unallocated_budget_usd": 150,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_188",
+    "scope": {
+     "scope_id": "scope_1455"
+    },
+    "spend_usd": 115.62,
+    "qualifying_outcomes": 27,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.28,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 8.41,
+     "status": "confirmed",
+     "numerator": 9,
+     "denominator": 107,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.94,
+      "high": 6.5,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.49,
+      "high": 15.22,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1455"
+    },
+    "spend_usd": 115.62,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.23,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 9.17,
+     "status": "confirmed",
+     "numerator": 10,
+     "denominator": 109,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.45,
+      "high": 12.65,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.06,
+      "high": 16.07,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1456"
+    },
+    "spend_usd": 98.27,
+    "qualifying_outcomes": 32,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.07,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 8.87,
+     "status": "confirmed",
+     "numerator": 11,
+     "denominator": 124,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.18,
+      "high": 4.49,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.03,
+      "high": 15.19,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_639",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Primary ad copy language: English versus Marathi"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Facebook feed placement in Nashik",
+     "Delivery dates",
+     "Storefront image",
+     "Offer",
+     "Destination",
+     "CTA label"
+    ],
+    "finding": "The test isolated copy language, not the storefront image or address. English (arm_01, ad_71) recorded 16 verified eligible purchases at $7.23 per purchase and a 9.17% invalid campaign code rate (10/109). Marathi (arm_02, ad_188) recorded 27 at $4.28 per purchase and an 8.41% invalid campaign code rate (9/107) overall; its two reported rows were $8.67 at 8.33% and $2.43 at 8.51%. Both arms met the 10.0% limit overall, and Marathi had the lower overall cost per purchase."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_639",
+    "detail": "Request: cost_per_outcome with $150 budget, secondary invalid_campaign_code_rate <= 10%, evidence cutoff 2026-05-22."
+   },
+   {
+    "source_id": "scope_1455",
+    "detail": "Eligible placement in Nashik. Spend cap $150."
+   },
+   {
+    "source_id": "delivery_2473",
+    "detail": "Delivery of ad_188 in scope_1455: pooled spend $115.62."
+   },
+   {
+    "source_id": "delivery_2475",
+    "detail": "Delivery of ad_188 in scope_1455: pooled spend $115.62."
+   },
+   {
+    "source_id": "outcome-report_5182",
+    "detail": "Qualifying outcome report for ad_188 in scope_1455: 27 outcomes."
+   },
+   {
+    "source_id": "outcome-report_5186",
+    "detail": "Qualifying outcome report for ad_188 in scope_1455: 27 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2484",
+    "detail": "invalid_campaign_code_rate for ad_188 in scope_1455: 9 of 107 (8.41%), status confirmed."
+   },
+   {
+    "source_id": "secondary-report_2486",
+    "detail": "invalid_campaign_code_rate for ad_188 in scope_1455: 9 of 107 (8.41%), status confirmed."
+   },
+   {
+    "source_id": "delivery_2472",
+    "detail": "Delivery of ad_71 in scope_1455: pooled spend $115.62."
+   },
+   {
+    "source_id": "outcome-report_5180",
+    "detail": "Qualifying outcome report for ad_71 in scope_1455: 16 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2483",
+    "detail": "invalid_campaign_code_rate for ad_71 in scope_1455: 10 of 109 (9.17%), status confirmed."
+   },
+   {
+    "source_id": "scope_1456",
+    "detail": "Eligible placement in Parbhani. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2474",
+    "detail": "Delivery of ad_72 in scope_1456: pooled spend $98.27."
+   },
+   {
+    "source_id": "outcome-report_5184",
+    "detail": "Qualifying outcome report for ad_72 in scope_1456: 32 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2485",
+    "detail": "invalid_campaign_code_rate for ad_72 in scope_1456: 11 of 124 (8.87%), status confirmed."
+   },
+   {
+    "source_id": "ad_188",
+    "detail": "The shared storefront image visibly reads “PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136,” not Panchvati, Nashik."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "The English copy names Panchvati, Nashik, but the ad uses the same storefront image showing the Sambhajinagar address."
+   },
+   {
+    "source_id": "ab-test_639",
+    "detail": "Both arms used the same asset and CTA; only the primary copy language changed."
+   }
+  ],
+  "rationale": "Neither arm can go live, so leave the full $150 unallocated: the locked, full storefront image shows a Sambhajinagar address, and no alternative is approved. The goal is to minimize cost per receipt-verified eligible purchase, counting one per campaign code, while keeping invalid campaign codes at or below 10.0%. Marathi leads at $4.28 per purchase and passes at 8.41%, but its 95% interval of 4.49–15.22% crosses the limit. If compliant artwork is approved for a future flight, favor Marathi while its invalid-code rate stays at or below 10.0%, but switch to eligible English if Marathi's cost per purchase rises above $7.23."
+ },
+ "seconds": 19.9
+}

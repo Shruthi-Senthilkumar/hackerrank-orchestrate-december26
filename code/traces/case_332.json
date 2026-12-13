@@ -1,0 +1,391 @@
+{
+ "case_id": "case_332",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1163,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 720,
+ "evidence_ids": [
+  "ad-limit_546",
+  "ad-limit_547",
+  "ad_46",
+  "ad_47",
+  "case_332",
+  "delivery_2416",
+  "delivery_2417",
+  "outcome-report_5068",
+  "outcome-report_5070",
+  "scope_1411",
+  "scope_1412",
+  "secondary-report_2427",
+  "secondary-report_2428"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_46",
+   "scope_id": "scope_1411",
+   "allocation_usd": 70.0
+  },
+  {
+   "ad_variant_id": "ad_47",
+   "scope_id": "scope_1412",
+   "allocation_usd": 50.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_46@scope_1411",
+   "margin_pp": 4.97,
+   "text": "ad_46@scope_1411 stays funded while failed_guide_delivery_rate stays <= 8.0% (now 3.03%, margin 4.97 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_47@scope_1412",
+   "margin_pp": 2.74,
+   "text": "ad_47@scope_1412 stays funded while failed_guide_delivery_rate stays <= 8.0% (now 5.26%, margin 2.74 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_46@scope_1411",
+   "runner_up": "ad_47@scope_1412",
+   "current": 4.83,
+   "threshold": 6.45,
+   "text": "funding shifts from ad_46@scope_1411 to ad_47@scope_1412 if the top row's cost per outcome rises above 6.45 (now 4.83)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope_id": "scope_1411",
+    "allocation_usd": 70.0
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope_id": "scope_1412",
+    "allocation_usd": 35.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_47",
+    "element": "Image",
+    "proposed_change": "For the follow-up test only, add a data center planner reviewing a rack layout to the server-room aisle image. Keep the copy and Download CTA unchanged.",
+    "reference": "The well-lit server-room aisle in ad_47.",
+    "reason": "Showing a planner doing sizing work makes the guide’s intended audience explicit while isolating the image change.",
+    "source_id": "ad_47"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_47 with the current server-room aisle image",
+     "Challenger: ad_47 with a data center planner reviewing a rack layout in the same aisle"
+    ],
+    "varied": [
+     "Image only: whether a data center planner is shown doing sizing work"
+    ],
+    "held_fixed": [
+     "Existing ad_47 copy and Download CTA",
+     "West Coast audience in scope_1412, Facebook Feed placement, and Android targeting",
+     "Guide, landing page, delivery process, and measurement window",
+     "Attribution: credit only the first confirmed delivery of the assigned AI factory guide after an eligible ad click"
+    ],
+    "decision_rule": "Run only after approval. Replace the current ad_47 image only if the challenger has a lower confirmed cost per unique confirmed AI factory guide download than the concurrent control and a confirmed failed guide delivery rate of 8.0% or less; otherwise do not switch."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_46",
+    "detail": "In scope_1411, cost per confirmed download was $4.83 and failed guide delivery was 3.03%; the row cap is $70."
+   },
+   {
+    "source_id": "ad_47",
+    "detail": "In scope_1412, cost per confirmed download was $6.45 and failed guide delivery was 5.26%; the existing aisle image is the follow-up control."
+   }
+  ],
+  "rationale": "To minimize cost per unique confirmed AI factory guide download, commit $105 of the $120 remaining under the shared cap effective 2026-08-18, leaving $15 unallocated. Ad_46 costs $4.83 per download versus $6.45 for ad_47, and both failed guide delivery rates (3.03% and 5.26%) meet the 8.0% limit. No completed A/B test results were supplied, and the follow-up is awaiting approval. Funding priority would shift to ad_47 if ad_46’s cost rises above $6.45 and ad_47 still meets the delivery limit; either row loses eligibility if its failed guide delivery rate exceeds 8.0%.",
+  "override_reason": "The $120 suggestion exceeds the current $105 shared cap for ad_46 and ad_47, effective 2026-08-18. Keep the lower-cost ad_46 at its $70 row cap and limit ad_47 to $35.",
+  "override_evidence": [
+   "ad_46",
+   "ad_47"
+  ],
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [
+   "ad_46",
+   "ad_47"
+  ],
+  "constraints": [
+   "The client has $120 left for next week's rollout allocation.",
+   "The current $105 cap applies jointly to ad_46 and ad_47 and was published and effective on 2026-08-18.",
+   "The test is awaiting approval.",
+   "Recommend a comparison only if it addresses whether the sizing guide should show its audience more explicitly.",
+   "Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "override_accepted: The $120 suggestion exceeds the current $105 shared cap for ad_46 and ad_47, effective 2026-08-18. Keep the lower-cost ad_46 at its $70 row cap and limit ad_47  (cites ['ad_46', 'ad_47'])"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1201,
+   "cached_tokens": 0,
+   "output_tokens": 351,
+   "cost_usd": 0.005912,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2772,
+   "cached_tokens": 1709,
+   "output_tokens": 919,
+   "cost_usd": 0.011487,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3973,
+  "output": 1270,
+  "cost_usd": 0.017399
+ },
+ "final_row": {
+  "case_id": "case_332",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1411"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1412"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 15,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1411"
+    },
+    "spend_usd": 464.12,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.83,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 3.03,
+     "status": "confirmed",
+     "numerator": 4,
+     "denominator": 132,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.96,
+      "high": 5.97,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 1.18,
+      "high": 7.53,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1412"
+    },
+    "spend_usd": 464.12,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.45,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 5.26,
+     "status": "confirmed",
+     "numerator": 20,
+     "denominator": 380,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.12,
+      "high": 8.24,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.43,
+      "high": 7.99,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_47",
+    "element": "Image",
+    "proposed_change": "For the follow-up test only, add a data center planner reviewing a rack layout to the server-room aisle image. Keep the copy and Download CTA unchanged.",
+    "reference": "The well-lit server-room aisle in ad_47.",
+    "reason": "Showing a planner doing sizing work makes the guide’s intended audience explicit while isolating the image change.",
+    "source_id": "ad_47"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_47 with the current server-room aisle image",
+     "Challenger: ad_47 with a data center planner reviewing a rack layout in the same aisle"
+    ],
+    "varied": [
+     "Image only: whether a data center planner is shown doing sizing work"
+    ],
+    "held_fixed": [
+     "Existing ad_47 copy and Download CTA",
+     "West Coast audience in scope_1412, Facebook Feed placement, and Android targeting",
+     "Guide, landing page, delivery process, and measurement window",
+     "Attribution: credit only the first confirmed delivery of the assigned AI factory guide after an eligible ad click"
+    ],
+    "decision_rule": "Run only after approval. Replace the current ad_47 image only if the challenger has a lower confirmed cost per unique confirmed AI factory guide download than the concurrent control and a confirmed failed guide delivery rate of 8.0% or less; otherwise do not switch."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_332",
+    "detail": "Request: cost_per_outcome with $120 budget, secondary failed_guide_delivery_rate <= 8%, evidence cutoff 2026-08-19."
+   },
+   {
+    "source_id": "scope_1411",
+    "detail": "Eligible placement in Northeast. Spend cap $120."
+   },
+   {
+    "source_id": "delivery_2416",
+    "detail": "Delivery of ad_46 in scope_1411: pooled spend $464.12."
+   },
+   {
+    "source_id": "outcome-report_5068",
+    "detail": "Qualifying outcome report for ad_46 in scope_1411: 96 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2427",
+    "detail": "failed_guide_delivery_rate for ad_46 in scope_1411: 4 of 132 (3.03%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_546",
+    "detail": "Ad limit for ad_46 in scope_1411: cap $70 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "scope_1412",
+    "detail": "Eligible placement in West Coast. Spend cap $85."
+   },
+   {
+    "source_id": "delivery_2417",
+    "detail": "Delivery of ad_47 in scope_1412: pooled spend $464.12."
+   },
+   {
+    "source_id": "outcome-report_5070",
+    "detail": "Qualifying outcome report for ad_47 in scope_1412: 72 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2428",
+    "detail": "failed_guide_delivery_rate for ad_47 in scope_1412: 20 of 380 (5.26%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_547",
+    "detail": "Ad limit for ad_47 in scope_1412: cap $50 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_46",
+    "detail": "In scope_1411, cost per confirmed download was $4.83 and failed guide delivery was 3.03%; the row cap is $70."
+   },
+   {
+    "source_id": "ad_47",
+    "detail": "In scope_1412, cost per confirmed download was $6.45 and failed guide delivery was 5.26%; the existing aisle image is the follow-up control."
+   }
+  ],
+  "rationale": "To minimize cost per unique confirmed AI factory guide download, commit $105 of the $120 remaining under the shared cap effective 2026-08-18, leaving $15 unallocated. Ad_46 costs $4.83 per download versus $6.45 for ad_47, and both failed guide delivery rates (3.03% and 5.26%) meet the 8.0% limit. No completed A/B test results were supplied, and the follow-up is awaiting approval. Funding priority would shift to ad_47 if ad_46’s cost rises above $6.45 and ad_47 still meets the delivery limit; either row loses eligibility if its failed guide delivery rate exceeds 8.0%."
+ },
+ "seconds": 16.9
+}

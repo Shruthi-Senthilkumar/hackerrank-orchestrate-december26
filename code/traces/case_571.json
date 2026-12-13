@@ -1,0 +1,420 @@
+{
+ "case_id": "case_571",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1297,
+ "pack_sections": [],
+ "model_view_tokens": 669,
+ "evidence_ids": [
+  "ad-limit_123",
+  "ad_21",
+  "ad_23",
+  "case_571",
+  "delivery_1272",
+  "delivery_1273",
+  "delivery_1274",
+  "outcome-report_2672",
+  "outcome-report_2674",
+  "outcome-report_2676",
+  "scope_628",
+  "scope_629",
+  "secondary-report_1341",
+  "secondary-report_1342",
+  "secondary-report_1343"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_23",
+   "scope_id": "scope_628",
+   "allocation_usd": 67.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_23@scope_628: rejected_eligible_area_claim_rate 6.06% passes <= 8.0% but its 95% interval 4.28-8.52% (n=495) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_23@scope_628",
+   "margin_pp": 1.94,
+   "text": "ad_23@scope_628 stays funded while rejected_eligible_area_claim_rate stays <= 8.0% (now 6.06%, margin 1.94 points)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope_id": "scope_628",
+    "allocation_usd": 67.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_21",
+    "element": "Opening on-screen copy",
+    "proposed_change": "For the test variant, overlay “Scan the QR code at a participating poster to claim your free gift” on the existing opening shot. Keep the shot and Learn More button unchanged.",
+    "reference": "Opening shot: the purple Secret Santa postal window opens to reveal a smiling man.",
+    "reason": "The edit makes the claim step explicit without changing the opening scene. Test it only after verifying that the current Greater London cohort settled at zero confirmed eligible gift claims.",
+    "source_id": "ad_21"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: current ad_21",
+     "Variant: ad_21 with an opening QR claim instruction"
+    ],
+    "varied": [
+     "Opening on-screen instruction"
+    ],
+    "held_fixed": [
+     "Greater London Facebook Feed iOS audience",
+     "Opening footage and all other creative",
+     "Learn More CTA and claim flow",
+     "Randomized delivery over the same reporting window",
+     "Confirmation-based claim counting and settlement rules"
+    ],
+    "decision_rule": "Run only if the current ad_21 Greater London cohort is verified to have settled at zero confirmed eligible gift claims. Shift future spend to the edit only if it records confirmed eligible gift claims at a lower cost than the control (or the control settles at zero), beats ad_23's $8.80 per confirmed eligible gift claim, and holds the rejected eligible-area claim rate at or below 8.0%."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_23",
+    "detail": "Greater London delivered 60 confirmed eligible gift claims at $8.80 each; the 6.06% rejection rate passes the limit and the spend cap is $67."
+   },
+   {
+    "source_id": "ad_21",
+    "detail": "Greater London shows zero confirmed eligible gift claims, no available cost per claim, and a 5.97% rejection rate. The displayed zero does not establish that reporting has settled."
+   },
+   {
+    "source_id": "scope_628",
+    "detail": "Greater London is eligible. The pack provides delivery results but no completed A/B test record, so the difference between ads cannot be attributed to a creative element."
+   },
+   {
+    "source_id": "scope_629",
+    "detail": "West Midlands is ineligible for spend."
+   }
+  ],
+  "rationale": "To minimize cost per confirmed eligible gift claim, commit $67 of the $135 budget to ad_23 in Greater London at $8.80 per claim, and leave the rest unallocated. Its 6.06% rejection rate passes the 8.0% limit, but the 95% interval of 4.28–8.52% crosses that limit. Keep ad_23 funded while rejection stays at or below 8.0%, and run the ad_21 follow-up only if its current cohort is verified to have settled at zero confirmed claims.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal",
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [
+   "ad_21"
+  ],
+  "constraints": [
+   "Recommend a follow-up creative test for ad_21 only if the current cohort's settled count is zero.",
+   "A gift claim counts once an eligible participant receives confirmation that their bar will be sent."
+  ]
+ },
+ "violations_initial": [
+  {
+   "rule": "creative.quote_not_found",
+   "item": "creative_recommendations[0]",
+   "message": "quoted text not found in ad copy or on-screen text: Opening shot: the purple Secret Santa postal window opens to"
+  }
+ ],
+ "repair_used": true,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2669,
+   "cached_tokens": 1709,
+   "output_tokens": 1022,
+   "cost_usd": 0.012311,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1408,
+   "cached_tokens": 0,
+   "output_tokens": 757,
+   "cost_usd": 0.010386,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4077,
+  "output": 1779,
+  "cost_usd": 0.022697
+ },
+ "final_row": {
+  "case_id": "case_571",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_628"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_628"
+    },
+    "spend_usd": 444.6,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 5.97,
+     "status": "confirmed",
+     "numerator": 40,
+     "denominator": 670,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 4.41,
+      "high": 8.03,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_629"
+    },
+    "spend_usd": 222.3,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 18.53,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 4.92,
+     "status": "confirmed",
+     "numerator": 18,
+     "denominator": 366,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 10.6,
+      "high": 35.89,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.13,
+      "high": 7.64,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_628"
+    },
+    "spend_usd": 528.0,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.8,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "unit": "percent",
+     "value": 6.06,
+     "status": "confirmed",
+     "numerator": 30,
+     "denominator": 495,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.84,
+      "high": 11.53,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.28,
+      "high": 8.52,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "element": "Opening on-screen copy",
+    "proposed_change": "For the test variant, overlay “Scan the QR code at a participating poster to claim your free gift” on the existing opening shot. Keep the shot and Learn More button unchanged.",
+    "reason": "The edit makes the claim step explicit without changing the opening scene. Test it only after verifying that the current Greater London cohort settled at zero confirmed eligible gift claims.",
+    "source_id": "ad_21"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: current ad_21",
+     "Variant: ad_21 with an opening QR claim instruction"
+    ],
+    "varied": [
+     "Opening on-screen instruction"
+    ],
+    "held_fixed": [
+     "Greater London Facebook Feed iOS audience",
+     "Opening footage and all other creative",
+     "Learn More CTA and claim flow",
+     "Randomized delivery over the same reporting window",
+     "Confirmation-based claim counting and settlement rules"
+    ],
+    "decision_rule": "Run only if the current ad_21 Greater London cohort is verified to have settled at zero confirmed eligible gift claims. Shift future spend to the edit only if it records confirmed eligible gift claims at a lower cost than the control (or the control settles at zero), beats ad_23's $8.80 per confirmed eligible gift claim, and holds the rejected eligible-area claim rate at or below 8.0%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_571",
+    "detail": "Request: cost_per_outcome with $135 budget, secondary rejected_eligible_area_claim_rate <= 8%, evidence cutoff 2026-12-09."
+   },
+   {
+    "source_id": "scope_628",
+    "detail": "Eligible placement in Greater London. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1272",
+    "detail": "Delivery of ad_21 in scope_628: pooled spend $444.6."
+   },
+   {
+    "source_id": "outcome-report_2674",
+    "detail": "Qualifying outcome report for ad_21 in scope_628: 0 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1341",
+    "detail": "rejected_eligible_area_claim_rate for ad_21 in scope_628: 40 of 670 (5.97%), status confirmed."
+   },
+   {
+    "source_id": "scope_629",
+    "detail": "Eligible placement in West Midlands. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1274",
+    "detail": "Delivery of ad_21 in scope_629: pooled spend $222.3."
+   },
+   {
+    "source_id": "outcome-report_2676",
+    "detail": "Qualifying outcome report for ad_21 in scope_629: 12 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1343",
+    "detail": "rejected_eligible_area_claim_rate for ad_21 in scope_629: 18 of 366 (4.92%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1273",
+    "detail": "Delivery of ad_23 in scope_628: pooled spend $528.0."
+   },
+   {
+    "source_id": "outcome-report_2672",
+    "detail": "Qualifying outcome report for ad_23 in scope_628: 60 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1342",
+    "detail": "rejected_eligible_area_claim_rate for ad_23 in scope_628: 30 of 495 (6.06%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_123",
+    "detail": "Ad limit for ad_23 in scope_628: cap $67 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_23",
+    "detail": "Greater London delivered 60 confirmed eligible gift claims at $8.80 each; the 6.06% rejection rate passes the limit and the spend cap is $67."
+   },
+   {
+    "source_id": "ad_21",
+    "detail": "Greater London shows zero confirmed eligible gift claims, no available cost per claim, and a 5.97% rejection rate. The displayed zero does not establish that reporting has settled."
+   }
+  ],
+  "rationale": "To minimize cost per confirmed eligible gift claim, commit $67 of the $135 budget to ad_23 in Greater London at $8.80 per claim, and leave the rest unallocated. Its 6.06% rejection rate passes the 8.0% limit, but the 95% interval of 4.28–8.52% crosses that limit. Keep ad_23 funded while rejection stays at or below 8.0%, and run the ad_21 follow-up only if its current cohort is verified to have settled at zero confirmed claims."
+ },
+ "seconds": 22.4
+}

@@ -1,0 +1,450 @@
+{
+ "case_id": "case_133",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1524,
+ "pack_sections": [
+  "peers"
+ ],
+ "model_view_tokens": 788,
+ "evidence_ids": [
+  "ad_54",
+  "ad_55",
+  "case_133",
+  "delivery_2028",
+  "delivery_2029",
+  "delivery_2030",
+  "delivery_2031",
+  "outcome-report_4261",
+  "outcome-report_4263",
+  "outcome-report_4265",
+  "scope_1129",
+  "scope_1130",
+  "scope_1131",
+  "secondary-report_2089",
+  "secondary-report_2090",
+  "secondary-report_2091"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_54",
+   "scope_id": "scope_1130",
+   "allocation_usd": 130.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_54@scope_1130: qualified_demo_no_show_rate 18.42% passes <= 20.0% but its 95% interval 12.38-26.53% (n=114) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_54@scope_1130",
+   "margin_pp": 1.58,
+   "text": "ad_54@scope_1130 stays funded while qualified_demo_no_show_rate stays <= 20.0% (now 18.42%, margin 1.58 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_54@scope_1130",
+   "runner_up": "ad_55@scope_1130",
+   "current": 4.6,
+   "threshold": 5.75,
+   "text": "funding shifts from ad_54@scope_1130 to ad_55@scope_1130 if the top row's cost per outcome rises above 5.75 (now 4.6)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_54@scope_1129",
+   "settles_on": null,
+   "text": "ad_54@scope_1129 has a report still pending; the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_peer_benchmarks",
+   "args": {},
+   "error": null
+  }
+ ],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope_id": "scope_1130",
+    "allocation_usd": 130.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_54",
+     "ad_55"
+    ],
+    "varied": [
+     "Full ad, including copy, image, and CTA"
+    ],
+    "held_fixed": [
+     "scope_1130 audience and placement",
+     "Delivery window",
+     "Attribution and attendance reporting",
+     "One attended Token Spend Management demo per qualifying company"
+    ],
+    "decision_rule": "Switch to ad_55 if its confirmed cost per attended qualified demo is lower than ad_54's and its qualified demo no-show rate is at or below 20.0%. If ad_54 fails the no-show limit, fund ad_55 only if it has a confirmed cost per attended qualified demo and meets the limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_54",
+    "detail": "In eligible scope_1130, ad_54 recorded 60 confirmed attended qualified demos at $4.60 each and an 18.42% qualified demo no-show rate."
+   },
+   {
+    "source_id": "ad_55",
+    "detail": "In scope_1130, ad_55 recorded 48 confirmed attended qualified demos at $5.75 each and a 15.69% no-show rate; its cheaper West Coast row is ineligible."
+   },
+   {
+    "source_id": "scope_1130",
+    "detail": "This is the only eligible scope, and its $130 cap accommodates the full request budget."
+   },
+   {
+    "source_id": "scope_1129",
+    "detail": "The report for ad_54 is pending, and the scope is currently ineligible."
+   }
+  ],
+  "rationale": "Using delivery_2031 and counting one attended Token Spend Management demo per qualifying company, put the full $130 into ad_54 in scope_1130 to minimize cost per attended qualified demo ($4.60). Its 18.42% qualified demo no-show rate passes the 20.0% limit, but the 95% interval (12.38%–26.53%) crosses it. No usable benchmark was returned, so the stronger past report is not comparable on the available evidence. Revisit the plan if ad_54 exceeds the 20.0% no-show limit or its cost rises above ad_55's $5.75 while ad_55 still qualifies, or if the pending report for scope_1129 posts and that scope becomes eligible.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "benchmark_check"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation",
+   "benchmark_check"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Use delivery_2031 as the reference extract for the review.",
+   "Count one attended Token Spend Management demo per qualifying company."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1114,
+   "cached_tokens": 0,
+   "output_tokens": 211,
+   "cost_usd": 0.004338,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2795,
+   "cached_tokens": 1709,
+   "output_tokens": 117,
+   "cost_usd": 0.003513,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2863,
+   "cached_tokens": 2792,
+   "output_tokens": 702,
+   "cost_usd": 0.007441,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 6772,
+  "output": 1030,
+  "cost_usd": 0.015292
+ },
+ "final_row": {
+  "case_id": "case_133",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1130"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1129"
+    },
+    "spend_usd": 260.88,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "unavailable",
+     "numerator": null,
+     "denominator": null,
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": null
+    },
+    "interval": {
+     "primary": null,
+     "secondary": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1130"
+    },
+    "spend_usd": 276.24,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.6,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 18.42,
+     "status": "confirmed",
+     "numerator": 21,
+     "denominator": 114,
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.58,
+      "high": 6.03,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 12.38,
+      "high": 26.53,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_1130"
+    },
+    "spend_usd": 276.24,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.75,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 15.69,
+     "status": "confirmed",
+     "numerator": 16,
+     "denominator": 102,
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.34,
+      "high": 7.81,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 9.89,
+      "high": 23.97,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_1131"
+    },
+    "spend_usd": 325.35,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.62,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 17.89,
+     "status": "confirmed",
+     "numerator": 34,
+     "denominator": 190,
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.94,
+      "high": 4.5,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 13.1,
+      "high": 23.96,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_54",
+     "ad_55"
+    ],
+    "varied": [
+     "Full ad, including copy, image, and CTA"
+    ],
+    "held_fixed": [
+     "scope_1130 audience and placement",
+     "Delivery window",
+     "Attribution and attendance reporting",
+     "One attended Token Spend Management demo per qualifying company"
+    ],
+    "decision_rule": "Switch to ad_55 if its confirmed cost per attended qualified demo is lower than ad_54's and its qualified demo no-show rate is at or below 20.0%. If ad_54 fails the no-show limit, fund ad_55 only if it has a confirmed cost per attended qualified demo and meets the limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_133",
+    "detail": "Request: cost_per_outcome with $130 budget, secondary qualified_demo_no_show_rate <= 20%, evidence cutoff 2026-01-17."
+   },
+   {
+    "source_id": "scope_1129",
+    "detail": "Eligible placement in Northeast. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2031",
+    "detail": "Delivery of ad_54 in scope_1129: pooled spend $260.88."
+   },
+   {
+    "source_id": "scope_1130",
+    "detail": "Eligible placement in Northeast. Spend cap $130."
+   },
+   {
+    "source_id": "delivery_2028",
+    "detail": "Delivery of ad_54 in scope_1130: pooled spend $276.24."
+   },
+   {
+    "source_id": "outcome-report_4261",
+    "detail": "Qualifying outcome report for ad_54 in scope_1130: 60 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2089",
+    "detail": "qualified_demo_no_show_rate for ad_54 in scope_1130: 21 of 114 (18.42%), status confirmed."
+   },
+   {
+    "source_id": "delivery_2029",
+    "detail": "Delivery of ad_55 in scope_1130: pooled spend $276.24."
+   },
+   {
+    "source_id": "outcome-report_4263",
+    "detail": "Qualifying outcome report for ad_55 in scope_1130: 48 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2090",
+    "detail": "qualified_demo_no_show_rate for ad_55 in scope_1130: 16 of 102 (15.69%), status confirmed."
+   },
+   {
+    "source_id": "scope_1131",
+    "detail": "Eligible placement in West Coast. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2030",
+    "detail": "Delivery of ad_55 in scope_1131: pooled spend $325.35."
+   },
+   {
+    "source_id": "outcome-report_4265",
+    "detail": "Qualifying outcome report for ad_55 in scope_1131: 90 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2091",
+    "detail": "qualified_demo_no_show_rate for ad_55 in scope_1131: 34 of 190 (17.89%), status confirmed."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "In eligible scope_1130, ad_54 recorded 60 confirmed attended qualified demos at $4.60 each and an 18.42% qualified demo no-show rate."
+   },
+   {
+    "source_id": "ad_55",
+    "detail": "In scope_1130, ad_55 recorded 48 confirmed attended qualified demos at $5.75 each and a 15.69% no-show rate; its cheaper West Coast row is ineligible."
+   }
+  ],
+  "rationale": "Using delivery_2031 and counting one attended Token Spend Management demo per qualifying company, put the full $130 into ad_54 in scope_1130 to minimize cost per attended qualified demo ($4.60). Its 18.42% qualified demo no-show rate passes the 20.0% limit, but the 95% interval (12.38%–26.53%) crosses it. No usable benchmark was returned, so the stronger past report is not comparable on the available evidence. Revisit the plan if ad_54 exceeds the 20.0% no-show limit or its cost rises above ad_55's $5.75 while ad_55 still qualifies, or if the pending report for scope_1129 posts and that scope becomes eligible."
+ },
+ "seconds": 15.0
+}

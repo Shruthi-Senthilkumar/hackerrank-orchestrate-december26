@@ -1,0 +1,450 @@
+{
+ "case_id": "case_313",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1395,
+ "pack_sections": [],
+ "model_view_tokens": 803,
+ "evidence_ids": [
+  "ad-limit_530",
+  "ad-limit_531",
+  "ad_81",
+  "ad_82",
+  "ad_84",
+  "case_313",
+  "delivery_2404",
+  "delivery_2405",
+  "delivery_2406",
+  "outcome-report_5044",
+  "outcome-report_5046",
+  "outcome-report_5048",
+  "scope_1403",
+  "scope_1404",
+  "secondary-report_2415",
+  "secondary-report_2416",
+  "secondary-report_2417"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_81",
+   "scope_id": "scope_1403",
+   "allocation_usd": 95.0
+  },
+  {
+   "ad_variant_id": "ad_82",
+   "scope_id": "scope_1404",
+   "allocation_usd": 65.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_81@scope_1403",
+   "margin_pp": 3.33,
+   "text": "ad_81@scope_1403 stays funded while substitution_rate stays <= 10.0% (now 6.67%, margin 3.33 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_82@scope_1404",
+   "margin_pp": 2.11,
+   "text": "ad_82@scope_1404 stays funded while substitution_rate stays <= 10.0% (now 7.89%, margin 2.11 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_81@scope_1403",
+   "runner_up": "ad_82@scope_1404",
+   "current": 4.1,
+   "threshold": 5.9,
+   "text": "funding shifts from ad_81@scope_1403 to ad_82@scope_1404 if the top row's cost per outcome rises above 5.9 (now 4.1)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_84@scope_1403",
+   "secondary_pct": 14.95,
+   "limit_pct": 10.0,
+   "text": "ad_84@scope_1403 has a better cost_per_outcome (3.04) but its substitution_rate 14.95% misses <= 10.0%; it would win if that reached 10.0% or better"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope_id": "scope_1403",
+    "allocation_usd": 95.0
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope_id": "scope_1404",
+    "allocation_usd": 65.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_81",
+    "element": "Placement of the ZIP availability check",
+    "proposed_change": "For the proposed test only, move the ZIP availability check before the basket example. Keep both elements unchanged and retain the Shop Now CTA.",
+    "reference": "Copy line: “Build your first Amazon Grocery basket and check delivery for your ZIP code.”",
+    "reason": "The current copy introduces the basket before the ZIP check. Reversing that order tests whether confirming delivery availability earlier lowers the cost of a fulfilled first order without exceeding the substitution limit.",
+    "source_id": "ad_81"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Basket example first, then ZIP availability check",
+     "ZIP availability check first, then basket example"
+    ],
+    "varied": [
+     "Order of the ZIP availability check and basket example"
+    ],
+    "held_fixed": [
+     "Wording and content of both elements",
+     "Shop Now CTA",
+     "Atlanta audience and placement",
+     "Delivery settings and measurement window",
+     "One paid and fulfilled first grocery order per eligible customer"
+    ],
+    "finding": "The follow-up is awaiting approval and does not affect today’s spend. No completed comparison results were supplied.",
+    "decision_rule": "After approval and once orders have settled, switch Atlanta to ZIP-first only if it delivers a lower cost per confirmed paid and fulfilled first grocery order than basket-first and its confirmed substitution rate is at or below 10.0%; otherwise keep the current rollout."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_81",
+    "detail": "Atlanta: $4.10 per fulfilled first order, 6.67% substitution rate, and a $95 cap. Its copy puts the basket before the ZIP check."
+   },
+   {
+    "source_id": "ad_82",
+    "detail": "Chicago: $5.90 per fulfilled first order and a 7.89% substitution rate."
+   },
+   {
+    "source_id": "ad_84",
+    "detail": "Atlanta: $3.04 per fulfilled first order, but a 14.95% substitution rate exceeds the limit."
+   }
+  ],
+  "rationale": "To minimize cost per paid and fulfilled first grocery order within the $160 budget and 10.0% substitution limit, put $95 into Atlanta’s ad_81 ($4.10 per order; 6.67% substitutions) and $65 into Chicago’s ad_82 ($5.90; 7.89%). Atlanta’s ad_84 is cheaper at $3.04 but fails the limit at 14.95%. The proposed test is awaiting approval and does not change today’s spend. Revisit the split if a funded ad exceeds the substitution limit or Atlanta’s cost rises above Chicago’s $5.90; ad_84 would rank first if its substitution rate fell to 10.0% or below.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Split $160 across the two approved markets.",
+   "The proposed creative test is awaiting approval.",
+   "Count one paid and fulfilled first grocery order per eligible customer."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1137,
+   "cached_tokens": 0,
+   "output_tokens": 266,
+   "cost_usd": 0.004934,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2852,
+   "cached_tokens": 1709,
+   "output_tokens": 809,
+   "cost_usd": 0.010547,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3989,
+  "output": 1075,
+  "cost_usd": 0.015481
+ },
+ "final_row": {
+  "case_id": "case_313",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1403"
+    },
+    "allocation_usd": 95
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_1404"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1403"
+    },
+    "spend_usd": 1321.46,
+    "qualifying_outcomes": 322,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.1,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 6.67,
+     "status": "confirmed",
+     "numerator": 42,
+     "denominator": 630,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.68,
+      "high": 4.59,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.97,
+      "high": 8.89,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_1404"
+    },
+    "spend_usd": 1321.46,
+    "qualifying_outcomes": 224,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.9,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 7.89,
+     "status": "confirmed",
+     "numerator": 75,
+     "denominator": 950,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.18,
+      "high": 6.76,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.34,
+      "high": 9.78,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_84",
+    "scope": {
+     "scope_id": "scope_1403"
+    },
+    "spend_usd": 1321.46,
+    "qualifying_outcomes": 434,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.04,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 14.95,
+     "status": "confirmed",
+     "numerator": 192,
+     "denominator": 1284,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 2.77,
+      "high": 3.35,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 13.11,
+      "high": 17.01,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "element": "Placement of the ZIP availability check",
+    "proposed_change": "For the proposed test only, move the ZIP availability check before the basket example. Keep both elements unchanged and retain the Shop Now CTA.",
+    "reference": "Copy line: “Build your first Amazon Grocery basket and check delivery for your ZIP code.”",
+    "reason": "The current copy introduces the basket before the ZIP check. Reversing that order tests whether confirming delivery availability earlier lowers the cost of a fulfilled first order without exceeding the substitution limit.",
+    "source_id": "ad_81"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Basket example first, then ZIP availability check",
+     "ZIP availability check first, then basket example"
+    ],
+    "varied": [
+     "Order of the ZIP availability check and basket example"
+    ],
+    "held_fixed": [
+     "Wording and content of both elements",
+     "Shop Now CTA",
+     "Atlanta audience and placement",
+     "Delivery settings and measurement window",
+     "One paid and fulfilled first grocery order per eligible customer"
+    ],
+    "finding": "The follow-up is awaiting approval and does not affect today’s spend. No completed comparison results were supplied.",
+    "decision_rule": "After approval and once orders have settled, switch Atlanta to ZIP-first only if it delivers a lower cost per confirmed paid and fulfilled first grocery order than basket-first and its confirmed substitution rate is at or below 10.0%; otherwise keep the current rollout."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_313",
+    "detail": "Request: cost_per_outcome with $160 budget, secondary substitution_rate <= 10%, evidence cutoff 2026-07-01."
+   },
+   {
+    "source_id": "scope_1403",
+    "detail": "Eligible placement in Atlanta. Spend cap $160."
+   },
+   {
+    "source_id": "delivery_2404",
+    "detail": "Delivery of ad_81 in scope_1403: pooled spend $1321.46."
+   },
+   {
+    "source_id": "outcome-report_5044",
+    "detail": "Qualifying outcome report for ad_81 in scope_1403: 322 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2415",
+    "detail": "substitution_rate for ad_81 in scope_1403: 42 of 630 (6.67%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_530",
+    "detail": "Ad limit for ad_81 in scope_1403: cap $95 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "scope_1404",
+    "detail": "Eligible placement in Chicago. Spend cap $100."
+   },
+   {
+    "source_id": "delivery_2405",
+    "detail": "Delivery of ad_82 in scope_1404: pooled spend $1321.46."
+   },
+   {
+    "source_id": "outcome-report_5046",
+    "detail": "Qualifying outcome report for ad_82 in scope_1404: 224 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2416",
+    "detail": "substitution_rate for ad_82 in scope_1404: 75 of 950 (7.89%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_531",
+    "detail": "Ad limit for ad_82 in scope_1404: cap $90 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "delivery_2406",
+    "detail": "Delivery of ad_84 in scope_1403: pooled spend $1321.46."
+   },
+   {
+    "source_id": "outcome-report_5048",
+    "detail": "Qualifying outcome report for ad_84 in scope_1403: 434 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2417",
+    "detail": "substitution_rate for ad_84 in scope_1403: 192 of 1284 (14.95%), status confirmed."
+   },
+   {
+    "source_id": "ad_81",
+    "detail": "Atlanta: $4.10 per fulfilled first order, 6.67% substitution rate, and a $95 cap. Its copy puts the basket before the ZIP check."
+   },
+   {
+    "source_id": "ad_82",
+    "detail": "Chicago: $5.90 per fulfilled first order and a 7.89% substitution rate."
+   },
+   {
+    "source_id": "ad_84",
+    "detail": "Atlanta: $3.04 per fulfilled first order, but a 14.95% substitution rate exceeds the limit."
+   }
+  ],
+  "rationale": "To minimize cost per paid and fulfilled first grocery order within the $160 budget and 10.0% substitution limit, put $95 into Atlanta’s ad_81 ($4.10 per order; 6.67% substitutions) and $65 into Chicago’s ad_82 ($5.90; 7.89%). Atlanta’s ad_84 is cheaper at $3.04 but fails the limit at 14.95%. The proposed test is awaiting approval and does not change today’s spend. Revisit the split if a funded ad exceeds the substitution limit or Atlanta’s cost rises above Chicago’s $5.90; ad_84 would rank first if its substitution rate fell to 10.0% or below."
+ },
+ "seconds": 14.8
+}

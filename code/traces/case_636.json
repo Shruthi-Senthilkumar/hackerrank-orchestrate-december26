@@ -1,37 +1,21 @@
 {
  "case_id": "case_636",
  "input": "sample_marketing_requests.csv",
+ "run_id": "5b-smoke29",
  "model_config": {
-  "reasoning": "openai/gpt-oss-120b",
-  "fallbacks": [
-   "openai/gpt-oss-120b",
-   "openai/gpt-oss-20b"
-  ]
- },
- "parsed": {
-  "question_type": "allocation",
-  "asks_for": [
-   "allocation"
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
   ],
-  "per_ad_unit_values": [],
-  "min_confirmed_outcomes": null,
-  "per_arm_test_cost_usd": 25.0,
-  "one_time_fees": [],
-  "number_of_arms": null,
-  "test_start_date": null,
-  "required_per_arm": null,
-  "available_per_arm": null,
-  "daily_capacity_per_arm": null,
-  "review_days": null,
-  "result_needed_by": null,
-  "markets_named": [],
-  "ads_named": [],
-  "constraints": [
-   "Northeast rollout cap"
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
   ]
  },
- "parser_drops": [],
- "pack_tokens": 957,
+ "parser_drops": [
+  "ad 'Copilot' not valid"
+ ],
+ "pack_tokens": 1057,
  "pack_sections": [],
  "model_view_tokens": 618,
  "evidence_ids": [
@@ -55,7 +39,25 @@
   }
  ],
  "path": "full",
- "lite_reason": "test terms present",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_139@scope_327: workflow_verification_failure_rate 5.0% passes <= 6.0% but its 95% interval 0.89-23.61% (n=20) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_139@scope_327",
+   "margin_pp": 1.0,
+   "text": "ad_139@scope_327 stays funded while workflow_verification_failure_rate stays <= 6.0% (now 5.0%, margin 1.0 points)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_142@scope_327",
+   "secondary_pct": 8.33,
+   "limit_pct": 6.0,
+   "text": "ad_142@scope_327 has a better cost_per_outcome (3.64) but its workflow_verification_failure_rate 8.33% misses <= 6.0%; it would win if that reached 6.0% or better"
+  }
+ ],
  "tool_calls": [],
  "raw_plan": {
   "allocations": [
@@ -65,92 +67,126 @@
     "allocation_usd": 90.0
    }
   ],
-  "creative_recommendations": [],
-  "comparisons": [],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_139",
+    "element": "Verification sentence",
+    "proposed_change": "Replace the second sentence with: “Run your first assigned workflow in your practice organization, then verify its output.”",
+    "reference": "Run the assigned steps and check the result in your practice organization.",
+    "reason": "Make the verification step explicit without changing the release-notes pitch or the Download CTA.",
+    "source_id": "ad_139"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_139 with its current verification sentence",
+     "Challenger: ad_139 with the explicit first-workflow verification sentence"
+    ],
+    "varied": [
+     "Verification sentence only"
+    ],
+    "held_fixed": [
+     "Opening sentence, video, and Download CTA",
+     "Northeast audience and Facebook Feed placement on iOS",
+     "Simultaneous randomized delivery at $25 of media per arm",
+     "Attribution rules and time allowed for workflow verification"
+    ],
+    "finding": "No completed A/B test was supplied; the rollout rows are not a controlled comparison. Buyer inputs are a $150 budget, a $90 rollout booking, and $25 per arm; the evidence does not supply the calculated headroom above the test minimum.",
+    "decision_rule": "Once verification closes, switch to the challenger if its cost per confirmed first verified assigned workflow after an attributed new install is lower than the concurrent control’s and its confirmed workflow verification failure rate is at or below 6.0%. Do not treat pending results as passing."
+   }
+  ],
   "evidence_refs": [
    {
-    "source_id": "case_636",
-    "detail": "Client request and budget"
+    "source_id": "ad_139",
+    "detail": "Current verification copy; 19 confirmed outcomes at $4.21 each, with a 5.0% workflow verification failure rate."
+   },
+   {
+    "source_id": "ad_142",
+    "detail": "Lower cost per outcome at $3.64, but its 8.33% workflow verification failure rate exceeds the 6.0% limit."
    },
    {
     "source_id": "scope_327",
-    "detail": "Northeast region scope with max spend 150 USD"
-   },
-   {
-    "source_id": "ad_139",
-    "detail": "Row meets limit with cap 90 USD"
+    "detail": "Eligible Northeast rollout and follow-up test scope."
    }
   ],
-  "rationale": "Goal: lower cost per verified workflow outcome; Budget: 150 USD total, 90 USD allocated to the best-supported Northeast ad; Secondary limit: verification failure rate ≤6% satisfied by the selected row.",
-  "override_evidence": []
+  "rationale": "To minimize cost per confirmed first verified workflow after install, book ad_139 at its $90 Northeast rollout cap within the $150 budget. Its $4.21 cost per outcome and 5.0% verification failure rate support the booking under the 6.0% limit, but the 95% interval of 0.89–23.61% crosses that limit (n=20). Keep ad_139 funded while it meets the limit; ad_142 would take priority at $3.64 per outcome if its failure rate falls to 6.0% or less.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ]
  },
- "violations_initial": [
-  {
-   "rule": "required.proposed_test",
-   "item": "comparisons",
-   "message": "a proposed comparison was asked for"
-  }
- ],
- "repair_used": true,
- "fallback_used": true,
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": 25.0,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Northeast"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Book the current Copilot ad with mature results first, up to the Northeast rollout cap.",
+   "The controlled test should focus on the sentence about verification.",
+   "A rollout success is an attributed new install followed by a first assigned workflow whose output is verified."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
  "auto_cleaned": 0,
- "violations_after_repair": [
-  {
-   "rule": "cmp.proposed_incomplete",
-   "item": "comparisons[0]",
-   "message": "proposed test needs non-empty arms"
-  },
-  {
-   "rule": "cmp.proposed_incomplete",
-   "item": "comparisons[0]",
-   "message": "proposed test needs non-empty varied"
-  },
-  {
-   "rule": "cmp.proposed_incomplete",
-   "item": "comparisons[0]",
-   "message": "proposed test needs non-empty held_fixed"
-  },
-  {
-   "rule": "cmp.decision_rule",
-   "item": "comparisons[0]",
-   "message": "decision_rule must name both the primary and the secondary metric"
-  }
- ],
+ "citations_dropped": [],
+ "violations_after_repair": [],
  "violations_final": [],
  "notes": [
-  "test cost: 2 arms x 25.0 + fees 0 = 50.0 vs available 60.0",
-  "fallback: added a template proposed test (the model's own was missing or invalid)",
   "test cost: 2 arms x 25.0 + fees 0 = 50.0 vs available 60.0"
  ],
  "calls": [
   {
    "purpose": "parse_question",
-   "model": "openai/gpt-oss-120b",
-   "input_tokens": 0,
-   "output_tokens": 0,
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1139,
+   "cached_tokens": 0,
+   "output_tokens": 280,
+   "cost_usd": 0.005078,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
-   "model": "openai/gpt-oss-120b",
-   "input_tokens": 0,
-   "output_tokens": 0,
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2665,
+   "cached_tokens": 1709,
+   "output_tokens": 829,
+   "cost_usd": 0.010373,
    "fallback_used": false,
-   "cache_hit": true
-  },
-  {
-   "purpose": "repair",
-   "model": "openai/gpt-oss-120b",
-   "input_tokens": 0,
-   "output_tokens": 0,
-   "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 0,
-  "output": 0
+  "input": 3804,
+  "output": 1109,
+  "cost_usd": 0.015451
  },
  "final_row": {
   "case_id": "case_636",
@@ -188,6 +224,18 @@
      "operator": "<=",
      "limit": 6.0,
      "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.7,
+      "high": 7.0,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.89,
+      "high": 23.61,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -213,28 +261,49 @@
      "operator": "<=",
      "limit": 6.0,
      "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 2.4,
+      "high": 5.8,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.32,
+      "high": 25.85,
+      "method": "wilson 95%"
+     }
     }
    }
   ],
-  "creative_recommendations_json": [],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "element": "Verification sentence",
+    "proposed_change": "Replace the second sentence with: “Run your first assigned workflow in your practice organization, then verify its output.”",
+    "reference": "Run the assigned steps and check the result in your practice organization.",
+    "reason": "Make the verification step explicit without changing the release-notes pitch or the Download CTA.",
+    "source_id": "ad_139"
+   }
+  ],
   "comparisons_json": [
    {
     "status": "proposed",
     "arms": [
-     "ad_139 as it runs now",
-     "ad_139 with the creative element named in the request changed"
+     "Control: ad_139 with its current verification sentence",
+     "Challenger: ad_139 with the explicit first-workflow verification sentence"
     ],
     "varied": [
-     "creative element named in the request"
+     "Verification sentence only"
     ],
     "held_fixed": [
-     "audience",
-     "placement",
-     "offer",
-     "copy and CTA not being tested",
-     "spend per arm"
+     "Opening sentence, video, and Download CTA",
+     "Northeast audience and Facebook Feed placement on iOS",
+     "Simultaneous randomized delivery at $25 of media per arm",
+     "Attribution rules and time allowed for workflow verification"
     ],
-    "decision_rule": "Switch to the edit if cost per outcome on first verified assigned workflow after install improves and workflow verification failure rate stays <= 6% once both arms settle.",
+    "finding": "No completed A/B test was supplied; the rollout rows are not a controlled comparison. Buyer inputs are a $150 budget, a $90 rollout booking, and $25 per arm; the evidence does not supply the calculated headroom above the test minimum.",
+    "decision_rule": "Once verification closes, switch to the challenger if its cost per confirmed first verified assigned workflow after an attributed new install is lower than the concurrent control’s and its confirmed workflow verification failure rate is at or below 6.0%. Do not treat pending results as passing.",
     "estimated_cost_usd": 50,
     "available_for_test_usd": 60,
     "fits_budget": true
@@ -250,6 +319,10 @@
     "detail": "Eligible placement in Northeast. Spend cap $150."
    },
    {
+    "source_id": "delivery_810",
+    "detail": "Delivery of ad_139 in scope_327: pooled spend $80.0."
+   },
+   {
     "source_id": "outcome-report_1620",
     "detail": "Qualifying outcome report for ad_139 in scope_327: 19 outcomes."
    },
@@ -262,11 +335,27 @@
     "detail": "Ad limit for ad_139 in scope_327: cap $90 (ad_limit_max_spend)."
    },
    {
+    "source_id": "delivery_811",
+    "detail": "Delivery of ad_142 in scope_327: pooled spend $80.0."
+   },
+   {
+    "source_id": "outcome-report_1622",
+    "detail": "Qualifying outcome report for ad_142 in scope_327: 22 outcomes."
+   },
+   {
+    "source_id": "secondary-report_880",
+    "detail": "workflow_verification_failure_rate for ad_142 in scope_327: 2 of 24 (8.33%), status confirmed."
+   },
+   {
     "source_id": "ad_139",
-    "detail": "Row meets limit with cap 90 USD"
+    "detail": "Current verification copy; 19 confirmed outcomes at $4.21 each, with a 5.0% workflow verification failure rate."
+   },
+   {
+    "source_id": "ad_142",
+    "detail": "Lower cost per outcome at $3.64, but its 8.33% workflow verification failure rate exceeds the 6.0% limit."
    }
   ],
-  "rationale": "Goal: lower cost per verified workflow outcome; Budget: 150 USD total, 90 USD allocated to the best-supported Northeast ad; Secondary limit: verification failure rate ≤6% satisfied by the selected row. Note: 1 model-written item(s) failed verification and were removed."
+  "rationale": "To minimize cost per confirmed first verified workflow after install, book ad_139 at its $90 Northeast rollout cap within the $150 budget. Its $4.21 cost per outcome and 5.0% verification failure rate support the booking under the 6.0% limit, but the 95% interval of 0.89–23.61% crosses that limit (n=20). Keep ad_139 funded while it meets the limit; ad_142 would take priority at $3.64 per outcome if its failure rate falls to 6.0% or less."
  },
- "seconds": 0.0
+ "seconds": 14.6
 }

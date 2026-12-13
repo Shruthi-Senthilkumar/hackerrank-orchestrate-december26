@@ -1,0 +1,316 @@
+{
+ "case_id": "case_626",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1448,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 910,
+ "evidence_ids": [
+  "ad-limit_758",
+  "ad-limit_760",
+  "ad_81",
+  "ad_82",
+  "case_626",
+  "delivery_1304",
+  "delivery_1305",
+  "delivery_1306",
+  "outcome-report_2747",
+  "outcome-report_2748",
+  "outcome-report_2750",
+  "scope_649",
+  "scope_650",
+  "secondary-report_1373",
+  "secondary-report_1374",
+  "secondary-report_1375",
+  "video-segment_205",
+  "video-segment_206",
+  "video-segment_219",
+  "video-segment_220"
+ ],
+ "suggested_allocations": [],
+ "path": "full",
+ "lite_reason": "an unsettled row could outrank a funded row",
+ "risk_notes": [],
+ "flip_thresholds": [],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "scope_649",
+    "detail": "Atlanta is the eligible market, with a $160 spend cap."
+   },
+   {
+    "source_id": "ad_81",
+    "detail": "Atlanta history: 96 qualifying orders on $589.60 in ad spend; confirmed substitution rate of 8.0%. Net value is unavailable."
+   },
+   {
+    "source_id": "ad_82",
+    "detail": "Atlanta history: 128 qualifying orders on $589.60 in ad spend; confirmed substitution rate of 7.23%. Net value is unavailable."
+   }
+  ],
+  "rationale": "Leave Atlanta’s $160 unallocated: the goal is positive net value on each eligible customer’s first paid and fulfilled grocery order after the $1.25 incentive and placement cost. Both placements meet the 10.0% substitution limit (8.0% and 7.23%), but the evidence lacks the signed pre-incentive contribution per qualifying order. Book only the eligible full placement with the highest positive projected net value once the signed contribution is available.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "net_value",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Atlanta"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Credit only the first paid and fulfilled grocery order per eligible customer.",
+   "Treat the reservations as full-budget alternatives and book at most one.",
+   "Leave the budget unallocated if neither placement offers positive net value.",
+   "Project qualifying outcomes by multiplying each reservation price by its historical outcomes per historical ad dollar and rounding down to a whole outcome.",
+   "Subtract the per-order incentive from the signed contribution per qualifying order, then subtract the reservation price from total contribution."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1190,
+   "cached_tokens": 0,
+   "output_tokens": 358,
+   "cost_usd": 0.00596,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2791,
+   "cached_tokens": 1709,
+   "output_tokens": 301,
+   "cost_usd": 0.005345,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3981,
+  "output": 659,
+  "cost_usd": 0.011305
+ },
+ "final_row": {
+  "case_id": "case_626",
+  "allocations_json": [],
+  "unallocated_budget_usd": 160,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_649"
+    },
+    "spend_usd": 589.6,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "numerator": 64,
+     "denominator": 800,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 6.31,
+      "high": 10.09,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_650"
+    },
+    "spend_usd": 589.6,
+    "qualifying_outcomes": 216,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 7.29,
+     "status": "confirmed",
+     "numerator": 56,
+     "denominator": 768,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 5.66,
+      "high": 9.35,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_649"
+    },
+    "spend_usd": 589.6,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 7.23,
+     "status": "confirmed",
+     "numerator": 48,
+     "denominator": 664,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 5.5,
+      "high": 9.45,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_626",
+    "detail": "Request: net_value with $160 budget, secondary substitution_rate <= 10%, evidence cutoff 2026-07-03."
+   },
+   {
+    "source_id": "scope_649",
+    "detail": "Eligible placement in Atlanta. Spend cap $160."
+   },
+   {
+    "source_id": "delivery_1304",
+    "detail": "Delivery of ad_81 in scope_649: pooled spend $589.6."
+   },
+   {
+    "source_id": "outcome-report_2748",
+    "detail": "Qualifying outcome report for ad_81 in scope_649: 96 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1373",
+    "detail": "substitution_rate for ad_81 in scope_649: 64 of 800 (8.0%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_758",
+    "detail": "Ad limit for ad_81 in scope_649: cap $160 (scope_max_spend)."
+   },
+   {
+    "source_id": "scope_650",
+    "detail": "Eligible placement in Monterrey. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1306",
+    "detail": "Delivery of ad_81 in scope_650: pooled spend $589.6."
+   },
+   {
+    "source_id": "outcome-report_2750",
+    "detail": "Qualifying outcome report for ad_81 in scope_650: 216 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1375",
+    "detail": "substitution_rate for ad_81 in scope_650: 56 of 768 (7.29%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1305",
+    "detail": "Delivery of ad_82 in scope_649: pooled spend $589.6."
+   },
+   {
+    "source_id": "outcome-report_2747",
+    "detail": "Qualifying outcome report for ad_82 in scope_649: 128 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1374",
+    "detail": "substitution_rate for ad_82 in scope_649: 48 of 664 (7.23%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_760",
+    "detail": "Ad limit for ad_82 in scope_649: cap $160 (scope_max_spend)."
+   },
+   {
+    "source_id": "ad_81",
+    "detail": "Atlanta history: 96 qualifying orders on $589.60 in ad spend; confirmed substitution rate of 8.0%. Net value is unavailable."
+   },
+   {
+    "source_id": "ad_82",
+    "detail": "Atlanta history: 128 qualifying orders on $589.60 in ad spend; confirmed substitution rate of 7.23%. Net value is unavailable."
+   }
+  ],
+  "rationale": "Leave Atlanta’s $160 unallocated: the goal is positive net value on each eligible customer’s first paid and fulfilled grocery order after the $1.25 incentive and placement cost. Both placements meet the 10.0% substitution limit (8.0% and 7.23%), but the evidence lacks the signed pre-incentive contribution per qualifying order. Book only the eligible full placement with the highest positive projected net value once the signed contribution is available."
+ },
+ "seconds": 9.9
+}

@@ -1,0 +1,458 @@
+{
+ "case_id": "case_128",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 2014,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 1032,
+ "evidence_ids": [
+  "ab-test_128",
+  "ad_09",
+  "ad_11",
+  "ad_145",
+  "arm_01",
+  "arm_02",
+  "case_128",
+  "delivery_532",
+  "delivery_533",
+  "delivery_534",
+  "outcome-report_1120",
+  "outcome-report_1122",
+  "outcome-report_1124",
+  "scope_133",
+  "scope_134",
+  "secondary-report_621",
+  "secondary-report_622",
+  "secondary-report_624"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_09",
+   "scope_id": "scope_133",
+   "allocation_usd": 125.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_09@scope_133: late_gift_fulfillment_rate 5.49% passes <= 6.0% but its 95% interval 3.98-7.55% (n=637) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_09@scope_133",
+   "margin_pp": 0.51,
+   "text": "ad_09@scope_133 stays funded while late_gift_fulfillment_rate stays <= 6.0% (now 5.49%, margin 0.51 points)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_145@scope_133",
+   "settles_on": "2026-12-23",
+   "text": "ad_145@scope_133 has a report still pending (settles 2026-12-23); the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_145",
+    "element": "Caption opening line",
+    "proposed_change": "Lead with “Check holiday pickup availability for this Apple Watch before you order.” Keep the original body copy, Apple Watch image, offer, and Shop Now CTA unchanged. Prepare the edit now, but hold it from paid delivery until the fulfillment limit is confirmed.",
+    "reference": "ad_145 caption opener: “Check holiday pickup availability for this Apple Watch before you order.”",
+    "reason": "The isolated caption edit produced 154 confirmed net fulfilled featured Apple units versus 91 for the control, but the edited ad’s late gift fulfillment rate is still pending.",
+    "source_id": "ad_145"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_128",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opening line: original product opener versus added holiday pickup availability prompt"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "At $814.87 per arm, arm_01 (ad_09) recorded 91 confirmed net fulfilled featured Apple units and met the late gift fulfillment limit at 5.49% (35 of 637). Arm_02 (ad_145) recorded 154 confirmed units, but its late gift fulfillment rate is pending, so it has not established that it meets the 6.0% limit. The test isolated the caption opener."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_09 control: original product opener",
+     "ad_145 treatment: holiday pickup availability opener"
+    ],
+    "varied": [
+     "Addition of the holiday pickup availability line before the original caption"
+    ],
+    "held_fixed": [
+     "Twin Cities audience eligibility",
+     "Facebook feed placement",
+     "Delivery window",
+     "Apple Watch image",
+     "Offer",
+     "Original body copy",
+     "Shop Now CTA",
+     "Equal arm spend"
+    ],
+    "decision_rule": "In a separately approved follow-up, switch from holding spend to funding the edited ad if it beats the concurrent control on confirmed net fulfilled featured Apple units at equal spend and its confirmed late gift fulfillment rate is at or below 6.0%. Count individual paid and fulfilled featured Apple units, deducting canceled or returned units; a pending rate does not qualify."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_128",
+    "detail": "The matched-spend test isolates the caption opener; the edited arm leads on confirmed units but has a pending secondary result."
+   },
+   {
+    "source_id": "ad_09",
+    "detail": "The unchanged control passes at 5.49%, but its 95% interval of 3.98–7.55% crosses the 6.0% limit (n=637)."
+   },
+   {
+    "source_id": "ad_145",
+    "detail": "The pickup-first caption is the required edit; its late gift fulfillment report is pending until 2026-12-23."
+   },
+   {
+    "source_id": "scope_133",
+    "detail": "Twin Cities is the eligible requested market and has a $125 spend cap."
+   }
+  ],
+  "rationale": "The goal is to maximize confirmed net fulfilled featured Apple units in Twin Cities while keeping late gift fulfillment at or below 6.0%. Hold the full $125: the edit is required before the flight, and the edited ad’s rate is pending. The unchanged control passes at 5.49%, but its 95% interval of 3.98–7.55% crosses the limit. Revisit funding when the edited ad’s report settles on 2026-12-23; its 154 confirmed units beat the control’s 91, so fund it if the report confirms a rate at or below 6.0%.",
+  "override_reason": "The suggested $125 funds the unchanged control, which does not satisfy the requirement to apply the edit before the next flight. The edited ad’s secondary report is pending past the 2026-12-22 decision deadline, so no eligible edited row can be funded now.",
+  "override_evidence": [
+   "ad_09",
+   "ad_145",
+   "ab-test_128",
+   "scope_133"
+  ],
+  "asks_for": [
+   "creative_edit",
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "creative_edit",
+  "asks_for": [
+   "creative_edit",
+   "completed_test_analysis"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Twin Cities"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Apply the proposed creative edit before the next flight.",
+   "Count individual featured Apple units that were paid for and fulfilled, deducting canceled or returned units."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "override_accepted: The suggested $125 funds the unchanged control, which does not satisfy the requirement to apply the edit before the next flight. The edited ad’s secondary repor (cites ['ad_09', 'ad_145', 'ab-test_128', 'scope_133'])"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1112,
+   "cached_tokens": 0,
+   "output_tokens": 249,
+   "cost_usd": 0.004714,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3053,
+   "cached_tokens": 1709,
+   "output_tokens": 1110,
+   "cost_usd": 0.013959,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4165,
+  "output": 1359,
+  "cost_usd": 0.018673
+ },
+ "final_row": {
+  "case_id": "case_128",
+  "allocations_json": [],
+  "unallocated_budget_usd": 125,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_133"
+    },
+    "spend_usd": 814.87,
+    "qualifying_outcomes": 91,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 91,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 5.49,
+     "status": "confirmed",
+     "numerator": 35,
+     "denominator": 637,
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 73.27,
+      "high": 111.73,
+      "method": "poisson"
+     },
+     "secondary": {
+      "low": 3.98,
+      "high": 7.55,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_134"
+    },
+    "spend_usd": 692.65,
+    "qualifying_outcomes": 189,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 189,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 4.84,
+     "status": "confirmed",
+     "numerator": 42,
+     "denominator": 868,
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 163.01,
+      "high": 217.95,
+      "method": "poisson"
+     },
+     "secondary": {
+      "low": 3.6,
+      "high": 6.48,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_145",
+    "scope": {
+     "scope_id": "scope_133"
+    },
+    "spend_usd": 814.87,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 154,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "numerator": null,
+     "denominator": null,
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": null
+    },
+    "interval": {
+     "primary": {
+      "low": 130.64,
+      "high": 180.34,
+      "method": "poisson"
+     },
+     "secondary": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_145",
+    "element": "Caption opening line",
+    "proposed_change": "Lead with “Check holiday pickup availability for this Apple Watch before you order.” Keep the original body copy, Apple Watch image, offer, and Shop Now CTA unchanged. Prepare the edit now, but hold it from paid delivery until the fulfillment limit is confirmed.",
+    "reference": "ad_145 caption opener: “Check holiday pickup availability for this Apple Watch before you order.”",
+    "reason": "The isolated caption edit produced 154 confirmed net fulfilled featured Apple units versus 91 for the control, but the edited ad’s late gift fulfillment rate is still pending.",
+    "source_id": "ad_145"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_128",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Caption opening line: original product opener versus added holiday pickup availability prompt"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "At $814.87 per arm, arm_01 (ad_09) recorded 91 confirmed net fulfilled featured Apple units and met the late gift fulfillment limit at 5.49% (35 of 637). Arm_02 (ad_145) recorded 154 confirmed units, but its late gift fulfillment rate is pending, so it has not established that it meets the 6.0% limit. The test isolated the caption opener."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_09 control: original product opener",
+     "ad_145 treatment: holiday pickup availability opener"
+    ],
+    "varied": [
+     "Addition of the holiday pickup availability line before the original caption"
+    ],
+    "held_fixed": [
+     "Twin Cities audience eligibility",
+     "Facebook feed placement",
+     "Delivery window",
+     "Apple Watch image",
+     "Offer",
+     "Original body copy",
+     "Shop Now CTA",
+     "Equal arm spend"
+    ],
+    "decision_rule": "In a separately approved follow-up, switch from holding spend to funding the edited ad if it beats the concurrent control on confirmed net fulfilled featured Apple units at equal spend and its confirmed late gift fulfillment rate is at or below 6.0%. Count individual paid and fulfilled featured Apple units, deducting canceled or returned units; a pending rate does not qualify.",
+    "sample_size_per_arm": 1721,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.050 vs 0.072), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_128",
+    "detail": "Request: max_confirmed_outcomes with $125 budget, secondary late_gift_fulfillment_rate <= 6%, evidence cutoff 2026-12-19."
+   },
+   {
+    "source_id": "scope_133",
+    "detail": "Eligible placement in Twin Cities. Spend cap $125."
+   },
+   {
+    "source_id": "delivery_532",
+    "detail": "Delivery of ad_09 in scope_133: pooled spend $814.87."
+   },
+   {
+    "source_id": "outcome-report_1120",
+    "detail": "Qualifying outcome report for ad_09 in scope_133: 91 outcomes."
+   },
+   {
+    "source_id": "secondary-report_621",
+    "detail": "late_gift_fulfillment_rate for ad_09 in scope_133: 35 of 637 (5.49%), status confirmed."
+   },
+   {
+    "source_id": "scope_134",
+    "detail": "Eligible placement in Chicago. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_534",
+    "detail": "Delivery of ad_11 in scope_134: pooled spend $692.65."
+   },
+   {
+    "source_id": "outcome-report_1124",
+    "detail": "Qualifying outcome report for ad_11 in scope_134: 189 outcomes."
+   },
+   {
+    "source_id": "secondary-report_624",
+    "detail": "late_gift_fulfillment_rate for ad_11 in scope_134: 42 of 868 (4.84%), status confirmed."
+   },
+   {
+    "source_id": "delivery_533",
+    "detail": "Delivery of ad_145 in scope_133: pooled spend $814.87."
+   },
+   {
+    "source_id": "outcome-report_1122",
+    "detail": "Qualifying outcome report for ad_145 in scope_133: 154 outcomes."
+   },
+   {
+    "source_id": "secondary-report_622",
+    "detail": "late_gift_fulfillment_rate for ad_145 in scope_133: None of None (None%), status pending."
+   },
+   {
+    "source_id": "ab-test_128",
+    "detail": "The matched-spend test isolates the caption opener; the edited arm leads on confirmed units but has a pending secondary result."
+   },
+   {
+    "source_id": "ad_09",
+    "detail": "The unchanged control passes at 5.49%, but its 95% interval of 3.98–7.55% crosses the 6.0% limit (n=637)."
+   },
+   {
+    "source_id": "ad_145",
+    "detail": "The pickup-first caption is the required edit; its late gift fulfillment report is pending until 2026-12-23."
+   }
+  ],
+  "rationale": "The goal is to maximize confirmed net fulfilled featured Apple units in Twin Cities while keeping late gift fulfillment at or below 6.0%. Hold the full $125: the edit is required before the flight, and the edited ad’s rate is pending. The unchanged control passes at 5.49%, but its 95% interval of 3.98–7.55% crosses the limit. Revisit funding when the edited ad’s report settles on 2026-12-23; its 154 confirmed units beat the control’s 91, so fund it if the report confirms a rate at or below 6.0%."
+ },
+ "seconds": 17.9
+}

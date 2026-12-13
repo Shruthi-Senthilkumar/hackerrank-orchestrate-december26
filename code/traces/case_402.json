@@ -1,0 +1,453 @@
+{
+ "case_id": "case_402",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1403,
+ "pack_sections": [],
+ "model_view_tokens": 803,
+ "evidence_ids": [
+  "ad-limit_574",
+  "ad-limit_575",
+  "ad_67",
+  "ad_68",
+  "ad_70",
+  "case_402",
+  "delivery_2430",
+  "delivery_2431",
+  "delivery_2432",
+  "outcome-report_5096",
+  "outcome-report_5098",
+  "outcome-report_5100",
+  "scope_1425",
+  "scope_1426",
+  "secondary-report_2441",
+  "secondary-report_2442",
+  "secondary-report_2443"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_67",
+   "scope_id": "scope_1425",
+   "allocation_usd": 52.0
+  },
+  {
+   "ad_variant_id": "ad_68",
+   "scope_id": "scope_1426",
+   "allocation_usd": 83.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_67@scope_1425",
+   "margin_pp": 2.67,
+   "text": "ad_67@scope_1425 stays funded while stock_related_cancellation_rate stays <= 8.0% (now 5.33%, margin 2.67 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_68@scope_1426",
+   "margin_pp": 3.12,
+   "text": "ad_68@scope_1426 stays funded while stock_related_cancellation_rate stays <= 8.0% (now 4.88%, margin 3.12 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_67@scope_1425",
+   "runner_up": "ad_68@scope_1426",
+   "current": 7.02,
+   "threshold": 10.54,
+   "text": "funding shifts from ad_67@scope_1425 to ad_68@scope_1426 if the top row's cost per outcome rises above 10.54 (now 7.02)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_70@scope_1425",
+   "secondary_pct": 13.04,
+   "limit_pct": 8.0,
+   "text": "ad_70@scope_1425 has a better cost_per_outcome (5.09) but its stock_related_cancellation_rate 13.04% misses <= 8.0%; it would win if that reached 8.0% or better"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope_id": "scope_1425",
+    "allocation_usd": 52.0
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope_id": "scope_1426",
+    "allocation_usd": 83.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_67",
+    "element": "Retailer availability message placement",
+    "proposed_change": "For the test variant, show the retailer availability line before the festive montage rather than after it. Keep the wording and the “Learn more” CTA unchanged.",
+    "reference": "“Look for the featured Red Bull multipack at a participating retailer.”",
+    "reason": "Changing only the placement tests whether shoppers respond better when they see where to look for the multipack before the festive montage.",
+    "source_id": "ad_67"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: retailer availability line after the festive montage",
+     "Variant: retailer availability line before the festive montage"
+    ],
+    "varied": [
+     "Placement of the retailer availability line relative to the festive montage"
+    ],
+    "held_fixed": [
+     "Retailer availability wording",
+     "Festive montage footage and duration",
+     "Total video length",
+     "Learn more CTA",
+     "Audience and delivery settings within each market",
+     "Measurement window and fulfillment counting rule"
+    ],
+    "finding": "Awaiting approval; the proposed test does not affect today's spend.",
+    "decision_rule": "Switch to availability first only if it delivers a lower confirmed cost per fulfilled featured multipack order than montage first and a confirmed stock-related cancellation rate of 8.0% or less. Count each paid featured multipack order once, upon fulfillment."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_67",
+    "detail": "Greater London: $7.02 per fulfilled order and 5.33% stock-related cancellations; the $52 ad cap supports the current allocation. The retailer availability copy is the line to test."
+   },
+   {
+    "source_id": "ad_68",
+    "detail": "West Midlands: $10.54 per fulfilled order and 4.88% stock-related cancellations; the $83 ad cap supports the current allocation."
+   },
+   {
+    "source_id": "ad_70",
+    "detail": "Greater London: $5.09 per fulfilled order, but 13.04% stock-related cancellations exceed the 8.0% limit."
+   }
+  ],
+  "rationale": "To minimize cost per fulfilled featured multipack order, allocate the $145 budget as $52 to Greater London and $83 to the West Midlands. Their stock-related cancellation rates are 5.33% and 4.88%, respectively, both within the 8.0% limit. The follow-up awaits approval and does not affect today's spend; no completed-test results were supplied. Revisit the split if either funded ad exceeds 8.0% cancellations, if London's cost per fulfilled order rises above $10.54, or if ad_70 reaches 8.0% cancellations or less while retaining its $5.09 cost per order.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Split $145 across the two approved markets.",
+   "Count each paid order for the featured multipack once it is fulfilled.",
+   "The proposed creative test is awaiting approval.",
+   "Recommend a comparison only if it addresses whether retailer availability should appear before the festive montage."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1141,
+   "cached_tokens": 0,
+   "output_tokens": 282,
+   "cost_usd": 0.005102,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2873,
+   "cached_tokens": 1709,
+   "output_tokens": 814,
+   "cost_usd": 0.010639,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4014,
+  "output": 1096,
+  "cost_usd": 0.015741
+ },
+ "final_row": {
+  "case_id": "case_402",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1425"
+    },
+    "allocation_usd": 52
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1426"
+    },
+    "allocation_usd": 83
+   }
+  ],
+  "unallocated_budget_usd": 10,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1425"
+    },
+    "spend_usd": 1622.61,
+    "qualifying_outcomes": 231,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.02,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 5.33,
+     "status": "confirmed",
+     "numerator": 44,
+     "denominator": 825,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.17,
+      "high": 8.03,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.0,
+      "high": 7.08,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1426"
+    },
+    "spend_usd": 1622.61,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 10.54,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 4.88,
+     "status": "confirmed",
+     "numerator": 44,
+     "denominator": 902,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 9.0,
+      "high": 12.42,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.65,
+      "high": 6.49,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_70",
+    "scope": {
+     "scope_id": "scope_1425"
+    },
+    "spend_usd": 1622.61,
+    "qualifying_outcomes": 319,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.09,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "unit": "percent",
+     "value": 13.04,
+     "status": "confirmed",
+     "numerator": 165,
+     "denominator": 1265,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 4.56,
+      "high": 5.69,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 11.3,
+      "high": 15.01,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "element": "Retailer availability message placement",
+    "proposed_change": "For the test variant, show the retailer availability line before the festive montage rather than after it. Keep the wording and the “Learn more” CTA unchanged.",
+    "reference": "“Look for the featured Red Bull multipack at a participating retailer.”",
+    "reason": "Changing only the placement tests whether shoppers respond better when they see where to look for the multipack before the festive montage.",
+    "source_id": "ad_67"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: retailer availability line after the festive montage",
+     "Variant: retailer availability line before the festive montage"
+    ],
+    "varied": [
+     "Placement of the retailer availability line relative to the festive montage"
+    ],
+    "held_fixed": [
+     "Retailer availability wording",
+     "Festive montage footage and duration",
+     "Total video length",
+     "Learn more CTA",
+     "Audience and delivery settings within each market",
+     "Measurement window and fulfillment counting rule"
+    ],
+    "finding": "Awaiting approval; the proposed test does not affect today's spend.",
+    "decision_rule": "Switch to availability first only if it delivers a lower confirmed cost per fulfilled featured multipack order than montage first and a confirmed stock-related cancellation rate of 8.0% or less. Count each paid featured multipack order once, upon fulfillment."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_402",
+    "detail": "Request: cost_per_outcome with $145 budget, secondary stock_related_cancellation_rate <= 8%, evidence cutoff 2026-12-16."
+   },
+   {
+    "source_id": "scope_1425",
+    "detail": "Eligible placement in Greater London. Spend cap $145."
+   },
+   {
+    "source_id": "delivery_2430",
+    "detail": "Delivery of ad_67 in scope_1425: pooled spend $1622.61."
+   },
+   {
+    "source_id": "outcome-report_5096",
+    "detail": "Qualifying outcome report for ad_67 in scope_1425: 231 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2441",
+    "detail": "stock_related_cancellation_rate for ad_67 in scope_1425: 44 of 825 (5.33%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_574",
+    "detail": "Ad limit for ad_67 in scope_1425: cap $52 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "scope_1426",
+    "detail": "Eligible placement in West Midlands. Spend cap $145."
+   },
+   {
+    "source_id": "delivery_2431",
+    "detail": "Delivery of ad_68 in scope_1426: pooled spend $1622.61."
+   },
+   {
+    "source_id": "outcome-report_5098",
+    "detail": "Qualifying outcome report for ad_68 in scope_1426: 154 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2442",
+    "detail": "stock_related_cancellation_rate for ad_68 in scope_1426: 44 of 902 (4.88%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_575",
+    "detail": "Ad limit for ad_68 in scope_1426: cap $83 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "delivery_2432",
+    "detail": "Delivery of ad_70 in scope_1425: pooled spend $1622.61."
+   },
+   {
+    "source_id": "outcome-report_5100",
+    "detail": "Qualifying outcome report for ad_70 in scope_1425: 319 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2443",
+    "detail": "stock_related_cancellation_rate for ad_70 in scope_1425: 165 of 1265 (13.04%), status confirmed."
+   },
+   {
+    "source_id": "ad_67",
+    "detail": "Greater London: $7.02 per fulfilled order and 5.33% stock-related cancellations; the $52 ad cap supports the current allocation. The retailer availability copy is the line to test."
+   },
+   {
+    "source_id": "ad_68",
+    "detail": "West Midlands: $10.54 per fulfilled order and 4.88% stock-related cancellations; the $83 ad cap supports the current allocation."
+   },
+   {
+    "source_id": "ad_70",
+    "detail": "Greater London: $5.09 per fulfilled order, but 13.04% stock-related cancellations exceed the 8.0% limit."
+   }
+  ],
+  "rationale": "To minimize cost per fulfilled featured multipack order, allocate the $145 budget as $52 to Greater London and $83 to the West Midlands. Their stock-related cancellation rates are 5.33% and 4.88%, respectively, both within the 8.0% limit. The follow-up awaits approval and does not affect today's spend; no completed-test results were supplied. Revisit the split if either funded ad exceeds 8.0% cancellations, if London's cost per fulfilled order rises above $10.54, or if ad_70 reaches 8.0% cancellations or less while retaining its $5.09 cost per order."
+ },
+ "seconds": 14.8
+}

@@ -1,0 +1,394 @@
+{
+ "case_id": "case_235",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1298,
+ "pack_sections": [],
+ "model_view_tokens": 716,
+ "evidence_ids": [
+  "ad-limit_94",
+  "ad_54",
+  "ad_55",
+  "case_235",
+  "delivery_986",
+  "delivery_987",
+  "delivery_988",
+  "outcome-report_2025",
+  "outcome-report_2026",
+  "outcome-report_2029",
+  "scope_442",
+  "scope_443",
+  "secondary-report_1055",
+  "secondary-report_1056",
+  "secondary-report_1057"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_55",
+   "scope_id": "scope_442",
+   "allocation_usd": 65.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_55@scope_442: qualified_demo_no_show_rate 18.06% passes <= 20.0% but its 95% interval 14.04-22.91% (n=288) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_55@scope_442",
+   "margin_pp": 1.94,
+   "text": "ad_55@scope_442 stays funded while qualified_demo_no_show_rate stays <= 20.0% (now 18.06%, margin 1.94 points)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_54@scope_442",
+   "settles_on": "2026-01-18",
+   "text": "ad_54@scope_442 has a report still pending (settles 2026-01-18); the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope_id": "scope_442",
+    "allocation_usd": 65.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "ad_55",
+    "detail": "In the Northeast, ad_55 recorded 50 confirmed attended qualified demos at $9.86 each and an 18.06% no-show rate, passing the 20.0% limit; its spending cap is $65."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "The Northeast cohort passes the no-show limit at 17.65%, but its attended-demo count is pending, not zero, and settles on 2026-01-18, after the decision deadline. The West Coast result of 10 confirmed demos is from an ineligible scope. No completed A/B test results were supplied."
+   }
+  ],
+  "rationale": "To minimize cost per attended qualified Token Spend Management demo, counting one per qualifying company, commit $65 of the $130 budget to Northeast ad_55 and leave the rest unallocated. Its 18.06% no-show rate passes the 20.0% limit, but the 95% interval of 14.04–22.91% crosses it. Defer the ad_54 edit and follow-up test because the cohort is pending, not a confirmed zero. Keep ad_55 funded while its no-show rate stays at or below 20.0%, and revisit ad_54 when its report settles on 2026-01-18, proposing a follow-up only if the settled count is zero.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [
+   "ad_54"
+  ],
+  "constraints": [
+   "Recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero.",
+   "Count one attended Token Spend Management demo per qualifying company."
+  ]
+ },
+ "violations_initial": [
+  {
+   "rule": "required.creative",
+   "item": "creative_recommendations",
+   "message": "a creative edit or brief was asked for"
+  },
+  {
+   "rule": "required.proposed_test",
+   "item": "comparisons",
+   "message": "a proposed comparison was asked for"
+  }
+ ],
+ "repair_used": true,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2698,
+   "cached_tokens": 1709,
+   "output_tokens": 499,
+   "cost_usd": 0.007139,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1143,
+   "cached_tokens": 0,
+   "output_tokens": 832,
+   "cost_usd": 0.010606,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3841,
+  "output": 1331,
+  "cost_usd": 0.017745
+ },
+ "final_row": {
+  "case_id": "case_235",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_442"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_442"
+    },
+    "spend_usd": 415.25,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 17.65,
+     "status": "confirmed",
+     "numerator": 30,
+     "denominator": 170,
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 12.65,
+      "high": 24.07,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_443"
+    },
+    "spend_usd": 207.6,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 20.76,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 16.98,
+     "status": "confirmed",
+     "numerator": 27,
+     "denominator": 159,
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 11.29,
+      "high": 43.36,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 11.94,
+      "high": 23.58,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_442"
+    },
+    "spend_usd": 493.1,
+    "qualifying_outcomes": 50,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.86,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 18.06,
+     "status": "confirmed",
+     "numerator": 52,
+     "denominator": 288,
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 7.48,
+      "high": 13.29,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 14.04,
+      "high": 22.91,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "Demo call-to-action copy",
+    "proposed_change": "If the Northeast report settles at zero confirmed attended qualified demos on 2026-01-18, revise the call to action to ask prospects to book a Token Spend Management demo and state what the demo will cover. Leave the rest of the ad unchanged.",
+    "reason": "Clarifying what prospects are booking gives them a more specific reason to attend. Do not make the edit while the count is pending.",
+    "source_id": "ad_54"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_54 with the current call to action",
+     "ad_54 with the revised call to action"
+    ],
+    "varied": [
+     "Demo call-to-action copy"
+    ],
+    "held_fixed": [
+     "Northeast audience and targeting",
+     "Placements",
+     "Budget per arm",
+     "Landing page",
+     "All other ad elements"
+    ],
+    "decision_rule": "Run the test only if the Northeast report settles at zero confirmed attended qualified demos on 2026-01-18. Once both arms' results have settled, prefer the arm with the lower cost per confirmed attended qualified demo among arms with a no-show rate at or below 20.0%. Count no more than one demo per qualifying company. If neither arm meets the no-show limit and records at least one qualifying demo, declare no winner."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_235",
+    "detail": "Request: cost_per_outcome with $130 budget, secondary qualified_demo_no_show_rate <= 20%, evidence cutoff 2026-01-13."
+   },
+   {
+    "source_id": "scope_442",
+    "detail": "Eligible placement in Northeast. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_986",
+    "detail": "Delivery of ad_54 in scope_442: pooled spend $415.25."
+   },
+   {
+    "source_id": "outcome-report_2026",
+    "detail": "Qualifying outcome report for ad_54 in scope_442: None outcomes."
+   },
+   {
+    "source_id": "secondary-report_1055",
+    "detail": "qualified_demo_no_show_rate for ad_54 in scope_442: 30 of 170 (17.65%), status confirmed."
+   },
+   {
+    "source_id": "scope_443",
+    "detail": "Eligible placement in West Coast. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_988",
+    "detail": "Delivery of ad_54 in scope_443: pooled spend $207.6."
+   },
+   {
+    "source_id": "outcome-report_2029",
+    "detail": "Qualifying outcome report for ad_54 in scope_443: 10 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1057",
+    "detail": "qualified_demo_no_show_rate for ad_54 in scope_443: 27 of 159 (16.98%), status confirmed."
+   },
+   {
+    "source_id": "delivery_987",
+    "detail": "Delivery of ad_55 in scope_442: pooled spend $493.1."
+   },
+   {
+    "source_id": "outcome-report_2025",
+    "detail": "Qualifying outcome report for ad_55 in scope_442: 50 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1056",
+    "detail": "qualified_demo_no_show_rate for ad_55 in scope_442: 52 of 288 (18.06%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_94",
+    "detail": "Ad limit for ad_55 in scope_442: cap $65 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_55",
+    "detail": "In the Northeast, ad_55 recorded 50 confirmed attended qualified demos at $9.86 each and an 18.06% no-show rate, passing the 20.0% limit; its spending cap is $65."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "The Northeast cohort passes the no-show limit at 17.65%, but its attended-demo count is pending, not zero, and settles on 2026-01-18, after the decision deadline. The West Coast result of 10 confirmed demos is from an ineligible scope. No completed A/B test results were supplied."
+   }
+  ],
+  "rationale": "To minimize cost per attended qualified Token Spend Management demo, counting one per qualifying company, commit $65 of the $130 budget to Northeast ad_55 and leave the rest unallocated. Its 18.06% no-show rate passes the 20.0% limit, but the 95% interval of 14.04–22.91% crosses it. Defer the ad_54 edit and follow-up test because the cohort is pending, not a confirmed zero. Keep ad_55 funded while its no-show rate stays at or below 20.0%, and revisit ad_54 when its report settles on 2026-01-18, proposing a follow-up only if the settled count is zero."
+ },
+ "seconds": 17.3
+}

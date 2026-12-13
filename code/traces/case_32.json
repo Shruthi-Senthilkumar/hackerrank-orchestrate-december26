@@ -1,40 +1,20 @@
 {
  "case_id": "case_32",
  "input": "sample_marketing_requests.csv",
+ "run_id": "5b-smoke29",
  "model_config": {
-  "reasoning": "openai/gpt-oss-120b",
-  "fallbacks": [
-   "openai/gpt-oss-120b",
-   "openai/gpt-oss-20b"
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
   ]
  },
- "parsed": {
-  "question_type": "ab_test_design",
-  "asks_for": [
-   "allocation",
-   "completed_test_analysis",
-   "ab_test_proposal"
-  ],
-  "per_ad_unit_values": [],
-  "min_confirmed_outcomes": null,
-  "per_arm_test_cost_usd": null,
-  "one_time_fees": [],
-  "number_of_arms": null,
-  "test_start_date": null,
-  "required_per_arm": null,
-  "available_per_arm": null,
-  "daily_capacity_per_arm": null,
-  "review_days": null,
-  "result_needed_by": null,
-  "markets_named": [],
-  "ads_named": [],
-  "constraints": []
- },
  "parser_drops": [],
- "pack_tokens": 1407,
- "pack_sections": [
-  "video"
- ],
+ "pack_tokens": 1606,
+ "pack_sections": [],
  "model_view_tokens": 806,
  "evidence_ids": [
   "ab-test_32",
@@ -60,6 +40,23 @@
  ],
  "path": "full",
  "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_102@scope_123",
+   "margin_pp": 6.0,
+   "text": "ad_102@scope_123 stays funded while paid_pickup_cancellation_rate stays <= 8.0% (now 2.0%, margin 6.0 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_102@scope_123",
+   "runner_up": "ad_101@scope_123",
+   "current": 2.0,
+   "threshold": 3.0,
+   "text": "funding shifts from ad_102@scope_123 to ad_101@scope_123 if the top row's cost per outcome rises above 3.0 (now 2.0)"
+  }
+ ],
  "tool_calls": [],
  "raw_plan": {
   "allocations": [
@@ -69,7 +66,16 @@
     "allocation_usd": 40.0
    }
   ],
-  "creative_recommendations": [],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "Beverage photo framing",
+    "proposed_change": "Make two matched versions of the still: a tight crop centered on one cup and a wider crop of the same source photo. Change only the crop inside the photo frame.",
+    "reference": "Polaroid-style beverage photography in ad_102",
+    "reason": "The finished test compared different stills, so it cannot establish whether single-cup framing drove the pickup lift.",
+    "source_id": "ad_102"
+   }
+  ],
   "comparisons": [
    {
     "status": "analyzed",
@@ -78,103 +84,163 @@
      "arm_01",
      "arm_02"
     ],
-    "varied": [],
-    "held_fixed": [
-     "audience",
-     "placement",
-     "caption",
-     "total_arm_spend"
+    "varied": [
+     "Full still creative"
     ],
-    "finding": "Arm arm_01 (ad_102) achieved 18 outcomes at $2.0 per outcome; Arm arm_02 (ad_101) achieved 12 outcomes at $3.0 per outcome. Both meet the secondary limit of <=8.0% cancellation."
+    "held_fixed": [
+     "Audience",
+     "Placement",
+     "Caption",
+     "Total arm spend"
+    ],
+    "finding": "At $36 per arm, arm_01 (ad_102) recorded 18 fulfilled paid pickups for the featured tiramisu drinks at $2 per pickup, versus 12 at $3 per pickup for arm_02 (ad_101). Both met the 8.0% paid pickup cancellation limit: arm_01 at 2.0% and arm_02 at 3.0%. This is a difference between the full stills, not an isolated effect of single-cup framing."
    },
    {
     "status": "proposed",
     "arms": [
-     "arm_test",
-     "arm_control"
+     "Wider-crop control",
+     "Tight single-cup crop"
     ],
     "varied": [
-     "framing_element"
+     "Crop inside the beverage photo frame"
     ],
     "held_fixed": [
-     "ad_copy",
-     "audience",
-     "placement",
-     "budget"
+     "Source photo",
+     "Frame size and position",
+     "Layout and on-image text",
+     "Caption and CTA treatment",
+     "Featured drinks and pickup offer",
+     "Los Angeles Facebook Feed audience",
+     "Run window",
+     "Equal arm spend"
     ],
-    "decision_rule": "If the test arm shows a statistically lower paid pickup cancellation rate than the control while keeping spend equal, the framing claim is supported."
+    "finding": "Randomly split the eligible audience between the two arms. Count each fulfilled paid pickup for the advertised matcha or Da Hong Pao oolong tiramisu drink once.",
+    "decision_rule": "Switch to the tight single-cup crop only if it has a lower confirmed cost per fulfilled paid pickup than the wider-crop control and a confirmed paid pickup cancellation rate of 8.0% or less."
    }
   ],
   "evidence_refs": [
    {
-    "source_id": "request",
-    "detail": "Budget $40, objective cost_per_outcome, secondary limit paid_pickup_cancellation_rate <= 8.0%"
-   },
-   {
-    "source_id": "scope_123",
-    "detail": "Eligible scope with max spend $40"
+    "source_id": "ab-test_32",
+    "detail": "Equal-spend comparison of the full stills; framing was not isolated."
    },
    {
     "source_id": "ad_102",
-    "detail": "Ad variant selected for allocation"
+    "detail": "Recommended still and source for the matched crop test."
    },
    {
-    "source_id": "ab-test_32",
-    "detail": "Completed test comparing ad_102 and ad_101"
+    "source_id": "ad_101",
+    "detail": "Other tested still and fallback at $3 per fulfilled paid pickup."
+   },
+   {
+    "source_id": "scope_123",
+    "detail": "Eligible Los Angeles Facebook Feed scope with a $40 spend cap."
    }
   ],
-  "rationale": "The client aims to minimize cost per fulfilled tiramisu drink order within a $40 budget while keeping cancellation rate ≤8.0%. The suggested allocation of ad_102 uses the full budget and meets the limit. A follow‑up test is proposed to isolate the framing effect.",
-  "override_evidence": []
+  "rationale": "Put the full $40 behind ad_102 in Los Angeles to minimize cost per fulfilled paid pickup for the featured tiramisu drinks. It costs $2 per pickup versus $3 for ad_101, and its 2.0% cancellation rate is below the 8.0% limit. Shift to ad_101 if ad_102 rises above $3 per pickup or exceeds the cancellation limit, provided ad_101 still meets that limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "ab_test_proposal",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "ab_test_proposal",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Los Angeles"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Use the existing $40 budget.",
+   "Compare fulfilled pickups at equal spend in the finished test.",
+   "Isolate the effect of single-cup framing in the follow-up.",
+   "Use fulfilled orders for the advertised tiramisu drinks, counting each paid pickup once."
+  ]
  },
  "violations_initial": [
   {
-   "rule": "cite.unknown_id",
-   "item": "evidence_refs[4]",
-   "message": "request does not exist"
-  },
-  {
-   "rule": "cmp.decision_rule",
-   "item": "comparisons[1]",
-   "message": "decision_rule must name both the primary and the secondary metric"
+   "rule": "cmp.element_not_isolated",
+   "item": "comparisons[0]",
+   "message": "test does not isolate one element (held_fixed lacks audience/placement/offer); compare full ads"
   }
  ],
  "repair_used": true,
- "fallback_used": false,
- "auto_cleaned": 1,
- "violations_after_repair": [],
- "violations_final": [],
- "notes": [
-  "auto-cleaned 1 unverifiable model-written citation(s)"
+ "fallback_used": true,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [
+  {
+   "rule": "cmp.element_not_isolated",
+   "item": "comparisons[0]",
+   "message": "test does not isolate one element (held_fixed lacks audience/placement/offer); compare full ads"
+  },
+  {
+   "rule": "required.rationale",
+   "item": "rationale",
+   "message": "rationale is empty"
+  }
  ],
+ "violations_final": [],
+ "notes": [],
  "calls": [
   {
    "purpose": "parse_question",
-   "model": "openai/gpt-oss-120b",
-   "input_tokens": 0,
-   "output_tokens": 0,
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1137,
+   "cached_tokens": 0,
+   "output_tokens": 214,
+   "cost_usd": 0.004414,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
-   "model": "openai/gpt-oss-120b",
-   "input_tokens": 0,
-   "output_tokens": 0,
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2858,
+   "cached_tokens": 1709,
+   "output_tokens": 930,
+   "cost_usd": 0.011769,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "repair",
-   "model": "openai/gpt-oss-20b",
-   "input_tokens": 0,
-   "output_tokens": 0,
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "input_tokens": 1582,
+   "cached_tokens": 0,
+   "output_tokens": 1002,
+   "cost_usd": 0.0,
    "fallback_used": true,
-   "cache_hit": true
+   "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 0,
-  "output": 0
+  "input": 5577,
+  "output": 2146,
+  "cost_usd": 0.016183
  },
  "final_row": {
   "case_id": "case_32",
@@ -212,6 +278,18 @@
      "operator": "<=",
      "limit": 8.0,
      "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 1.72,
+      "high": 5.81,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 1.03,
+      "high": 8.45,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -237,43 +315,55 @@
      "operator": "<=",
      "limit": 8.0,
      "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 1.27,
+      "high": 3.38,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.55,
+      "high": 7.0,
+      "method": "wilson 95%"
+     }
     }
    }
   ],
-  "creative_recommendations_json": [],
-  "comparisons_json": [
+  "creative_recommendations_json": [
    {
-    "status": "analyzed",
-    "comparison_id": "ab-test_32",
-    "arms": [
-     "arm_01",
-     "arm_02"
-    ],
-    "varied": [],
-    "held_fixed": [
-     "audience",
-     "placement",
-     "caption",
-     "total_arm_spend"
-    ],
-    "finding": "Arm arm_01 (ad_102) achieved 18 outcomes at $2.0 per outcome; Arm arm_02 (ad_101) achieved 12 outcomes at $3.0 per outcome. Both meet the secondary limit of <=8.0% cancellation."
-   },
+    "ad_variant_id": "ad_102",
+    "element": "Beverage photo framing",
+    "proposed_change": "Make two matched versions of the still: a tight crop centered on one cup and a wider crop of the same source photo. Change only the crop inside the photo frame.",
+    "reference": "Polaroid-style beverage photography in ad_102",
+    "reason": "The finished test compared different stills, so it cannot establish whether single-cup framing drove the pickup lift.",
+    "source_id": "ad_102"
+   }
+  ],
+  "comparisons_json": [
    {
     "status": "proposed",
     "arms": [
-     "arm_test",
-     "arm_control"
+     "Wider-crop control",
+     "Tight single-cup crop"
     ],
     "varied": [
-     "framing_element"
+     "Crop inside the beverage photo frame"
     ],
     "held_fixed": [
-     "ad_copy",
-     "audience",
-     "placement",
-     "budget"
+     "Source photo",
+     "Frame size and position",
+     "Layout and on-image text",
+     "Caption and CTA treatment",
+     "Featured drinks and pickup offer",
+     "Los Angeles Facebook Feed audience",
+     "Run window",
+     "Equal arm spend"
     ],
-    "decision_rule": "If the test arm shows a statistically lower paid pickup cancellation rate and a lower cost per outcome than the control while keeping spend equal, the framing claim is supported."
+    "finding": "Randomly split the eligible audience between the two arms. Count each fulfilled paid pickup for the advertised matcha or Da Hong Pao oolong tiramisu drink once.",
+    "decision_rule": "Switch to the tight single-cup crop only if it has a lower confirmed cost per fulfilled paid pickup than the wider-crop control and a confirmed paid pickup cancellation rate of 8.0% or less.",
+    "sample_size_per_arm": 880,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.120 vs 0.080), alpha 0.05, power 0.8"
    }
   ],
   "evidence_refs_json": [
@@ -286,6 +376,22 @@
     "detail": "Eligible placement in Los Angeles. Spend cap $40."
    },
    {
+    "source_id": "delivery_518",
+    "detail": "Delivery of ad_101 in scope_123: pooled spend $36.0."
+   },
+   {
+    "source_id": "outcome-report_1036",
+    "detail": "Qualifying outcome report for ad_101 in scope_123: 12 outcomes."
+   },
+   {
+    "source_id": "secondary-report_579",
+    "detail": "paid_pickup_cancellation_rate for ad_101 in scope_123: 3 of 100 (3.0%), status confirmed."
+   },
+   {
+    "source_id": "delivery_517",
+    "detail": "Delivery of ad_102 in scope_123: pooled spend $36.0."
+   },
+   {
     "source_id": "outcome-report_1034",
     "detail": "Qualifying outcome report for ad_102 in scope_123: 18 outcomes."
    },
@@ -294,15 +400,19 @@
     "detail": "paid_pickup_cancellation_rate for ad_102 in scope_123: 2 of 100 (2.0%), status confirmed."
    },
    {
-    "source_id": "ad_102",
-    "detail": "Ad variant selected for allocation"
+    "source_id": "ab-test_32",
+    "detail": "Equal-spend comparison of the full stills; framing was not isolated."
    },
    {
-    "source_id": "ab-test_32",
-    "detail": "Completed test comparing ad_102 and ad_101"
+    "source_id": "ad_102",
+    "detail": "Recommended still and source for the matched crop test."
+   },
+   {
+    "source_id": "ad_101",
+    "detail": "Other tested still and fallback at $3 per fulfilled paid pickup."
    }
   ],
-  "rationale": "The client aims to minimize cost per fulfilled tiramisu drink order within a $40 budget while keeping cancellation rate ≤8.0%. The suggested allocation of ad_102 uses the full budget and meets the limit. A follow‑up test is proposed to isolate the framing effect."
+  "rationale": "Note: 1 model-written item(s) failed verification and were removed."
  },
- "seconds": 1.2
+ "seconds": 39.8
 }

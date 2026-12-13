@@ -1,0 +1,352 @@
+{
+ "case_id": "case_470",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1360,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 811,
+ "evidence_ids": [
+  "ad-limit_740",
+  "ad-limit_742",
+  "ad_101",
+  "ad_102",
+  "case_470",
+  "delivery_1172",
+  "delivery_1173",
+  "delivery_1174",
+  "outcome-report_2451",
+  "outcome-report_2452",
+  "outcome-report_2454",
+  "scope_564",
+  "scope_565",
+  "secondary-report_1241",
+  "secondary-report_1242",
+  "secondary-report_1243"
+ ],
+ "suggested_allocations": [],
+ "path": "full",
+ "lite_reason": "an unsettled row could outrank a funded row",
+ "risk_notes": [],
+ "flip_thresholds": [],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_101",
+     "ad_102"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "Los Angeles Instagram Feed audience",
+     "Reservation price",
+     "Measurement window",
+     "One paid and fulfilled featured tiramisu drink order per order ID",
+     "Per-order incentive"
+    ],
+    "finding": "Both bookings passed the settled cancellation limit. This follow-up is conditional on obtaining the signed contribution per qualifying order; it does not authorize either reservation.",
+    "decision_rule": "Reserve only the booking with the highest positive net value after the $0.60 per-order incentive and media cost, provided its settled paid pickup cancellation rate is at or below 8.0%. If neither qualifies, leave the budget unallocated."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_101",
+    "detail": "Los Angeles: 144 historical qualifying orders on $988.47 in spend; settled paid pickup cancellation rate was 6.19%, which passed. Projected whole-order contribution and net value are unavailable."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "Los Angeles: 108 historical qualifying orders on $988.47 in spend; settled paid pickup cancellation rate was 5.88%, which passed. Projected whole-order contribution and net value are unavailable."
+   },
+   {
+    "source_id": "scope_564",
+    "detail": "Los Angeles is eligible, with a $135 spend cap."
+   }
+  ],
+  "rationale": "Leave the $135 Los Angeles budget unallocated: neither booking is confirmed to pay back its media cost. Both pass the 8.0% paid pickup cancellation limit, but the pack lacks the signed contribution per qualifying order and the computed whole-order projections needed to compare net value after the $0.60 incentive. Reserve at most one booking once those figures establish which eligible option has the highest positive net value.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "net_value",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Los Angeles"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Compare only approved bookings.",
+   "Credit one paid and fulfilled featured tiramisu drink order per order ID.",
+   "Treat the reservations as full-budget alternatives and reserve at most one.",
+   "Leave the budget unallocated if neither reservation offers positive net value.",
+   "Project whole qualifying outcomes by multiplying the reservation price by historical outcomes per historical ad dollar and rounding down."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1201,
+   "cached_tokens": 0,
+   "output_tokens": 334,
+   "cost_usd": 0.005742,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2690,
+   "cached_tokens": 1709,
+   "output_tokens": 606,
+   "cost_usd": 0.008193,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3891,
+  "output": 940,
+  "cost_usd": 0.013935
+ },
+ "final_row": {
+  "case_id": "case_470",
+  "allocations_json": [],
+  "unallocated_budget_usd": 135,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_564"
+    },
+    "spend_usd": 988.47,
+    "qualifying_outcomes": 144,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 6.19,
+     "status": "confirmed",
+     "numerator": 54,
+     "denominator": 873,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 4.77,
+      "high": 7.98,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_564"
+    },
+    "spend_usd": 988.47,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.88,
+     "status": "confirmed",
+     "numerator": 35,
+     "denominator": 595,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 4.26,
+      "high": 8.07,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_565"
+    },
+    "spend_usd": 988.47,
+    "qualifying_outcomes": 243,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "unit": "percent",
+     "value": 5.38,
+     "status": "confirmed",
+     "numerator": 45,
+     "denominator": 837,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 4.04,
+      "high": 7.12,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_101",
+     "ad_102"
+    ],
+    "varied": [
+     "Full ad creative"
+    ],
+    "held_fixed": [
+     "Los Angeles Instagram Feed audience",
+     "Reservation price",
+     "Measurement window",
+     "One paid and fulfilled featured tiramisu drink order per order ID",
+     "Per-order incentive"
+    ],
+    "finding": "Both bookings passed the settled cancellation limit. This follow-up is conditional on obtaining the signed contribution per qualifying order; it does not authorize either reservation.",
+    "decision_rule": "Reserve only the booking with the highest positive net value after the $0.60 per-order incentive and media cost, provided its settled paid pickup cancellation rate is at or below 8.0%. If neither qualifies, leave the budget unallocated."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_470",
+    "detail": "Request: net_value with $135 budget, secondary paid_pickup_cancellation_rate <= 8%, evidence cutoff 2026-07-24."
+   },
+   {
+    "source_id": "scope_564",
+    "detail": "Eligible placement in Los Angeles. Spend cap $135."
+   },
+   {
+    "source_id": "delivery_1173",
+    "detail": "Delivery of ad_101 in scope_564: pooled spend $988.47."
+   },
+   {
+    "source_id": "outcome-report_2451",
+    "detail": "Qualifying outcome report for ad_101 in scope_564: 144 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1242",
+    "detail": "paid_pickup_cancellation_rate for ad_101 in scope_564: 54 of 873 (6.19%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_740",
+    "detail": "Ad limit for ad_101 in scope_564: cap $135 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_1172",
+    "detail": "Delivery of ad_102 in scope_564: pooled spend $988.47."
+   },
+   {
+    "source_id": "outcome-report_2452",
+    "detail": "Qualifying outcome report for ad_102 in scope_564: 108 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1241",
+    "detail": "paid_pickup_cancellation_rate for ad_102 in scope_564: 35 of 595 (5.88%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_742",
+    "detail": "Ad limit for ad_102 in scope_564: cap $135 (scope_max_spend)."
+   },
+   {
+    "source_id": "scope_565",
+    "detail": "Eligible placement in Ho Chi Minh City. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1174",
+    "detail": "Delivery of ad_102 in scope_565: pooled spend $988.47."
+   },
+   {
+    "source_id": "outcome-report_2454",
+    "detail": "Qualifying outcome report for ad_102 in scope_565: 243 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1243",
+    "detail": "paid_pickup_cancellation_rate for ad_102 in scope_565: 45 of 837 (5.38%), status confirmed."
+   },
+   {
+    "source_id": "ad_101",
+    "detail": "Los Angeles: 144 historical qualifying orders on $988.47 in spend; settled paid pickup cancellation rate was 6.19%, which passed. Projected whole-order contribution and net value are unavailable."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "Los Angeles: 108 historical qualifying orders on $988.47 in spend; settled paid pickup cancellation rate was 5.88%, which passed. Projected whole-order contribution and net value are unavailable."
+   }
+  ],
+  "rationale": "Leave the $135 Los Angeles budget unallocated: neither booking is confirmed to pay back its media cost. Both pass the 8.0% paid pickup cancellation limit, but the pack lacks the signed contribution per qualifying order and the computed whole-order projections needed to compare net value after the $0.60 incentive. Reserve at most one booking once those figures establish which eligible option has the highest positive net value."
+ },
+ "seconds": 13.8
+}

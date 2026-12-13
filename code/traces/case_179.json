@@ -1,0 +1,322 @@
+{
+ "case_id": "case_179",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1303,
+ "pack_sections": [],
+ "model_view_tokens": 692,
+ "evidence_ids": [
+  "ad_09",
+  "ad_11",
+  "case_179",
+  "delivery_937",
+  "delivery_938",
+  "delivery_939",
+  "outcome-report_1913",
+  "outcome-report_1915",
+  "outcome-report_1917",
+  "scope_409",
+  "scope_410",
+  "secondary-report_1006",
+  "secondary-report_1007",
+  "secondary-report_1008"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_09",
+   "scope_id": "scope_409",
+   "allocation_usd": 125.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [
+  "ad_09@scope_409: late_gift_fulfillment_rate 6.0% passes <= 6.0% but its 95% interval 4.37-8.19% (n=600) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_09@scope_409",
+   "margin_pp": 0.0,
+   "text": "ad_09@scope_409 stays funded while late_gift_fulfillment_rate stays <= 6.0% (now 6.0%, margin 0.0 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_09@scope_409",
+   "runner_up": "ad_11@scope_409",
+   "current": 198,
+   "threshold": 153,
+   "text": "funding shifts from ad_09@scope_409 to ad_11@scope_409 if the top row's confirmed outcomes fall below 153 (now 198)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope_id": "scope_409",
+    "allocation_usd": 125.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "The plan maximizes net fulfilled featured Apple units, assigning the full $125 to ad_09 in scope_409 for 198 confirmed outcomes. It meets the late gift fulfillment cap at 6.0% (limit 6%, zero-point margin), though the 95% interval is 4.37–8.19%. The plan would shift to ad_11 in scope_409 if ad_09’s confirmed outcomes fall below 153.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Next spend is $125.",
+   "Late gift fulfillment rate must not exceed 6%.",
+   "Count individual featured Apple units that were paid for and fulfilled, deducting canceled or returned units."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1114,
+   "cached_tokens": 0,
+   "output_tokens": 179,
+   "cost_usd": 0.004018,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 788,
+   "cached_tokens": 0,
+   "output_tokens": 361,
+   "cost_usd": 0.000259,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 1902,
+  "output": 540,
+  "cost_usd": 0.004277
+ },
+ "final_row": {
+  "case_id": "case_179",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_409"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_409"
+    },
+    "spend_usd": 870.39,
+    "qualifying_outcomes": 198,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 198,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 6.0,
+     "status": "confirmed",
+     "numerator": 36,
+     "denominator": 600,
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 171.38,
+      "high": 227.58,
+      "method": "poisson"
+     },
+     "secondary": {
+      "low": 4.37,
+      "high": 8.19,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_410"
+    },
+    "spend_usd": 1088.01,
+    "qualifying_outcomes": 252,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 252,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 5.0,
+     "status": "confirmed",
+     "numerator": 45,
+     "denominator": 900,
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 221.84,
+      "high": 285.11,
+      "method": "poisson"
+     },
+     "secondary": {
+      "low": 3.76,
+      "high": 6.62,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_409"
+    },
+    "spend_usd": 870.39,
+    "qualifying_outcomes": 153,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 153,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 4.0,
+     "status": "confirmed",
+     "numerator": 30,
+     "denominator": 750,
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 129.72,
+      "high": 179.26,
+      "method": "poisson"
+     },
+     "secondary": {
+      "low": 2.82,
+      "high": 5.65,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_179",
+    "detail": "Request: max_confirmed_outcomes with $125 budget, secondary late_gift_fulfillment_rate <= 6%, evidence cutoff 2026-12-20."
+   },
+   {
+    "source_id": "scope_409",
+    "detail": "Eligible placement in Twin Cities. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_937",
+    "detail": "Delivery of ad_09 in scope_409: pooled spend $870.39."
+   },
+   {
+    "source_id": "outcome-report_1913",
+    "detail": "Qualifying outcome report for ad_09 in scope_409: 198 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1006",
+    "detail": "late_gift_fulfillment_rate for ad_09 in scope_409: 36 of 600 (6.0%), status confirmed."
+   },
+   {
+    "source_id": "scope_410",
+    "detail": "Eligible placement in Chicago. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_939",
+    "detail": "Delivery of ad_09 in scope_410: pooled spend $1088.01."
+   },
+   {
+    "source_id": "outcome-report_1917",
+    "detail": "Qualifying outcome report for ad_09 in scope_410: 252 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1008",
+    "detail": "late_gift_fulfillment_rate for ad_09 in scope_410: 45 of 900 (5.0%), status confirmed."
+   },
+   {
+    "source_id": "delivery_938",
+    "detail": "Delivery of ad_11 in scope_409: pooled spend $870.39."
+   },
+   {
+    "source_id": "outcome-report_1915",
+    "detail": "Qualifying outcome report for ad_11 in scope_409: 153 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1007",
+    "detail": "late_gift_fulfillment_rate for ad_11 in scope_409: 30 of 750 (4.0%), status confirmed."
+   }
+  ],
+  "rationale": "The plan maximizes net fulfilled featured Apple units, assigning the full $125 to ad_09 in scope_409 for 198 confirmed outcomes. It meets the late gift fulfillment cap at 6.0% (limit 6%, zero-point margin), though the 95% interval is 4.37–8.19%. The plan would shift to ad_11 in scope_409 if ad_09’s confirmed outcomes fall below 153."
+ },
+ "seconds": 7.0
+}

@@ -1,0 +1,442 @@
+{
+ "case_id": "case_75",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [
+  "ad 'ad_54' not valid"
+ ],
+ "pack_tokens": 1437,
+ "pack_sections": [],
+ "model_view_tokens": 834,
+ "evidence_ids": [
+  "ad-limit_638",
+  "ad-limit_641",
+  "ad_161",
+  "ad_54",
+  "ad_55",
+  "case_75",
+  "delivery_1989",
+  "delivery_1990",
+  "delivery_1991",
+  "outcome-report_4180",
+  "outcome-report_4182",
+  "outcome-report_4184",
+  "scope_1102",
+  "scope_1103",
+  "secondary-report_2053",
+  "secondary-report_2054",
+  "secondary-report_2055"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_54",
+   "scope_id": "scope_1102",
+   "allocation_usd": 130.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_54@scope_1102: qualified_demo_no_show_rate 17.74% passes <= 20.0% but its 95% interval 12.02-25.4% (n=124) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_54@scope_1102",
+   "margin_pp": 2.26,
+   "text": "ad_54@scope_1102 stays funded while qualified_demo_no_show_rate stays <= 20.0% (now 17.74%, margin 2.26 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_54@scope_1102",
+   "runner_up": "ad_55@scope_1102",
+   "current": 12.58,
+   "threshold": 12.58,
+   "text": "funding shifts from ad_54@scope_1102 to ad_55@scope_1102 if the top row's cost per outcome rises above 12.58 (now 12.58)"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_54"
+   },
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_55"
+   },
+   "error": null
+  }
+ ],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope_id": "scope_1102",
+    "allocation_usd": 130.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "Spend ownership cue",
+    "proposed_change": "Make the ownership line more prominent in the refresh. Keep it next to the dashboard so viewers see that spend can be traced to a team, project, or key where available. Keep the Learn More button unchanged for the test.",
+    "reference": "The dashboard graphic beneath “AI costs. Clearer ownership.” and the line “See spend by team, project or key where available.”",
+    "reason": "The ownership line tells Finance who is behind the spend; a dashboard showing only totals would lose that message.",
+    "source_id": "ad_54"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_54 current ownership layout",
+     "ad_54 refresh with a more prominent ownership line"
+    ],
+    "varied": [
+     "Visual prominence of the team, project, or key ownership line"
+    ],
+    "held_fixed": [
+     "Northeast reserved LinkedIn placement and audience",
+     "Dashboard graphic, headline, and body copy",
+     "Learn More button",
+     "Delivery settings and measurement window",
+     "One attended qualified Token Spend Management demo per qualifying company"
+    ],
+    "decision_rule": "Switch to the refresh only if its confirmed cost per attended qualified Token Spend Management demo is below the control's $12.58 baseline and its confirmed qualified-demo no-show rate is at or below 20.0%."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_1102",
+    "detail": "Eligible Northeast LinkedIn feed placement with a $130 spend cap."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "The art emphasizes spend ownership and the actual button is Learn More. Confirmed cost per attended qualified demo is $12.58; the no-show rate is 17.74%."
+   },
+   {
+    "source_id": "ad_55",
+    "detail": "The art emphasizes tracing changes by provider and model, and the actual button is Request a demo. Confirmed cost per attended qualified demo is $12.58; the no-show rate is 16.98%."
+   }
+  ],
+  "rationale": "Allocate the $130 Northeast budget to ad_54 at $12.58 per attended qualified Token Spend Management demo, counting one per qualifying company. Its 17.74% no-show rate passes the 20.0% limit, though the 95% interval of 12.02–25.4% crosses it. The signed placement note is missing, so the allocation is provisional: the verified unit pairs ownership art with a Learn More button. Revisit the plan if the signed note conflicts with that pairing or no-shows exceed 20.0%; shift to ad_55 if ad_54’s cost per demo rises above $12.58 and ad_55 still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Use the reserved placement.",
+   "Reconcile the signed placement note with the actual art and button.",
+   "Credit one attended Token Spend Management demo per qualifying company."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1171,
+   "cached_tokens": 0,
+   "output_tokens": 293,
+   "cost_usd": 0.005272,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2810,
+   "cached_tokens": 1709,
+   "output_tokens": 233,
+   "cost_usd": 0.004703,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3215,
+   "cached_tokens": 2807,
+   "output_tokens": 869,
+   "cost_usd": 0.009787,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 7196,
+  "output": 1395,
+  "cost_usd": 0.019762
+ },
+ "final_row": {
+  "case_id": "case_75",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1102"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_161",
+    "scope": {
+     "scope_id": "scope_1103"
+    },
+    "spend_usd": 543.25,
+    "qualifying_outcomes": 70,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.76,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 17.35,
+     "status": "confirmed",
+     "numerator": 34,
+     "denominator": 196,
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.14,
+      "high": 9.96,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 12.69,
+      "high": 23.26,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1102"
+    },
+    "spend_usd": 503.2,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 12.58,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 17.74,
+     "status": "confirmed",
+     "numerator": 22,
+     "denominator": 124,
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 9.24,
+      "high": 17.61,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 12.02,
+      "high": 25.4,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_1102"
+    },
+    "spend_usd": 503.2,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 12.58,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 16.98,
+     "status": "confirmed",
+     "numerator": 27,
+     "denominator": 159,
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 9.24,
+      "high": 17.61,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 11.94,
+      "high": 23.58,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "Spend ownership cue",
+    "proposed_change": "Make the ownership line more prominent in the refresh. Keep it next to the dashboard so viewers see that spend can be traced to a team, project, or key where available. Keep the Learn More button unchanged for the test.",
+    "reference": "The dashboard graphic beneath “AI costs. Clearer ownership.” and the line “See spend by team, project or key where available.”",
+    "reason": "The ownership line tells Finance who is behind the spend; a dashboard showing only totals would lose that message.",
+    "source_id": "ad_54"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_54 current ownership layout",
+     "ad_54 refresh with a more prominent ownership line"
+    ],
+    "varied": [
+     "Visual prominence of the team, project, or key ownership line"
+    ],
+    "held_fixed": [
+     "Northeast reserved LinkedIn placement and audience",
+     "Dashboard graphic, headline, and body copy",
+     "Learn More button",
+     "Delivery settings and measurement window",
+     "One attended qualified Token Spend Management demo per qualifying company"
+    ],
+    "decision_rule": "Switch to the refresh only if its confirmed cost per attended qualified Token Spend Management demo is below the control's $12.58 baseline and its confirmed qualified-demo no-show rate is at or below 20.0%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_75",
+    "detail": "Request: cost_per_outcome with $130 budget, secondary qualified_demo_no_show_rate <= 20%, evidence cutoff 2026-01-15."
+   },
+   {
+    "source_id": "scope_1103",
+    "detail": "Eligible placement in West Coast. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1991",
+    "detail": "Delivery of ad_161 in scope_1103: pooled spend $543.25."
+   },
+   {
+    "source_id": "outcome-report_4184",
+    "detail": "Qualifying outcome report for ad_161 in scope_1103: 70 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2055",
+    "detail": "qualified_demo_no_show_rate for ad_161 in scope_1103: 34 of 196 (17.35%), status confirmed."
+   },
+   {
+    "source_id": "scope_1102",
+    "detail": "Eligible placement in Northeast. Spend cap $130."
+   },
+   {
+    "source_id": "delivery_1989",
+    "detail": "Delivery of ad_54 in scope_1102: pooled spend $503.2."
+   },
+   {
+    "source_id": "outcome-report_4180",
+    "detail": "Qualifying outcome report for ad_54 in scope_1102: 40 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2053",
+    "detail": "qualified_demo_no_show_rate for ad_54 in scope_1102: 22 of 124 (17.74%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_638",
+    "detail": "Ad limit for ad_54 in scope_1102: cap $130 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_1990",
+    "detail": "Delivery of ad_55 in scope_1102: pooled spend $503.2."
+   },
+   {
+    "source_id": "outcome-report_4182",
+    "detail": "Qualifying outcome report for ad_55 in scope_1102: 40 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2054",
+    "detail": "qualified_demo_no_show_rate for ad_55 in scope_1102: 27 of 159 (16.98%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_641",
+    "detail": "Ad limit for ad_55 in scope_1102: cap $130 (scope_max_spend)."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "The art emphasizes spend ownership and the actual button is Learn More. Confirmed cost per attended qualified demo is $12.58; the no-show rate is 17.74%."
+   },
+   {
+    "source_id": "ad_55",
+    "detail": "The art emphasizes tracing changes by provider and model, and the actual button is Request a demo. Confirmed cost per attended qualified demo is $12.58; the no-show rate is 16.98%."
+   }
+  ],
+  "rationale": "Allocate the $130 Northeast budget to ad_54 at $12.58 per attended qualified Token Spend Management demo, counting one per qualifying company. Its 17.74% no-show rate passes the 20.0% limit, though the 95% interval of 12.02–25.4% crosses it. The signed placement note is missing, so the allocation is provisional: the verified unit pairs ownership art with a Learn More button. Revisit the plan if the signed note conflicts with that pairing or no-shows exceed 20.0%; shift to ad_55 if ad_54’s cost per demo rises above $12.58 and ad_55 still meets the limit."
+ },
+ "seconds": 19.2
+}

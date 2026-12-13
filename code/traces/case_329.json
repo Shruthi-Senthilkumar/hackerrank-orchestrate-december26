@@ -1,0 +1,392 @@
+{
+ "case_id": "case_329",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1293,
+ "pack_sections": [],
+ "model_view_tokens": 694,
+ "evidence_ids": [
+  "ad_71",
+  "ad_72",
+  "case_329",
+  "delivery_1066",
+  "delivery_1067",
+  "delivery_1068",
+  "outcome-report_2209",
+  "outcome-report_2211",
+  "outcome-report_2214",
+  "scope_493",
+  "scope_494",
+  "scope_495",
+  "secondary-report_1135",
+  "secondary-report_1136",
+  "secondary-report_1137"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_72",
+   "scope_id": "scope_493",
+   "allocation_usd": 150.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_72@scope_493: invalid_campaign_code_rate 8.0% passes <= 10.0% but its 95% interval 5.52-11.46% (n=325) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_72@scope_493",
+   "margin_pp": 2.0,
+   "text": "ad_72@scope_493 stays funded while invalid_campaign_code_rate stays <= 10.0% (now 8.0%, margin 2.0 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_72@scope_493",
+   "runner_up": "ad_71@scope_494",
+   "current": 2.8,
+   "threshold": 4.0,
+   "text": "funding shifts from ad_72@scope_493 to ad_71@scope_494 if the top row's cost per outcome rises above 4.0 (now 2.8)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope_id": "scope_493",
+    "allocation_usd": 150.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_72 in Parbhani (scope_493)",
+     "ad_71 in Nashik (scope_494)"
+    ],
+    "varied": [
+     "Existing ad and delivery scope as a bundle"
+    ],
+    "held_fixed": [
+     "Instagram Feed placement",
+     "Reporting window",
+     "Receipt verification and one eligible paid purchase per campaign code",
+     "Invalid campaign code rate definition"
+    ],
+    "decision_rule": "Switch to Nashik if its confirmed cost per verified eligible in-store purchase is lower and its invalid campaign code rate is at most 10.0%, or if Parbhani's invalid campaign code rate exceeds 10.0% and Nashik still meets that limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_72",
+    "detail": "In eligible Parbhani, the ad recorded 120 confirmed purchases at $2.80 each and an 8.0% invalid campaign code rate."
+   },
+   {
+    "source_id": "scope_493",
+    "detail": "The eligible Parbhani scope has a $150 spend cap."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "In eligible Nashik, the ad recorded 84 confirmed purchases at $4.00 each and a 6.67% invalid campaign code rate."
+   },
+   {
+    "source_id": "scope_495",
+    "detail": "The nonparticipating catchment is ineligible despite a reported $2.24 cost per outcome."
+   }
+  ],
+  "rationale": "Put the full $150 into Parbhani to minimize cost per receipt-verified eligible purchase: $2.80 per purchase with an 8.0% invalid campaign code rate, below the 10.0% limit. Directions taps signal intent, not payment; only one eligible paid purchase per campaign code counts, and the available data do not show where people drop off between tap and purchase. Parbhani passes on the observed rate, but its 95% interval of 5.52–11.46% crosses the limit. Move funding to Nashik if it still meets the 10.0% limit and Parbhani either exceeds that limit or rises above Nashik’s current $4.00 cost per verified purchase.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "diagnosis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation",
+   "diagnosis"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Budget: $150",
+   "Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+   "Invalid campaign code rate must be at most 10.0%."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1098,
+   "cached_tokens": 0,
+   "output_tokens": 183,
+   "cost_usd": 0.004026,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2723,
+   "cached_tokens": 1709,
+   "output_tokens": 707,
+   "cost_usd": 0.009269,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3821,
+  "output": 890,
+  "cost_usd": 0.013295
+ },
+ "final_row": {
+  "case_id": "case_329",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_493"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_494"
+    },
+    "spend_usd": 335.76,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.0,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 6.67,
+     "status": "confirmed",
+     "numerator": 30,
+     "denominator": 450,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.23,
+      "high": 5.01,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.71,
+      "high": 9.36,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_493"
+    },
+    "spend_usd": 335.76,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.8,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "numerator": 26,
+     "denominator": 325,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.34,
+      "high": 3.37,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.52,
+      "high": 11.46,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_495"
+    },
+    "spend_usd": 335.76,
+    "qualifying_outcomes": 150,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.24,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 7.07,
+     "status": "confirmed",
+     "numerator": 42,
+     "denominator": 594,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 1.91,
+      "high": 2.64,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.27,
+      "high": 9.42,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_72 in Parbhani (scope_493)",
+     "ad_71 in Nashik (scope_494)"
+    ],
+    "varied": [
+     "Existing ad and delivery scope as a bundle"
+    ],
+    "held_fixed": [
+     "Instagram Feed placement",
+     "Reporting window",
+     "Receipt verification and one eligible paid purchase per campaign code",
+     "Invalid campaign code rate definition"
+    ],
+    "decision_rule": "Switch to Nashik if its confirmed cost per verified eligible in-store purchase is lower and its invalid campaign code rate is at most 10.0%, or if Parbhani's invalid campaign code rate exceeds 10.0% and Nashik still meets that limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_329",
+    "detail": "Request: cost_per_outcome with $150 budget, secondary invalid_campaign_code_rate <= 10%, evidence cutoff 2026-05-21."
+   },
+   {
+    "source_id": "scope_494",
+    "detail": "Eligible placement in Nashik. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1067",
+    "detail": "Delivery of ad_71 in scope_494: pooled spend $335.76."
+   },
+   {
+    "source_id": "outcome-report_2211",
+    "detail": "Qualifying outcome report for ad_71 in scope_494: 84 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1136",
+    "detail": "invalid_campaign_code_rate for ad_71 in scope_494: 30 of 450 (6.67%), status confirmed."
+   },
+   {
+    "source_id": "scope_493",
+    "detail": "Eligible placement in Parbhani. Spend cap $150."
+   },
+   {
+    "source_id": "delivery_1066",
+    "detail": "Delivery of ad_72 in scope_493: pooled spend $335.76."
+   },
+   {
+    "source_id": "outcome-report_2209",
+    "detail": "Qualifying outcome report for ad_72 in scope_493: 120 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1135",
+    "detail": "invalid_campaign_code_rate for ad_72 in scope_493: 26 of 325 (8.0%), status confirmed."
+   },
+   {
+    "source_id": "scope_495",
+    "detail": "Eligible placement in nonparticipating parlour catchment. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1068",
+    "detail": "Delivery of ad_72 in scope_495: pooled spend $335.76."
+   },
+   {
+    "source_id": "outcome-report_2214",
+    "detail": "Qualifying outcome report for ad_72 in scope_495: 150 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1137",
+    "detail": "invalid_campaign_code_rate for ad_72 in scope_495: 42 of 594 (7.07%), status confirmed."
+   },
+   {
+    "source_id": "ad_72",
+    "detail": "In eligible Parbhani, the ad recorded 120 confirmed purchases at $2.80 each and an 8.0% invalid campaign code rate."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "In eligible Nashik, the ad recorded 84 confirmed purchases at $4.00 each and a 6.67% invalid campaign code rate."
+   }
+  ],
+  "rationale": "Put the full $150 into Parbhani to minimize cost per receipt-verified eligible purchase: $2.80 per purchase with an 8.0% invalid campaign code rate, below the 10.0% limit. Directions taps signal intent, not payment; only one eligible paid purchase per campaign code counts, and the available data do not show where people drop off between tap and purchase. Parbhani passes on the observed rate, but its 95% interval of 5.52–11.46% crosses the limit. Move funding to Nashik if it still meets the 10.0% limit and Parbhani either exceeds that limit or rises above Nashik’s current $4.00 cost per verified purchase."
+ },
+ "seconds": 12.5
+}

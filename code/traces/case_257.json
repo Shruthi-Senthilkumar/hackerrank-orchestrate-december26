@@ -1,0 +1,422 @@
+{
+ "case_id": "case_257",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1411,
+ "pack_sections": [],
+ "model_view_tokens": 815,
+ "evidence_ids": [
+  "ad_164",
+  "ad_63",
+  "ad_64",
+  "case_257",
+  "delivery_2116",
+  "delivery_2117",
+  "delivery_2118",
+  "outcome-report_4445",
+  "outcome-report_4447",
+  "outcome-report_4449",
+  "scope_1192",
+  "scope_1193",
+  "secondary-report_2164",
+  "secondary-report_2165",
+  "secondary-report_2166"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_63",
+   "scope_id": "scope_1192",
+   "allocation_usd": 140.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_63@scope_1192",
+   "margin_pp": 3.33,
+   "text": "ad_63@scope_1192 stays funded while install_eligibility_rejection_rate stays <= 5.0% (now 1.67%, margin 3.33 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_63@scope_1192",
+   "runner_up": "ad_64@scope_1192",
+   "current": 7.75,
+   "threshold": 7.75,
+   "text": "funding shifts from ad_63@scope_1192 to ad_64@scope_1192 if the top row's cost per outcome rises above 7.75 (now 7.75)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope_id": "scope_1192",
+    "allocation_usd": 140.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_63",
+    "element": "First-session copy",
+    "proposed_change": "Keep the “INTRODUCING | BATTLE ROYALE” banner, the “GAMBLING PROBLEM? CALL 1-800-GAMBLER” line, and the “Install Now” CTA. Test replacing the current copy with: “Eligible adults: Install the DraftKings fantasy app. On your first open, explore how Battle Royale works.”",
+    "reference": "Image: “INTRODUCING | BATTLE ROYALE | GAMBLING PROBLEM? CALL 1-800-GAMBLER”. Current copy: “Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.”",
+    "reason": "The new copy makes the install-to-first-open sequence explicit while keeping the Battle Royale explainer required for placement approval.",
+    "source_id": "ad_63"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: current ad_63 Battle Royale copy",
+     "Challenger: ad_63 with explicit install-to-first-open copy"
+    ],
+    "varied": [
+     "First-session copy only"
+    ],
+    "held_fixed": [
+     "Battle Royale banner and responsible-gambling line",
+     "Install Now CTA",
+     "Eligible iOS Facebook Feed audience in scope_1192",
+     "Test window and attribution rules, counting one eligible attributed first app open after a new install"
+    ],
+    "decision_rule": "Switch to the placement-approved challenger if its confirmed cost per eligible attributed first app open is lower than the control's and its confirmed install eligibility rejection rate is at or below 5.0%. Otherwise, keep the control only while it meets the same rejection-rate limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_63",
+    "detail": "The Battle Royale explainer recorded 78 confirmed eligible first opens at $7.75 per open and a 1.67% install eligibility rejection rate, below the 5.0% limit."
+   },
+   {
+    "source_id": "ad_64",
+    "detail": "The full ad recorded 78 confirmed eligible first opens at $7.75 per open and a 2.27% rejection rate, also below the limit, but it does not show the required Battle Royale explainer. The evidence pack provides no completed A/B test record, so these delivery rows cannot isolate the effect of first-session copy."
+   },
+   {
+    "source_id": "scope_1192",
+    "detail": "Eligible Facebook Feed iOS placement with a $140 spend cap."
+   },
+   {
+    "source_id": "scope_1193",
+    "detail": "Ineligible placement, so ad_164 cannot receive funding here."
+   }
+  ],
+  "rationale": "Commit the $140 budget to ad_63 to minimize cost per eligible attributed first app open: it costs $7.75 per open, meets the 5.0% rejection limit at 1.67%, and uses the required Battle Royale explainer. The delivery rows do not establish whether plainer copy improves verified opens. Revisit funding if ad_63 loses confirmed compliance with the 5.0% limit or its cost rises above $7.75; ad_64 is a fallback only if it satisfies the placement requirement.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "creative_edit",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Placement approval requires the shipped creative to use the Battle Royale first-session explainer.",
+   "Count one eligible first app open following a new install attributed to the ad."
+  ]
+ },
+ "violations_initial": [
+  {
+   "rule": "creative.quote_not_found",
+   "item": "creative_recommendations[0]",
+   "message": "quoted text not found in ad copy or on-screen text: INTRODUCING | BATTLE ROYALE | GAMBLING PROBLEM? CALL 1-800-G"
+  }
+ ],
+ "repair_used": true,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1122,
+   "cached_tokens": 0,
+   "output_tokens": 307,
+   "cost_usd": 0.005314,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2769,
+   "cached_tokens": 1709,
+   "output_tokens": 942,
+   "cost_usd": 0.011711,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1485,
+   "cached_tokens": 0,
+   "output_tokens": 845,
+   "cost_usd": 0.01142,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 5376,
+  "output": 2094,
+  "cost_usd": 0.028445
+ },
+ "final_row": {
+  "case_id": "case_257",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1192"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_164",
+    "scope": {
+     "scope_id": "scope_1193"
+    },
+    "spend_usd": 736.08,
+    "qualifying_outcomes": 114,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.46,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 2.24,
+     "status": "confirmed",
+     "numerator": 18,
+     "denominator": 804,
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.37,
+      "high": 7.83,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 1.42,
+      "high": 3.51,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1192"
+    },
+    "spend_usd": 604.38,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.75,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 1.67,
+     "status": "confirmed",
+     "numerator": 6,
+     "denominator": 360,
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.21,
+      "high": 9.8,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.77,
+      "high": 3.59,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1192"
+    },
+    "spend_usd": 604.38,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.75,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 2.27,
+     "status": "confirmed",
+     "numerator": 6,
+     "denominator": 264,
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.21,
+      "high": 9.8,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 1.05,
+      "high": 4.87,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "element": "First-session copy",
+    "proposed_change": "Keep the “INTRODUCING | BATTLE ROYALE” banner, the “GAMBLING PROBLEM? CALL 1-800-GAMBLER” line, and the “Install Now” CTA. Test replacing the current copy with: “Eligible adults: Install the DraftKings fantasy app. On your first open, explore how Battle Royale works.”",
+    "reference": "Current copy: “Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.”",
+    "reason": "The new copy makes the install-to-first-open sequence explicit while keeping the Battle Royale explainer required for placement approval.",
+    "source_id": "ad_63"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: current ad_63 Battle Royale copy",
+     "Challenger: ad_63 with explicit install-to-first-open copy"
+    ],
+    "varied": [
+     "First-session copy only"
+    ],
+    "held_fixed": [
+     "Battle Royale banner and responsible-gambling line",
+     "Install Now CTA",
+     "Eligible iOS Facebook Feed audience in scope_1192",
+     "Test window and attribution rules, counting one eligible attributed first app open after a new install"
+    ],
+    "decision_rule": "Switch to the placement-approved challenger if its confirmed cost per eligible attributed first app open is lower than the control's and its confirmed install eligibility rejection rate is at or below 5.0%. Otherwise, keep the control only while it meets the same rejection-rate limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_257",
+    "detail": "Request: cost_per_outcome with $140 budget, secondary install_eligibility_rejection_rate <= 5%, evidence cutoff 2026-09-17."
+   },
+   {
+    "source_id": "scope_1193",
+    "detail": "Eligible placement in designated area B. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2118",
+    "detail": "Delivery of ad_164 in scope_1193: pooled spend $736.08."
+   },
+   {
+    "source_id": "outcome-report_4449",
+    "detail": "Qualifying outcome report for ad_164 in scope_1193: 114 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2166",
+    "detail": "install_eligibility_rejection_rate for ad_164 in scope_1193: 18 of 804 (2.24%), status confirmed."
+   },
+   {
+    "source_id": "scope_1192",
+    "detail": "Eligible placement in designated area A. Spend cap $140."
+   },
+   {
+    "source_id": "delivery_2116",
+    "detail": "Delivery of ad_63 in scope_1192: pooled spend $604.38."
+   },
+   {
+    "source_id": "outcome-report_4445",
+    "detail": "Qualifying outcome report for ad_63 in scope_1192: 78 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2164",
+    "detail": "install_eligibility_rejection_rate for ad_63 in scope_1192: 6 of 360 (1.67%), status confirmed."
+   },
+   {
+    "source_id": "delivery_2117",
+    "detail": "Delivery of ad_64 in scope_1192: pooled spend $604.38."
+   },
+   {
+    "source_id": "outcome-report_4447",
+    "detail": "Qualifying outcome report for ad_64 in scope_1192: 78 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2165",
+    "detail": "install_eligibility_rejection_rate for ad_64 in scope_1192: 6 of 264 (2.27%), status confirmed."
+   },
+   {
+    "source_id": "ad_63",
+    "detail": "The Battle Royale explainer recorded 78 confirmed eligible first opens at $7.75 per open and a 1.67% install eligibility rejection rate, below the 5.0% limit."
+   },
+   {
+    "source_id": "ad_64",
+    "detail": "The full ad recorded 78 confirmed eligible first opens at $7.75 per open and a 2.27% rejection rate, also below the limit, but it does not show the required Battle Royale explainer. The evidence pack provides no completed A/B test record, so these delivery rows cannot isolate the effect of first-session copy."
+   }
+  ],
+  "rationale": "Commit the $140 budget to ad_63 to minimize cost per eligible attributed first app open: it costs $7.75 per open, meets the 5.0% rejection limit at 1.67%, and uses the required Battle Royale explainer. The delivery rows do not establish whether plainer copy improves verified opens. Revisit funding if ad_63 loses confirmed compliance with the 5.0% limit or its cost rises above $7.75; ad_64 is a fallback only if it satisfies the placement requirement."
+ },
+ "seconds": 27.6
+}

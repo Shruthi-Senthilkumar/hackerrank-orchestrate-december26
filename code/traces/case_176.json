@@ -1,0 +1,476 @@
+{
+ "case_id": "case_176",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [
+  "ad 'Google Pixel' not valid"
+ ],
+ "pack_tokens": 1613,
+ "pack_sections": [
+  "peers"
+ ],
+ "model_view_tokens": 1011,
+ "evidence_ids": [
+  "ad_41",
+  "ad_42",
+  "ad_44",
+  "case_176",
+  "delivery_2061",
+  "delivery_2062",
+  "delivery_2063",
+  "delivery_728",
+  "delivery_729",
+  "outcome-report_1058",
+  "outcome-report_1060",
+  "outcome-report_4331",
+  "outcome-report_4333",
+  "outcome-report_4335",
+  "scope_1154",
+  "scope_1155",
+  "scope_265",
+  "scope_266",
+  "secondary-report_2116",
+  "secondary-report_2117",
+  "secondary-report_2118",
+  "secondary-report_590",
+  "secondary-report_591"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_41",
+   "scope_id": "scope_1154",
+   "allocation_usd": 160.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_41@scope_1154: eligible_fold8_return_rate 7.69% passes <= 10.0% but its 95% interval 5.68-10.34% (n=507) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_41@scope_1154",
+   "margin_pp": 2.31,
+   "text": "ad_41@scope_1154 stays funded while eligible_fold8_return_rate stays <= 10.0% (now 7.69%, margin 2.31 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_41@scope_1154",
+   "runner_up": "ad_42@scope_1154",
+   "current": 6.18,
+   "threshold": 8.43,
+   "text": "funding shifts from ad_41@scope_1154 to ad_42@scope_1154 if the top row's cost per outcome rises above 8.43 (now 6.18)"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_video_segments",
+   "args": {
+    "delivery_id": "delivery_2064"
+   },
+   "error": "delivery_id is not part of this case"
+  }
+ ],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope_id": "scope_1154",
+    "allocation_usd": 160.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "element": "Opening hook",
+    "proposed_change": "Open on a familiar group chat as friends make weekend plans, then reveal the Galaxy Z Fold8. Opening copy: “New phone. Same group chat.” CTA: “Learn More.”",
+    "reference": "Google Pixel copy: “Your inner circle just got brighter.”",
+    "reason": "Borrow the peer's focus on close friends, not its performance target. Put the conversation first so shoppers immediately see what matters about switching.",
+    "source_id": "ad_44"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_41 therapist-session opening",
+     "Challenger: group-chat opening with “New phone. Same group chat.”"
+    ],
+    "varied": [
+     "Opening scene and opening copy"
+    ],
+    "held_fixed": [
+     "Rest of the video and Learn More CTA",
+     "Eligible California Facebook Feed audience, placement, and delivery window",
+     "Spend per arm and return-window measurement rules"
+    ],
+    "decision_rule": "Switch future spend to the challenger only if, after the return window closes, it has a lower cost per confirmed retained eligible Fold8 switcher order than the control and its confirmed eligible Fold8 return rate is at or below 10.0%. Count at most one paid, fulfilled order per eligible household, and only if it is kept through the return window."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_41",
+    "detail": "California's lowest supported cost was $6.18 per retained eligible Fold8 switcher order, with 195 confirmed orders. The 7.69% return-rate point estimate passes, but its 95% interval of 5.68%–10.34% (n=507) crosses the limit."
+   },
+   {
+    "source_id": "ad_42",
+    "detail": "California is the fallback at $8.43 per retained order and a 7.94% return rate. The Texas row is ineligible despite its $4.37 cost per retained order."
+   },
+   {
+    "source_id": "scope_1154",
+    "detail": "Eligible California scope with a $160 spend cap."
+   },
+   {
+    "source_id": "ad_44",
+    "detail": "Not a comparable engagement benchmark: Pixel measured completed messaging demos and demo errors among U.S. Android feature explorers over a three-day secondary window, not retained Fold8 orders and returns through the return window among eligible California shoppers. The requested reference extract, delivery_2064, was unavailable for this case, so the creative idea uses the available Pixel copy only."
+   }
+  ],
+  "rationale": "Put the $160 budget into ad_41 in eligible California to minimize cost per retained Fold8 switcher order ($6.18). Its 7.69% return rate passes the 10.0% limit, but the 95% interval of 5.68%–10.34% crosses it. Google Pixel is creative inspiration, not an engagement target, and the requested extract was unavailable. Reassess if ad_41's return rate exceeds 10.0%, and shift to ad_42 if ad_41's cost rises above $8.43 and ad_42 still passes the return-rate limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "benchmark_check",
+   "allocation",
+   "new_creative_brief"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "benchmark_check",
+  "asks_for": [
+   "benchmark_check",
+   "allocation",
+   "new_creative_brief"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Use delivery_2064 as the reference extract for this review.",
+   "Suggest one idea from the peer creative and cite the detail that inspired it.",
+   "Count one paid and fulfilled Fold8 switcher order per eligible household only if the order is kept through the return window."
+  ]
+ },
+ "violations_initial": [
+  {
+   "rule": "required.brief_parts",
+   "item": "creative_recommendations",
+   "message": "a new-creative brief needs scene, copy and CTA"
+  }
+ ],
+ "repair_used": true,
+ "fallback_used": true,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [
+  {
+   "rule": "required.brief_parts",
+   "item": "creative_recommendations",
+   "message": "a new-creative brief needs scene, copy and CTA"
+  }
+ ],
+ "violations_final": [
+  {
+   "rule": "required.brief_parts",
+   "item": "creative_recommendations",
+   "message": "a new-creative brief needs scene, copy and CTA"
+  }
+ ],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1144,
+   "cached_tokens": 0,
+   "output_tokens": 378,
+   "cost_usd": 0.006068,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3071,
+   "cached_tokens": 1709,
+   "output_tokens": 160,
+   "cost_usd": 0.004495,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3152,
+   "cached_tokens": 3068,
+   "output_tokens": 884,
+   "cost_usd": 0.009315,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1449,
+   "cached_tokens": 0,
+   "output_tokens": 979,
+   "cost_usd": 0.012688,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 8816,
+  "output": 2401,
+  "cost_usd": 0.032566
+ },
+ "final_row": {
+  "case_id": "case_176",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1154"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1154"
+    },
+    "spend_usd": 1205.36,
+    "qualifying_outcomes": 195,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.18,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 7.69,
+     "status": "confirmed",
+     "numerator": 39,
+     "denominator": 507,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.37,
+      "high": 7.15,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.68,
+      "high": 10.34,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1154"
+    },
+    "spend_usd": 1205.36,
+    "qualifying_outcomes": 143,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.43,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 7.94,
+     "status": "confirmed",
+     "numerator": 55,
+     "denominator": 693,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 7.16,
+      "high": 10.0,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.15,
+      "high": 10.19,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1155"
+    },
+    "spend_usd": 1419.6,
+    "qualifying_outcomes": 325,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.37,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "unit": "percent",
+     "value": 7.69,
+     "status": "confirmed",
+     "numerator": 48,
+     "denominator": 624,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.92,
+      "high": 4.88,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.85,
+      "high": 10.05,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "element": "Scene",
+    "proposed_change": "Open on a familiar group chat as friends make weekend plans, then reveal the Galaxy Z Fold8.",
+    "reference": "Google Pixel copy: “Your inner circle just got brighter.”",
+    "reason": "Borrow the peer's focus on close friends, not its performance target. Put the conversation first so shoppers immediately see what matters about switching.",
+    "source_id": "ad_44"
+   },
+   {
+    "element": "Copy",
+    "proposed_change": "“New phone. Same group chat.”"
+   },
+   {
+    "element": "CTA",
+    "proposed_change": "Learn More"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_41 therapist-session opening",
+     "Challenger: group-chat opening with “New phone. Same group chat.”"
+    ],
+    "varied": [
+     "Opening scene and opening copy"
+    ],
+    "held_fixed": [
+     "Rest of the video and Learn More CTA",
+     "Eligible California Facebook Feed audience, placement, and delivery window",
+     "Spend per arm and return-window measurement rules"
+    ],
+    "decision_rule": "Switch future spend to the challenger only if, after the return window closes, it has a lower cost per confirmed retained eligible Fold8 switcher order than the control and its confirmed eligible Fold8 return rate is at or below 10.0%. Count at most one paid, fulfilled order per eligible household, and only if it is kept through the return window."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_176",
+    "detail": "Request: cost_per_outcome with $160 budget, secondary eligible_fold8_return_rate <= 10%, evidence cutoff 2026-03-28."
+   },
+   {
+    "source_id": "scope_1154",
+    "detail": "Eligible placement in California. Spend cap $160."
+   },
+   {
+    "source_id": "delivery_2061",
+    "detail": "Delivery of ad_41 in scope_1154: pooled spend $1205.36."
+   },
+   {
+    "source_id": "outcome-report_4331",
+    "detail": "Qualifying outcome report for ad_41 in scope_1154: 195 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2116",
+    "detail": "eligible_fold8_return_rate for ad_41 in scope_1154: 39 of 507 (7.69%), status confirmed."
+   },
+   {
+    "source_id": "delivery_2062",
+    "detail": "Delivery of ad_42 in scope_1154: pooled spend $1205.36."
+   },
+   {
+    "source_id": "outcome-report_4333",
+    "detail": "Qualifying outcome report for ad_42 in scope_1154: 143 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2117",
+    "detail": "eligible_fold8_return_rate for ad_42 in scope_1154: 55 of 693 (7.94%), status confirmed."
+   },
+   {
+    "source_id": "scope_1155",
+    "detail": "Eligible placement in Texas. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2063",
+    "detail": "Delivery of ad_42 in scope_1155: pooled spend $1419.6."
+   },
+   {
+    "source_id": "outcome-report_4335",
+    "detail": "Qualifying outcome report for ad_42 in scope_1155: 325 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2118",
+    "detail": "eligible_fold8_return_rate for ad_42 in scope_1155: 48 of 624 (7.69%), status confirmed."
+   },
+   {
+    "source_id": "ad_41",
+    "detail": "California's lowest supported cost was $6.18 per retained eligible Fold8 switcher order, with 195 confirmed orders. The 7.69% return-rate point estimate passes, but its 95% interval of 5.68%–10.34% (n=507) crosses the limit."
+   },
+   {
+    "source_id": "ad_42",
+    "detail": "California is the fallback at $8.43 per retained order and a 7.94% return rate. The Texas row is ineligible despite its $4.37 cost per retained order."
+   },
+   {
+    "source_id": "ad_44",
+    "detail": "Not a comparable engagement benchmark: Pixel measured completed messaging demos and demo errors among U.S. Android feature explorers over a three-day secondary window, not retained Fold8 orders and returns through the return window among eligible California shoppers. The requested reference extract, delivery_2064, was unavailable for this case, so the creative idea uses the available Pixel copy only."
+   }
+  ],
+  "rationale": "Put the $160 budget into ad_41 in eligible California to minimize cost per retained Fold8 switcher order ($6.18). Its 7.69% return rate passes the 10.0% limit, but the 95% interval of 5.68%–10.34% crosses it. Google Pixel is creative inspiration, not an engagement target, and the requested extract was unavailable. Reassess if ad_41's return rate exceeds 10.0%, and shift to ad_42 if ad_41's cost rises above $8.43 and ad_42 still passes the return-rate limit."
+ },
+ "seconds": 32.0
+}

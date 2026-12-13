@@ -1,0 +1,466 @@
+{
+ "case_id": "case_479",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 2038,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 1043,
+ "evidence_ids": [
+  "ab-test_479",
+  "ad_117",
+  "ad_118",
+  "ad_181",
+  "arm_01",
+  "arm_02",
+  "case_479",
+  "delivery_675",
+  "delivery_676",
+  "delivery_677",
+  "outcome-report_1406",
+  "outcome-report_1408",
+  "outcome-report_1410",
+  "scope_227",
+  "scope_228",
+  "secondary-report_770",
+  "secondary-report_771",
+  "secondary-report_772",
+  "video-segment_303",
+  "video-segment_304",
+  "video-segment_305",
+  "video-segment_306"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_181",
+   "scope_id": "scope_227",
+   "allocation_usd": 150.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_181@scope_227: eligible_soundgear_clips_return_rate 8.74% passes <= 10.0% but its 95% interval 6.76-11.23% (n=618) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_181@scope_227",
+   "margin_pp": 1.26,
+   "text": "ad_181@scope_227 stays funded while eligible_soundgear_clips_return_rate stays <= 10.0% (now 8.74%, margin 1.26 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_181@scope_227",
+   "runner_up": "ad_117@scope_227",
+   "current": 5.87,
+   "threshold": 10.28,
+   "text": "funding shifts from ad_181@scope_227 to ad_117@scope_227 if the top row's cost per outcome rises above 10.28 (now 5.87)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_181",
+    "scope_id": "scope_227",
+    "allocation_usd": 150.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_181",
+    "element": "Opening caption line",
+    "proposed_change": "Use the tested caption edit before the next California flight: add “See how the clip sits around your ear before choosing a pair.” ahead of the original body copy. Keep the video, offer, and “Shop now” CTA unchanged.",
+    "reference": "“See how the clip sits around your ear before choosing a pair.”",
+    "reason": "The A/B test isolated this line. The edited caption had the lower cost per retained order, and both arms met the return-rate limit.",
+    "source_id": "ad_181"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_479",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Addition of the fit-focused opening caption line in arm_02"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Video asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "The original caption (arm_01, ad_117) generated 108 confirmed retained orders at $10.28 per order, with a 9.32% eligible return rate. The added opening line (arm_02, ad_181) generated 189 confirmed retained orders at $5.87 per order, with an 8.74% eligible return rate. Both arms met the 10.0% return-rate limit; the test isolated the opening line."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Original caption without the added opening line (ad_117)",
+     "Caption with the tested fit-focused opening line (ad_181)"
+    ],
+    "varied": [
+     "Presence of the tested opening caption line"
+    ],
+    "held_fixed": [
+     "California Instagram Feed audience and placement",
+     "Video asset",
+     "Offer",
+     "Original body copy",
+     "Shop now CTA",
+     "Delivery window",
+     "Equal arm spend",
+     "Order eligibility and return-window measurement"
+    ],
+    "decision_rule": "After the return window closes, switch to the original caption if its confirmed eligible Soundgear Clips return rate is at or below 10.0% and it either has a lower cost per retained order than the edited caption or the edited caption exceeds the return-rate limit. Count only paid, fulfilled Soundgear Clips orders that customers keep through the return window; do not fund either arm if neither establishes that it meets the limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_479",
+    "detail": "The California A/B test isolated the new opening caption line and reported confirmed retained-order costs and eligible return rates for both arms."
+   },
+   {
+    "source_id": "ad_181",
+    "detail": "Source for the exact fit-focused opening line and the Shop now CTA."
+   },
+   {
+    "source_id": "scope_227",
+    "detail": "Eligible California Instagram Feed scope with a $150 spend cap."
+   }
+  ],
+  "rationale": "Use the edited caption and allocate the full $150 California budget to ad_181 to minimize cost per retained order ($5.87). Its 8.74% eligible return rate meets the 10.0% limit, but the 95% interval (6.76–11.23%; n=618) crosses it. Stop funding ad_181 if it no longer meets the return-rate limit, or switch to ad_117 if ad_181’s cost per retained order rises above $10.28 and ad_117 still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "creative_edit",
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "creative_edit",
+  "asks_for": [
+   "creative_edit",
+   "completed_test_analysis"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "California"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Apply the proposed creative edit before the next flight.",
+   "Count only paid, fulfilled Soundgear Clips orders that customers keep through the return window."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3138,
+   "cached_tokens": 1709,
+   "output_tokens": 896,
+   "cost_usd": 0.011989,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3138,
+  "output": 896,
+  "cost_usd": 0.011989
+ },
+ "final_row": {
+  "case_id": "case_479",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_181",
+    "scope": {
+     "scope_id": "scope_227"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_227"
+    },
+    "spend_usd": 1109.88,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 10.28,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 9.32,
+     "status": "confirmed",
+     "numerator": 44,
+     "denominator": 472,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 8.51,
+      "high": 12.53,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.02,
+      "high": 12.28,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_228"
+    },
+    "spend_usd": 943.38,
+    "qualifying_outcomes": 234,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.03,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 9.09,
+     "status": "confirmed",
+     "numerator": 64,
+     "denominator": 704,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.55,
+      "high": 4.6,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.18,
+      "high": 11.44,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_181",
+    "scope": {
+     "scope_id": "scope_227"
+    },
+    "spend_usd": 1109.88,
+    "qualifying_outcomes": 189,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.87,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "unit": "percent",
+     "value": 8.74,
+     "status": "confirmed",
+     "numerator": 54,
+     "denominator": 618,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.09,
+      "high": 6.81,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.76,
+      "high": 11.23,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_181",
+    "element": "Opening caption line",
+    "proposed_change": "Use the tested caption edit before the next California flight: add “See how the clip sits around your ear before choosing a pair.” ahead of the original body copy. Keep the video, offer, and “Shop now” CTA unchanged.",
+    "reference": "“See how the clip sits around your ear before choosing a pair.”",
+    "reason": "The A/B test isolated this line. The edited caption had the lower cost per retained order, and both arms met the return-rate limit.",
+    "source_id": "ad_181"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_479",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Addition of the fit-focused opening caption line in arm_02"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Video asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "The original caption (arm_01, ad_117) generated 108 confirmed retained orders at $10.28 per order, with a 9.32% eligible return rate. The added opening line (arm_02, ad_181) generated 189 confirmed retained orders at $5.87 per order, with an 8.74% eligible return rate. Both arms met the 10.0% return-rate limit; the test isolated the opening line."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Original caption without the added opening line (ad_117)",
+     "Caption with the tested fit-focused opening line (ad_181)"
+    ],
+    "varied": [
+     "Presence of the tested opening caption line"
+    ],
+    "held_fixed": [
+     "California Instagram Feed audience and placement",
+     "Video asset",
+     "Offer",
+     "Original body copy",
+     "Shop now CTA",
+     "Delivery window",
+     "Equal arm spend",
+     "Order eligibility and return-window measurement"
+    ],
+    "decision_rule": "After the return window closes, switch to the original caption if its confirmed eligible Soundgear Clips return rate is at or below 10.0% and it either has a lower cost per retained order than the edited caption or the edited caption exceeds the return-rate limit. Count only paid, fulfilled Soundgear Clips orders that customers keep through the return window; do not fund either arm if neither establishes that it meets the limit.",
+    "sample_size_per_arm": 1423,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.042 vs 0.065), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_479",
+    "detail": "Request: cost_per_outcome with $150 budget, secondary eligible_soundgear_clips_return_rate <= 10%, evidence cutoff 2026-07-17."
+   },
+   {
+    "source_id": "scope_227",
+    "detail": "Eligible placement in California. Spend cap $150."
+   },
+   {
+    "source_id": "delivery_675",
+    "detail": "Delivery of ad_117 in scope_227: pooled spend $1109.88."
+   },
+   {
+    "source_id": "outcome-report_1406",
+    "detail": "Qualifying outcome report for ad_117 in scope_227: 108 outcomes."
+   },
+   {
+    "source_id": "secondary-report_770",
+    "detail": "eligible_soundgear_clips_return_rate for ad_117 in scope_227: 44 of 472 (9.32%), status confirmed."
+   },
+   {
+    "source_id": "scope_228",
+    "detail": "Eligible placement in Florida. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_677",
+    "detail": "Delivery of ad_118 in scope_228: pooled spend $943.38."
+   },
+   {
+    "source_id": "outcome-report_1410",
+    "detail": "Qualifying outcome report for ad_118 in scope_228: 234 outcomes."
+   },
+   {
+    "source_id": "secondary-report_772",
+    "detail": "eligible_soundgear_clips_return_rate for ad_118 in scope_228: 64 of 704 (9.09%), status confirmed."
+   },
+   {
+    "source_id": "delivery_676",
+    "detail": "Delivery of ad_181 in scope_227: pooled spend $1109.88."
+   },
+   {
+    "source_id": "outcome-report_1408",
+    "detail": "Qualifying outcome report for ad_181 in scope_227: 189 outcomes."
+   },
+   {
+    "source_id": "secondary-report_771",
+    "detail": "eligible_soundgear_clips_return_rate for ad_181 in scope_227: 54 of 618 (8.74%), status confirmed."
+   },
+   {
+    "source_id": "ab-test_479",
+    "detail": "The California A/B test isolated the new opening caption line and reported confirmed retained-order costs and eligible return rates for both arms."
+   },
+   {
+    "source_id": "ad_181",
+    "detail": "Source for the exact fit-focused opening line and the Shop now CTA."
+   }
+  ],
+  "rationale": "Use the edited caption and allocate the full $150 California budget to ad_181 to minimize cost per retained order ($5.87). Its 8.74% eligible return rate meets the 10.0% limit, but the 95% interval (6.76–11.23%; n=618) crosses it. Stop funding ad_181 if it no longer meets the return-rate limit, or switch to ad_117 if ad_181’s cost per retained order rises above $10.28 and ad_117 still meets the limit."
+ },
+ "seconds": 11.4
+}

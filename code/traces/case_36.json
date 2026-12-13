@@ -1,0 +1,279 @@
+{
+ "case_id": "case_36",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1106,
+ "pack_sections": [],
+ "model_view_tokens": 694,
+ "evidence_ids": [
+  "ad_09",
+  "ad_11",
+  "case_36",
+  "delivery_2372",
+  "delivery_2373",
+  "outcome-report_4980",
+  "outcome-report_4982",
+  "scope_1379",
+  "secondary-report_2383",
+  "secondary-report_2384"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_09",
+   "scope_id": "scope_1379",
+   "allocation_usd": 125.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_09@scope_1379",
+   "margin_pp": 2.39,
+   "text": "ad_09@scope_1379 stays funded while late_gift_fulfillment_rate stays <= 6.0% (now 3.61%, margin 2.39 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_09@scope_1379",
+   "runner_up": "ad_11@scope_1379",
+   "current": 3.595,
+   "threshold": 3.177,
+   "text": "funding shifts from ad_09@scope_1379 to ad_11@scope_1379 if the top row's net value per dollar falls below 3.177 (now 3.595)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope_id": "scope_1379",
+    "allocation_usd": 125.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "Goal: maximize net fulfilled featured-apple-unit value; the full $125 is allocated to ad_09, with net value of 4,819.36. Its late-gift fulfillment rate is 3.61%, within the ≤6% limit by 2.39 points; ad_11’s net value is 4,259.36. ad_09 stays funded while its late-gift rate remains ≤6%; funding shifts to ad_11 if ad_09’s net value per dollar falls below 3.177 (currently 3.595).",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "net_value",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [
+   {
+    "ad_id": "ad_09",
+    "usd_per_unit": 22.0
+   },
+   {
+    "ad_id": "ad_11",
+    "usd_per_unit": 25.0
+   }
+  ],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [
+   "ad_09",
+   "ad_11"
+  ],
+  "constraints": [
+   "One additional $125 block for Target.",
+   "Preserve the service limit.",
+   "Use the signed contribution terms effective 2026-12-15; the amounts already reflect returns and offer credits.",
+   "Count individual featured Apple units that were paid for and fulfilled, deducting canceled or returned units."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1170,
+   "cached_tokens": 0,
+   "output_tokens": 492,
+   "cost_usd": 0.00726,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "parse_question/reask",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1329,
+   "cached_tokens": 1167,
+   "output_tokens": 331,
+   "cost_usd": 0.003751,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 761,
+   "cached_tokens": 0,
+   "output_tokens": 429,
+   "cost_usd": 0.000291,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3260,
+  "output": 1252,
+  "cost_usd": 0.011302
+ },
+ "final_row": {
+  "case_id": "case_36",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1379"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1379"
+    },
+    "spend_usd": 1340.64,
+    "qualifying_outcomes": 280,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 4819.36,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 3.61,
+     "status": "confirmed",
+     "numerator": 42,
+     "denominator": 1162,
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 2.69,
+      "high": 4.85,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1379"
+    },
+    "spend_usd": 1340.64,
+    "qualifying_outcomes": 224,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 4259.36,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "unit": "percent",
+     "value": 3.85,
+     "status": "confirmed",
+     "numerator": 28,
+     "denominator": 728,
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 2.67,
+      "high": 5.5,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_36",
+    "detail": "Request: net_value with $125 budget, secondary late_gift_fulfillment_rate <= 6%, evidence cutoff 2026-12-16."
+   },
+   {
+    "source_id": "scope_1379",
+    "detail": "Eligible placement in Twin Cities. Spend cap $125."
+   },
+   {
+    "source_id": "delivery_2372",
+    "detail": "Delivery of ad_09 in scope_1379: pooled spend $1340.64."
+   },
+   {
+    "source_id": "outcome-report_4980",
+    "detail": "Qualifying outcome report for ad_09 in scope_1379: 280 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2383",
+    "detail": "late_gift_fulfillment_rate for ad_09 in scope_1379: 42 of 1162 (3.61%), status confirmed."
+   },
+   {
+    "source_id": "delivery_2373",
+    "detail": "Delivery of ad_11 in scope_1379: pooled spend $1340.64."
+   },
+   {
+    "source_id": "outcome-report_4982",
+    "detail": "Qualifying outcome report for ad_11 in scope_1379: 224 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2384",
+    "detail": "late_gift_fulfillment_rate for ad_11 in scope_1379: 28 of 728 (3.85%), status confirmed."
+   }
+  ],
+  "rationale": "Goal: maximize net fulfilled featured-apple-unit value; the full $125 is allocated to ad_09, with net value of 4,819.36. Its late-gift fulfillment rate is 3.61%, within the ≤6% limit by 2.39 points; ad_11’s net value is 4,259.36. ad_09 stays funded while its late-gift rate remains ≤6%; funding shifts to ad_11 if ad_09’s net value per dollar falls below 3.177 (currently 3.595)."
+ },
+ "seconds": 17.0
+}

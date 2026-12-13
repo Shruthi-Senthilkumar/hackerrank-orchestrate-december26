@@ -1,0 +1,543 @@
+{
+ "case_id": "case_126",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 2235,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 1252,
+ "evidence_ids": [
+  "ab-test_126",
+  "ad-limit_807",
+  "ad-limit_808",
+  "ad_116",
+  "ad_198",
+  "ad_199",
+  "arm_01",
+  "arm_02",
+  "case_126",
+  "delivery_2015",
+  "delivery_2016",
+  "delivery_2017",
+  "outcome-report_4238",
+  "outcome-report_5230",
+  "outcome-report_5231",
+  "scope_1120",
+  "scope_1121",
+  "secondary-report_2077",
+  "secondary-report_2078",
+  "secondary-report_2079",
+  "video-segment_271",
+  "video-segment_272",
+  "video-segment_543",
+  "video-segment_544",
+  "video-segment_545",
+  "video-segment_546",
+  "video-segment_547",
+  "video-segment_548"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_199",
+   "scope_id": "scope_1120",
+   "allocation_usd": 145.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_199@scope_1120",
+   "margin_pp": 3.55,
+   "text": "ad_199@scope_1120 stays funded while post_publish_verification_failure_rate stays <= 10.0% (now 6.45%, margin 3.55 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_199@scope_1120",
+   "runner_up": "ad_198@scope_1120",
+   "current": 15.13,
+   "threshold": 20.56,
+   "text": "funding shifts from ad_199@scope_1120 to ad_198@scope_1120 if the top row's cost per outcome rises above 20.56 (now 15.13)"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_198"
+   },
+   "error": null
+  },
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_199"
+   },
+   "error": null
+  }
+ ],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_199",
+    "scope_id": "scope_1120",
+    "allocation_usd": 145.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_199",
+    "element": "On-screen starter prompt text size",
+    "proposed_change": "Roll out the current edit unchanged today. For the follow-up challenger, increase only the font size of the on-screen starter prompt; keep its wording, position, and timing unchanged.",
+    "reference": "00:01.663–00:03.691: the group chat transitions to the prompt box, where “Create a shared shift schedule with attendance and leave” is typed.",
+    "reason": "The prompt appears in the portion that actually ran. Testing its legibility leaves the approved cue and the build, check, publish, and verify handoff intact.",
+    "source_id": "video-segment_547"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_126",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Delivered playback window from the same master"
+    ],
+    "held_fixed": [
+     "Eligible randomized audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer",
+     "Destination"
+    ],
+    "finding": "arm_01 (ad_198) ran 00:06.300–00:11.500, showing the generated shift dashboard and its closing headline. It recorded 39 confirmed outcomes at $20.56 per outcome, with a 7.35% post-publish verification failure rate (45/612), meeting the 10.0% limit. arm_02 (ad_199) ran 00:00–00:05.200, showing the group-chat cue and the transition to the starter prompt. It recorded 53 confirmed outcomes at $15.13 per outcome, with a 6.45% failure rate (36/558), also meeting the limit. The readout favors the opening playback window, not any individual line or visual within it."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: current ad_199",
+     "Challenger: ad_199 with larger starter-prompt text"
+    ],
+    "varied": [
+     "On-screen starter prompt font size"
+    ],
+    "held_fixed": [
+     "Approved opening cue",
+     "Playback window and timing",
+     "Prompt wording and position",
+     "Northeast audience",
+     "Facebook Feed placement",
+     "Offer",
+     "Destination",
+     "CTA",
+     "Current handoff copy",
+     "Outcome and verification rules"
+    ],
+    "decision_rule": "Switch to the challenger only if its confirmed cost per verified first published working project is lower than the control's and its confirmed post-publish verification failure rate is at or below 10.0%. Count only the first qualifying publication after the assigned starter workflow works and the published URL is verified."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_1120",
+    "detail": "Eligible Northeast Facebook Feed scope with a $145 spend cap."
+   },
+   {
+    "source_id": "ab-test_126",
+    "detail": "Both completed randomized arms met the verification limit; arm_02 had the lower confirmed cost per outcome."
+   },
+   {
+    "source_id": "video-segment_546",
+    "detail": "The opening playback window shows the group-chat cue."
+   },
+   {
+    "source_id": "video-segment_547",
+    "detail": "The transition into the starter prompt appears in the delivered opening window."
+   },
+   {
+    "source_id": "video-segment_543",
+    "detail": "The later playback window shows the generated shift scheduling app."
+   },
+   {
+    "source_id": "video-segment_545",
+    "detail": "The later window changes the headline while retaining the shift dashboard."
+   },
+   {
+    "source_id": "ad_199",
+    "detail": "Current handoff copy: “Build the assigned starter workflow, check that it works, and verify the URL after you publish.”"
+   }
+  ],
+  "rationale": "Put the full $145 Northeast budget behind ad_199 today to minimize cost per verified first published working project: $15.13, with a 6.45% post-publish verification failure rate against the 10.0% limit. Reconsider ad_199 if its failure rate exceeds 10.0%, or shift funding to ad_198 if ad_199’s cost per outcome rises above $20.56 and ad_198 still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "ab_test_proposal",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "ab_test_proposal",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Northeast"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Reserve one workspace creative.",
+   "Base the rollout decision on the portion that actually ran and the current handoff.",
+   "Credit only the first qualifying project publication after the assigned starter workflow works and the published URL is verified.",
+   "Decide what can go live today and cite a specific timestamp, image detail, or line of copy.",
+   "Report both completed arms and what actually changed."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1199,
+   "cached_tokens": 0,
+   "output_tokens": 446,
+   "cost_usd": 0.006858,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3297,
+   "cached_tokens": 1709,
+   "output_tokens": 120,
+   "cost_usd": 0.004547,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 4207,
+   "cached_tokens": 3294,
+   "output_tokens": 1153,
+   "cost_usd": 0.013685,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 8703,
+  "output": 1719,
+  "cost_usd": 0.02509
+ },
+ "final_row": {
+  "case_id": "case_126",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_199",
+    "scope": {
+     "scope_id": "scope_1120"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_116",
+    "scope": {
+     "scope_id": "scope_1121"
+    },
+    "spend_usd": 906.93,
+    "qualifying_outcomes": 153,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.93,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 7.25,
+     "status": "confirmed",
+     "numerator": 85,
+     "denominator": 1173,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.06,
+      "high": 6.99,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.9,
+      "high": 8.87,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_198",
+    "scope": {
+     "scope_id": "scope_1120"
+    },
+    "spend_usd": 801.9,
+    "qualifying_outcomes": 39,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 20.56,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 7.35,
+     "status": "confirmed",
+     "numerator": 45,
+     "denominator": 612,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 15.04,
+      "high": 28.92,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.54,
+      "high": 9.7,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_199",
+    "scope": {
+     "scope_id": "scope_1120"
+    },
+    "spend_usd": 801.9,
+    "qualifying_outcomes": 53,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 15.13,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "unit": "percent",
+     "value": 6.45,
+     "status": "confirmed",
+     "numerator": 36,
+     "denominator": 558,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 11.57,
+      "high": 20.2,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.7,
+      "high": 8.8,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_199",
+    "element": "On-screen starter prompt text size",
+    "proposed_change": "Roll out the current edit unchanged today. For the follow-up challenger, increase only the font size of the on-screen starter prompt; keep its wording, position, and timing unchanged.",
+    "reference": "00:01.663–00:03.691: the group chat transitions to the prompt box, where “Create a shared shift schedule with attendance and leave” is typed.",
+    "reason": "The prompt appears in the portion that actually ran. Testing its legibility leaves the approved cue and the build, check, publish, and verify handoff intact.",
+    "source_id": "video-segment_547"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_126",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Delivered playback window from the same master"
+    ],
+    "held_fixed": [
+     "Eligible randomized audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer",
+     "Destination"
+    ],
+    "finding": "arm_01 (ad_198) ran 00:06.300–00:11.500, showing the generated shift dashboard and its closing headline. It recorded 39 confirmed outcomes at $20.56 per outcome, with a 7.35% post-publish verification failure rate (45/612), meeting the 10.0% limit. arm_02 (ad_199) ran 00:00–00:05.200, showing the group-chat cue and the transition to the starter prompt. It recorded 53 confirmed outcomes at $15.13 per outcome, with a 6.45% failure rate (36/558), also meeting the limit. The readout favors the opening playback window, not any individual line or visual within it."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: current ad_199",
+     "Challenger: ad_199 with larger starter-prompt text"
+    ],
+    "varied": [
+     "On-screen starter prompt font size"
+    ],
+    "held_fixed": [
+     "Approved opening cue",
+     "Playback window and timing",
+     "Prompt wording and position",
+     "Northeast audience",
+     "Facebook Feed placement",
+     "Offer",
+     "Destination",
+     "CTA",
+     "Current handoff copy",
+     "Outcome and verification rules"
+    ],
+    "decision_rule": "Switch to the challenger only if its confirmed cost per verified first published working project is lower than the control's and its confirmed post-publish verification failure rate is at or below 10.0%. Count only the first qualifying publication after the assigned starter workflow works and the published URL is verified.",
+    "sample_size_per_arm": 840,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.017 vs 0.040), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_126",
+    "detail": "Request: cost_per_outcome with $145 budget, secondary post_publish_verification_failure_rate <= 10%, evidence cutoff 2026-02-06."
+   },
+   {
+    "source_id": "scope_1121",
+    "detail": "Eligible placement in West Coast. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2017",
+    "detail": "Delivery of ad_116 in scope_1121: pooled spend $906.93."
+   },
+   {
+    "source_id": "outcome-report_4238",
+    "detail": "Qualifying outcome report for ad_116 in scope_1121: 153 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2079",
+    "detail": "post_publish_verification_failure_rate for ad_116 in scope_1121: 85 of 1173 (7.25%), status confirmed."
+   },
+   {
+    "source_id": "scope_1120",
+    "detail": "Eligible placement in Northeast. Spend cap $145."
+   },
+   {
+    "source_id": "delivery_2016",
+    "detail": "Delivery of ad_198 in scope_1120: pooled spend $801.9."
+   },
+   {
+    "source_id": "outcome-report_5231",
+    "detail": "Qualifying outcome report for ad_198 in scope_1120: 39 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2078",
+    "detail": "post_publish_verification_failure_rate for ad_198 in scope_1120: 45 of 612 (7.35%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_808",
+    "detail": "Ad limit for ad_198 in scope_1120: cap $145 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_2015",
+    "detail": "Delivery of ad_199 in scope_1120: pooled spend $801.9."
+   },
+   {
+    "source_id": "outcome-report_5230",
+    "detail": "Qualifying outcome report for ad_199 in scope_1120: 53 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2077",
+    "detail": "post_publish_verification_failure_rate for ad_199 in scope_1120: 36 of 558 (6.45%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_807",
+    "detail": "Ad limit for ad_199 in scope_1120: cap $145 (scope_max_spend)."
+   },
+   {
+    "source_id": "ab-test_126",
+    "detail": "Both completed randomized arms met the verification limit; arm_02 had the lower confirmed cost per outcome."
+   },
+   {
+    "source_id": "video-segment_546",
+    "detail": "The opening playback window shows the group-chat cue."
+   },
+   {
+    "source_id": "video-segment_547",
+    "detail": "The transition into the starter prompt appears in the delivered opening window."
+   },
+   {
+    "source_id": "video-segment_543",
+    "detail": "The later playback window shows the generated shift scheduling app."
+   },
+   {
+    "source_id": "video-segment_545",
+    "detail": "The later window changes the headline while retaining the shift dashboard."
+   },
+   {
+    "source_id": "ad_199",
+    "detail": "Current handoff copy: “Build the assigned starter workflow, check that it works, and verify the URL after you publish.”"
+   }
+  ],
+  "rationale": "Put the full $145 Northeast budget behind ad_199 today to minimize cost per verified first published working project: $15.13, with a 6.45% post-publish verification failure rate against the 10.0% limit. Reconsider ad_199 if its failure rate exceeds 10.0%, or shift funding to ad_198 if ad_199’s cost per outcome rises above $20.56 and ad_198 still meets the limit."
+ },
+ "seconds": 25.3
+}

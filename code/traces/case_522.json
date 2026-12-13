@@ -1,0 +1,318 @@
+{
+ "case_id": "case_522",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 941,
+ "pack_sections": [],
+ "model_view_tokens": 529,
+ "evidence_ids": [
+  "ad-limit_116",
+  "ad_92",
+  "ad_93",
+  "case_522",
+  "delivery_1227",
+  "delivery_1228",
+  "outcome-report_2569",
+  "outcome-report_2570",
+  "scope_600",
+  "secondary-report_1296",
+  "secondary-report_1297"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_93",
+   "scope_id": "scope_600",
+   "allocation_usd": 62.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "min_confirmed_outcomes rule",
+ "risk_notes": [
+  "ad_93@scope_600: eligible_air_monarch_iv_return_rate 7.69% passes <= 10.0% but its 95% interval 3.03-18.17% (n=52) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_93@scope_600",
+   "margin_pp": 2.31,
+   "text": "ad_93@scope_600 stays funded while eligible_air_monarch_iv_return_rate stays <= 10.0% (now 7.69%, margin 2.31 points)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_92@scope_600",
+   "settles_on": "2026-09-27",
+   "text": "ad_92@scope_600 has a report still pending (settles 2026-09-27); the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope_id": "scope_600",
+    "allocation_usd": 62.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_93 (incumbent)",
+     "ad_92 (challenger)"
+    ],
+    "varied": [
+     "Full ad creative, including image, copy, and CTA"
+    ],
+    "held_fixed": [
+     "scope_600 audience and placement",
+     "Retained eligible Air Monarch IV order definition",
+     "Attribution and return windows"
+    ],
+    "decision_rule": "For the next eligible spend, rank ad_92 ahead of ad_93 only if ad_92 has at least 8 confirmed retained eligible Air Monarch IV orders, a confirmed cost per retained order below ad_93’s $8.20, and a confirmed eligible Air Monarch IV return rate of 10.0% or less. Stop funding ad_93 if its confirmed return rate exceeds 10.0%."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_93",
+    "detail": "10 confirmed retained eligible orders at $8.20 each; the 7.69% return rate passes the limit, and the row is capped at $62."
+   },
+   {
+    "source_id": "ad_92",
+    "detail": "The 7.89% return rate passes, but the retained-order report is pending until 2026-09-27, after the 2026-09-26 booking deadline, so the 8-order minimum is not established."
+   }
+  ],
+  "rationale": "Commit $62 of the $125 budget to ad_93 at its cap and leave the rest unallocated. It delivered 10 confirmed retained eligible Air Monarch IV orders at $8.20 each, and its 7.69% return rate passes the 10.0% limit, though the 95% interval of 3.03%–18.17% crosses that limit. Revisit the plan if ad_93’s return rate exceeds 10.0% or if ad_92’s report, due after the booking deadline, confirms at least 8 retained orders at a lower cost while meeting the return-rate limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": 8.0,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Commit the remaining $125 today.",
+   "Provide a plan before the booking deadline.",
+   "Require at least 8 confirmed outcomes before funding an unproven option.",
+   "An eligible Air Monarch IV order counts only once it is paid for, fulfilled, and kept through the return window."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2556,
+   "cached_tokens": 1709,
+   "output_tokens": 605,
+   "cost_usd": 0.007915,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2556,
+  "output": 605,
+  "cost_usd": 0.007915
+ },
+ "final_row": {
+  "case_id": "case_522",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_600"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_600"
+    },
+    "spend_usd": 81.98,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": null,
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 7.89,
+     "status": "confirmed",
+     "numerator": 6,
+     "denominator": 76,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 3.67,
+      "high": 16.17,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_600"
+    },
+    "spend_usd": 81.98,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 8.2,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 7.69,
+     "status": "confirmed",
+     "numerator": 4,
+     "denominator": 52,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.46,
+      "high": 17.12,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.03,
+      "high": 18.17,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_93 (incumbent)",
+     "ad_92 (challenger)"
+    ],
+    "varied": [
+     "Full ad creative, including image, copy, and CTA"
+    ],
+    "held_fixed": [
+     "scope_600 audience and placement",
+     "Retained eligible Air Monarch IV order definition",
+     "Attribution and return windows"
+    ],
+    "decision_rule": "For the next eligible spend, rank ad_92 ahead of ad_93 only if ad_92 has at least 8 confirmed retained eligible Air Monarch IV orders, a confirmed cost per retained order below ad_93’s $8.20, and a confirmed eligible Air Monarch IV return rate of 10.0% or less. Stop funding ad_93 if its confirmed return rate exceeds 10.0%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_522",
+    "detail": "Request: cost_per_outcome with $125 budget, secondary eligible_air_monarch_iv_return_rate <= 10%, evidence cutoff 2026-09-23."
+   },
+   {
+    "source_id": "scope_600",
+    "detail": "Eligible placement in California. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1227",
+    "detail": "Delivery of ad_92 in scope_600: pooled spend $81.98."
+   },
+   {
+    "source_id": "outcome-report_2570",
+    "detail": "Qualifying outcome report for ad_92 in scope_600: None outcomes."
+   },
+   {
+    "source_id": "secondary-report_1296",
+    "detail": "eligible_air_monarch_iv_return_rate for ad_92 in scope_600: 6 of 76 (7.89%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1228",
+    "detail": "Delivery of ad_93 in scope_600: pooled spend $81.98."
+   },
+   {
+    "source_id": "outcome-report_2569",
+    "detail": "Qualifying outcome report for ad_93 in scope_600: 10 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1297",
+    "detail": "eligible_air_monarch_iv_return_rate for ad_93 in scope_600: 4 of 52 (7.69%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_116",
+    "detail": "Ad limit for ad_93 in scope_600: cap $62 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_93",
+    "detail": "10 confirmed retained eligible orders at $8.20 each; the 7.69% return rate passes the limit, and the row is capped at $62."
+   },
+   {
+    "source_id": "ad_92",
+    "detail": "The 7.89% return rate passes, but the retained-order report is pending until 2026-09-27, after the 2026-09-26 booking deadline, so the 8-order minimum is not established."
+   }
+  ],
+  "rationale": "Commit $62 of the $125 budget to ad_93 at its cap and leave the rest unallocated. It delivered 10 confirmed retained eligible Air Monarch IV orders at $8.20 each, and its 7.69% return rate passes the 10.0% limit, though the 95% interval of 3.03%–18.17% crosses that limit. Revisit the plan if ad_93’s return rate exceeds 10.0% or if ad_92’s report, due after the booking deadline, confirms at least 8 retained orders at a lower cost while meeting the return-rate limit."
+ },
+ "seconds": 8.0
+}

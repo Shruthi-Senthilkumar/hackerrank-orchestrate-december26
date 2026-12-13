@@ -1,0 +1,405 @@
+{
+ "case_id": "case_442",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1537,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 902,
+ "evidence_ids": [
+  "ad-limit_19",
+  "ad_12",
+  "ad_13",
+  "case_442",
+  "delivery_759",
+  "delivery_760",
+  "delivery_761",
+  "outcome-report_1517",
+  "outcome-report_1519",
+  "outcome-report_1521",
+  "scope_293",
+  "scope_294",
+  "secondary-report_828",
+  "secondary-report_829",
+  "secondary-report_830",
+  "video-segment_460",
+  "video-segment_461",
+  "video-segment_462",
+  "video-segment_499"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_13",
+   "scope_id": "scope_293",
+   "allocation_usd": 62.0
+  },
+  {
+   "ad_variant_id": "ad_12",
+   "scope_id": "scope_294",
+   "allocation_usd": 58.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [
+  "ad_13@scope_293: seven_day_uninstall_rate 8.0% passes <= 10.0% but its 95% interval 3.15-18.84% (n=50) crosses the limit",
+  "ad_12@scope_294: seven_day_uninstall_rate 8.33% passes <= 10.0% but its 95% interval 3.29-19.55% (n=48) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_13@scope_293",
+   "margin_pp": 2.0,
+   "text": "ad_13@scope_293 stays funded while seven_day_uninstall_rate stays <= 10.0% (now 8.0%, margin 2.0 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_12@scope_294",
+   "margin_pp": 1.67,
+   "text": "ad_12@scope_294 stays funded while seven_day_uninstall_rate stays <= 10.0% (now 8.33%, margin 1.67 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_13@scope_293",
+   "runner_up": "ad_12@scope_294",
+   "current": 23,
+   "threshold": 18,
+   "text": "funding shifts from ad_13@scope_293 to ad_12@scope_294 if the top row's confirmed outcomes fall below 18 (now 23)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_12@scope_293",
+   "secondary_pct": 12.07,
+   "limit_pct": 10.0,
+   "text": "ad_12@scope_293 has a better max_confirmed_outcomes (30) but its seven_day_uninstall_rate 12.07% misses <= 10.0%; it would win if that reached 10.0% or better"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope_id": "scope_293",
+    "allocation_usd": 62.0
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope_id": "scope_294",
+    "allocation_usd": 58.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "row_ad_13",
+    "detail": "ad_13@scope_293 seven_day_uninstall_rate 8.0% (95% CI 3.15‑18.84%)"
+   },
+   {
+    "source_id": "row_ad_12",
+    "detail": "ad_12@scope_294 seven_day_uninstall_rate 8.33% (95% CI 3.29‑19.55%)"
+   }
+  ],
+  "rationale": "Client goal: maximize first‑fulfilled app orders with a $120 budget while keeping the seven‑day uninstall rate ≤10%. Budget: $120 split $62 to ad_13 (Seattle) and $58 to ad_12 (Boston). Secondary limit: both ad_13@scope_293 (8.0%) and ad_12@scope_294 (8.33%) meet the ≤10% threshold. CHANGE: if either ad’s uninstall rate exceeded 10% the plan would shift funds to the other ad or add a new market.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Seattle",
+   "Boston"
+  ],
+  "ads_named": [
+   "ad_13",
+   "ad_12"
+  ],
+  "constraints": [
+   "Budget available: $120.",
+   "Maximize expected first fulfilled app orders for tomorrow’s Starbucks rollout.",
+   "Seattle video standalone: $60 on ad_13 in Seattle, 12 qualifying orders, 20 installs, and 3 expected uninstalls.",
+   "Boston text standalone: $60 on ad_12 in Boston, 8 qualifying orders, 20 installs, and 1 expected uninstall.",
+   "Two-market bundle: $42 on Seattle ad_13 for 10 qualifying orders, 12 installs, and 1 expected uninstall; $58 on Boston ad_12 for 7 qualifying orders, 18 installs, and 1 expected uninstall."
+  ]
+ },
+ "violations_initial": [
+  {
+   "rule": "cite.unknown_id",
+   "item": "evidence_refs[13]",
+   "message": "row_ad_13 does not exist"
+  },
+  {
+   "rule": "cite.unknown_id",
+   "item": "evidence_refs[14]",
+   "message": "row_ad_12 does not exist"
+  }
+ ],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 2,
+ "citations_dropped": [
+  {
+   "source_id": "row_ad_13",
+   "where": "evidence_refs",
+   "reason": "row_ad_13 does not exist"
+  },
+  {
+   "source_id": "row_ad_12",
+   "where": "evidence_refs",
+   "reason": "row_ad_12 does not exist"
+  }
+ ],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "auto-cleaned 2 unverifiable model-written citation(s)"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1298,
+   "cached_tokens": 0,
+   "output_tokens": 409,
+   "cost_usd": 0.006686,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "groq",
+   "model": "openai/gpt-oss-20b",
+   "input_tokens": 995,
+   "cached_tokens": 0,
+   "output_tokens": 253,
+   "cost_usd": 0.0,
+   "fallback_used": true,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2293,
+  "output": 662,
+  "cost_usd": 0.006686
+ },
+ "final_row": {
+  "case_id": "case_442",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_293"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_294"
+    },
+    "allocation_usd": 58
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_293"
+    },
+    "spend_usd": 105.0,
+    "qualifying_outcomes": 30,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 30,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 12.07,
+     "status": "confirmed",
+     "numerator": 7,
+     "denominator": 58,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 20.24,
+      "high": 42.83,
+      "method": "poisson"
+     },
+     "secondary": {
+      "low": 5.97,
+      "high": 22.88,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_294"
+    },
+    "spend_usd": 105.0,
+    "qualifying_outcomes": 18,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 18,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 8.33,
+     "status": "confirmed",
+     "numerator": 4,
+     "denominator": 48,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 10.66,
+      "high": 28.45,
+      "method": "poisson"
+     },
+     "secondary": {
+      "low": 3.29,
+      "high": 19.55,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_293"
+    },
+    "spend_usd": 105.0,
+    "qualifying_outcomes": 23,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "unit": "count",
+     "value": 23,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "numerator": 4,
+     "denominator": 50,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 14.58,
+      "high": 34.51,
+      "method": "poisson"
+     },
+     "secondary": {
+      "low": 3.15,
+      "high": 18.84,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_442",
+    "detail": "Request: max_confirmed_outcomes with $120 budget, secondary seven_day_uninstall_rate <= 10%, evidence cutoff 2026-06-02."
+   },
+   {
+    "source_id": "scope_293",
+    "detail": "Eligible placement in Seattle. Spend cap $80."
+   },
+   {
+    "source_id": "delivery_761",
+    "detail": "Delivery of ad_12 in scope_293: pooled spend $105.0."
+   },
+   {
+    "source_id": "outcome-report_1521",
+    "detail": "Qualifying outcome report for ad_12 in scope_293: 30 outcomes."
+   },
+   {
+    "source_id": "secondary-report_830",
+    "detail": "seven_day_uninstall_rate for ad_12 in scope_293: 7 of 58 (12.07%), status confirmed."
+   },
+   {
+    "source_id": "scope_294",
+    "detail": "Eligible placement in Boston. Spend cap $64."
+   },
+   {
+    "source_id": "delivery_760",
+    "detail": "Delivery of ad_12 in scope_294: pooled spend $105.0."
+   },
+   {
+    "source_id": "outcome-report_1519",
+    "detail": "Qualifying outcome report for ad_12 in scope_294: 18 outcomes."
+   },
+   {
+    "source_id": "secondary-report_829",
+    "detail": "seven_day_uninstall_rate for ad_12 in scope_294: 4 of 48 (8.33%), status confirmed."
+   },
+   {
+    "source_id": "delivery_759",
+    "detail": "Delivery of ad_13 in scope_293: pooled spend $105.0."
+   },
+   {
+    "source_id": "outcome-report_1517",
+    "detail": "Qualifying outcome report for ad_13 in scope_293: 23 outcomes."
+   },
+   {
+    "source_id": "secondary-report_828",
+    "detail": "seven_day_uninstall_rate for ad_13 in scope_293: 4 of 50 (8.0%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_19",
+    "detail": "Ad limit for ad_13 in scope_293: cap $62 (ad_limit_max_spend)."
+   }
+  ],
+  "rationale": "Client goal: maximize first‑fulfilled app orders with a $120 budget while keeping the seven‑day uninstall rate ≤10%. Budget: $120 split $62 to ad_13 (Seattle) and $58 to ad_12 (Boston). Secondary limit: both ad_13@scope_293 (8.0%) and ad_12@scope_294 (8.33%) meet the ≤10% threshold. CHANGE: if either ad’s uninstall rate exceeded 10% the plan would shift funds to the other ad or add a new market."
+ },
+ "seconds": 10.1
+}

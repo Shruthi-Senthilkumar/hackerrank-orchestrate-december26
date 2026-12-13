@@ -1,0 +1,454 @@
+{
+ "case_id": "case_50",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [
+  "ad 'ad_01' not valid"
+ ],
+ "pack_tokens": 1239,
+ "pack_sections": [],
+ "model_view_tokens": 638,
+ "evidence_ids": [
+  "ad-limit_10",
+  "ad_01",
+  "ad_05",
+  "case_50",
+  "delivery_750",
+  "delivery_751",
+  "delivery_752",
+  "outcome-report_1499",
+  "outcome-report_1501",
+  "outcome-report_1503",
+  "scope_287",
+  "scope_288",
+  "secondary-report_819",
+  "secondary-report_820",
+  "secondary-report_821"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_01",
+   "scope_id": "scope_287",
+   "allocation_usd": 47.0
+  },
+  {
+   "ad_variant_id": "ad_05",
+   "scope_id": "scope_288",
+   "allocation_usd": 68.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_01@scope_287: kit_eligibility_rejection_rate 8.33% passes <= 12.0% but its 95% interval 3.29-19.55% (n=48) crosses the limit",
+  "ad_05@scope_288: kit_eligibility_rejection_rate 8.89% passes <= 12.0% but its 95% interval 3.51-20.73% (n=45) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_01@scope_287",
+   "margin_pp": 3.67,
+   "text": "ad_01@scope_287 stays funded while kit_eligibility_rejection_rate stays <= 12.0% (now 8.33%, margin 3.67 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_05@scope_288",
+   "margin_pp": 3.11,
+   "text": "ad_05@scope_288 stays funded while kit_eligibility_rejection_rate stays <= 12.0% (now 8.89%, margin 3.11 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_01@scope_287",
+   "runner_up": "ad_05@scope_288",
+   "current": 4.33,
+   "threshold": 6.07,
+   "text": "funding shifts from ad_01@scope_287 to ad_05@scope_288 if the top row's cost per outcome rises above 6.07 (now 4.33)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_05@scope_287",
+   "secondary_pct": 14.29,
+   "limit_pct": 12.0,
+   "text": "ad_05@scope_287 has a better cost_per_outcome (3.25) but its kit_eligibility_rejection_rate 14.29% misses <= 12.0%; it would win if that reached 12.0% or better"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope_id": "scope_287",
+    "allocation_usd": 47.0
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope_id": "scope_288",
+    "allocation_usd": 68.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: show the eligible dresser model check at the request step, before submission",
+     "Treatment: show the same model check on arrival, before the free-kit request form"
+    ],
+    "varied": [
+     "Placement of the eligible dresser model check"
+    ],
+    "held_fixed": [
+     "New York City audience and Facebook Feed placement",
+     "ad_01 creative and CTA",
+     "Model-check wording, eligibility rules, and kit offer",
+     "Delivery and review windows",
+     "Count each eligible kit request once, only after fulfillment confirms it"
+    ],
+    "finding": "The parsed placement terms list $22 per arm plus a $6 one-time readout setup fee. The signed quote and computed total are not in the pack, so reserve the rollout first and verify the total before booking. With January 28 as day zero, the required 15 per arm fits within the daily capacity of 18 per arm and the available 34 per arm. Both arms can report by January 31 if the first full delivery day reaches the requirement and the two full review days finish on schedule. No completed A/B test results were supplied.",
+    "decision_rule": "Switch the New York City rollout to the earlier check if it lowers the cost per confirmed eligible kit request versus control and its confirmed kit eligibility rejection rate is at or below 12.0%. If either treatment metric is pending or unavailable, do not switch."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_01",
+    "detail": "New York City rollout and test baseline: $4.33 per confirmed eligible kit request and 8.33% eligibility rejection."
+   },
+   {
+    "source_id": "ad_05",
+    "detail": "Chicago passes at $6.07 per confirmed eligible kit request and 8.89% rejection; New York City is cheaper at $3.25 but fails at 14.29% rejection."
+   },
+   {
+    "source_id": "scope_287",
+    "detail": "Eligible New York City Facebook Feed scope for rollout and the proposed follow-up."
+   },
+   {
+    "source_id": "scope_288",
+    "detail": "Eligible Chicago Facebook Feed scope for rollout."
+   }
+  ],
+  "rationale": "Minimize cost per confirmed eligible kit request within the $166 budget and the 12.0% eligibility rejection limit. Reserve $47 for New York City and $68 for Chicago: their rejection rates of 8.33% and 8.89% pass, but both 95% intervals cross the limit. Re-rank if either funded row exceeds 12.0% rejection, New York City's funded cost rises above $6.07, or New York City's $3.25 alternative reaches 12.0% rejection or less.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": 22.0,
+  "one_time_fees": [
+   {
+    "label": "experiment readout setup",
+    "usd": 6.0
+   }
+  ],
+  "number_of_arms": 2,
+  "test_start_date": "2026-01-28",
+  "required_per_arm": 15.0,
+  "available_per_arm": 34.0,
+  "daily_capacity_per_arm": 18.0,
+  "review_days": 2.0,
+  "result_needed_by": "2026-01-31",
+  "markets_named": [
+   "New York City",
+   "Chicago"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Reserve the supported rollout in New York City and Chicago first.",
+   "Run the test in New York City and show the eligible dresser model check before people request a free kit.",
+   "Count each eligible anchoring-kit request once, after fulfillment confirms it.",
+   "Treat the test start date as day zero and allow full delivery days followed by full review days."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "test cost: 2 arms x 22.0 + fees 6.0 = 50.0 vs available 51.0",
+  "result ready 2026-01-31 vs needed 2026-01-31"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1273,
+   "cached_tokens": 0,
+   "output_tokens": 457,
+   "cost_usd": 0.007116,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2965,
+   "cached_tokens": 1709,
+   "output_tokens": 1117,
+   "cost_usd": 0.013853,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4238,
+  "output": 1574,
+  "cost_usd": 0.020969
+ },
+ "final_row": {
+  "case_id": "case_50",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_287"
+    },
+    "allocation_usd": 47
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_288"
+    },
+    "allocation_usd": 68
+   }
+  ],
+  "unallocated_budget_usd": 51,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_287"
+    },
+    "spend_usd": 91.0,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.33,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 8.33,
+     "status": "confirmed",
+     "numerator": 4,
+     "denominator": 48,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.83,
+      "high": 7.0,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.29,
+      "high": 19.55,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_287"
+    },
+    "spend_usd": 91.0,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.25,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 14.29,
+     "status": "confirmed",
+     "numerator": 8,
+     "denominator": 56,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 2.25,
+      "high": 4.89,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.42,
+      "high": 25.74,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_288"
+    },
+    "spend_usd": 91.0,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 6.07,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "unit": "percent",
+     "value": 8.89,
+     "status": "confirmed",
+     "numerator": 4,
+     "denominator": 45,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.68,
+      "high": 10.85,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.51,
+      "high": 20.73,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: show the eligible dresser model check at the request step, before submission",
+     "Treatment: show the same model check on arrival, before the free-kit request form"
+    ],
+    "varied": [
+     "Placement of the eligible dresser model check"
+    ],
+    "held_fixed": [
+     "New York City audience and Facebook Feed placement",
+     "ad_01 creative and CTA",
+     "Model-check wording, eligibility rules, and kit offer",
+     "Delivery and review windows",
+     "Count each eligible kit request once, only after fulfillment confirms it"
+    ],
+    "finding": "The parsed placement terms list $22 per arm plus a $6 one-time readout setup fee. The signed quote and computed total are not in the pack, so reserve the rollout first and verify the total before booking. With January 28 as day zero, the required 15 per arm fits within the daily capacity of 18 per arm and the available 34 per arm. Both arms can report by January 31 if the first full delivery day reaches the requirement and the two full review days finish on schedule. No completed A/B test results were supplied.",
+    "decision_rule": "Switch the New York City rollout to the earlier check if it lowers the cost per confirmed eligible kit request versus control and its confirmed kit eligibility rejection rate is at or below 12.0%. If either treatment metric is pending or unavailable, do not switch.",
+    "estimated_cost_usd": 50,
+    "available_for_test_usd": 51,
+    "fits_budget": true,
+    "required_per_arm": 15,
+    "available_per_arm": 34,
+    "enough_sample": true,
+    "test_start_date": "2026-01-28",
+    "delivery_days": 1,
+    "review_days": 2,
+    "result_ready_on": "2026-01-31",
+    "result_needed_by": "2026-01-31",
+    "fits_deadline": true
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_50",
+    "detail": "Request: cost_per_outcome with $166 budget, secondary kit_eligibility_rejection_rate <= 12%, evidence cutoff 2026-01-27."
+   },
+   {
+    "source_id": "scope_287",
+    "detail": "Eligible placement in New York City. Spend cap $99."
+   },
+   {
+    "source_id": "delivery_750",
+    "detail": "Delivery of ad_01 in scope_287: pooled spend $91.0."
+   },
+   {
+    "source_id": "outcome-report_1499",
+    "detail": "Qualifying outcome report for ad_01 in scope_287: 21 outcomes."
+   },
+   {
+    "source_id": "secondary-report_819",
+    "detail": "kit_eligibility_rejection_rate for ad_01 in scope_287: 4 of 48 (8.33%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_10",
+    "detail": "Ad limit for ad_01 in scope_287: cap $47 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "delivery_752",
+    "detail": "Delivery of ad_05 in scope_287: pooled spend $91.0."
+   },
+   {
+    "source_id": "outcome-report_1503",
+    "detail": "Qualifying outcome report for ad_05 in scope_287: 28 outcomes."
+   },
+   {
+    "source_id": "secondary-report_821",
+    "detail": "kit_eligibility_rejection_rate for ad_05 in scope_287: 8 of 56 (14.29%), status confirmed."
+   },
+   {
+    "source_id": "scope_288",
+    "detail": "Eligible placement in Chicago. Spend cap $68."
+   },
+   {
+    "source_id": "delivery_751",
+    "detail": "Delivery of ad_05 in scope_288: pooled spend $91.0."
+   },
+   {
+    "source_id": "outcome-report_1501",
+    "detail": "Qualifying outcome report for ad_05 in scope_288: 15 outcomes."
+   },
+   {
+    "source_id": "secondary-report_820",
+    "detail": "kit_eligibility_rejection_rate for ad_05 in scope_288: 4 of 45 (8.89%), status confirmed."
+   },
+   {
+    "source_id": "ad_01",
+    "detail": "New York City rollout and test baseline: $4.33 per confirmed eligible kit request and 8.33% eligibility rejection."
+   },
+   {
+    "source_id": "ad_05",
+    "detail": "Chicago passes at $6.07 per confirmed eligible kit request and 8.89% rejection; New York City is cheaper at $3.25 but fails at 14.29% rejection."
+   }
+  ],
+  "rationale": "Minimize cost per confirmed eligible kit request within the $166 budget and the 12.0% eligibility rejection limit. Reserve $47 for New York City and $68 for Chicago: their rejection rates of 8.33% and 8.89% pass, but both 95% intervals cross the limit. Re-rank if either funded row exceeds 12.0% rejection, New York City's funded cost rises above $6.07, or New York City's $3.25 alternative reaches 12.0% rejection or less."
+ },
+ "seconds": 20.0
+}

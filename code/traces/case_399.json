@@ -1,0 +1,444 @@
+{
+ "case_id": "case_399",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1884,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 984,
+ "evidence_ids": [
+  "ab-test_399",
+  "ad_123",
+  "ad_124",
+  "ad_182",
+  "arm_01",
+  "arm_02",
+  "case_399",
+  "delivery_684",
+  "delivery_685",
+  "delivery_686",
+  "outcome-report_1424",
+  "outcome-report_1426",
+  "outcome-report_1428",
+  "scope_233",
+  "scope_234",
+  "secondary-report_780",
+  "secondary-report_781",
+  "secondary-report_783"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_123",
+   "scope_id": "scope_233",
+   "allocation_usd": 155.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_123@scope_233: coastal_collection_return_rate 6.61% passes <= 8.0% but its 95% interval 4.11-10.47% (n=242) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_123@scope_233",
+   "margin_pp": 1.39,
+   "text": "ad_123@scope_233 stays funded while coastal_collection_return_rate stays <= 8.0% (now 6.61%, margin 1.39 points)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_182@scope_233",
+   "settles_on": "2026-06-24",
+   "text": "ad_182@scope_233 has a report still pending (settles 2026-06-24); the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_182",
+    "element": "Opening caption line",
+    "proposed_change": "Test the stock-first opener “Check availability for the Coastal Collection open earbuds first.” Keep the original body copy, image, and “Shop Now” CTA unchanged. Do not roll out the edit before its return rate is confirmed.",
+    "reference": "Treatment opening caption: “Check availability for the Coastal Collection open earbuds first.”",
+    "reason": "The isolated opener edit showed higher net contribution, but its pending return report prevents a rollout decision before the deadline.",
+    "source_id": "ad_182"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_399",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening caption line"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "The control (arm_01) generated $2,356.60 in net contribution from 65 retained orders and met the 8.0% return-rate limit at 6.61% (16 of 242). The stock-first opener (arm_02) generated $4,246.60 from 110 retained orders; its return rate is pending, so it has not established that it meets the limit. The test isolated the opening caption line."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_123 — question-first opener",
+     "ad_182 — stock-first opener"
+    ],
+    "varied": [
+     "Opening caption line only"
+    ],
+    "held_fixed": [
+     "New York Instagram Feed audience and placement",
+     "Delivery dates",
+     "Image",
+     "Offer",
+     "Original body copy",
+     "Shop Now CTA",
+     "Equal arm spend"
+    ],
+    "decision_rule": "Switch from holding the budget to funding the stock-first opener only if it beats the control on confirmed net contribution from paid, fulfilled featured Coastal Collection orders after returns and its confirmed Coastal Collection return rate is 8.0% or lower."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_399",
+    "detail": "The test isolates the caption opener; the treatment led on net contribution, but only the control established that it met the return-rate limit."
+   },
+   {
+    "source_id": "ad_123",
+    "detail": "The New York control passes on the 6.61% point estimate, but its 95% interval of 4.11%–10.47% (n=242) crosses the limit."
+   },
+   {
+    "source_id": "ad_182",
+    "detail": "The edited arm's return report settles June 24, after the June 23 decision deadline."
+   },
+   {
+    "source_id": "scope_233",
+    "detail": "New York is the eligible market for the $155 flight."
+   }
+  ],
+  "rationale": "Hold the $155 New York budget: the goal is net contribution from retained Coastal Collection orders, with a return rate of 8.0% or lower. The unedited control passes at 6.61%, though its 95% interval of 4.11%–10.47% crosses the limit; the required edit has not established that it passes. Revisit funding when the edited arm’s June 24 report posts: fund it if it confirms a return rate of 8.0% or lower and the arm still leads on net contribution.",
+  "override_reason": "The suggested allocation funds the unedited control, contrary to the requirement to apply the edit before the next flight. The edited arm's return rate is pending past the decision deadline, so leave the budget unallocated.",
+  "override_evidence": [
+   "ab-test_399",
+   "ad_123",
+   "ad_182",
+   "scope_233"
+  ],
+  "asks_for": [
+   "completed_test_analysis",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "creative_edit",
+  "asks_for": [
+   "completed_test_analysis",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "New York"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Apply the proposed creative edit before the next flight.",
+   "Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "override_accepted: The suggested allocation funds the unedited control, contrary to the requirement to apply the edit before the next flight. The edited arm's return rate is pendi (cites ['ab-test_399', 'ad_123', 'ad_182', 'scope_233'])"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1106,
+   "cached_tokens": 0,
+   "output_tokens": 177,
+   "cost_usd": 0.003982,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2990,
+   "cached_tokens": 1709,
+   "output_tokens": 1140,
+   "cost_usd": 0.014133,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4096,
+  "output": 1317,
+  "cost_usd": 0.018115
+ },
+ "final_row": {
+  "case_id": "case_399",
+  "allocations_json": [],
+  "unallocated_budget_usd": 155,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_233"
+    },
+    "spend_usd": 373.4,
+    "qualifying_outcomes": 65,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 2356.6,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 6.61,
+     "status": "confirmed",
+     "numerator": 16,
+     "denominator": 242,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 4.11,
+      "high": 10.47,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_234"
+    },
+    "spend_usd": 317.45,
+    "qualifying_outcomes": 135,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 5352.55,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 7.23,
+     "status": "confirmed",
+     "numerator": 30,
+     "denominator": 415,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 5.11,
+      "high": 10.13,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_182",
+    "scope": {
+     "scope_id": "scope_233"
+    },
+    "spend_usd": 373.4,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 4246.6,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": null,
+     "status": "pending",
+     "numerator": null,
+     "denominator": null,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": null
+    },
+    "interval": {
+     "primary": null,
+     "secondary": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_182",
+    "element": "Opening caption line",
+    "proposed_change": "Test the stock-first opener “Check availability for the Coastal Collection open earbuds first.” Keep the original body copy, image, and “Shop Now” CTA unchanged. Do not roll out the edit before its return rate is confirmed.",
+    "reference": "Treatment opening caption: “Check availability for the Coastal Collection open earbuds first.”",
+    "reason": "The isolated opener edit showed higher net contribution, but its pending return report prevents a rollout decision before the deadline.",
+    "source_id": "ad_182"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_399",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening caption line"
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "CTA label",
+     "Total arm spend"
+    ],
+    "finding": "The control (arm_01) generated $2,356.60 in net contribution from 65 retained orders and met the 8.0% return-rate limit at 6.61% (16 of 242). The stock-first opener (arm_02) generated $4,246.60 from 110 retained orders; its return rate is pending, so it has not established that it meets the limit. The test isolated the opening caption line."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_123 — question-first opener",
+     "ad_182 — stock-first opener"
+    ],
+    "varied": [
+     "Opening caption line only"
+    ],
+    "held_fixed": [
+     "New York Instagram Feed audience and placement",
+     "Delivery dates",
+     "Image",
+     "Offer",
+     "Original body copy",
+     "Shop Now CTA",
+     "Equal arm spend"
+    ],
+    "decision_rule": "Switch from holding the budget to funding the stock-first opener only if it beats the control on confirmed net contribution from paid, fulfilled featured Coastal Collection orders after returns and its confirmed Coastal Collection return rate is 8.0% or lower.",
+    "sample_size_per_arm": 906,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.053 vs 0.086), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_399",
+    "detail": "Request: net_value with $155 budget, secondary coastal_collection_return_rate <= 8%, evidence cutoff 2026-06-20."
+   },
+   {
+    "source_id": "scope_233",
+    "detail": "Eligible placement in New York. Spend cap $155."
+   },
+   {
+    "source_id": "delivery_684",
+    "detail": "Delivery of ad_123 in scope_233: pooled spend $373.4."
+   },
+   {
+    "source_id": "outcome-report_1424",
+    "detail": "Qualifying outcome report for ad_123 in scope_233: 65 outcomes."
+   },
+   {
+    "source_id": "secondary-report_780",
+    "detail": "coastal_collection_return_rate for ad_123 in scope_233: 16 of 242 (6.61%), status confirmed."
+   },
+   {
+    "source_id": "scope_234",
+    "detail": "Eligible placement in Massachusetts. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_686",
+    "detail": "Delivery of ad_124 in scope_234: pooled spend $317.45."
+   },
+   {
+    "source_id": "outcome-report_1428",
+    "detail": "Qualifying outcome report for ad_124 in scope_234: 135 outcomes."
+   },
+   {
+    "source_id": "secondary-report_783",
+    "detail": "coastal_collection_return_rate for ad_124 in scope_234: 30 of 415 (7.23%), status confirmed."
+   },
+   {
+    "source_id": "delivery_685",
+    "detail": "Delivery of ad_182 in scope_233: pooled spend $373.4."
+   },
+   {
+    "source_id": "outcome-report_1426",
+    "detail": "Qualifying outcome report for ad_182 in scope_233: 110 outcomes."
+   },
+   {
+    "source_id": "secondary-report_781",
+    "detail": "coastal_collection_return_rate for ad_182 in scope_233: None of None (None%), status pending."
+   },
+   {
+    "source_id": "ab-test_399",
+    "detail": "The test isolates the caption opener; the treatment led on net contribution, but only the control established that it met the return-rate limit."
+   },
+   {
+    "source_id": "ad_123",
+    "detail": "The New York control passes on the 6.61% point estimate, but its 95% interval of 4.11%–10.47% (n=242) crosses the limit."
+   },
+   {
+    "source_id": "ad_182",
+    "detail": "The edited arm's return report settles June 24, after the June 23 decision deadline."
+   }
+  ],
+  "rationale": "Hold the $155 New York budget: the goal is net contribution from retained Coastal Collection orders, with a return rate of 8.0% or lower. The unedited control passes at 6.61%, though its 95% interval of 4.11%–10.47% crosses the limit; the required edit has not established that it passes. Revisit funding when the edited arm’s June 24 report posts: fund it if it confirms a return rate of 8.0% or lower and the arm still leads on net contribution."
+ },
+ "seconds": 17.3
+}

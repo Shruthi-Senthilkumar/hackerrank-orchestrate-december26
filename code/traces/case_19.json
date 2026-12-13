@@ -1,36 +1,19 @@
 {
  "case_id": "case_19",
  "input": "sample_marketing_requests.csv",
+ "run_id": "5b-smoke29",
  "model_config": {
-  "reasoning": "openai/gpt-oss-120b",
-  "fallbacks": [
-   "openai/gpt-oss-120b",
-   "openai/gpt-oss-20b"
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
   ]
  },
- "parsed": {
-  "question_type": "allocation",
-  "asks_for": [
-   "allocation",
-   "diagnosis"
-  ],
-  "per_ad_unit_values": [],
-  "min_confirmed_outcomes": null,
-  "per_arm_test_cost_usd": null,
-  "one_time_fees": [],
-  "number_of_arms": null,
-  "test_start_date": null,
-  "required_per_arm": null,
-  "available_per_arm": null,
-  "daily_capacity_per_arm": null,
-  "review_days": null,
-  "result_needed_by": null,
-  "markets_named": [],
-  "ads_named": [],
-  "constraints": []
- },
  "parser_drops": [],
- "pack_tokens": 3183,
+ "pack_tokens": 3966,
  "pack_sections": [],
  "model_view_tokens": 1250,
  "evidence_ids": [
@@ -100,7 +83,38 @@
   }
  ],
  "path": "full",
- "lite_reason": "asks_for is not allocation only",
+ "lite_reason": "an unsettled row could outrank a funded row",
+ "risk_notes": [
+  "ad_82@scope_74: substitution_rate 4.76% passes <= 7.0% but its 95% interval 0.85-22.67% (n=21) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_82@scope_74",
+   "margin_pp": 2.24,
+   "text": "ad_82@scope_74 stays funded while substitution_rate stays <= 7.0% (now 4.76%, margin 2.24 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_82@scope_74",
+   "runner_up": "ad_83@scope_74",
+   "current": 3.45,
+   "threshold": 4.87,
+   "text": "funding shifts from ad_82@scope_74 to ad_83@scope_74 if the top row's cost per outcome rises above 4.87 (now 3.45)"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_84@scope_28",
+   "settles_on": "2026-07-08",
+   "text": "ad_84@scope_28 has a report still pending (settles 2026-07-08); the plan could change once it posts"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_84@scope_74",
+   "settles_on": "2026-07-08",
+   "text": "ad_84@scope_74 has a report still pending (settles 2026-07-08); the plan could change once it posts"
+  }
+ ],
  "tool_calls": [],
  "raw_plan": {
   "allocations": [
@@ -111,52 +125,119 @@
    }
   ],
   "creative_recommendations": [],
-  "comparisons": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_82",
+     "ad_84"
+    ],
+    "varied": [
+     "Full ad variant"
+    ],
+    "held_fixed": [
+     "Eligible first-time Atlanta shoppers",
+     "Facebook Feed on iOS",
+     "Measurement window",
+     "One paid and fulfilled first grocery order per eligible customer"
+    ],
+    "decision_rule": "Once ad_84's substitution review posts, switch Atlanta funding from ad_82 to ad_84 if ad_84 has a confirmed substitution rate of 7.0% or less and a lower confirmed cost per paid and fulfilled first grocery order than ad_82. Do not fund ad_84 while its rate is pending."
+   }
+  ],
   "evidence_refs": [
    {
-    "source_id": "case_19",
-    "detail": "Request for allocation with budget $182 and secondary limit substitution_rate <= 7.0%"
-   },
-   {
-    "source_id": "ad_82",
-    "detail": "Row meets limit with confirmed outcomes and cap $81"
+    "source_id": "scope_28",
+    "detail": "Chicago has no delivery slots and a $0 spend cap."
    },
    {
     "source_id": "scope_74",
-    "detail": "Eligible scope with max spend $81"
+    "detail": "Eligible first-time Atlanta shoppers are the only fundable audience, with an $81 spend cap."
+   },
+   {
+    "source_id": "ad_82",
+    "detail": "In eligible Atlanta, the confirmed cost per fulfilled first order is $3.45 and the substitution rate is 4.76%."
+   },
+   {
+    "source_id": "ad_83",
+    "detail": "The eligible Atlanta fallback costs $4.87 per fulfilled first order and has a 6.25% substitution rate."
+   },
+   {
+    "source_id": "ad_84",
+    "detail": "In eligible Atlanta, the confirmed cost per fulfilled first order is $3.18; the substitution review is pending and is due to settle on 2026-07-08."
    }
   ],
-  "rationale": "The client aims to fund first‑time Amazon Grocery orders within a $182 budget while keeping substitution rate ≤7%. The only eligible row that meets the secondary limit is ad_82 in Atlanta (scope_74) with a cap of $81, which we allocate fully. No other eligible rows satisfy the limit, so the remaining budget stays unallocated.",
-  "override_evidence": []
+  "rationale": "To minimize cost per paid and fulfilled first grocery order, commit $81 of the $182 budget to ad_82 in Atlanta and leave the rest unallocated: Atlanta is at its cap and Chicago has no delivery slots. Ad_82 costs $3.45 per order and passes the 7.0% substitution limit at 4.76%, but its 95% interval of 0.85%–22.67% (n=21) crosses the limit. Revisit ad_84 when its review settles: it is worth switching to if it clears the 7.0% limit and retains its $3.18 cost advantage; otherwise, ad_83 is the fallback if ad_82 fails the limit or its cost rises above $4.87.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Chicago",
+   "Atlanta"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Amazon Grocery has no Chicago delivery slots available.",
+   "Commit only dollars that can be backed now.",
+   "The Atlanta candidate's substitution review is unfinished; assess whether it is worth revisiting if its substitution rate clears the review.",
+   "Count one paid and fulfilled first grocery order per eligible customer."
+  ]
  },
  "violations_initial": [],
  "repair_used": false,
  "fallback_used": false,
+ "template_test_used": false,
  "auto_cleaned": 0,
+ "citations_dropped": [],
  "violations_after_repair": [],
  "violations_final": [],
  "notes": [],
  "calls": [
   {
    "purpose": "parse_question",
-   "model": "openai/gpt-oss-120b",
-   "input_tokens": 0,
-   "output_tokens": 0,
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1119,
+   "cached_tokens": 0,
+   "output_tokens": 281,
+   "cost_usd": 0.005048,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
-   "model": "openai/gpt-oss-120b",
-   "input_tokens": 0,
-   "output_tokens": 0,
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3553,
+   "cached_tokens": 1709,
+   "output_tokens": 683,
+   "cost_usd": 0.010689,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 0,
-  "output": 0
+  "input": 4672,
+  "output": 964,
+  "cost_usd": 0.015737
  },
  "final_row": {
   "case_id": "case_19",
@@ -194,6 +275,18 @@
      "operator": "<=",
      "limit": 7.0,
      "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 1.74,
+      "high": 4.21,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 8.18,
+      "high": 36.7,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -219,6 +312,18 @@
      "operator": "<=",
      "limit": 7.0,
      "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 1.4,
+      "high": 2.96,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.57,
+      "high": 16.19,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -244,6 +349,18 @@
      "operator": "<=",
      "limit": 7.0,
      "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 1.83,
+      "high": 3.98,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.61,
+      "high": 17.18,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -269,6 +386,18 @@
      "operator": "<=",
      "limit": 7.0,
      "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 2.4,
+      "high": 5.8,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 8.18,
+      "high": 36.7,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -294,6 +423,18 @@
      "operator": "<=",
      "limit": 7.0,
      "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.04,
+      "high": 5.16,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.85,
+      "high": 22.67,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -319,6 +460,18 @@
      "operator": "<=",
      "limit": 7.0,
      "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 1.46,
+      "high": 3.34,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.68,
+      "high": 18.89,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -344,6 +497,18 @@
      "operator": "<=",
      "limit": 7.0,
      "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.18,
+      "high": 5.07,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.71,
+      "high": 19.54,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -369,6 +534,18 @@
      "operator": "<=",
      "limit": 7.0,
      "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.23,
+      "high": 5.65,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.85,
+      "high": 22.67,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -394,6 +571,18 @@
      "operator": "<=",
      "limit": 7.0,
      "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.32,
+      "high": 10.2,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 1.19,
+      "high": 29.82,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -419,6 +608,18 @@
      "operator": "<=",
      "limit": 7.0,
      "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 1.52,
+      "high": 3.06,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 9.98,
+      "high": 33.3,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -444,6 +645,18 @@
      "operator": "<=",
      "limit": 7.0,
      "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 1.68,
+      "high": 3.4,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 9.98,
+      "high": 33.3,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -469,6 +682,18 @@
      "operator": "<=",
      "limit": 7.0,
      "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.95,
+      "high": 8.7,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 1.11,
+      "high": 28.33,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -494,6 +719,14 @@
      "operator": "<=",
      "limit": 7.0,
      "meets_limit": null
+    },
+    "interval": {
+     "primary": {
+      "low": 2.16,
+      "high": 6.13,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": null
     }
    },
    {
@@ -519,6 +752,18 @@
      "operator": "<=",
      "limit": 7.0,
      "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 1.63,
+      "high": 3.65,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.66,
+      "high": 18.28,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -544,6 +789,18 @@
      "operator": "<=",
      "limit": 7.0,
      "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 1.78,
+      "high": 3.81,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 0.59,
+      "high": 16.67,
+      "method": "wilson 95%"
+     }
     }
    },
    {
@@ -569,19 +826,145 @@
      "operator": "<=",
      "limit": 7.0,
      "meets_limit": null
+    },
+    "interval": {
+     "primary": {
+      "low": 1.98,
+      "high": 5.46,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": null
     }
    }
   ],
   "creative_recommendations_json": [],
-  "comparisons_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_82",
+     "ad_84"
+    ],
+    "varied": [
+     "Full ad variant"
+    ],
+    "held_fixed": [
+     "Eligible first-time Atlanta shoppers",
+     "Facebook Feed on iOS",
+     "Measurement window",
+     "One paid and fulfilled first grocery order per eligible customer"
+    ],
+    "decision_rule": "Once ad_84's substitution review posts, switch Atlanta funding from ad_82 to ad_84 if ad_84 has a confirmed substitution rate of 7.0% or less and a lower confirmed cost per paid and fulfilled first grocery order than ad_82. Do not fund ad_84 while its rate is pending."
+   }
+  ],
   "evidence_refs_json": [
    {
     "source_id": "case_19",
     "detail": "Request: cost_per_outcome with $182 budget, secondary substitution_rate <= 7%, evidence cutoff 2026-07-07."
    },
    {
+    "source_id": "scope_28",
+    "detail": "Eligible placement in Chicago. Spend cap $0."
+   },
+   {
+    "source_id": "delivery_309",
+    "detail": "Delivery of ad_81 in scope_28: pooled spend $58.0."
+   },
+   {
+    "source_id": "outcome-report_618",
+    "detail": "Qualifying outcome report for ad_81 in scope_28: 22 outcomes."
+   },
+   {
+    "source_id": "secondary-report_345",
+    "detail": "substitution_rate for ad_81 in scope_28: 5 of 27 (18.52%), status confirmed."
+   },
+   {
+    "source_id": "scope_43",
+    "detail": "Eligible placement in Atlanta. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_306",
+    "detail": "Delivery of ad_81 in scope_43: pooled spend $60.0."
+   },
+   {
+    "source_id": "outcome-report_612",
+    "detail": "Qualifying outcome report for ad_81 in scope_43: 30 outcomes."
+   },
+   {
+    "source_id": "secondary-report_342",
+    "detail": "substitution_rate for ad_81 in scope_43: 1 of 31 (3.23%), status confirmed."
+   },
+   {
+    "source_id": "scope_72",
+    "detail": "Eligible placement in Chicago. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_315",
+    "detail": "Delivery of ad_81 in scope_72: pooled spend $74.0."
+   },
+   {
+    "source_id": "outcome-report_630",
+    "detail": "Qualifying outcome report for ad_81 in scope_72: 28 outcomes."
+   },
+   {
+    "source_id": "secondary-report_352",
+    "detail": "substitution_rate for ad_81 in scope_72: 1 of 29 (3.45%), status confirmed."
+   },
+   {
     "source_id": "scope_74",
     "detail": "Eligible placement in Atlanta. Spend cap $81."
+   },
+   {
+    "source_id": "delivery_301",
+    "detail": "Delivery of ad_81 in scope_74: pooled spend $80.0."
+   },
+   {
+    "source_id": "outcome-report_602",
+    "detail": "Qualifying outcome report for ad_81 in scope_74: 22 outcomes."
+   },
+   {
+    "source_id": "secondary-report_336",
+    "detail": "substitution_rate for ad_81 in scope_74: 5 of 27 (18.52%), status confirmed."
+   },
+   {
+    "source_id": "delivery_310",
+    "detail": "Delivery of ad_82 in scope_28: pooled spend $63.0."
+   },
+   {
+    "source_id": "outcome-report_620",
+    "detail": "Qualifying outcome report for ad_82 in scope_28: 20 outcomes."
+   },
+   {
+    "source_id": "secondary-report_346",
+    "detail": "substitution_rate for ad_82 in scope_28: 1 of 21 (4.76%), status confirmed."
+   },
+   {
+    "source_id": "delivery_308",
+    "detail": "Delivery of ad_82 in scope_43: pooled spend $54.0."
+   },
+   {
+    "source_id": "outcome-report_616",
+    "detail": "Qualifying outcome report for ad_82 in scope_43: 25 outcomes."
+   },
+   {
+    "source_id": "secondary-report_344",
+    "detail": "substitution_rate for ad_82 in scope_43: 1 of 26 (3.85%), status confirmed."
+   },
+   {
+    "source_id": "delivery_316",
+    "detail": "Delivery of ad_82 in scope_72: pooled spend $78.0."
+   },
+   {
+    "source_id": "outcome-report_632",
+    "detail": "Qualifying outcome report for ad_82 in scope_72: 24 outcomes."
+   },
+   {
+    "source_id": "secondary-report_353",
+    "detail": "substitution_rate for ad_82 in scope_72: 1 of 25 (4.0%), status confirmed."
+   },
+   {
+    "source_id": "delivery_302",
+    "detail": "Delivery of ad_82 in scope_74: pooled spend $69.0."
    },
    {
     "source_id": "outcome-report_604",
@@ -592,11 +975,115 @@
     "detail": "substitution_rate for ad_82 in scope_74: 1 of 21 (4.76%), status confirmed."
    },
    {
+    "source_id": "delivery_312",
+    "detail": "Delivery of ad_83 in scope_28: pooled spend $78.0."
+   },
+   {
+    "source_id": "outcome-report_624",
+    "detail": "Qualifying outcome report for ad_83 in scope_28: 14 outcomes."
+   },
+   {
+    "source_id": "secondary-report_349",
+    "detail": "substitution_rate for ad_83 in scope_28: 1 of 15 (6.67%), status confirmed."
+   },
+   {
+    "source_id": "delivery_305",
+    "detail": "Delivery of ad_83 in scope_43: pooled spend $72.0."
+   },
+   {
+    "source_id": "outcome-report_610",
+    "detail": "Qualifying outcome report for ad_83 in scope_43: 34 outcomes."
+   },
+   {
+    "source_id": "secondary-report_341",
+    "detail": "substitution_rate for ad_83 in scope_43: 8 of 42 (19.05%), status confirmed."
+   },
+   {
+    "source_id": "delivery_313",
+    "detail": "Delivery of ad_83 in scope_72: pooled spend $80.0."
+   },
+   {
+    "source_id": "outcome-report_626",
+    "detail": "Qualifying outcome report for ad_83 in scope_72: 34 outcomes."
+   },
+   {
+    "source_id": "secondary-report_350",
+    "detail": "substitution_rate for ad_83 in scope_72: 8 of 42 (19.05%), status confirmed."
+   },
+   {
+    "source_id": "delivery_304",
+    "detail": "Delivery of ad_83 in scope_74: pooled spend $73.0."
+   },
+   {
+    "source_id": "outcome-report_608",
+    "detail": "Qualifying outcome report for ad_83 in scope_74: 15 outcomes."
+   },
+   {
+    "source_id": "secondary-report_340",
+    "detail": "substitution_rate for ad_83 in scope_74: 1 of 16 (6.25%), status confirmed."
+   },
+   {
+    "source_id": "delivery_311",
+    "detail": "Delivery of ad_84 in scope_28: pooled spend $56.0."
+   },
+   {
+    "source_id": "outcome-report_622",
+    "detail": "Qualifying outcome report for ad_84 in scope_28: 16 outcomes."
+   },
+   {
+    "source_id": "secondary-report_347",
+    "detail": "substitution_rate for ad_84 in scope_28: None of None (None%), status pending."
+   },
+   {
+    "source_id": "delivery_307",
+    "detail": "Delivery of ad_84 in scope_43: pooled spend $62.0."
+   },
+   {
+    "source_id": "outcome-report_614",
+    "detail": "Qualifying outcome report for ad_84 in scope_43: 26 outcomes."
+   },
+   {
+    "source_id": "secondary-report_343",
+    "detail": "substitution_rate for ad_84 in scope_43: 1 of 27 (3.7%), status confirmed."
+   },
+   {
+    "source_id": "delivery_314",
+    "detail": "Delivery of ad_84 in scope_72: pooled spend $74.0."
+   },
+   {
+    "source_id": "outcome-report_628",
+    "detail": "Qualifying outcome report for ad_84 in scope_72: 29 outcomes."
+   },
+   {
+    "source_id": "secondary-report_351",
+    "detail": "substitution_rate for ad_84 in scope_72: 1 of 30 (3.33%), status confirmed."
+   },
+   {
+    "source_id": "delivery_303",
+    "detail": "Delivery of ad_84 in scope_74: pooled spend $54.0."
+   },
+   {
+    "source_id": "outcome-report_606",
+    "detail": "Qualifying outcome report for ad_84 in scope_74: 17 outcomes."
+   },
+   {
+    "source_id": "secondary-report_338",
+    "detail": "substitution_rate for ad_84 in scope_74: None of None (None%), status pending."
+   },
+   {
     "source_id": "ad_82",
-    "detail": "Row meets limit with confirmed outcomes and cap $81"
+    "detail": "In eligible Atlanta, the confirmed cost per fulfilled first order is $3.45 and the substitution rate is 4.76%."
+   },
+   {
+    "source_id": "ad_83",
+    "detail": "The eligible Atlanta fallback costs $4.87 per fulfilled first order and has a 6.25% substitution rate."
+   },
+   {
+    "source_id": "ad_84",
+    "detail": "In eligible Atlanta, the confirmed cost per fulfilled first order is $3.18; the substitution review is pending and is due to settle on 2026-07-08."
    }
   ],
-  "rationale": "The client aims to fund first‑time Amazon Grocery orders within a $182 budget while keeping substitution rate ≤7%. The only eligible row that meets the secondary limit is ad_82 in Atlanta (scope_74) with a cap of $81, which we allocate fully. No other eligible rows satisfy the limit, so the remaining budget stays unallocated."
+  "rationale": "To minimize cost per paid and fulfilled first grocery order, commit $81 of the $182 budget to ad_82 in Atlanta and leave the rest unallocated: Atlanta is at its cap and Chicago has no delivery slots. Ad_82 costs $3.45 per order and passes the 7.0% substitution limit at 4.76%, but its 95% interval of 0.85%–22.67% (n=21) crosses the limit. Revisit ad_84 when its review settles: it is worth switching to if it clears the 7.0% limit and retains its $3.18 cost advantage; otherwise, ad_83 is the fallback if ad_82 fails the limit or its cost rises above $4.87."
  },
- "seconds": 0.0
+ "seconds": 13.3
 }

@@ -1,0 +1,460 @@
+{
+ "case_id": "case_153",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1384,
+ "pack_sections": [],
+ "model_view_tokens": 790,
+ "evidence_ids": [
+  "ad-limit_43",
+  "ad_54",
+  "ad_55",
+  "case_153",
+  "delivery_783",
+  "delivery_784",
+  "delivery_785",
+  "outcome-report_1565",
+  "outcome-report_1567",
+  "outcome-report_1569",
+  "scope_309",
+  "scope_310",
+  "secondary-report_852",
+  "secondary-report_853",
+  "secondary-report_854"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_54",
+   "scope_id": "scope_309",
+   "allocation_usd": 80.0
+  },
+  {
+   "ad_variant_id": "ad_55",
+   "scope_id": "scope_310",
+   "allocation_usd": 73.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_54@scope_309: qualified_demo_no_show_rate 17.31% passes <= 20.0% but its 95% interval 9.38-29.73% (n=52) crosses the limit",
+  "ad_55@scope_310: qualified_demo_no_show_rate 18.0% passes <= 20.0% but its 95% interval 9.77-30.8% (n=50) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_54@scope_309",
+   "margin_pp": 2.69,
+   "text": "ad_54@scope_309 stays funded while qualified_demo_no_show_rate stays <= 20.0% (now 17.31%, margin 2.69 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_55@scope_310",
+   "margin_pp": 2.0,
+   "text": "ad_55@scope_310 stays funded while qualified_demo_no_show_rate stays <= 20.0% (now 18.0%, margin 2.0 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_54@scope_309",
+   "runner_up": "ad_55@scope_310",
+   "current": 4.08,
+   "threshold": 5.1,
+   "text": "funding shifts from ad_54@scope_309 to ad_55@scope_310 if the top row's cost per outcome rises above 5.1 (now 4.08)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_55@scope_309",
+   "secondary_pct": 23.33,
+   "limit_pct": 20.0,
+   "text": "ad_55@scope_309 has a better cost_per_outcome (3.19) but its qualified_demo_no_show_rate 23.33% misses <= 20.0%; it would win if that reached 20.0% or better"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope_id": "scope_309",
+    "allocation_usd": 80.0
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope_id": "scope_310",
+    "allocation_usd": 73.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "Opening copy",
+    "proposed_change": "Replace the opening question with: “When an AI bill goes up, can Finance tell whether the support team’s chatbot drove the increase?” Keep the rest of the copy, image, and Learn More CTA unchanged.",
+    "reference": "“Need to know which teams own your AI spend?”",
+    "reason": "The example makes cost ownership concrete by linking a bill increase to a team and project. Test whether that clarity translates into lower cost per qualified demo attended.",
+    "source_id": "ad_54"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_54 with the current opening question",
+     "Variant: ad_54 with the support-team chatbot example"
+    ],
+    "varied": [
+     "Opening copy: general cost-ownership question versus a concrete team-and-project example"
+    ],
+    "held_fixed": [
+     "Northeast audience and Facebook Feed placement",
+     "Image, remaining copy, and Learn More CTA",
+     "Equal media spend per arm, delivery window, and attendance review timing",
+     "Qualification and counting: one attended Token Spend Management demo per qualifying company"
+    ],
+    "finding": "The balance after the approved rollout cannot cover $24 in media per arm plus the one-time $12 setup fee, so do not book the Northeast test slot. The pack does not establish that attendance would be settled by the January 17, 2026 decision deadline, and it provides no completed-test arm results to analyze.",
+    "decision_rule": "If the test is funded later, switch the Northeast rollout to the example only if settled results show a lower confirmed cost per attended qualified Token Spend Management demo than the control and a confirmed qualified demo no-show rate of 20.0% or less. Count one attended demo per qualifying company; do not switch on pending or unavailable results."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_54",
+    "detail": "Northeast control and rollout: $4.08 per confirmed attended qualified demo, 17.31% no-show rate, and an $80 ad cap."
+   },
+   {
+    "source_id": "ad_55",
+    "detail": "West Coast passes at $5.10 per confirmed attended qualified demo and 18.0% no-shows; Northeast costs $3.19 per outcome but fails the limit at 23.33%."
+   },
+   {
+    "source_id": "scope_309",
+    "detail": "Eligible Northeast Facebook Feed scope; ad_54 reaches its applicable ad cap before the scope cap."
+   },
+   {
+    "source_id": "scope_310",
+    "detail": "Eligible West Coast Facebook Feed scope with a $73 spend cap."
+   }
+  ],
+  "rationale": "To minimize cost per attended qualified demo within the $196 budget, fund Northeast at $80 and West Coast at $73. Their no-show rates of 17.31% and 18.0% pass the 20.0% limit, but both 95% intervals cross it. Leave the balance unallocated because it cannot fund the separate test. Re-rank if Northeast ad_54 rises above $5.10 per outcome while West Coast ad_55 still qualifies, or if the $3.19 Northeast ad_55 reaches 20.0% no-shows or less.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": 24.0,
+  "one_time_fees": [
+   {
+    "label": "setup",
+    "usd": 12.0
+   }
+  ],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Northeast",
+   "West Coast"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Use mature evidence to fund approved rollout placements in Northeast and West Coast up to their applicable caps.",
+   "Assess the separate Northeast test slot using only the balance after rollout allocations.",
+   "Test whether a concrete cost-ownership example makes the offer clearer, and specify what would justify switching.",
+   "Use at least $24 in media per arm and include a one-time $12 setup fee.",
+   "Count one attended Token Spend Management demo per qualifying company."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "test cost: 2 arms x 24.0 + fees 12.0 = 60.0 vs available 43.0"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1178,
+   "cached_tokens": 0,
+   "output_tokens": 395,
+   "cost_usd": 0.006306,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3009,
+   "cached_tokens": 1709,
+   "output_tokens": 937,
+   "cost_usd": 0.012141,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4187,
+  "output": 1332,
+  "cost_usd": 0.018447
+ },
+ "final_row": {
+  "case_id": "case_153",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_309"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_310"
+    },
+    "allocation_usd": 73
+   }
+  ],
+  "unallocated_budget_usd": 43,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_309"
+    },
+    "spend_usd": 102.0,
+    "qualifying_outcomes": 25,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.08,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 17.31,
+     "status": "confirmed",
+     "numerator": 9,
+     "denominator": 52,
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.76,
+      "high": 6.31,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 9.38,
+      "high": 29.73,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_309"
+    },
+    "spend_usd": 102.0,
+    "qualifying_outcomes": 32,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.19,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 23.33,
+     "status": "confirmed",
+     "numerator": 14,
+     "denominator": 60,
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 2.26,
+      "high": 4.66,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 14.44,
+      "high": 35.44,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_310"
+    },
+    "spend_usd": 102.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.1,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 18.0,
+     "status": "confirmed",
+     "numerator": 9,
+     "denominator": 50,
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.3,
+      "high": 8.35,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 9.77,
+      "high": 30.8,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "Opening copy",
+    "proposed_change": "Replace the opening question with: “When an AI bill goes up, can Finance tell whether the support team’s chatbot drove the increase?” Keep the rest of the copy, image, and Learn More CTA unchanged.",
+    "reference": "“Need to know which teams own your AI spend?”",
+    "reason": "The example makes cost ownership concrete by linking a bill increase to a team and project. Test whether that clarity translates into lower cost per qualified demo attended.",
+    "source_id": "ad_54"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_54 with the current opening question",
+     "Variant: ad_54 with the support-team chatbot example"
+    ],
+    "varied": [
+     "Opening copy: general cost-ownership question versus a concrete team-and-project example"
+    ],
+    "held_fixed": [
+     "Northeast audience and Facebook Feed placement",
+     "Image, remaining copy, and Learn More CTA",
+     "Equal media spend per arm, delivery window, and attendance review timing",
+     "Qualification and counting: one attended Token Spend Management demo per qualifying company"
+    ],
+    "finding": "The balance after the approved rollout cannot cover $24 in media per arm plus the one-time $12 setup fee, so do not book the Northeast test slot. The pack does not establish that attendance would be settled by the January 17, 2026 decision deadline, and it provides no completed-test arm results to analyze.",
+    "decision_rule": "If the test is funded later, switch the Northeast rollout to the example only if settled results show a lower confirmed cost per attended qualified Token Spend Management demo than the control and a confirmed qualified demo no-show rate of 20.0% or less. Count one attended demo per qualifying company; do not switch on pending or unavailable results.",
+    "estimated_cost_usd": 60,
+    "available_for_test_usd": 43,
+    "fits_budget": false
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_153",
+    "detail": "Request: cost_per_outcome with $196 budget, secondary qualified_demo_no_show_rate <= 20%, evidence cutoff 2026-01-13."
+   },
+   {
+    "source_id": "scope_309",
+    "detail": "Eligible placement in Northeast. Spend cap $98."
+   },
+   {
+    "source_id": "delivery_783",
+    "detail": "Delivery of ad_54 in scope_309: pooled spend $102.0."
+   },
+   {
+    "source_id": "outcome-report_1565",
+    "detail": "Qualifying outcome report for ad_54 in scope_309: 25 outcomes."
+   },
+   {
+    "source_id": "secondary-report_852",
+    "detail": "qualified_demo_no_show_rate for ad_54 in scope_309: 9 of 52 (17.31%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_43",
+    "detail": "Ad limit for ad_54 in scope_309: cap $80 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "delivery_785",
+    "detail": "Delivery of ad_55 in scope_309: pooled spend $102.0."
+   },
+   {
+    "source_id": "outcome-report_1569",
+    "detail": "Qualifying outcome report for ad_55 in scope_309: 32 outcomes."
+   },
+   {
+    "source_id": "secondary-report_854",
+    "detail": "qualified_demo_no_show_rate for ad_55 in scope_309: 14 of 60 (23.33%), status confirmed."
+   },
+   {
+    "source_id": "scope_310",
+    "detail": "Eligible placement in West Coast. Spend cap $73."
+   },
+   {
+    "source_id": "delivery_784",
+    "detail": "Delivery of ad_55 in scope_310: pooled spend $102.0."
+   },
+   {
+    "source_id": "outcome-report_1567",
+    "detail": "Qualifying outcome report for ad_55 in scope_310: 20 outcomes."
+   },
+   {
+    "source_id": "secondary-report_853",
+    "detail": "qualified_demo_no_show_rate for ad_55 in scope_310: 9 of 50 (18.0%), status confirmed."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "Northeast control and rollout: $4.08 per confirmed attended qualified demo, 17.31% no-show rate, and an $80 ad cap."
+   },
+   {
+    "source_id": "ad_55",
+    "detail": "West Coast passes at $5.10 per confirmed attended qualified demo and 18.0% no-shows; Northeast costs $3.19 per outcome but fails the limit at 23.33%."
+   }
+  ],
+  "rationale": "To minimize cost per attended qualified demo within the $196 budget, fund Northeast at $80 and West Coast at $73. Their no-show rates of 17.31% and 18.0% pass the 20.0% limit, but both 95% intervals cross it. Leave the balance unallocated because it cannot fund the separate test. Re-rank if Northeast ad_54 rises above $5.10 per outcome while West Coast ad_55 still qualifies, or if the $3.19 Northeast ad_55 reaches 20.0% no-shows or less."
+ },
+ "seconds": 17.2
+}

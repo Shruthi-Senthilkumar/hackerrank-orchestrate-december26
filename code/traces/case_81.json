@@ -1,0 +1,320 @@
+{
+ "case_id": "case_81",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 991,
+ "pack_sections": [],
+ "model_view_tokens": 590,
+ "evidence_ids": [
+  "ad-limit_75",
+  "ad_123",
+  "ad_124",
+  "case_81",
+  "delivery_853",
+  "delivery_854",
+  "outcome-report_1718",
+  "outcome-report_1720",
+  "scope_355",
+  "secondary-report_922",
+  "secondary-report_923"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_123",
+   "scope_id": "scope_355",
+   "allocation_usd": 155.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "min_confirmed_outcomes rule",
+ "risk_notes": [
+  "ad_123@scope_355: coastal_collection_return_rate 5.56% passes <= 8.0% but its 95% interval 2.18-13.43% (n=72) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_123@scope_355",
+   "margin_pp": 2.44,
+   "text": "ad_123@scope_355 stays funded while coastal_collection_return_rate stays <= 8.0% (now 5.56%, margin 2.44 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_123@scope_355",
+   "runner_up": "ad_124@scope_355",
+   "current": 8.174,
+   "threshold": 4.242,
+   "text": "funding shifts from ad_123@scope_355 to ad_124@scope_355 if the top row's net value per dollar falls below 4.242 (now 8.174)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope_id": "scope_355",
+    "allocation_usd": 155.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_123",
+     "ad_124"
+    ],
+    "varied": [
+     "Full ad, including the featured product, format, copy, and CTA"
+    ],
+    "held_fixed": [
+     "New York Instagram feed audience on iOS",
+     "Concurrent delivery window and equal spend",
+     "Paid, fulfilled featured-product order definition and returns measurement window"
+    ],
+    "decision_rule": "Switch to ad_124 if it clears the 8.0% Coastal Collection return-rate limit, has at least 10 confirmed retained orders, and delivers higher confirmed net contribution per dollar than ad_123 or ad_123 no longer clears the return-rate limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_123",
+    "detail": "21 confirmed retained orders, $785.86 in net contribution, and a 5.56% Coastal Collection return rate."
+   },
+   {
+    "source_id": "ad_124",
+    "detail": "12 confirmed retained orders, $407.86 in net contribution, and a 5.83% Coastal Collection return rate."
+   },
+   {
+    "source_id": "scope_355",
+    "detail": "Eligible New York Instagram feed scope with a $155 spend cap."
+   }
+  ],
+  "rationale": "Commit the remaining $155 today to ad_123 in New York to maximize net contribution from retained Coastal Collection orders. It leads with $785.86 in net contribution and 21 confirmed retained orders, clearing the 10-order minimum. Its 5.56% return rate passes the 8.0% limit, but the 95% interval of 2.18%–13.43% (n=72) crosses that limit. Shift eligible spend to ad_124 within its cap if ad_123 no longer meets the return-rate limit or its net contribution per dollar falls below 4.242 from 8.174, provided ad_124 still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": 10.0,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Commit no more than the remaining $155 today.",
+   "Provide a plan before the booking deadline.",
+   "Require at least 10 confirmed outcomes before funding an unproven option.",
+   "Measure net contribution using paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1119,
+   "cached_tokens": 0,
+   "output_tokens": 198,
+   "cost_usd": 0.004218,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2607,
+   "cached_tokens": 1709,
+   "output_tokens": 529,
+   "cost_usd": 0.007257,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3726,
+  "output": 727,
+  "cost_usd": 0.011475
+ },
+ "final_row": {
+  "case_id": "case_81",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_355"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_355"
+    },
+    "spend_usd": 96.14,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 785.86,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 5.56,
+     "status": "confirmed",
+     "numerator": 4,
+     "denominator": 72,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 2.18,
+      "high": 13.43,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_355"
+    },
+    "spend_usd": 96.14,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 407.86,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 5.83,
+     "status": "confirmed",
+     "numerator": 6,
+     "denominator": 103,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 2.7,
+      "high": 12.13,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_123",
+     "ad_124"
+    ],
+    "varied": [
+     "Full ad, including the featured product, format, copy, and CTA"
+    ],
+    "held_fixed": [
+     "New York Instagram feed audience on iOS",
+     "Concurrent delivery window and equal spend",
+     "Paid, fulfilled featured-product order definition and returns measurement window"
+    ],
+    "decision_rule": "Switch to ad_124 if it clears the 8.0% Coastal Collection return-rate limit, has at least 10 confirmed retained orders, and delivers higher confirmed net contribution per dollar than ad_123 or ad_123 no longer clears the return-rate limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_81",
+    "detail": "Request: net_value with $155 budget, secondary coastal_collection_return_rate <= 8%, evidence cutoff 2026-06-17."
+   },
+   {
+    "source_id": "scope_355",
+    "detail": "Eligible placement in New York. Spend cap $155."
+   },
+   {
+    "source_id": "delivery_853",
+    "detail": "Delivery of ad_123 in scope_355: pooled spend $96.14."
+   },
+   {
+    "source_id": "outcome-report_1720",
+    "detail": "Qualifying outcome report for ad_123 in scope_355: 21 outcomes."
+   },
+   {
+    "source_id": "secondary-report_922",
+    "detail": "coastal_collection_return_rate for ad_123 in scope_355: 4 of 72 (5.56%), status confirmed."
+   },
+   {
+    "source_id": "delivery_854",
+    "detail": "Delivery of ad_124 in scope_355: pooled spend $96.14."
+   },
+   {
+    "source_id": "outcome-report_1718",
+    "detail": "Qualifying outcome report for ad_124 in scope_355: 12 outcomes."
+   },
+   {
+    "source_id": "secondary-report_923",
+    "detail": "coastal_collection_return_rate for ad_124 in scope_355: 6 of 103 (5.83%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_75",
+    "detail": "Ad limit for ad_124 in scope_355: cap $77 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "ad_123",
+    "detail": "21 confirmed retained orders, $785.86 in net contribution, and a 5.56% Coastal Collection return rate."
+   },
+   {
+    "source_id": "ad_124",
+    "detail": "12 confirmed retained orders, $407.86 in net contribution, and a 5.83% Coastal Collection return rate."
+   }
+  ],
+  "rationale": "Commit the remaining $155 today to ad_123 in New York to maximize net contribution from retained Coastal Collection orders. It leads with $785.86 in net contribution and 21 confirmed retained orders, clearing the 10-order minimum. Its 5.56% return rate passes the 8.0% limit, but the 95% interval of 2.18%–13.43% (n=72) crosses that limit. Shift eligible spend to ad_124 within its cap if ad_123 no longer meets the return-rate limit or its net contribution per dollar falls below 4.242 from 8.174, provided ad_124 still meets the limit."
+ },
+ "seconds": 10.5
+}

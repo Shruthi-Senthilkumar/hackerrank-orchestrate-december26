@@ -1,0 +1,455 @@
+{
+ "case_id": "case_77",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1947,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 955,
+ "evidence_ids": [
+  "ab-test_77",
+  "ad_158",
+  "ad_46",
+  "ad_47",
+  "arm_01",
+  "arm_02",
+  "case_77",
+  "delivery_584",
+  "delivery_585",
+  "delivery_586",
+  "outcome-report_1224",
+  "outcome-report_1226",
+  "outcome-report_1228",
+  "scope_167",
+  "scope_168",
+  "secondary-report_675",
+  "secondary-report_676",
+  "secondary-report_677"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_158",
+   "scope_id": "scope_167",
+   "allocation_usd": 120.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_158@scope_167: failed_guide_delivery_rate 7.14% passes <= 8.0% but its 95% interval 5.43-9.34% (n=672) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_158@scope_167",
+   "margin_pp": 0.86,
+   "text": "ad_158@scope_167 stays funded while failed_guide_delivery_rate stays <= 8.0% (now 7.14%, margin 0.86 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_158@scope_167",
+   "runner_up": "ad_46@scope_167",
+   "current": 4.45,
+   "threshold": 9.23,
+   "text": "funding shifts from ad_158@scope_167 to ad_46@scope_167 if the top row's cost per outcome rises above 9.23 (now 4.45)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_158",
+    "scope_id": "scope_167",
+    "allocation_usd": 120.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_77",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening caption, the element identified in the test record; the ad records also list different CTAs."
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Total arm spend"
+    ],
+    "finding": "In Northeast Facebook Feed on iOS, arm_01 (ad_46) recorded 78 unique confirmed guide downloads at $9.23 each, with 36/504 failed deliveries (7.14%); arm_02 (ad_158) recorded 162 at $4.45 each, with 48/672 failed deliveries (7.14%). Both met the 8.0% limit. The treatment performed better, but although the test is marked as isolating the opening caption, the ad records list 'Learn more' for the control and 'See Details' for the treatment. Verify the CTAs actually served before crediting the opening line alone."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: original caption opening",
+     "Treatment: opening line 'Start here if you are planning AI factory infrastructure.'"
+    ],
+    "varied": [
+     "Opening caption line only"
+    ],
+    "held_fixed": [
+     "Served CTA",
+     "Media asset",
+     "Remaining body copy",
+     "Guide offer",
+     "Audience eligibility",
+     "Facebook Feed placement",
+     "OS within each market",
+     "Delivery window",
+     "Arm spend",
+     "Attribution: first confirmed delivery of the assigned guide after an eligible ad click"
+    ],
+    "finding": "Repeat first in the eligible Northeast Facebook Feed iOS scope. A separate West Coast Facebook Feed Android repeat could test whether the result transfers, but only if that scope becomes eligible.",
+    "decision_rule": "Keep the new opening if it delivers a lower cost per unique confirmed AI factory guide download than the control and a confirmed failed guide delivery rate of 8.0% or less. Switch to the original opening if it costs less and meets the limit, or if the new opening fails or cannot establish the limit and the original meets it; fund neither if neither establishes the limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ab-test_77",
+    "detail": "Completed Northeast comparison with equal arm spend; the test record identifies the caption opening as the isolated edit."
+   },
+   {
+    "source_id": "ad_46",
+    "detail": "Control ad record lists the CTA as 'Learn more'."
+   },
+   {
+    "source_id": "ad_158",
+    "detail": "Treatment ad record lists the CTA as 'See Details'; this ad has the lowest confirmed cost per download among eligible rows that meet the limit."
+   },
+   {
+    "source_id": "scope_167",
+    "detail": "Eligible Northeast Facebook Feed iOS scope for funding and a controlled repeat."
+   },
+   {
+    "source_id": "scope_168",
+    "detail": "West Coast Facebook Feed Android is ineligible and differs in both market and OS, so it is not a comparable benchmark for the edit. No comparable peer benchmark was supplied."
+   }
+  ],
+  "rationale": "To minimize cost per unique confirmed AI factory guide download, put the $120 budget into ad_158 in the Northeast at $4.45 per download, crediting only the first confirmed delivery of the assigned guide after an eligible click. Its 7.14% failed guide delivery rate meets the 8.0% limit, but the 95% interval of 5.43–9.34% (n=672) crosses that threshold. Revisit funding if the failure rate exceeds 8.0%, and switch to ad_46 if ad_158’s cost per confirmed download rises above $9.23 and ad_46 still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "completed_test_analysis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "claim_check",
+  "asks_for": [
+   "completed_test_analysis"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1109,
+   "cached_tokens": 0,
+   "output_tokens": 258,
+   "cost_usd": 0.004798,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2948,
+   "cached_tokens": 1709,
+   "output_tokens": 1048,
+   "cost_usd": 0.013129,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4057,
+  "output": 1306,
+  "cost_usd": 0.017927
+ },
+ "final_row": {
+  "case_id": "case_77",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_158",
+    "scope": {
+     "scope_id": "scope_167"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_158",
+    "scope": {
+     "scope_id": "scope_167"
+    },
+    "spend_usd": 720.12,
+    "qualifying_outcomes": 162,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.45,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "status": "confirmed",
+     "numerator": 48,
+     "denominator": 672,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.81,
+      "high": 5.22,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.43,
+      "high": 9.34,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_167"
+    },
+    "spend_usd": 720.12,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 9.23,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 7.14,
+     "status": "confirmed",
+     "numerator": 36,
+     "denominator": 504,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 7.4,
+      "high": 11.68,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.2,
+      "high": 9.73,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_168"
+    },
+    "spend_usd": 612.12,
+    "qualifying_outcomes": 192,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.19,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "unit": "percent",
+     "value": 7.07,
+     "status": "confirmed",
+     "numerator": 42,
+     "denominator": 594,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.77,
+      "high": 3.69,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.27,
+      "high": 9.42,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_77",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Opening caption, the element identified in the test record; the ad records also list different CTAs."
+    ],
+    "held_fixed": [
+     "Audience eligibility",
+     "Platform and placement",
+     "Delivery dates",
+     "Media asset",
+     "Offer",
+     "Original body copy",
+     "Total arm spend"
+    ],
+    "finding": "In Northeast Facebook Feed on iOS, arm_01 (ad_46) recorded 78 unique confirmed guide downloads at $9.23 each, with 36/504 failed deliveries (7.14%); arm_02 (ad_158) recorded 162 at $4.45 each, with 48/672 failed deliveries (7.14%). Both met the 8.0% limit. The treatment performed better, but although the test is marked as isolating the opening caption, the ad records list 'Learn more' for the control and 'See Details' for the treatment. Verify the CTAs actually served before crediting the opening line alone."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: original caption opening",
+     "Treatment: opening line 'Start here if you are planning AI factory infrastructure.'"
+    ],
+    "varied": [
+     "Opening caption line only"
+    ],
+    "held_fixed": [
+     "Served CTA",
+     "Media asset",
+     "Remaining body copy",
+     "Guide offer",
+     "Audience eligibility",
+     "Facebook Feed placement",
+     "OS within each market",
+     "Delivery window",
+     "Arm spend",
+     "Attribution: first confirmed delivery of the assigned guide after an eligible ad click"
+    ],
+    "finding": "Repeat first in the eligible Northeast Facebook Feed iOS scope. A separate West Coast Facebook Feed Android repeat could test whether the result transfers, but only if that scope becomes eligible.",
+    "decision_rule": "Keep the new opening if it delivers a lower cost per unique confirmed AI factory guide download than the control and a confirmed failed guide delivery rate of 8.0% or less. Switch to the original opening if it costs less and meets the limit, or if the new opening fails or cannot establish the limit and the original meets it; fund neither if neither establishes the limit.",
+    "sample_size_per_arm": 590,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.037 vs 0.074), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_77",
+    "detail": "Request: cost_per_outcome with $120 budget, secondary failed_guide_delivery_rate <= 8%, evidence cutoff 2026-08-22."
+   },
+   {
+    "source_id": "scope_167",
+    "detail": "Eligible placement in Northeast. Spend cap $120."
+   },
+   {
+    "source_id": "delivery_585",
+    "detail": "Delivery of ad_158 in scope_167: pooled spend $720.12."
+   },
+   {
+    "source_id": "outcome-report_1226",
+    "detail": "Qualifying outcome report for ad_158 in scope_167: 162 outcomes."
+   },
+   {
+    "source_id": "secondary-report_676",
+    "detail": "failed_guide_delivery_rate for ad_158 in scope_167: 48 of 672 (7.14%), status confirmed."
+   },
+   {
+    "source_id": "delivery_584",
+    "detail": "Delivery of ad_46 in scope_167: pooled spend $720.12."
+   },
+   {
+    "source_id": "outcome-report_1224",
+    "detail": "Qualifying outcome report for ad_46 in scope_167: 78 outcomes."
+   },
+   {
+    "source_id": "secondary-report_675",
+    "detail": "failed_guide_delivery_rate for ad_46 in scope_167: 36 of 504 (7.14%), status confirmed."
+   },
+   {
+    "source_id": "scope_168",
+    "detail": "Eligible placement in West Coast. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_586",
+    "detail": "Delivery of ad_47 in scope_168: pooled spend $612.12."
+   },
+   {
+    "source_id": "outcome-report_1228",
+    "detail": "Qualifying outcome report for ad_47 in scope_168: 192 outcomes."
+   },
+   {
+    "source_id": "secondary-report_677",
+    "detail": "failed_guide_delivery_rate for ad_47 in scope_168: 42 of 594 (7.07%), status confirmed."
+   },
+   {
+    "source_id": "ab-test_77",
+    "detail": "Completed Northeast comparison with equal arm spend; the test record identifies the caption opening as the isolated edit."
+   },
+   {
+    "source_id": "ad_46",
+    "detail": "Control ad record lists the CTA as 'Learn more'."
+   },
+   {
+    "source_id": "ad_158",
+    "detail": "Treatment ad record lists the CTA as 'See Details'; this ad has the lowest confirmed cost per download among eligible rows that meet the limit."
+   }
+  ],
+  "rationale": "To minimize cost per unique confirmed AI factory guide download, put the $120 budget into ad_158 in the Northeast at $4.45 per download, crediting only the first confirmed delivery of the assigned guide after an eligible click. Its 7.14% failed guide delivery rate meets the 8.0% limit, but the 95% interval of 5.43–9.34% (n=672) crosses that threshold. Revisit funding if the failure rate exceeds 8.0%, and switch to ad_46 if ad_158’s cost per confirmed download rises above $9.23 and ad_46 still meets the limit."
+ },
+ "seconds": 17.0
+}

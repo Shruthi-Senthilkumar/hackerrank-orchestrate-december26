@@ -1,0 +1,372 @@
+{
+ "case_id": "case_155",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1205,
+ "pack_sections": [],
+ "model_view_tokens": 648,
+ "evidence_ids": [
+  "ad_123",
+  "ad_124",
+  "case_155",
+  "delivery_920",
+  "delivery_921",
+  "delivery_922",
+  "outcome-report_1872",
+  "outcome-report_1874",
+  "outcome-report_1877",
+  "scope_398",
+  "scope_399",
+  "secondary-report_989",
+  "secondary-report_990",
+  "secondary-report_991"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_123",
+   "scope_id": "scope_398",
+   "allocation_usd": 155.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_123@scope_398: coastal_collection_return_rate 5.74% passes <= 8.0% but its 95% interval 4.0-8.17% (n=488) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_123@scope_398",
+   "margin_pp": 2.26,
+   "text": "ad_123@scope_398 stays funded while coastal_collection_return_rate stays <= 8.0% (now 5.74%, margin 2.26 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_123@scope_398",
+   "runner_up": "ad_124@scope_398",
+   "current": 6.842,
+   "threshold": 4.49,
+   "text": "funding shifts from ad_123@scope_398 to ad_124@scope_398 if the top row's net value per dollar falls below 4.49 (now 6.842)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope_id": "scope_398",
+    "allocation_usd": 155.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_123 (Sport Open Earbuds)",
+     "ad_124 (QuietComfort Headphones)"
+    ],
+    "varied": [
+     "Full ad, including the featured product, format, copy, and CTA"
+    ],
+    "held_fixed": [
+     "New York Instagram Feed audience",
+     "Delivery window and spend per arm",
+     "Eligibility, fulfillment, and return-accounting rules"
+    ],
+    "decision_rule": "Switch to ad_124 if its confirmed Coastal Collection return rate is at or below 8.0% and it delivers higher net value per dollar on retained eligible orders than ad_123, or if ad_123 no longer establishes a return rate at or below 8.0%."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_123",
+    "detail": "In New York, 160 confirmed retained eligible orders generated $5,863.12 in net value; 28 returns out of 488 in the return-rate denominator gave a 5.74% rate."
+   },
+   {
+    "source_id": "ad_124",
+    "detail": "The New York fallback had 112 confirmed retained eligible orders, $3,847.12 in net value, and a 6.32% return rate."
+   },
+   {
+    "source_id": "scope_398",
+    "detail": "New York is eligible and can take the full $155."
+   },
+   {
+    "source_id": "scope_399",
+    "detail": "Osaka is ineligible regardless of reported performance."
+   }
+  ],
+  "rationale": "Orders placed count at checkout; the $155 plan maximizes net value from paid, fulfilled orders for featured Coastal Collection products that were not returned. Put all $155 into ad_123 in New York: it had the highest eligible net value ($5,863.12), and its 5.74% return rate passes the 8.0% limit. Its 95% interval (4.0%–8.17%, n=488) crosses that limit. Revisit funding if its return rate exceeds 8.0%, or shift to ad_124 if ad_123 falls from 6.842 to below 4.49 in net value per dollar and ad_124 still meets the return limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "diagnosis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation",
+   "diagnosis"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Next spend: $155.",
+   "Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2635,
+   "cached_tokens": 1709,
+   "output_tokens": 678,
+   "cost_usd": 0.008803,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2635,
+  "output": 678,
+  "cost_usd": 0.008803
+ },
+ "final_row": {
+  "case_id": "case_155",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_398"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_398"
+    },
+    "spend_usd": 856.88,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 5863.12,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 5.74,
+     "status": "confirmed",
+     "numerator": 28,
+     "denominator": 488,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 4.0,
+      "high": 8.17,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_399"
+    },
+    "spend_usd": 856.88,
+    "qualifying_outcomes": 200,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 7543.12,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 5.47,
+     "status": "confirmed",
+     "numerator": 21,
+     "denominator": 384,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 3.6,
+      "high": 8.22,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_398"
+    },
+    "spend_usd": 856.88,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 3847.12,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "unit": "percent",
+     "value": 6.32,
+     "status": "confirmed",
+     "numerator": 12,
+     "denominator": 190,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 3.65,
+      "high": 10.71,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_123 (Sport Open Earbuds)",
+     "ad_124 (QuietComfort Headphones)"
+    ],
+    "varied": [
+     "Full ad, including the featured product, format, copy, and CTA"
+    ],
+    "held_fixed": [
+     "New York Instagram Feed audience",
+     "Delivery window and spend per arm",
+     "Eligibility, fulfillment, and return-accounting rules"
+    ],
+    "decision_rule": "Switch to ad_124 if its confirmed Coastal Collection return rate is at or below 8.0% and it delivers higher net value per dollar on retained eligible orders than ad_123, or if ad_123 no longer establishes a return rate at or below 8.0%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_155",
+    "detail": "Request: net_value with $155 budget, secondary coastal_collection_return_rate <= 8%, evidence cutoff 2026-06-19."
+   },
+   {
+    "source_id": "scope_398",
+    "detail": "Eligible placement in New York. Spend cap $155."
+   },
+   {
+    "source_id": "delivery_920",
+    "detail": "Delivery of ad_123 in scope_398: pooled spend $856.88."
+   },
+   {
+    "source_id": "outcome-report_1872",
+    "detail": "Qualifying outcome report for ad_123 in scope_398: 160 outcomes."
+   },
+   {
+    "source_id": "secondary-report_989",
+    "detail": "coastal_collection_return_rate for ad_123 in scope_398: 28 of 488 (5.74%), status confirmed."
+   },
+   {
+    "source_id": "scope_399",
+    "detail": "Eligible placement in Osaka. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_922",
+    "detail": "Delivery of ad_123 in scope_399: pooled spend $856.88."
+   },
+   {
+    "source_id": "outcome-report_1877",
+    "detail": "Qualifying outcome report for ad_123 in scope_399: 200 outcomes."
+   },
+   {
+    "source_id": "secondary-report_991",
+    "detail": "coastal_collection_return_rate for ad_123 in scope_399: 21 of 384 (5.47%), status confirmed."
+   },
+   {
+    "source_id": "delivery_921",
+    "detail": "Delivery of ad_124 in scope_398: pooled spend $856.88."
+   },
+   {
+    "source_id": "outcome-report_1874",
+    "detail": "Qualifying outcome report for ad_124 in scope_398: 112 outcomes."
+   },
+   {
+    "source_id": "secondary-report_990",
+    "detail": "coastal_collection_return_rate for ad_124 in scope_398: 12 of 190 (6.32%), status confirmed."
+   },
+   {
+    "source_id": "ad_123",
+    "detail": "In New York, 160 confirmed retained eligible orders generated $5,863.12 in net value; 28 returns out of 488 in the return-rate denominator gave a 5.74% rate."
+   },
+   {
+    "source_id": "ad_124",
+    "detail": "The New York fallback had 112 confirmed retained eligible orders, $3,847.12 in net value, and a 6.32% return rate."
+   }
+  ],
+  "rationale": "Orders placed count at checkout; the $155 plan maximizes net value from paid, fulfilled orders for featured Coastal Collection products that were not returned. Put all $155 into ad_123 in New York: it had the highest eligible net value ($5,863.12), and its 5.74% return rate passes the 8.0% limit. Its 95% interval (4.0%–8.17%, n=488) crosses that limit. Revisit funding if its return rate exceeds 8.0%, or shift to ad_124 if ad_123 falls from 6.842 to below 4.49 in net value per dollar and ad_124 still meets the return limit."
+ },
+ "seconds": 8.7
+}

@@ -1,0 +1,464 @@
+{
+ "case_id": "case_121",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1291,
+ "pack_sections": [],
+ "model_view_tokens": 687,
+ "evidence_ids": [
+  "ad-limit_58",
+  "ad_92",
+  "ad_93",
+  "case_121",
+  "delivery_798",
+  "delivery_799",
+  "delivery_800",
+  "outcome-report_1595",
+  "outcome-report_1597",
+  "outcome-report_1599",
+  "scope_319",
+  "scope_320",
+  "secondary-report_867",
+  "secondary-report_868",
+  "secondary-report_869"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_92",
+   "scope_id": "scope_319",
+   "allocation_usd": 52.0
+  },
+  {
+   "ad_variant_id": "ad_93",
+   "scope_id": "scope_320",
+   "allocation_usd": 70.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_92@scope_319: eligible_air_monarch_iv_return_rate 7.55% passes <= 10.0% but its 95% interval 2.97-17.86% (n=53) crosses the limit",
+  "ad_93@scope_320: eligible_air_monarch_iv_return_rate 8.16% passes <= 10.0% but its 95% interval 3.22-19.19% (n=49) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_92@scope_319",
+   "margin_pp": 2.45,
+   "text": "ad_92@scope_319 stays funded while eligible_air_monarch_iv_return_rate stays <= 10.0% (now 7.55%, margin 2.45 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_93@scope_320",
+   "margin_pp": 1.84,
+   "text": "ad_93@scope_320 stays funded while eligible_air_monarch_iv_return_rate stays <= 10.0% (now 8.16%, margin 1.84 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_92@scope_319",
+   "runner_up": "ad_93@scope_320",
+   "current": 3.54,
+   "threshold": 4.84,
+   "text": "funding shifts from ad_92@scope_319 to ad_93@scope_320 if the top row's cost per outcome rises above 4.84 (now 3.54)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_93@scope_319",
+   "secondary_pct": 13.11,
+   "limit_pct": 10.0,
+   "text": "ad_93@scope_319 has a better cost_per_outcome (2.79) but its eligible_air_monarch_iv_return_rate 13.11% misses <= 10.0%; it would win if that reached 10.0% or better"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope_id": "scope_319",
+    "allocation_usd": 52.0
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope_id": "scope_320",
+    "allocation_usd": 70.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_92",
+    "element": "Opening copy",
+    "proposed_change": "Move the existing size cue to the first line: “See available sizes for the Nike Air Monarch IV. A trainer for days on and off the field.” Keep the image and Shop Now CTA unchanged.",
+    "reference": "“A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.”",
+    "reason": "Moving the existing cue earlier tests whether shoppers who see sizing information up front are more likely to buy and keep the shoes.",
+    "source_id": "ad_92"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_92 with current copy order",
+     "Challenger: ad_92 with the size cue first"
+    ],
+    "varied": [
+     "Sentence order in the primary copy"
+    ],
+    "held_fixed": [
+     "Product image",
+     "Copy wording",
+     "Shop Now CTA",
+     "California audience and placement",
+     "Equal media spend per arm",
+     "Run dates and return-window measurement"
+    ],
+    "finding": "After the rollout allocations, the overall budget can cover $27 in media per arm plus the $6 setup fee, but the listed California scope’s $91 cap cannot accommodate both arms alongside the $52 rollout. Do not book the test without separate approved California capacity. The pack does not establish that the test cohort’s returns would be settled by the September 26 review, so that date does not support a switch.",
+    "decision_rule": "Switch the California rollout to the size-first copy only after returns settle, and only if its cost per retained eligible Air Monarch IV order is below both the concurrent control and the current $3.54 rollout benchmark, with an eligible Air Monarch IV return rate of 10.0% or less. Count only paid, fulfilled orders kept through the return window."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_92",
+    "detail": "California rollout evidence: $3.54 per retained order and a 7.55% eligible return rate. The existing size cue is in the second sentence."
+   },
+   {
+    "source_id": "ad_93",
+    "detail": "New York passes at $4.84 per retained order and an 8.16% return rate; California is cheaper at $2.79 but fails at 13.11%. These are rollout rows, not a completed A/B test; no completed test record was supplied."
+   },
+   {
+    "source_id": "scope_319",
+    "detail": "The listed California scope is capped at $91 and cannot carry both test arms alongside its approved rollout."
+   },
+   {
+    "source_id": "scope_320",
+    "detail": "The approved New York rollout reaches the $70 scope cap."
+   }
+  ],
+  "rationale": "Use the $184 budget to minimize cost per Air Monarch IV order kept through the return window while holding eligible returns to 10.0% or less. Fund California at $52 ($3.54 per retained order, 7.55% returns) and New York at $70 ($4.84, 8.16%). Both return-rate estimates pass, but their 95% intervals cross the limit. Revisit the rollout if either funded row exceeds 10.0% returns, California ad_92 rises above $4.84 per retained order, or California ad_93 reaches 10.0% returns or less.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": 27.0,
+  "one_time_fees": [
+   {
+    "label": "setup",
+    "usd": 6.0
+   }
+  ],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "California",
+   "New York"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Use mature evidence to fund approved rollout placements in California and New York up to their applicable caps.",
+   "Assess a separate California test slot using only the budget remaining after rollout allocations.",
+   "The test must give buyers a size cue earlier and requires at least $27 in media per arm.",
+   "Specify the comparison, what would justify switching, and whether the budget and any stated review date support the test.",
+   "Count an Air Monarch IV order once it is paid for, fulfilled, and kept through the return window."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "test cost: 2 arms x 27.0 + fees 6.0 = 60.0 vs available 62.0"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1189,
+   "cached_tokens": 0,
+   "output_tokens": 389,
+   "cost_usd": 0.006268,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2974,
+   "cached_tokens": 1709,
+   "output_tokens": 1121,
+   "cost_usd": 0.013911,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4163,
+  "output": 1510,
+  "cost_usd": 0.020179
+ },
+ "final_row": {
+  "case_id": "case_121",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_319"
+    },
+    "allocation_usd": 52
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_320"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 62,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_319"
+    },
+    "spend_usd": 92.0,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.54,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 7.55,
+     "status": "confirmed",
+     "numerator": 4,
+     "denominator": 53,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.41,
+      "high": 5.42,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.97,
+      "high": 17.86,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_319"
+    },
+    "spend_usd": 92.0,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.79,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 13.11,
+     "status": "confirmed",
+     "numerator": 8,
+     "denominator": 61,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 1.99,
+      "high": 4.05,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.8,
+      "high": 23.8,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_320"
+    },
+    "spend_usd": 92.0,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.84,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "unit": "percent",
+     "value": 8.16,
+     "status": "confirmed",
+     "numerator": 4,
+     "denominator": 49,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.1,
+      "high": 8.05,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 3.22,
+      "high": 19.19,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "element": "Opening copy",
+    "proposed_change": "Move the existing size cue to the first line: “See available sizes for the Nike Air Monarch IV. A trainer for days on and off the field.” Keep the image and Shop Now CTA unchanged.",
+    "reference": "“A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.”",
+    "reason": "Moving the existing cue earlier tests whether shoppers who see sizing information up front are more likely to buy and keep the shoes.",
+    "source_id": "ad_92"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_92 with current copy order",
+     "Challenger: ad_92 with the size cue first"
+    ],
+    "varied": [
+     "Sentence order in the primary copy"
+    ],
+    "held_fixed": [
+     "Product image",
+     "Copy wording",
+     "Shop Now CTA",
+     "California audience and placement",
+     "Equal media spend per arm",
+     "Run dates and return-window measurement"
+    ],
+    "finding": "After the rollout allocations, the overall budget can cover $27 in media per arm plus the $6 setup fee, but the listed California scope’s $91 cap cannot accommodate both arms alongside the $52 rollout. Do not book the test without separate approved California capacity. The pack does not establish that the test cohort’s returns would be settled by the September 26 review, so that date does not support a switch.",
+    "decision_rule": "Switch the California rollout to the size-first copy only after returns settle, and only if its cost per retained eligible Air Monarch IV order is below both the concurrent control and the current $3.54 rollout benchmark, with an eligible Air Monarch IV return rate of 10.0% or less. Count only paid, fulfilled orders kept through the return window.",
+    "estimated_cost_usd": 60,
+    "available_for_test_usd": 62,
+    "fits_budget": true
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_121",
+    "detail": "Request: cost_per_outcome with $184 budget, secondary eligible_air_monarch_iv_return_rate <= 10%, evidence cutoff 2026-09-23."
+   },
+   {
+    "source_id": "scope_319",
+    "detail": "Eligible placement in California. Spend cap $91."
+   },
+   {
+    "source_id": "delivery_798",
+    "detail": "Delivery of ad_92 in scope_319: pooled spend $92.0."
+   },
+   {
+    "source_id": "outcome-report_1595",
+    "detail": "Qualifying outcome report for ad_92 in scope_319: 26 outcomes."
+   },
+   {
+    "source_id": "secondary-report_867",
+    "detail": "eligible_air_monarch_iv_return_rate for ad_92 in scope_319: 4 of 53 (7.55%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_58",
+    "detail": "Ad limit for ad_92 in scope_319: cap $52 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "delivery_800",
+    "detail": "Delivery of ad_93 in scope_319: pooled spend $92.0."
+   },
+   {
+    "source_id": "outcome-report_1599",
+    "detail": "Qualifying outcome report for ad_93 in scope_319: 33 outcomes."
+   },
+   {
+    "source_id": "secondary-report_869",
+    "detail": "eligible_air_monarch_iv_return_rate for ad_93 in scope_319: 8 of 61 (13.11%), status confirmed."
+   },
+   {
+    "source_id": "scope_320",
+    "detail": "Eligible placement in New York. Spend cap $70."
+   },
+   {
+    "source_id": "delivery_799",
+    "detail": "Delivery of ad_93 in scope_320: pooled spend $92.0."
+   },
+   {
+    "source_id": "outcome-report_1597",
+    "detail": "Qualifying outcome report for ad_93 in scope_320: 19 outcomes."
+   },
+   {
+    "source_id": "secondary-report_868",
+    "detail": "eligible_air_monarch_iv_return_rate for ad_93 in scope_320: 4 of 49 (8.16%), status confirmed."
+   },
+   {
+    "source_id": "ad_92",
+    "detail": "California rollout evidence: $3.54 per retained order and a 7.55% eligible return rate. The existing size cue is in the second sentence."
+   },
+   {
+    "source_id": "ad_93",
+    "detail": "New York passes at $4.84 per retained order and an 8.16% return rate; California is cheaper at $2.79 but fails at 13.11%. These are rollout rows, not a completed A/B test; no completed test record was supplied."
+   }
+  ],
+  "rationale": "Use the $184 budget to minimize cost per Air Monarch IV order kept through the return window while holding eligible returns to 10.0% or less. Fund California at $52 ($3.54 per retained order, 7.55% returns) and New York at $70 ($4.84, 8.16%). Both return-rate estimates pass, but their 95% intervals cross the limit. Revisit the rollout if either funded row exceeds 10.0% returns, California ad_92 rises above $4.84 per retained order, or California ad_93 reaches 10.0% returns or less."
+ },
+ "seconds": 20.3
+}

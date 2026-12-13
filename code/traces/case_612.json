@@ -1,0 +1,511 @@
+{
+ "case_id": "case_612",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 2292,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 1257,
+ "evidence_ids": [
+  "ab-test_612",
+  "ad-limit_801",
+  "ad-limit_802",
+  "ad_151",
+  "ad_196",
+  "ad_197",
+  "arm_01",
+  "arm_02",
+  "case_612",
+  "delivery_2360",
+  "delivery_2361",
+  "delivery_2362",
+  "outcome-report_4960",
+  "outcome-report_5228",
+  "outcome-report_5229",
+  "scope_1371",
+  "scope_1372",
+  "secondary-report_2371",
+  "secondary-report_2372",
+  "secondary-report_2373",
+  "video-segment_531",
+  "video-segment_532",
+  "video-segment_533",
+  "video-segment_534",
+  "video-segment_535",
+  "video-segment_536"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_197",
+   "scope_id": "scope_1371",
+   "allocation_usd": 145.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_197@scope_1371",
+   "margin_pp": 3.55,
+   "text": "ad_197@scope_1371 stays funded while number_transfer_failure_rate stays <= 10.0% (now 6.45%, margin 3.55 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_197@scope_1371",
+   "runner_up": "ad_196@scope_1371",
+   "current": 23.07,
+   "threshold": 31.57,
+   "text": "funding shifts from ad_197@scope_1371 to ad_196@scope_1371 if the top row's cost per outcome rises above 31.57 (now 23.07)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_197",
+    "scope_id": "scope_1371",
+    "allocation_usd": 145.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_197",
+    "element": "Primary ad copy",
+    "proposed_change": "Test replacing the current line with “Keeping your phones? Check that all four are compatible and unlocked before switching to AT&T.” Leave the video and Shop Now CTA unchanged.",
+    "reference": "“Check which of your household’s unlocked phones qualify before transferring four lines.”",
+    "reason": "The edit makes the all-four compatibility requirement explicit before households start a transfer. Test it before replacing the approved copy.",
+    "source_id": "ad_197"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_612",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Delivered video presentation",
+     "CTA: Shop Now versus Learn More"
+    ],
+    "held_fixed": [
+     "Eligible randomized audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer",
+     "Destination",
+     "Primary ad copy"
+    ],
+    "finding": "arm_01 (ad_197) recorded 26 confirmed households at $23.07 per household and a 6.45% number-transfer failure rate (24/372). arm_02 (ad_196) recorded 19 at $31.57 and 7.35% (25/340). Both met the 10.0% limit. The inspected ad_197 excerpt shows the AT&T logo above promotional offer text, while the inspected ad_196 excerpt shows a hand fanning three phones. The catalog also lists Shop Now for ad_197 and Learn More for ad_196. Despite the isolation flag, the delivered evidence supports a full-ad comparison, not credit to the presentation or CTA alone."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_197 with approved copy",
+     "ad_197 with explicit four-phone eligibility copy"
+    ],
+    "varied": [
+     "Primary ad copy only"
+    ],
+    "held_fixed": [
+     "Approved visual cue and video cut",
+     "Randomized Dallas–Fort Worth audience",
+     "Instagram Feed placement",
+     "Offer",
+     "Destination",
+     "Shop Now CTA",
+     "Seven-day confirmed-household definition"
+    ],
+    "decision_rule": "Switch to the edited copy only if its confirmed cost per qualifying household is lower than the concurrent control’s and its confirmed number-transfer failure rate is at or below 10.0%; otherwise retain the approved copy if it still meets the limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_1371",
+    "detail": "Eligible Dallas–Fort Worth Instagram Feed placement, capped at $145 for this reservation."
+   },
+   {
+    "source_id": "scope_1372",
+    "detail": "Houston is ineligible for this reservation."
+   },
+   {
+    "source_id": "ad_197",
+    "detail": "Rollout-ready cut with the approved eligibility line and Shop Now CTA."
+   },
+   {
+    "source_id": "ad_196",
+    "detail": "Comparison cut with the same primary copy but a Learn More CTA."
+   },
+   {
+    "source_id": "video-segment_534",
+    "detail": "The inspected ad_197 excerpt shows the AT&T logo above promotional offer text."
+   },
+   {
+    "source_id": "video-segment_533",
+    "detail": "The inspected ad_196 excerpt shows a hand fanning three smartphones; this is a visual detail, not a change to the four-line qualification rule."
+   },
+   {
+    "source_id": "ab-test_612",
+    "detail": "Both completed arms met the transfer-failure limit; the delivery evidence does not support attributing the result to one element."
+   }
+  ],
+  "rationale": "Reserve the full $145 Dallas–Fort Worth budget for ad_197 as delivered today; the broader $700 brief and its $350 testing allowance do not set this reservation. The goal is lowest cost per confirmed household, credited only when four eligible lines are active and the required transfers are complete within seven days of the click. ad_197 leads at $23.07 per household and meets the 10.0% transfer-failure limit at 6.45%. Shift to ad_196 if ad_197’s cost rises above $31.57 and ad_196 still meets the limit, and stop funding ad_197 if its transfer-failure rate exceeds 10.0%.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "diagnosis",
+   "ab_test_proposal",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "diagnosis",
+   "ab_test_proposal",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Dallas–Fort Worth"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Reserve a four-line AT&T placement after the inventory handoff.",
+   "Credit one household only after four eligible lines are active and the required transfers are complete within seven days of the ad click.",
+   "Decide what can go live today and support the decision with a specific timestamp, image detail, or line of copy.",
+   "Report both completed arms and what actually changed.",
+   "Propose one follow-up A/B test on the rollout-ready creative with a single change."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3308,
+   "cached_tokens": 1709,
+   "output_tokens": 1245,
+   "cost_usd": 0.015819,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3308,
+  "output": 1245,
+  "cost_usd": 0.015819
+ },
+ "final_row": {
+  "case_id": "case_612",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_197",
+    "scope": {
+     "scope_id": "scope_1371"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_151",
+    "scope": {
+     "scope_id": "scope_1372"
+    },
+    "spend_usd": 327.6,
+    "qualifying_outcomes": 45,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.28,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 7.32,
+     "status": "confirmed",
+     "numerator": 27,
+     "denominator": 369,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.44,
+      "high": 9.98,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.08,
+      "high": 10.44,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_196",
+    "scope": {
+     "scope_id": "scope_1371"
+    },
+    "spend_usd": 599.76,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 31.57,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 7.35,
+     "status": "confirmed",
+     "numerator": 25,
+     "denominator": 340,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 20.21,
+      "high": 52.45,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.03,
+      "high": 10.63,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_197",
+    "scope": {
+     "scope_id": "scope_1371"
+    },
+    "spend_usd": 599.76,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 23.07,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "unit": "percent",
+     "value": 6.45,
+     "status": "confirmed",
+     "numerator": 24,
+     "denominator": 372,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 15.74,
+      "high": 35.32,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.37,
+      "high": 9.42,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_197",
+    "element": "Primary ad copy",
+    "proposed_change": "Test replacing the current line with “Keeping your phones? Check that all four are compatible and unlocked before switching to AT&T.” Leave the video and Shop Now CTA unchanged.",
+    "reference": "“Check which of your household’s unlocked phones qualify before transferring four lines.”",
+    "reason": "The edit makes the all-four compatibility requirement explicit before households start a transfer. Test it before replacing the approved copy.",
+    "source_id": "ad_197"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_612",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Delivered video presentation",
+     "CTA: Shop Now versus Learn More"
+    ],
+    "held_fixed": [
+     "Eligible randomized audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort",
+     "Offer",
+     "Destination",
+     "Primary ad copy"
+    ],
+    "finding": "arm_01 (ad_197) recorded 26 confirmed households at $23.07 per household and a 6.45% number-transfer failure rate (24/372). arm_02 (ad_196) recorded 19 at $31.57 and 7.35% (25/340). Both met the 10.0% limit. The inspected ad_197 excerpt shows the AT&T logo above promotional offer text, while the inspected ad_196 excerpt shows a hand fanning three phones. The catalog also lists Shop Now for ad_197 and Learn More for ad_196. Despite the isolation flag, the delivered evidence supports a full-ad comparison, not credit to the presentation or CTA alone."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_197 with approved copy",
+     "ad_197 with explicit four-phone eligibility copy"
+    ],
+    "varied": [
+     "Primary ad copy only"
+    ],
+    "held_fixed": [
+     "Approved visual cue and video cut",
+     "Randomized Dallas–Fort Worth audience",
+     "Instagram Feed placement",
+     "Offer",
+     "Destination",
+     "Shop Now CTA",
+     "Seven-day confirmed-household definition"
+    ],
+    "decision_rule": "Switch to the edited copy only if its confirmed cost per qualifying household is lower than the concurrent control’s and its confirmed number-transfer failure rate is at or below 10.0%; otherwise retain the approved copy if it still meets the limit.",
+    "sample_size_per_arm": 21660,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.019 vs 0.016), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_612",
+    "detail": "Request: cost_per_outcome with $145 budget, secondary number_transfer_failure_rate <= 10%, evidence cutoff 2026-03-13."
+   },
+   {
+    "source_id": "scope_1372",
+    "detail": "Eligible placement in Houston. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_2362",
+    "detail": "Delivery of ad_151 in scope_1372: pooled spend $327.6."
+   },
+   {
+    "source_id": "outcome-report_4960",
+    "detail": "Qualifying outcome report for ad_151 in scope_1372: 45 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2373",
+    "detail": "number_transfer_failure_rate for ad_151 in scope_1372: 27 of 369 (7.32%), status confirmed."
+   },
+   {
+    "source_id": "scope_1371",
+    "detail": "Eligible placement in Dallas–Fort Worth. Spend cap $145."
+   },
+   {
+    "source_id": "delivery_2360",
+    "detail": "Delivery of ad_196 in scope_1371: pooled spend $599.76."
+   },
+   {
+    "source_id": "outcome-report_5228",
+    "detail": "Qualifying outcome report for ad_196 in scope_1371: 19 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2371",
+    "detail": "number_transfer_failure_rate for ad_196 in scope_1371: 25 of 340 (7.35%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_801",
+    "detail": "Ad limit for ad_196 in scope_1371: cap $145 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_2361",
+    "detail": "Delivery of ad_197 in scope_1371: pooled spend $599.76."
+   },
+   {
+    "source_id": "outcome-report_5229",
+    "detail": "Qualifying outcome report for ad_197 in scope_1371: 26 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2372",
+    "detail": "number_transfer_failure_rate for ad_197 in scope_1371: 24 of 372 (6.45%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_802",
+    "detail": "Ad limit for ad_197 in scope_1371: cap $145 (scope_max_spend)."
+   },
+   {
+    "source_id": "ad_197",
+    "detail": "Rollout-ready cut with the approved eligibility line and Shop Now CTA."
+   },
+   {
+    "source_id": "ad_196",
+    "detail": "Comparison cut with the same primary copy but a Learn More CTA."
+   },
+   {
+    "source_id": "video-segment_534",
+    "detail": "The inspected ad_197 excerpt shows the AT&T logo above promotional offer text."
+   },
+   {
+    "source_id": "video-segment_533",
+    "detail": "The inspected ad_196 excerpt shows a hand fanning three smartphones; this is a visual detail, not a change to the four-line qualification rule."
+   },
+   {
+    "source_id": "ab-test_612",
+    "detail": "Both completed arms met the transfer-failure limit; the delivery evidence does not support attributing the result to one element."
+   }
+  ],
+  "rationale": "Reserve the full $145 Dallas–Fort Worth budget for ad_197 as delivered today; the broader $700 brief and its $350 testing allowance do not set this reservation. The goal is lowest cost per confirmed household, credited only when four eligible lines are active and the required transfers are complete within seven days of the click. ad_197 leads at $23.07 per household and meets the 10.0% transfer-failure limit at 6.45%. Shift to ad_196 if ad_197’s cost rises above $31.57 and ad_196 still meets the limit, and stop funding ad_197 if its transfer-failure rate exceeds 10.0%."
+ },
+ "seconds": 15.2
+}

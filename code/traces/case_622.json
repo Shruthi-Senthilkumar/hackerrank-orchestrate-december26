@@ -1,0 +1,288 @@
+{
+ "case_id": "case_622",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1028,
+ "pack_sections": [],
+ "model_view_tokens": 595,
+ "evidence_ids": [
+  "ad-limit_476",
+  "ad-limit_478",
+  "ad_97",
+  "ad_98",
+  "case_622",
+  "delivery_1945",
+  "delivery_1946",
+  "outcome-report_4089",
+  "outcome-report_4091",
+  "scope_1070",
+  "scope_1071",
+  "secondary-report_2014",
+  "secondary-report_2015"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_97",
+   "scope_id": "scope_1070",
+   "allocation_usd": 130.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_97@scope_1070",
+   "margin_pp": 3.88,
+   "text": "ad_97@scope_1070 stays funded while seven_day_uninstall_rate stays <= 10.0% (now 6.12%, margin 3.88 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_97@scope_1070",
+   "runner_up": "ad_98@scope_1071",
+   "current": 5.21,
+   "threshold": 7.3,
+   "text": "funding shifts from ad_97@scope_1070 to ad_98@scope_1071 if the top row's cost per outcome rises above 7.3 (now 5.21)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope_id": "scope_1070",
+    "allocation_usd": 130.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "The goal is to minimize cost per fulfilled first app order from a new install; the $130 budget is fully allocated to ad_97 at scope_1070, with a cost per outcome of $5.21. The secondary limit is a seven-day uninstall rate of ≤10%; the current rate is 6.12%, a 3.88-point margin. Funding stays on ad_97 while the rate remains within the limit; it shifts to ad_98 if ad_97’s cost per outcome rises above $7.30.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "capacity_check",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Additional spend must be usable before the next operating cutoff.",
+   "Count only the first paid app order after an ad-attributed new install, and only once that order is fulfilled."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "parse_question/reask",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 709,
+   "cached_tokens": 0,
+   "output_tokens": 400,
+   "cost_usd": 0.000271,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 709,
+  "output": 400,
+  "cost_usd": 0.000271
+ },
+ "final_row": {
+  "case_id": "case_622",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1070"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1070"
+    },
+    "spend_usd": 1642.35,
+    "qualifying_outcomes": 315,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.21,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 6.12,
+     "status": "confirmed",
+     "numerator": 45,
+     "denominator": 735,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.67,
+      "high": 5.84,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 4.61,
+      "high": 8.09,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1071"
+    },
+    "spend_usd": 1642.35,
+    "qualifying_outcomes": 225,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.3,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "unit": "percent",
+     "value": 6.45,
+     "status": "confirmed",
+     "numerator": 60,
+     "denominator": 930,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 6.41,
+      "high": 8.36,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.04,
+      "high": 8.22,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_622",
+    "detail": "Request: cost_per_outcome with $130 budget, secondary seven_day_uninstall_rate <= 10%, evidence cutoff 2026-10-15."
+   },
+   {
+    "source_id": "scope_1070",
+    "detail": "Eligible placement in Colorado. Spend cap $130."
+   },
+   {
+    "source_id": "delivery_1945",
+    "detail": "Delivery of ad_97 in scope_1070: pooled spend $1642.35."
+   },
+   {
+    "source_id": "outcome-report_4089",
+    "detail": "Qualifying outcome report for ad_97 in scope_1070: 315 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2014",
+    "detail": "seven_day_uninstall_rate for ad_97 in scope_1070: 45 of 735 (6.12%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_476",
+    "detail": "Ad limit for ad_97 in scope_1070: cap $130 (scope_max_spend)."
+   },
+   {
+    "source_id": "scope_1071",
+    "detail": "Eligible placement in Texas. Spend cap $115."
+   },
+   {
+    "source_id": "delivery_1946",
+    "detail": "Delivery of ad_98 in scope_1071: pooled spend $1642.35."
+   },
+   {
+    "source_id": "outcome-report_4091",
+    "detail": "Qualifying outcome report for ad_98 in scope_1071: 225 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2015",
+    "detail": "seven_day_uninstall_rate for ad_98 in scope_1071: 60 of 930 (6.45%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_478",
+    "detail": "Ad limit for ad_98 in scope_1071: cap $65 (ad_limit_max_spend)."
+   }
+  ],
+  "rationale": "The goal is to minimize cost per fulfilled first app order from a new install; the $130 budget is fully allocated to ad_97 at scope_1070, with a cost per outcome of $5.21. The secondary limit is a seven-day uninstall rate of ≤10%; the current rate is 6.12%, a 3.88-point margin. Funding stays on ad_97 while the rate remains within the limit; it shifts to ad_98 if ad_97’s cost per outcome rises above $7.30."
+ },
+ "seconds": 3.3
+}

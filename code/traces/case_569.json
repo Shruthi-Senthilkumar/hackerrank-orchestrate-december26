@@ -1,0 +1,279 @@
+{
+ "case_id": "case_569",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1052,
+ "pack_sections": [],
+ "model_view_tokens": 650,
+ "evidence_ids": [
+  "ad_50",
+  "ad_51",
+  "case_569",
+  "delivery_2454",
+  "delivery_2455",
+  "outcome-report_5144",
+  "outcome-report_5146",
+  "scope_1444",
+  "secondary-report_2465",
+  "secondary-report_2466"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_51",
+   "scope_id": "scope_1444",
+   "allocation_usd": 125.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_51@scope_1444",
+   "margin_pp": 3.16,
+   "text": "ad_51@scope_1444 stays funded while late_gift_delivery_rate stays <= 8.0% (now 4.84%, margin 3.16 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_51@scope_1444",
+   "runner_up": "ad_50@scope_1444",
+   "current": 4.646,
+   "threshold": 4.081,
+   "text": "funding shifts from ad_51@scope_1444 to ad_50@scope_1444 if the top row's net value per dollar falls below 4.081 (now 4.646)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope_id": "scope_1444",
+    "allocation_usd": 125.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "To maximize retained eligible playset order net value, the $125 budget funds ad_51. Its net value is $4,278.95 and its late gift delivery rate is 4.84%, within the 8% limit. Funding shifts to ad_50 if ad_51’s net value per dollar falls below 4.081 (currently 4.646), provided the late delivery rate remains at or below 8%.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "net_value",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [
+   {
+    "ad_id": "ad_50",
+    "usd_per_unit": 18.0
+   },
+   {
+    "ad_id": "ad_51",
+    "usd_per_unit": 25.0
+   }
+  ],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [
+   "ad_50",
+   "ad_51"
+  ],
+  "constraints": [
+   "One additional $125 block for Barnes & Noble.",
+   "Preserve the service limit.",
+   "Use the signed contribution terms effective 2026-12-15, which already reflect returns and offer credits.",
+   "Count only paid, fulfilled orders for eligible playsets that customers keep through the return window."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1166,
+   "cached_tokens": 0,
+   "output_tokens": 394,
+   "cost_usd": 0.006272,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "parse_question/reask",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1325,
+   "cached_tokens": 1163,
+   "output_tokens": 281,
+   "cost_usd": 0.00325,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 755,
+   "cached_tokens": 0,
+   "output_tokens": 377,
+   "cost_usd": 0.000264,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3246,
+  "output": 1052,
+  "cost_usd": 0.009786
+ },
+ "final_row": {
+  "case_id": "case_569",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1444"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1444"
+    },
+    "spend_usd": 921.05,
+    "qualifying_outcomes": 260,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 3758.95,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 4.29,
+     "status": "confirmed",
+     "numerator": 36,
+     "denominator": 840,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 3.11,
+      "high": 5.88,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1444"
+    },
+    "spend_usd": 921.05,
+    "qualifying_outcomes": 208,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": 4278.95,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "unit": "percent",
+     "value": 4.84,
+     "status": "confirmed",
+     "numerator": 39,
+     "denominator": 806,
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 3.56,
+      "high": 6.55,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_569",
+    "detail": "Request: net_value with $125 budget, secondary late_gift_delivery_rate <= 8%, evidence cutoff 2026-12-16."
+   },
+   {
+    "source_id": "scope_1444",
+    "detail": "Eligible placement in Northeast. Spend cap $125."
+   },
+   {
+    "source_id": "delivery_2454",
+    "detail": "Delivery of ad_50 in scope_1444: pooled spend $921.05."
+   },
+   {
+    "source_id": "outcome-report_5144",
+    "detail": "Qualifying outcome report for ad_50 in scope_1444: 260 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2465",
+    "detail": "late_gift_delivery_rate for ad_50 in scope_1444: 36 of 840 (4.29%), status confirmed."
+   },
+   {
+    "source_id": "delivery_2455",
+    "detail": "Delivery of ad_51 in scope_1444: pooled spend $921.05."
+   },
+   {
+    "source_id": "outcome-report_5146",
+    "detail": "Qualifying outcome report for ad_51 in scope_1444: 208 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2466",
+    "detail": "late_gift_delivery_rate for ad_51 in scope_1444: 39 of 806 (4.84%), status confirmed."
+   }
+  ],
+  "rationale": "To maximize retained eligible playset order net value, the $125 budget funds ad_51. Its net value is $4,278.95 and its late gift delivery rate is 4.84%, within the 8% limit. Funding shifts to ad_50 if ad_51’s net value per dollar falls below 4.081 (currently 4.646), provided the late delivery rate remains at or below 8%."
+ },
+ "seconds": 13.6
+}

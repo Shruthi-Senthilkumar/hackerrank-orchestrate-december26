@@ -1,0 +1,515 @@
+{
+ "case_id": "case_457",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [
+  "ad 'ad_71' not valid"
+ ],
+ "pack_tokens": 2217,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 1050,
+ "evidence_ids": [
+  "ab-test_457",
+  "ad-limit_705",
+  "ad-limit_706",
+  "ad_167",
+  "ad_71",
+  "ad_72",
+  "arm_01",
+  "arm_02",
+  "case_457",
+  "delivery_617",
+  "delivery_618",
+  "delivery_619",
+  "delivery_620",
+  "outcome-report_1290",
+  "outcome-report_1292",
+  "outcome-report_1294",
+  "outcome-report_1296",
+  "scope_189",
+  "scope_190",
+  "secondary-report_710",
+  "secondary-report_711",
+  "secondary-report_712",
+  "secondary-report_713"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_167",
+   "scope_id": "scope_189",
+   "allocation_usd": 150.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_167@scope_189: invalid_campaign_code_rate 8.41% passes <= 10.0% but its 95% interval 5.84-11.96% (n=321) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_167@scope_189",
+   "margin_pp": 1.59,
+   "text": "ad_167@scope_189 stays funded while invalid_campaign_code_rate stays <= 10.0% (now 8.41%, margin 1.59 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_167@scope_189",
+   "runner_up": "ad_71@scope_189",
+   "current": 4.35,
+   "threshold": 7.34,
+   "text": "funding shifts from ad_167@scope_189 to ad_71@scope_189 if the top row's cost per outcome rises above 7.34 (now 4.35)"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_creative",
+   "args": {
+    "ad_id": "ad_167"
+   },
+   "error": null
+  },
+  {
+   "tool": "get_ab_test",
+   "args": {
+    "comparison_id": "ab-test_457"
+   },
+   "error": null
+  }
+ ],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_167",
+    "scope_id": "scope_189",
+    "allocation_usd": 150.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_167",
+    "element": "Storefront photo crop",
+    "proposed_change": "For either supplied Nashik caption, display only the top 76% of the common storefront photo's height. Keep the assigned caption and the “Learn more” CTA unchanged. Before release, check the exported artwork and do not run it if any other store address is visible.",
+    "reference": "The supplied artwork shows an address ending in “SAMBHAJINAGAR,MAHARASHTRA-431136.”",
+    "reason": "The clearance applies to the cropped Nashik placement, not the full artwork. The inspected image shows another store's address, and the crop itself has not been verified.",
+    "source_id": "ad_167"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_457",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Full ad variants: the incumbent caption versus the caption with the added Panchvati opening line."
+    ],
+    "held_fixed": [
+     "Offer and CTA",
+     "Common media and original body copy",
+     "Nashik market, channel and delivery dates",
+     "Mutually exclusive assignment roster and matched audit window"
+    ],
+    "finding": "The roster audit found one eligible assignment per subject across the arms. Counting one paid receipt-verified purchase per eligible campaign code, arm_01 had 48 purchases at $7.34 each and 30 rejected codes out of 327 (9.17%); pooled arm_02 had 81 purchases at $4.35 each and 27 rejected codes out of 321 (8.41%). Both met the 10.0% invalid-code limit on their reported rates. The two arm_02 rows are deliveries within the same arm: one had 24 purchases at $8.80 each and 15 rejected codes out of 180 (8.33%); the other had 57 at $2.47 each and 12 rejected codes out of 141 (8.51%). Both deliveries passed the limit, but one cost more per purchase than the incumbent and the other cost less. The pooled result supports the full ad variant for the reservation; the test did not isolate the opening line, so the improvement cannot be credited to that line alone."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_71 with the supplied original Nashik caption",
+     "Treatment: ad_167 with the supplied added-opening Nashik caption"
+    ],
+    "varied": [
+     "Presence of the opening line “Visit the Panchvati parlour in Nashik for this campaign.”"
+    ],
+    "held_fixed": [
+     "Same cleared top-76% storefront crop with no other store address visible",
+     "Original caption body, offer and “Learn more” CTA",
+     "Nashik audience, Facebook Feed placement, schedule and delivery settings",
+     "Randomized mutually exclusive assignment, matched audit window, and one paid receipt-verified purchase per eligible campaign code"
+    ],
+    "decision_rule": "Switch to the original caption if its confirmed cost per verified eligible in-store purchase is lower and its confirmed invalid campaign code rate is at or below 10.0%, or if it passes that limit and the added-opening arm does not. Keep the added-opening caption if it has the lower confirmed cost and passes the same limit; fund neither if neither establishes a pass."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "scope_189",
+    "detail": "Nashik is the eligible booking scope, capped at $150."
+   },
+   {
+    "source_id": "ad_167",
+    "detail": "Lowest confirmed cost per verified purchase in Nashik among rows that meet the limit; the inspected artwork shows a Sambhajinagar address."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "Original Nashik caption and eligible fallback at $7.34 per verified purchase and a 9.17% invalid campaign code rate."
+   },
+   {
+    "source_id": "ab-test_457",
+    "detail": "Assignment audit and delivery-level results support comparing the full variants, not attributing the pooled difference to the opening line."
+   }
+  ],
+  "rationale": "Reserve the $150 Nashik slot for ad_167 to minimize cost per verified eligible in-store purchase: $4.35 at an 8.41% invalid-code rate against the 10.0% limit. Release only the cleared crop with the supplied caption and CTA unchanged. The 95% interval for the invalid-code rate is 5.84%–11.96%, crossing the limit. Re-rank to ad_71 if ad_167 exceeds the invalid-code limit or its cost per purchase rises above $7.34, provided ad_71 still passes the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "completed_test_analysis",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Nashik"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Count one paid receipt-verified purchase per eligible campaign code.",
+   "For the next Nashik placement, use only the top 76% of the common storefront photo's height, with the supplied Nashik caption and CTA unchanged.",
+   "Exclude artwork showing another store address."
+  ]
+ },
+ "violations_initial": [
+  {
+   "rule": "cmp.element_not_isolated",
+   "item": "comparisons[0]",
+   "message": "test does not isolate one element (held_fixed lacks audience/placement/offer); compare full ads"
+  }
+ ],
+ "repair_used": true,
+ "fallback_used": true,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [
+  {
+   "rule": "cmp.element_not_isolated",
+   "item": "comparisons[0]",
+   "message": "test does not isolate one element (held_fixed lacks audience/placement/offer); compare full ads"
+  }
+ ],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1237,
+   "cached_tokens": 0,
+   "output_tokens": 303,
+   "cost_usd": 0.005504,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3139,
+   "cached_tokens": 1709,
+   "output_tokens": 268,
+   "cost_usd": 0.005711,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 4150,
+   "cached_tokens": 3136,
+   "output_tokens": 1428,
+   "cost_usd": 0.016622,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "repair",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1751,
+   "cached_tokens": 0,
+   "output_tokens": 1307,
+   "cost_usd": 0.016572,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 10277,
+  "output": 3306,
+  "cost_usd": 0.044409
+ },
+ "final_row": {
+  "case_id": "case_457",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_167",
+    "scope": {
+     "scope_id": "scope_189"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_167",
+    "scope": {
+     "scope_id": "scope_189"
+    },
+    "spend_usd": 352.23,
+    "qualifying_outcomes": 81,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.35,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 8.41,
+     "status": "confirmed",
+     "numerator": 27,
+     "denominator": 321,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.5,
+      "high": 5.48,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 5.84,
+      "high": 11.96,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_189"
+    },
+    "spend_usd": 352.23,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.34,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 9.17,
+     "status": "confirmed",
+     "numerator": 30,
+     "denominator": 327,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.53,
+      "high": 9.95,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.5,
+      "high": 12.79,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_190"
+    },
+    "spend_usd": 382.76,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 2.99,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "unit": "percent",
+     "value": 8.87,
+     "status": "confirmed",
+     "numerator": 44,
+     "denominator": 496,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.51,
+      "high": 3.58,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.67,
+      "high": 11.7,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_167",
+    "element": "Storefront photo crop",
+    "proposed_change": "For either supplied Nashik caption, display only the top 76% of the common storefront photo's height. Keep the assigned caption and the “Learn more” CTA unchanged. Before release, check the exported artwork and do not run it if any other store address is visible.",
+    "reference": "The supplied artwork shows an address ending in “SAMBHAJINAGAR,MAHARASHTRA-431136.”",
+    "reason": "The clearance applies to the cropped Nashik placement, not the full artwork. The inspected image shows another store's address, and the crop itself has not been verified.",
+    "source_id": "ad_167"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_71 with the supplied original Nashik caption",
+     "Treatment: ad_167 with the supplied added-opening Nashik caption"
+    ],
+    "varied": [
+     "Presence of the opening line “Visit the Panchvati parlour in Nashik for this campaign.”"
+    ],
+    "held_fixed": [
+     "Same cleared top-76% storefront crop with no other store address visible",
+     "Original caption body, offer and “Learn more” CTA",
+     "Nashik audience, Facebook Feed placement, schedule and delivery settings",
+     "Randomized mutually exclusive assignment, matched audit window, and one paid receipt-verified purchase per eligible campaign code"
+    ],
+    "decision_rule": "Switch to the original caption if its confirmed cost per verified eligible in-store purchase is lower and its confirmed invalid campaign code rate is at or below 10.0%, or if it passes that limit and the added-opening arm does not. Keep the added-opening caption if it has the lower confirmed cost and passes the same limit; fund neither if neither establishes a pass.",
+    "sample_size_per_arm": 5915,
+    "power_basis": "two-proportion test on outcomes per click (observed 0.024 vs 0.017), alpha 0.05, power 0.8"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_457",
+    "detail": "Request: cost_per_outcome with $150 budget, secondary invalid_campaign_code_rate <= 10%, evidence cutoff 2026-05-22."
+   },
+   {
+    "source_id": "scope_189",
+    "detail": "Eligible placement in Nashik. Spend cap $150."
+   },
+   {
+    "source_id": "delivery_618",
+    "detail": "Delivery of ad_167 in scope_189: pooled spend $352.23."
+   },
+   {
+    "source_id": "delivery_619",
+    "detail": "Delivery of ad_167 in scope_189: pooled spend $352.23."
+   },
+   {
+    "source_id": "outcome-report_1292",
+    "detail": "Qualifying outcome report for ad_167 in scope_189: 81 outcomes."
+   },
+   {
+    "source_id": "outcome-report_1294",
+    "detail": "Qualifying outcome report for ad_167 in scope_189: 81 outcomes."
+   },
+   {
+    "source_id": "secondary-report_711",
+    "detail": "invalid_campaign_code_rate for ad_167 in scope_189: 27 of 321 (8.41%), status confirmed."
+   },
+   {
+    "source_id": "secondary-report_712",
+    "detail": "invalid_campaign_code_rate for ad_167 in scope_189: 27 of 321 (8.41%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_706",
+    "detail": "Ad limit for ad_167 in scope_189: cap $150 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_617",
+    "detail": "Delivery of ad_71 in scope_189: pooled spend $352.23."
+   },
+   {
+    "source_id": "outcome-report_1290",
+    "detail": "Qualifying outcome report for ad_71 in scope_189: 48 outcomes."
+   },
+   {
+    "source_id": "secondary-report_710",
+    "detail": "invalid_campaign_code_rate for ad_71 in scope_189: 30 of 327 (9.17%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_705",
+    "detail": "Ad limit for ad_71 in scope_189: cap $150 (scope_max_spend)."
+   },
+   {
+    "source_id": "scope_190",
+    "detail": "Eligible placement in Parbhani. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_620",
+    "detail": "Delivery of ad_72 in scope_190: pooled spend $382.76."
+   },
+   {
+    "source_id": "outcome-report_1296",
+    "detail": "Qualifying outcome report for ad_72 in scope_190: 128 outcomes."
+   },
+   {
+    "source_id": "secondary-report_713",
+    "detail": "invalid_campaign_code_rate for ad_72 in scope_190: 44 of 496 (8.87%), status confirmed."
+   },
+   {
+    "source_id": "ad_167",
+    "detail": "Lowest confirmed cost per verified purchase in Nashik among rows that meet the limit; the inspected artwork shows a Sambhajinagar address."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "Original Nashik caption and eligible fallback at $7.34 per verified purchase and a 9.17% invalid campaign code rate."
+   },
+   {
+    "source_id": "ab-test_457",
+    "detail": "Assignment audit and delivery-level results support comparing the full variants, not attributing the pooled difference to the opening line."
+   }
+  ],
+  "rationale": "Reserve the $150 Nashik slot for ad_167 to minimize cost per verified eligible in-store purchase: $4.35 at an 8.41% invalid-code rate against the 10.0% limit. Release only the cleared crop with the supplied caption and CTA unchanged. The 95% interval for the invalid-code rate is 5.84%–11.96%, crossing the limit. Re-rank to ad_71 if ad_167 exceeds the invalid-code limit or its cost per purchase rises above $7.34, provided ad_71 still passes the limit. Note: 1 model-written item(s) failed verification and were removed."
+ },
+ "seconds": 42.3
+}

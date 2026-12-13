@@ -1,0 +1,306 @@
+{
+ "case_id": "case_33",
+ "input": "sample_marketing_requests.csv",
+ "run_id": "5b-smoke29",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [
+  "ad 'Meesho's first-order ad' not valid"
+ ],
+ "pack_tokens": 1385,
+ "pack_sections": [
+  "peers"
+ ],
+ "model_view_tokens": 1137,
+ "evidence_ids": [
+  "ad_85",
+  "ad_88",
+  "ad_91",
+  "case_33",
+  "delivery_519",
+  "delivery_734",
+  "delivery_735",
+  "delivery_736",
+  "delivery_737",
+  "outcome-report_1038",
+  "outcome-report_1070",
+  "outcome-report_1072",
+  "outcome-report_1074",
+  "outcome-report_1076",
+  "scope_124",
+  "scope_271",
+  "scope_272",
+  "scope_273",
+  "scope_274",
+  "secondary-report_580",
+  "secondary-report_596",
+  "secondary-report_597",
+  "secondary-report_598",
+  "secondary-report_599"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_85",
+   "scope_id": "scope_124",
+   "allocation_usd": 50.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_85@scope_124: first_order_delivery_failure_rate 4.0% passes <= 10.0% but its 95% interval 1.1-13.46% (n=50) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_85@scope_124",
+   "margin_pp": 6.0,
+   "text": "ad_85@scope_124 stays funded while first_order_delivery_failure_rate stays <= 10.0% (now 4.0%, margin 6.0 points)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope_id": "scope_124",
+    "allocation_usd": 50.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_85",
+    "element": "Delivery-message copy",
+    "proposed_change": "Test this wording after client approval: “New to Flipkart? Check delivery availability for your PIN code and see your first-order offer in the app.” Keep the Shop Now CTA and do not promise free delivery.",
+    "reference": "“New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.”",
+    "reason": "Tests whether leading with delivery availability lowers first-order cost without importing Meesho’s free-delivery offer.",
+    "source_id": "ad_85"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: current ad_85 copy",
+     "Challenger: client-approved PIN-code delivery-first copy"
+    ],
+    "varied": [
+     "Ad copy only: lead with delivery availability rather than the first-order offer"
+    ],
+    "held_fixed": [
+     "Image, Shop Now CTA, first-order offer and eligibility",
+     "Hyderabad eligible first-time app shoppers, Facebook Feed, iOS and en-IN",
+     "Attribution and measurement window"
+    ],
+    "decision_rule": "Switch the next booking to the challenger only if its confirmed cost per first paid, delivered, eligible app order after an attributed ad click is lower than the control’s and its confirmed first-order delivery failure rate is at or below 10.0%."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_91",
+    "detail": "The actual Meesho copy bundles “Free Delivery” with “up to 35% off on your first order.” Its performance is not a fair benchmark: it reports order cancellations, not first-order delivery failures, and the India-wide audience and reporting window are not established as comparable to the Hyderabad booking."
+   },
+   {
+    "source_id": "ad_85",
+    "detail": "The funded ad already mentions PIN-code delivery availability. Its reported performance supports the booking, but the pack contains no completed A/B test results to analyze."
+   },
+   {
+    "source_id": "scope_124",
+    "detail": "Eligible Hyderabad scope for the client-funded booking."
+   }
+  ],
+  "rationale": "Book the $50 in Hyderabad on ad_85 to minimize cost per confirmed first order; it delivered 10 at $4.00 each. Its 4.0% first-order delivery failure rate passes the 10.0% ceiling, but the 95% interval of 1.1–13.46% (n=50) crosses it. Revisit the booking if the confirmed failure rate exceeds 10.0% or the approved challenger lowers confirmed first-order cost while meeting that ceiling.",
+  "override_evidence": [],
+  "asks_for": [
+   "benchmark_check",
+   "ab_test_proposal"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "benchmark_check",
+   "ab_test_proposal"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Hyderabad"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "$50 budget decision",
+   "Use the actual peer creative to identify one bundled incentive.",
+   "Propose an approved delivery-message test alongside the client-funded booking.",
+   "A first app order counts only if it follows an attributed ad click and is paid, delivered, and eligible."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1148,
+   "cached_tokens": 0,
+   "output_tokens": 428,
+   "cost_usd": 0.006576,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 3179,
+   "cached_tokens": 1709,
+   "output_tokens": 769,
+   "cost_usd": 0.010801,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 4327,
+  "output": 1197,
+  "cost_usd": 0.017377
+ },
+ "final_row": {
+  "case_id": "case_33",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_124"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_124"
+    },
+    "spend_usd": 40.0,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.0,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 4.0,
+     "status": "confirmed",
+     "numerator": 2,
+     "denominator": 50,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.17,
+      "high": 8.36,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 1.1,
+      "high": 13.46,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "element": "Delivery-message copy",
+    "proposed_change": "Test this wording after client approval: “New to Flipkart? Check delivery availability for your PIN code and see your first-order offer in the app.” Keep the Shop Now CTA and do not promise free delivery.",
+    "reference": "“New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.”",
+    "reason": "Tests whether leading with delivery availability lowers first-order cost without importing Meesho’s free-delivery offer.",
+    "source_id": "ad_85"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: current ad_85 copy",
+     "Challenger: client-approved PIN-code delivery-first copy"
+    ],
+    "varied": [
+     "Ad copy only: lead with delivery availability rather than the first-order offer"
+    ],
+    "held_fixed": [
+     "Image, Shop Now CTA, first-order offer and eligibility",
+     "Hyderabad eligible first-time app shoppers, Facebook Feed, iOS and en-IN",
+     "Attribution and measurement window"
+    ],
+    "decision_rule": "Switch the next booking to the challenger only if its confirmed cost per first paid, delivered, eligible app order after an attributed ad click is lower than the control’s and its confirmed first-order delivery failure rate is at or below 10.0%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_33",
+    "detail": "Request: cost_per_outcome with $50 budget, secondary first_order_delivery_failure_rate <= 10%, evidence cutoff 2026-11-18."
+   },
+   {
+    "source_id": "scope_124",
+    "detail": "Eligible placement in Hyderabad. Spend cap $50."
+   },
+   {
+    "source_id": "delivery_519",
+    "detail": "Delivery of ad_85 in scope_124: pooled spend $40.0."
+   },
+   {
+    "source_id": "outcome-report_1038",
+    "detail": "Qualifying outcome report for ad_85 in scope_124: 10 outcomes."
+   },
+   {
+    "source_id": "secondary-report_580",
+    "detail": "first_order_delivery_failure_rate for ad_85 in scope_124: 2 of 50 (4.0%), status confirmed."
+   },
+   {
+    "source_id": "ad_91",
+    "detail": "The actual Meesho copy bundles “Free Delivery” with “up to 35% off on your first order.” Its performance is not a fair benchmark: it reports order cancellations, not first-order delivery failures, and the India-wide audience and reporting window are not established as comparable to the Hyderabad booking."
+   },
+   {
+    "source_id": "ad_85",
+    "detail": "The funded ad already mentions PIN-code delivery availability. Its reported performance supports the booking, but the pack contains no completed A/B test results to analyze."
+   }
+  ],
+  "rationale": "Book the $50 in Hyderabad on ad_85 to minimize cost per confirmed first order; it delivered 10 at $4.00 each. Its 4.0% first-order delivery failure rate passes the 10.0% ceiling, but the 95% interval of 1.1–13.46% (n=50) crosses it. Revisit the booking if the confirmed failure rate exceeds 10.0% or the approved challenger lowers confirmed first-order cost while meeting that ceiling."
+ },
+ "seconds": 15.7
+}

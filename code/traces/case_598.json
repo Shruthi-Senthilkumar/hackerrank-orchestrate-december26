@@ -1,0 +1,457 @@
+{
+ "case_id": "case_598",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1326,
+ "pack_sections": [],
+ "model_view_tokens": 726,
+ "evidence_ids": [
+  "ad-limit_34",
+  "ad_33",
+  "ad_34",
+  "case_598",
+  "delivery_774",
+  "delivery_775",
+  "delivery_776",
+  "outcome-report_1547",
+  "outcome-report_1549",
+  "outcome-report_1551",
+  "scope_303",
+  "scope_304",
+  "secondary-report_843",
+  "secondary-report_844",
+  "secondary-report_845"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_33",
+   "scope_id": "scope_303",
+   "allocation_usd": 60.0
+  },
+  {
+   "ad_variant_id": "ad_34",
+   "scope_id": "scope_304",
+   "allocation_usd": 82.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_33@scope_303: eligible_case_return_rate 6.38% passes <= 10.0% but its 95% interval 2.19-17.16% (n=47) crosses the limit",
+  "ad_34@scope_304: eligible_case_return_rate 6.82% passes <= 10.0% but its 95% interval 2.35-18.23% (n=44) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_33@scope_303",
+   "margin_pp": 3.62,
+   "text": "ad_33@scope_303 stays funded while eligible_case_return_rate stays <= 10.0% (now 6.38%, margin 3.62 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_34@scope_304",
+   "margin_pp": 3.18,
+   "text": "ad_34@scope_304 stays funded while eligible_case_return_rate stays <= 10.0% (now 6.82%, margin 3.18 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_33@scope_303",
+   "runner_up": "ad_34@scope_304",
+   "current": 5.0,
+   "threshold": 7.14,
+   "text": "funding shifts from ad_33@scope_303 to ad_34@scope_304 if the top row's cost per outcome rises above 7.14 (now 5.0)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_34@scope_303",
+   "secondary_pct": 12.73,
+   "limit_pct": 10.0,
+   "text": "ad_34@scope_303 has a better cost_per_outcome (3.7) but its eligible_case_return_rate 12.73% misses <= 10.0%; it would win if that reached 10.0% or better"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope_id": "scope_303",
+    "allocation_usd": 60.0
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope_id": "scope_304",
+    "allocation_usd": 82.0
+   }
+  ],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_33",
+    "element": "Opening copy",
+    "proposed_change": "Test “Check which Stack Leatherette case fits your phone model. Then choose your colour.” against a colour-first version with the same two messages. Keep the image and CTA unchanged.",
+    "reference": "Find the Stack Leatherette case for your phone model and pick the colour that suits you.",
+    "reason": "Putting the model check in its own opening sentence makes the desired shopping sequence explicit. Reversing only the sentence order in the control isolates whether leading with compatibility helps.",
+    "source_id": "ad_33"
+   }
+  ],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Compatibility-first: Check which Stack Leatherette case fits your phone model. Choose your colour.",
+     "Colour-first control: Choose your colour. Check which Stack Leatherette case fits your phone model."
+    ],
+    "varied": [
+     "Order of the compatibility and colour sentences"
+    ],
+    "held_fixed": [
+     "Sentence wording, ad_33 image, CTA and landing page",
+     "Randomly split Mumbai Facebook Feed audience of shoppers with compatible iPhones",
+     "Equal media budgets, delivery settings, run window and return-window measurement"
+    ],
+    "finding": "The balance after rollout covers at least $20 in media per arm and the one-time $16 setup fee. The May 15, 2026 decision deadline does not support a mature read on a new test: no evidence shows that new orders could be fulfilled and clear the return window by then. No completed A/B result is supplied; the rollout rows compare whole ads and do not isolate message order.",
+    "decision_rule": "After the return window closes, adopt the compatibility-first edit for Mumbai only if it has a lower confirmed cost per retained eligible Stack Leatherette order than the colour-first control, beats the current $5.00 Mumbai rollout cost per order, and has a confirmed eligible-case return rate of 10.0% or less. Count only eligible orders that were paid, fulfilled and kept after the return window; otherwise keep the current rollout."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_33",
+    "detail": "Mumbai rollout and follow-up creative baseline: $5.00 per retained eligible order and a 6.38% eligible-case return rate."
+   },
+   {
+    "source_id": "ad_34",
+    "detail": "Delhi NCR qualifies at $7.14 per retained eligible order and a 6.82% return rate; Mumbai is cheaper at $3.70 but fails the limit at 12.73%."
+   },
+   {
+    "source_id": "scope_303",
+    "detail": "Approved Mumbai placement; ad_33 is capped at $60."
+   },
+   {
+    "source_id": "scope_304",
+    "detail": "Approved Delhi NCR placement, capped at $82."
+   }
+  ],
+  "rationale": "Use the $207 budget to minimize cost per retained eligible Stack Leatherette order while keeping the eligible-case return rate at or below 10.0%. Fund Mumbai at $60 and Delhi NCR at $82: their return rates are 6.38% and 6.82%, respectively, though both 95% intervals cross the limit. The balance can cover the separate Mumbai test, but a mature read is not supported by May 15. Revisit funding if either rollout exceeds the return limit, Mumbai’s current $5.00 cost rises above $7.14, or Mumbai ad_34 brings its 12.73% return rate down to 10.0% or less.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "test_followup",
+  "asks_for": [
+   "allocation",
+   "ab_test_proposal",
+   "creative_edit"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": 20.0,
+  "one_time_fees": [
+   {
+    "label": "setup",
+    "usd": 16.0
+   }
+  ],
+  "number_of_arms": 2,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Mumbai",
+   "Delhi NCR"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Use mature evidence to fund approved rollout placements in Mumbai and Delhi NCR up to their applicable caps.",
+   "Assess a separate Mumbai test using only the budget remaining after rollout allocations.",
+   "The test requires at least $20 in media per arm and a one-time $16 setup fee.",
+   "Count only eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "test cost: 2 arms x 20.0 + fees 16.0 = 56.0 vs available 65.0"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2966,
+   "cached_tokens": 1709,
+   "output_tokens": 1018,
+   "cost_usd": 0.012865,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 2966,
+  "output": 1018,
+  "cost_usd": 0.012865
+ },
+ "final_row": {
+  "case_id": "case_598",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_303"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_304"
+    },
+    "allocation_usd": 82
+   }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_303"
+    },
+    "spend_usd": 100.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.0,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 6.38,
+     "status": "confirmed",
+     "numerator": 3,
+     "denominator": 47,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.24,
+      "high": 8.19,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.19,
+      "high": 17.16,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_303"
+    },
+    "spend_usd": 100.0,
+    "qualifying_outcomes": 27,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.7,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 12.73,
+     "status": "confirmed",
+     "numerator": 7,
+     "denominator": 55,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 2.55,
+      "high": 5.62,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.3,
+      "high": 24.02,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_304"
+    },
+    "spend_usd": 100.0,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.14,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 6.82,
+     "status": "confirmed",
+     "numerator": 3,
+     "denominator": 44,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.26,
+      "high": 13.08,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 2.35,
+      "high": 18.23,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "element": "Opening copy",
+    "proposed_change": "Test “Check which Stack Leatherette case fits your phone model. Then choose your colour.” against a colour-first version with the same two messages. Keep the image and CTA unchanged.",
+    "reference": "Find the Stack Leatherette case for your phone model and pick the colour that suits you.",
+    "reason": "Putting the model check in its own opening sentence makes the desired shopping sequence explicit. Reversing only the sentence order in the control isolates whether leading with compatibility helps.",
+    "source_id": "ad_33"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "Compatibility-first: Check which Stack Leatherette case fits your phone model. Choose your colour.",
+     "Colour-first control: Choose your colour. Check which Stack Leatherette case fits your phone model."
+    ],
+    "varied": [
+     "Order of the compatibility and colour sentences"
+    ],
+    "held_fixed": [
+     "Sentence wording, ad_33 image, CTA and landing page",
+     "Randomly split Mumbai Facebook Feed audience of shoppers with compatible iPhones",
+     "Equal media budgets, delivery settings, run window and return-window measurement"
+    ],
+    "finding": "The balance after rollout covers at least $20 in media per arm and the one-time $16 setup fee. The May 15, 2026 decision deadline does not support a mature read on a new test: no evidence shows that new orders could be fulfilled and clear the return window by then. No completed A/B result is supplied; the rollout rows compare whole ads and do not isolate message order.",
+    "decision_rule": "After the return window closes, adopt the compatibility-first edit for Mumbai only if it has a lower confirmed cost per retained eligible Stack Leatherette order than the colour-first control, beats the current $5.00 Mumbai rollout cost per order, and has a confirmed eligible-case return rate of 10.0% or less. Count only eligible orders that were paid, fulfilled and kept after the return window; otherwise keep the current rollout.",
+    "estimated_cost_usd": 56,
+    "available_for_test_usd": 65,
+    "fits_budget": true
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_598",
+    "detail": "Request: cost_per_outcome with $207 budget, secondary eligible_case_return_rate <= 10%, evidence cutoff 2026-05-13."
+   },
+   {
+    "source_id": "scope_303",
+    "detail": "Eligible placement in Mumbai. Spend cap $106."
+   },
+   {
+    "source_id": "delivery_774",
+    "detail": "Delivery of ad_33 in scope_303: pooled spend $100.0."
+   },
+   {
+    "source_id": "outcome-report_1547",
+    "detail": "Qualifying outcome report for ad_33 in scope_303: 20 outcomes."
+   },
+   {
+    "source_id": "secondary-report_843",
+    "detail": "eligible_case_return_rate for ad_33 in scope_303: 3 of 47 (6.38%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_34",
+    "detail": "Ad limit for ad_33 in scope_303: cap $60 (ad_limit_max_spend)."
+   },
+   {
+    "source_id": "delivery_776",
+    "detail": "Delivery of ad_34 in scope_303: pooled spend $100.0."
+   },
+   {
+    "source_id": "outcome-report_1551",
+    "detail": "Qualifying outcome report for ad_34 in scope_303: 27 outcomes."
+   },
+   {
+    "source_id": "secondary-report_845",
+    "detail": "eligible_case_return_rate for ad_34 in scope_303: 7 of 55 (12.73%), status confirmed."
+   },
+   {
+    "source_id": "scope_304",
+    "detail": "Eligible placement in Delhi NCR. Spend cap $82."
+   },
+   {
+    "source_id": "delivery_775",
+    "detail": "Delivery of ad_34 in scope_304: pooled spend $100.0."
+   },
+   {
+    "source_id": "outcome-report_1549",
+    "detail": "Qualifying outcome report for ad_34 in scope_304: 14 outcomes."
+   },
+   {
+    "source_id": "secondary-report_844",
+    "detail": "eligible_case_return_rate for ad_34 in scope_304: 3 of 44 (6.82%), status confirmed."
+   },
+   {
+    "source_id": "ad_33",
+    "detail": "Mumbai rollout and follow-up creative baseline: $5.00 per retained eligible order and a 6.38% eligible-case return rate."
+   },
+   {
+    "source_id": "ad_34",
+    "detail": "Delhi NCR qualifies at $7.14 per retained eligible order and a 6.82% return rate; Mumbai is cheaper at $3.70 but fails the limit at 12.73%."
+   }
+  ],
+  "rationale": "Use the $207 budget to minimize cost per retained eligible Stack Leatherette order while keeping the eligible-case return rate at or below 10.0%. Fund Mumbai at $60 and Delhi NCR at $82: their return rates are 6.38% and 6.82%, respectively, though both 95% intervals cross the limit. The balance can cover the separate Mumbai test, but a mature read is not supported by May 15. Revisit funding if either rollout exceeds the return limit, Mumbai’s current $5.00 cost rises above $7.14, or Mumbai ad_34 brings its 12.73% return rate down to 10.0% or less."
+ },
+ "seconds": 12.7
+}

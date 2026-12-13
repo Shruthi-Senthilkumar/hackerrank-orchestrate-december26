@@ -1,0 +1,350 @@
+{
+ "case_id": "case_245",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1343,
+ "pack_sections": [
+  "video"
+ ],
+ "model_view_tokens": 789,
+ "evidence_ids": [
+  "ad-limit_743",
+  "ad-limit_745",
+  "ad_33",
+  "ad_34",
+  "case_245",
+  "delivery_997",
+  "delivery_998",
+  "delivery_999",
+  "outcome-report_2051",
+  "outcome-report_2052",
+  "outcome-report_2054",
+  "scope_449",
+  "scope_450",
+  "secondary-report_1066",
+  "secondary-report_1067",
+  "secondary-report_1068"
+ ],
+ "suggested_allocations": [],
+ "path": "full",
+ "lite_reason": "an unsettled row could outrank a funded row",
+ "risk_notes": [],
+ "flip_thresholds": [],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_33 product photography",
+     "ad_34 lifestyle image"
+    ],
+    "varied": [
+     "Image creative"
+    ],
+    "held_fixed": [
+     "Mumbai Facebook Feed audience",
+     "Ad copy",
+     "$150 reservation price",
+     "$0.75 per-order incentive",
+     "Order eligibility and return-window rules"
+    ],
+    "decision_rule": "Once signed contribution per qualifying order and projected whole qualifying order counts are available for both ads, switch from no spend to at most one reservation: choose the ad with the highest positive projected net value after the incentive and reservation price, provided its settled eligible case return rate is at or below 10.0%."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_33",
+    "detail": "Mumbai history: $661.25 in ad spend, 90 qualifying retained orders, and a confirmed 7.63% eligible case return rate. Net value is unavailable."
+   },
+   {
+    "source_id": "ad_34",
+    "detail": "Mumbai history: $661.25 in ad spend, 110 qualifying retained orders, and a confirmed 7.25% eligible case return rate. Net value is unavailable."
+   },
+   {
+    "source_id": "scope_449",
+    "detail": "Eligible Mumbai scope with a $150 spend cap."
+   }
+  ],
+  "rationale": "Leave DailyObjects’ $150 Mumbai budget unallocated: neither reservation is shown to generate positive net value on kept Stack Leatherette orders. Both pass the 10.0% return-rate limit (ad_33 at 7.63% and ad_34 at 7.25%), but signed contribution per qualifying order is missing, so net value after the $0.75 per-order incentive is unknown. Fund one reservation only if the missing inputs establish positive net value, choosing the higher-value option if both qualify.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "net_value",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Mumbai"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Count only eligible Stack Leatherette orders that were paid, fulfilled, and kept after the return window.",
+   "Treat the reservations as full-budget alternatives and select at most one.",
+   "Leave the budget unallocated if neither reservation offers positive net value.",
+   "Project qualifying outcomes by multiplying the reservation price by historical qualifying outcomes per ad dollar and rounding down to a whole number.",
+   "Subtract the request's per-order incentive from the signed contribution per qualifying order, then subtract the reservation price from total contribution."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1205,
+   "cached_tokens": 0,
+   "output_tokens": 255,
+   "cost_usd": 0.00496,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2658,
+   "cached_tokens": 1709,
+   "output_tokens": 545,
+   "cost_usd": 0.007519,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3863,
+  "output": 800,
+  "cost_usd": 0.012479
+ },
+ "final_row": {
+  "case_id": "case_245",
+  "allocations_json": [],
+  "unallocated_budget_usd": 150,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_449"
+    },
+    "spend_usd": 661.25,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 7.63,
+     "status": "confirmed",
+     "numerator": 36,
+     "denominator": 472,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 5.56,
+      "high": 10.38,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_450"
+    },
+    "spend_usd": 661.25,
+    "qualifying_outcomes": 165,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 7.09,
+     "status": "confirmed",
+     "numerator": 36,
+     "denominator": 508,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 5.16,
+      "high": 9.65,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_449"
+    },
+    "spend_usd": 661.25,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "net_value",
+     "unit": "USD",
+     "value": null,
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "unit": "percent",
+     "value": 7.25,
+     "status": "confirmed",
+     "numerator": 25,
+     "denominator": 345,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": null,
+     "secondary": {
+      "low": 4.96,
+      "high": 10.48,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_33 product photography",
+     "ad_34 lifestyle image"
+    ],
+    "varied": [
+     "Image creative"
+    ],
+    "held_fixed": [
+     "Mumbai Facebook Feed audience",
+     "Ad copy",
+     "$150 reservation price",
+     "$0.75 per-order incentive",
+     "Order eligibility and return-window rules"
+    ],
+    "decision_rule": "Once signed contribution per qualifying order and projected whole qualifying order counts are available for both ads, switch from no spend to at most one reservation: choose the ad with the highest positive projected net value after the incentive and reservation price, provided its settled eligible case return rate is at or below 10.0%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_245",
+    "detail": "Request: net_value with $150 budget, secondary eligible_case_return_rate <= 10%, evidence cutoff 2026-05-15."
+   },
+   {
+    "source_id": "scope_449",
+    "detail": "Eligible placement in Mumbai. Spend cap $150."
+   },
+   {
+    "source_id": "delivery_997",
+    "detail": "Delivery of ad_33 in scope_449: pooled spend $661.25."
+   },
+   {
+    "source_id": "outcome-report_2052",
+    "detail": "Qualifying outcome report for ad_33 in scope_449: 90 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1066",
+    "detail": "eligible_case_return_rate for ad_33 in scope_449: 36 of 472 (7.63%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_743",
+    "detail": "Ad limit for ad_33 in scope_449: cap $150 (scope_max_spend)."
+   },
+   {
+    "source_id": "scope_450",
+    "detail": "Eligible placement in Dubai. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_999",
+    "detail": "Delivery of ad_33 in scope_450: pooled spend $661.25."
+   },
+   {
+    "source_id": "outcome-report_2054",
+    "detail": "Qualifying outcome report for ad_33 in scope_450: 165 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1068",
+    "detail": "eligible_case_return_rate for ad_33 in scope_450: 36 of 508 (7.09%), status confirmed."
+   },
+   {
+    "source_id": "delivery_998",
+    "detail": "Delivery of ad_34 in scope_449: pooled spend $661.25."
+   },
+   {
+    "source_id": "outcome-report_2051",
+    "detail": "Qualifying outcome report for ad_34 in scope_449: 110 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1067",
+    "detail": "eligible_case_return_rate for ad_34 in scope_449: 25 of 345 (7.25%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_745",
+    "detail": "Ad limit for ad_34 in scope_449: cap $150 (scope_max_spend)."
+   },
+   {
+    "source_id": "ad_33",
+    "detail": "Mumbai history: $661.25 in ad spend, 90 qualifying retained orders, and a confirmed 7.63% eligible case return rate. Net value is unavailable."
+   },
+   {
+    "source_id": "ad_34",
+    "detail": "Mumbai history: $661.25 in ad spend, 110 qualifying retained orders, and a confirmed 7.25% eligible case return rate. Net value is unavailable."
+   }
+  ],
+  "rationale": "Leave DailyObjects’ $150 Mumbai budget unallocated: neither reservation is shown to generate positive net value on kept Stack Leatherette orders. Both pass the 10.0% return-rate limit (ad_33 at 7.63% and ad_34 at 7.25%), but signed contribution per qualifying order is missing, so net value after the $0.75 per-order incentive is unknown. Fund one reservation only if the missing inputs establish positive net value, choosing the higher-value option if both qualify."
+ },
+ "seconds": 12.8
+}

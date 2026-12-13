@@ -1,0 +1,320 @@
+{
+ "case_id": "case_358",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1333,
+ "pack_sections": [],
+ "model_view_tokens": 723,
+ "evidence_ids": [
+  "ad_139",
+  "ad_140",
+  "case_358",
+  "delivery_1089",
+  "delivery_1090",
+  "delivery_1091",
+  "outcome-report_2263",
+  "outcome-report_2265",
+  "outcome-report_2268",
+  "scope_509",
+  "scope_510",
+  "secondary-report_2520",
+  "secondary-report_2521"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_140",
+   "scope_id": "scope_509",
+   "allocation_usd": 130.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [
+  "ad_140@scope_509: correct_practice_org_share_of_workflow_starts 84.44% passes >= 82.0% but its 95% interval 75.57-90.5% (n=90) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_140@scope_509",
+   "margin_pp": 2.44,
+   "text": "ad_140@scope_509 stays funded while correct_practice_org_share_of_workflow_starts stays >= 82.0% (now 84.44%, margin 2.44 points)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_139@scope_509",
+   "secondary_pct": 78.16,
+   "limit_pct": 82.0,
+   "text": "ad_139@scope_509 has a better cost_per_outcome (4.13) but its correct_practice_org_share_of_workflow_starts 78.16% misses >= 82.0%; it would win if that reached 82.0% or better"
+  },
+  {
+   "kind": "pending_report",
+   "row": "ad_139@scope_510",
+   "settles_on": null,
+   "text": "ad_139@scope_510 has a report still pending; the plan could change once it posts"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_140",
+    "scope_id": "scope_509",
+    "allocation_usd": 130.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "The goal is to minimize cost per verified first assigned workflow after install; the $130 budget funds ad_140 in scope_509 at $5.51 per outcome. Its correct-practice share is 84.44%, above the 82% minimum, though the 95% interval crosses the limit. The plan would change if ad_139’s share reached 82% or better; it is currently 78.16% despite a lower $4.13 cost per outcome.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [
+   "Northeast"
+  ],
+  "ads_named": [],
+  "constraints": [
+   "Consider GitHub creatives for developers in the Northeast.",
+   "Eligibility requires an audited assigned-practice-organization share of at least 82%. The numerator is audited first workflow starts in the developer’s assigned practice organization; the denominator is all audited first workflow starts after attributed installs, including starts that never reach verification.",
+   "Rank eligible creatives by cost per verified first assigned workflow after an attributed install."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1143,
+   "cached_tokens": 0,
+   "output_tokens": 222,
+   "cost_usd": 0.004506,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 846,
+   "cached_tokens": 0,
+   "output_tokens": 422,
+   "cost_usd": 0.000296,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 1989,
+  "output": 644,
+  "cost_usd": 0.004802
+ },
+ "final_row": {
+  "case_id": "case_358",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_509"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_509"
+    },
+    "spend_usd": 496.0,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.13,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "correct_practice_org_share_of_workflow_starts",
+     "unit": "percent",
+     "value": 78.16,
+     "status": "confirmed",
+     "numerator": 68,
+     "denominator": 87,
+     "operator": ">=",
+     "limit": 82.0,
+     "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 3.46,
+      "high": 4.99,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 68.39,
+      "high": 85.55,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_510"
+    },
+    "spend_usd": 496.0,
+    "qualifying_outcomes": 145,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.42,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "correct_practice_org_share_of_workflow_starts",
+     "unit": "percent",
+     "value": null,
+     "status": "unavailable",
+     "numerator": null,
+     "denominator": null,
+     "operator": ">=",
+     "limit": 82.0,
+     "meets_limit": null
+    },
+    "interval": {
+     "primary": {
+      "low": 2.91,
+      "high": 4.05,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_509"
+    },
+    "spend_usd": 496.0,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.51,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "correct_practice_org_share_of_workflow_starts",
+     "unit": "percent",
+     "value": 84.44,
+     "status": "confirmed",
+     "numerator": 76,
+     "denominator": 90,
+     "operator": ">=",
+     "limit": 82.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.48,
+      "high": 6.85,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 75.57,
+      "high": 90.5,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_358",
+    "detail": "Request: cost_per_outcome with $130 budget, secondary correct_practice_org_share_of_workflow_starts >= 82%, evidence cutoff 2026-11-13."
+   },
+   {
+    "source_id": "scope_509",
+    "detail": "Eligible placement in Northeast. Spend cap $130."
+   },
+   {
+    "source_id": "delivery_1089",
+    "detail": "Delivery of ad_139 in scope_509: pooled spend $496.0."
+   },
+   {
+    "source_id": "outcome-report_2263",
+    "detail": "Qualifying outcome report for ad_139 in scope_509: 120 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2520",
+    "detail": "correct_practice_org_share_of_workflow_starts for ad_139 in scope_509: 68 of 87 (78.16%), status confirmed."
+   },
+   {
+    "source_id": "scope_510",
+    "detail": "Eligible placement in Warsaw. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1091",
+    "detail": "Delivery of ad_139 in scope_510: pooled spend $496.0."
+   },
+   {
+    "source_id": "outcome-report_2268",
+    "detail": "Qualifying outcome report for ad_139 in scope_510: 145 outcomes."
+   },
+   {
+    "source_id": "delivery_1090",
+    "detail": "Delivery of ad_140 in scope_509: pooled spend $496.0."
+   },
+   {
+    "source_id": "outcome-report_2265",
+    "detail": "Qualifying outcome report for ad_140 in scope_509: 90 outcomes."
+   },
+   {
+    "source_id": "secondary-report_2521",
+    "detail": "correct_practice_org_share_of_workflow_starts for ad_140 in scope_509: 76 of 90 (84.44%), status confirmed."
+   }
+  ],
+  "rationale": "The goal is to minimize cost per verified first assigned workflow after install; the $130 budget funds ad_140 in scope_509 at $5.51 per outcome. Its correct-practice share is 84.44%, above the 82% minimum, though the 95% interval crosses the limit. The plan would change if ad_139’s share reached 82% or better; it is currently 78.16% despite a lower $4.13 cost per outcome."
+ },
+ "seconds": 7.5
+}

@@ -1,0 +1,383 @@
+{
+ "case_id": "case_537",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1318,
+ "pack_sections": [],
+ "model_view_tokens": 715,
+ "evidence_ids": [
+  "ad-limit_414",
+  "ad-limit_415",
+  "ad_54",
+  "ad_55",
+  "case_537",
+  "delivery_1829",
+  "delivery_1830",
+  "delivery_1831",
+  "outcome-report_3844",
+  "outcome-report_3846",
+  "outcome-report_3848",
+  "scope_996",
+  "scope_997",
+  "secondary-report_1898",
+  "secondary-report_1899",
+  "secondary-report_1900"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_55",
+   "scope_id": "scope_996",
+   "allocation_usd": 65.0
+  },
+  {
+   "ad_variant_id": "ad_55",
+   "scope_id": "scope_997",
+   "allocation_usd": 35.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [
+  "ad_55@scope_996: qualified_demo_no_show_rate 15.56% passes <= 20.0% but its 95% interval 10.41-22.61% (n=135) crosses the limit",
+  "ad_55@scope_997: qualified_demo_no_show_rate 17.71% passes <= 20.0% but its 95% interval 13.73-22.53% (n=288) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_55@scope_996",
+   "margin_pp": 4.44,
+   "text": "ad_55@scope_996 stays funded while qualified_demo_no_show_rate stays <= 20.0% (now 15.56%, margin 4.44 points)"
+  },
+  {
+   "kind": "secondary_margin",
+   "row": "ad_55@scope_997",
+   "margin_pp": 2.29,
+   "text": "ad_55@scope_997 stays funded while qualified_demo_no_show_rate stays <= 20.0% (now 17.71%, margin 2.29 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_55@scope_996",
+   "runner_up": "ad_54@scope_996",
+   "current": 7.39,
+   "threshold": 13.72,
+   "text": "funding shifts from ad_55@scope_996 to ad_54@scope_996 if the top row's cost per outcome rises above 13.72 (now 7.39)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope_id": "scope_996",
+    "allocation_usd": 65.0
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope_id": "scope_997",
+    "allocation_usd": 35.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+   {
+    "source_id": "UNCERTAINTY",
+    "detail": "ad_55@scope_996: 15.56% (10.41-22.61%) crosses limit"
+   },
+   {
+    "source_id": "UNCERTAINTY",
+    "detail": "ad_55@scope_997: 17.71% (13.73-22.53%) crosses limit"
+   }
+  ],
+  "rationale": "Client goal: cost per attended qualified demo. Budget: $130, with $65 to ad_55@scope_996 and $35 to ad_55@scope_997. Secondary limit: qualified_demo_no_show_rate ≤20% (15.56% and 17.71% respectively). What would change the plan: if either ad’s no‑show rate exceeded 20% or the 95% interval crossed the limit, the allocation would be adjusted.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Use the available room in each approved market where the delivery-level results support it.",
+   "Count one attended Token Spend Management demo per qualifying company."
+  ]
+ },
+ "violations_initial": [
+  {
+   "rule": "cite.unknown_id",
+   "item": "evidence_refs[14]",
+   "message": "UNCERTAINTY does not exist"
+  }
+ ],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 2,
+ "citations_dropped": [
+  {
+   "source_id": "UNCERTAINTY",
+   "where": "evidence_refs",
+   "reason": "UNCERTAINTY does not exist"
+  },
+  {
+   "source_id": "UNCERTAINTY",
+   "where": "evidence_refs",
+   "reason": "UNCERTAINTY does not exist"
+  }
+ ],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [
+  "auto-cleaned 2 unverifiable model-written citation(s)"
+ ],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "lite",
+   "provider": "groq",
+   "model": "openai/gpt-oss-20b",
+   "input_tokens": 968,
+   "cached_tokens": 0,
+   "output_tokens": 246,
+   "cost_usd": 0.0,
+   "fallback_used": true,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 968,
+  "output": 246,
+  "cost_usd": 0
+ },
+ "final_row": {
+  "case_id": "case_537",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_996"
+    },
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_997"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 30,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_996"
+    },
+    "spend_usd": 480.15,
+    "qualifying_outcomes": 35,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 13.72,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 17.97,
+     "status": "confirmed",
+     "numerator": 46,
+     "denominator": 256,
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 9.86,
+      "high": 19.7,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 13.75,
+      "high": 23.13,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_996"
+    },
+    "spend_usd": 480.15,
+    "qualifying_outcomes": 65,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.39,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 15.56,
+     "status": "confirmed",
+     "numerator": 21,
+     "denominator": 135,
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.8,
+      "high": 9.57,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 10.41,
+      "high": 22.61,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_997"
+    },
+    "spend_usd": 510.15,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 25.51,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "unit": "percent",
+     "value": 17.71,
+     "status": "confirmed",
+     "numerator": 51,
+     "denominator": 288,
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 16.52,
+      "high": 41.78,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 13.73,
+      "high": 22.53,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_537",
+    "detail": "Request: cost_per_outcome with $130 budget, secondary qualified_demo_no_show_rate <= 20%, evidence cutoff 2026-01-14."
+   },
+   {
+    "source_id": "scope_996",
+    "detail": "Eligible placement in Northeast. Spend cap $65."
+   },
+   {
+    "source_id": "delivery_1829",
+    "detail": "Delivery of ad_54 in scope_996: pooled spend $480.15."
+   },
+   {
+    "source_id": "outcome-report_3844",
+    "detail": "Qualifying outcome report for ad_54 in scope_996: 35 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1898",
+    "detail": "qualified_demo_no_show_rate for ad_54 in scope_996: 46 of 256 (17.97%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_414",
+    "detail": "Ad limit for ad_54 in scope_996: cap $65 (scope_max_spend)."
+   },
+   {
+    "source_id": "delivery_1830",
+    "detail": "Delivery of ad_55 in scope_996: pooled spend $480.15."
+   },
+   {
+    "source_id": "outcome-report_3846",
+    "detail": "Qualifying outcome report for ad_55 in scope_996: 65 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1899",
+    "detail": "qualified_demo_no_show_rate for ad_55 in scope_996: 21 of 135 (15.56%), status confirmed."
+   },
+   {
+    "source_id": "ad-limit_415",
+    "detail": "Ad limit for ad_55 in scope_996: cap $65 (scope_max_spend)."
+   },
+   {
+    "source_id": "scope_997",
+    "detail": "Eligible placement in West Coast. Spend cap $35."
+   },
+   {
+    "source_id": "delivery_1831",
+    "detail": "Delivery of ad_55 in scope_997: pooled spend $510.15."
+   },
+   {
+    "source_id": "outcome-report_3848",
+    "detail": "Qualifying outcome report for ad_55 in scope_997: 20 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1900",
+    "detail": "qualified_demo_no_show_rate for ad_55 in scope_997: 51 of 288 (17.71%), status confirmed."
+   }
+  ],
+  "rationale": "Client goal: cost per attended qualified demo. Budget: $130, with $65 to ad_55@scope_996 and $35 to ad_55@scope_997. Secondary limit: qualified_demo_no_show_rate ≤20% (15.56% and 17.71% respectively). What would change the plan: if either ad’s no‑show rate exceeded 20% or the 95% interval crossed the limit, the allocation would be adjusted."
+ },
+ "seconds": 4.9
+}

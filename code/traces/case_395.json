@@ -1,0 +1,319 @@
+{
+ "case_id": "case_395",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1221,
+ "pack_sections": [],
+ "model_view_tokens": 623,
+ "evidence_ids": [
+  "ad_85",
+  "ad_86",
+  "case_395",
+  "delivery_1121",
+  "delivery_1122",
+  "delivery_1123",
+  "outcome-report_2336",
+  "outcome-report_2338",
+  "outcome-report_2340",
+  "scope_530",
+  "scope_531",
+  "secondary-report_1190",
+  "secondary-report_1191",
+  "secondary-report_1192"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_86",
+   "scope_id": "scope_530",
+   "allocation_usd": 120.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_86@scope_530",
+   "margin_pp": 2.0,
+   "text": "ad_86@scope_530 stays funded while first_order_delivery_failure_rate stays <= 10.0% (now 8.0%, margin 2.0 points)"
+  },
+  {
+   "kind": "limit_blocks_better_row",
+   "row": "ad_85@scope_530",
+   "secondary_pct": 11.0,
+   "limit_pct": 10.0,
+   "text": "ad_85@scope_530 has a better cost_per_outcome (3.74) but its first_order_delivery_failure_rate 11.0% misses <= 10.0%; it would win if that reached 10.0% or better"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope_id": "scope_530",
+    "allocation_usd": 120.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "To optimize cost per first paid, delivered, eligible app order, the $120 budget goes to ad_86 (scope_530), at $5.30 per outcome and an 8.0% delivery-failure rate against the 10% limit. The plan would change if ad_85 at scope_530 reached a failure rate of 10.0% or better; its current rate is 11.0%.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Allocate the next $120.",
+   "First-order delivery failure rate must not exceed 10%.",
+   "A first app order counts only if it follows an attributed ad click and is paid, delivered, and eligible."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "fallback_used": false,
+   "cache_hit": true
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 759,
+   "cached_tokens": 0,
+   "output_tokens": 262,
+   "cost_usd": 0.000207,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 759,
+  "output": 262,
+  "cost_usd": 0.000207
+ },
+ "final_row": {
+  "case_id": "case_395",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_530"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_530"
+    },
+    "spend_usd": 826.54,
+    "qualifying_outcomes": 221,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.74,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 11.0,
+     "status": "confirmed",
+     "numerator": 143,
+     "denominator": 1300,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    },
+    "interval": {
+     "primary": {
+      "low": 3.28,
+      "high": 4.29,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 9.41,
+      "high": 12.82,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_531"
+    },
+    "spend_usd": 1033.24,
+    "qualifying_outcomes": 299,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.46,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 9.0,
+     "status": "confirmed",
+     "numerator": 117,
+     "denominator": 1300,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.09,
+      "high": 3.88,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.56,
+      "high": 10.68,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_530"
+    },
+    "spend_usd": 826.54,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.3,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "numerator": 104,
+     "denominator": 1300,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.53,
+      "high": 6.24,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.65,
+      "high": 9.6,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_395",
+    "detail": "Request: cost_per_outcome with $120 budget, secondary first_order_delivery_failure_rate <= 10%, evidence cutoff 2026-11-21."
+   },
+   {
+    "source_id": "scope_530",
+    "detail": "Eligible placement in Hyderabad. Spend cap $120."
+   },
+   {
+    "source_id": "delivery_1121",
+    "detail": "Delivery of ad_85 in scope_530: pooled spend $826.54."
+   },
+   {
+    "source_id": "outcome-report_2336",
+    "detail": "Qualifying outcome report for ad_85 in scope_530: 221 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1190",
+    "detail": "first_order_delivery_failure_rate for ad_85 in scope_530: 143 of 1300 (11.0%), status confirmed."
+   },
+   {
+    "source_id": "scope_531",
+    "detail": "Eligible placement in Pune. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_1123",
+    "detail": "Delivery of ad_85 in scope_531: pooled spend $1033.24."
+   },
+   {
+    "source_id": "outcome-report_2340",
+    "detail": "Qualifying outcome report for ad_85 in scope_531: 299 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1192",
+    "detail": "first_order_delivery_failure_rate for ad_85 in scope_531: 117 of 1300 (9.0%), status confirmed."
+   },
+   {
+    "source_id": "delivery_1122",
+    "detail": "Delivery of ad_86 in scope_530: pooled spend $826.54."
+   },
+   {
+    "source_id": "outcome-report_2338",
+    "detail": "Qualifying outcome report for ad_86 in scope_530: 156 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1191",
+    "detail": "first_order_delivery_failure_rate for ad_86 in scope_530: 104 of 1300 (8.0%), status confirmed."
+   }
+  ],
+  "rationale": "To optimize cost per first paid, delivered, eligible app order, the $120 budget goes to ad_86 (scope_530), at $5.30 per outcome and an 8.0% delivery-failure rate against the 10% limit. The plan would change if ad_85 at scope_530 reached a failure rate of 10.0% or better; its current rate is 11.0%."
+ },
+ "seconds": 2.5
+}

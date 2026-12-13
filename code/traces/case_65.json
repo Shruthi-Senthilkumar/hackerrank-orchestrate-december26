@@ -1,0 +1,386 @@
+{
+ "case_id": "case_65",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1121,
+ "pack_sections": [],
+ "model_view_tokens": 514,
+ "evidence_ids": [
+  "ad_58",
+  "ad_61",
+  "case_65",
+  "delivery_840",
+  "delivery_841",
+  "delivery_842",
+  "outcome-report_1686",
+  "outcome-report_1688",
+  "outcome-report_1691",
+  "scope_347",
+  "scope_348",
+  "secondary-report_909",
+  "secondary-report_910",
+  "secondary-report_911"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_58",
+   "scope_id": "scope_347",
+   "allocation_usd": 135.0
+  }
+ ],
+ "path": "full",
+ "lite_reason": "asks_for is not allocation only",
+ "risk_notes": [
+  "ad_58@scope_347: two_channel_publication_failure_rate 9.38% passes <= 12.0% but its 95% interval 6.52-13.3% (n=288) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_58@scope_347",
+   "margin_pp": 2.62,
+   "text": "ad_58@scope_347 stays funded while two_channel_publication_failure_rate stays <= 12.0% (now 9.38%, margin 2.62 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_58@scope_347",
+   "runner_up": "ad_61@scope_347",
+   "current": 4.36,
+   "threshold": 5.9,
+   "text": "funding shifts from ad_58@scope_347 to ad_61@scope_347 if the top row's cost per outcome rises above 5.9 (now 4.36)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope_id": "scope_347",
+    "allocation_usd": 135.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_58 (current winner)",
+     "ad_61 (challenger)"
+    ],
+    "varied": [
+     "Full ad"
+    ],
+    "held_fixed": [
+     "US Eastern audience",
+     "Placement",
+     "Outcome and failure definitions",
+     "Reporting window and time for scheduled posts to settle"
+    ],
+    "decision_rule": "Switch to ad_61 if its two-channel publication failure rate is confirmed at or below 12.0% and it either beats ad_58 on cost per workspace with a confirmed first announcement live on both channels or ad_58 no longer meets the failure-rate limit."
+   }
+  ],
+  "evidence_refs": [
+   {
+    "source_id": "ad_58",
+    "detail": "The CTA asks users to schedule a test post, not to complete publication. In US Eastern, the ad recorded 69 confirmed outcomes at $4.36 each and a 9.38% two-channel publication failure rate (27 of 288)."
+   },
+   {
+    "source_id": "ad_61",
+    "detail": "The US Eastern fallback recorded 51 confirmed outcomes at $5.90 each and a 9.3% two-channel publication failure rate (24 of 258)."
+   },
+   {
+    "source_id": "scope_347",
+    "detail": "US Eastern is eligible and capped at $135."
+   },
+   {
+    "source_id": "scope_348",
+    "detail": "Sydney is ineligible despite a measured cost of $3.58 per confirmed outcome."
+   }
+  ],
+  "rationale": "Put all $135 into ad_58 in US Eastern: at $4.36, it has the lowest eligible cost per workspace whose first announcement is confirmed live on both assigned channels. Scheduling is an earlier step, so a scheduled post does not count unless publication is confirmed on both channels, and each workspace counts only once. The 9.38% failure rate passes the 12.0% limit, but its 95% interval of 6.52–13.3% crosses that limit. Switch to ad_61 if ad_58 exceeds the 12.0% failure limit or its cost rises above $5.90, provided ad_61 still meets the limit.",
+  "override_evidence": [],
+  "asks_for": [
+   "allocation",
+   "diagnosis"
+  ]
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation",
+   "diagnosis"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Budget: $135.",
+   "Count a workspace once its first announcement is confirmed live on both assigned channels."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1097,
+   "cached_tokens": 0,
+   "output_tokens": 165,
+   "cost_usd": 0.003844,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "plan",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 2521,
+   "cached_tokens": 1709,
+   "output_tokens": 627,
+   "cost_usd": 0.008065,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 3618,
+  "output": 792,
+  "cost_usd": 0.011909
+ },
+ "final_row": {
+  "case_id": "case_65",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_347"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_347"
+    },
+    "spend_usd": 300.72,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.36,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "unit": "percent",
+     "value": 9.38,
+     "status": "confirmed",
+     "numerator": 27,
+     "denominator": 288,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 3.44,
+      "high": 5.6,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.52,
+      "high": 13.3,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_348"
+    },
+    "spend_usd": 300.72,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 3.58,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "unit": "percent",
+     "value": 9.82,
+     "status": "confirmed",
+     "numerator": 22,
+     "denominator": 224,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 2.89,
+      "high": 4.49,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.58,
+      "high": 14.42,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_347"
+    },
+    "spend_usd": 300.72,
+    "qualifying_outcomes": 51,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.9,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "unit": "percent",
+     "value": 9.3,
+     "status": "confirmed",
+     "numerator": 24,
+     "denominator": 258,
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.48,
+      "high": 7.92,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.33,
+      "high": 13.47,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_58 (current winner)",
+     "ad_61 (challenger)"
+    ],
+    "varied": [
+     "Full ad"
+    ],
+    "held_fixed": [
+     "US Eastern audience",
+     "Placement",
+     "Outcome and failure definitions",
+     "Reporting window and time for scheduled posts to settle"
+    ],
+    "decision_rule": "Switch to ad_61 if its two-channel publication failure rate is confirmed at or below 12.0% and it either beats ad_58 on cost per workspace with a confirmed first announcement live on both channels or ad_58 no longer meets the failure-rate limit."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_65",
+    "detail": "Request: cost_per_outcome with $135 budget, secondary two_channel_publication_failure_rate <= 12%, evidence cutoff 2026-04-09."
+   },
+   {
+    "source_id": "scope_347",
+    "detail": "Eligible placement in US Eastern. Spend cap $135."
+   },
+   {
+    "source_id": "delivery_840",
+    "detail": "Delivery of ad_58 in scope_347: pooled spend $300.72."
+   },
+   {
+    "source_id": "outcome-report_1686",
+    "detail": "Qualifying outcome report for ad_58 in scope_347: 69 outcomes."
+   },
+   {
+    "source_id": "secondary-report_909",
+    "detail": "two_channel_publication_failure_rate for ad_58 in scope_347: 27 of 288 (9.38%), status confirmed."
+   },
+   {
+    "source_id": "scope_348",
+    "detail": "Eligible placement in Sydney. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_842",
+    "detail": "Delivery of ad_58 in scope_348: pooled spend $300.72."
+   },
+   {
+    "source_id": "outcome-report_1691",
+    "detail": "Qualifying outcome report for ad_58 in scope_348: 84 outcomes."
+   },
+   {
+    "source_id": "secondary-report_911",
+    "detail": "two_channel_publication_failure_rate for ad_58 in scope_348: 22 of 224 (9.82%), status confirmed."
+   },
+   {
+    "source_id": "delivery_841",
+    "detail": "Delivery of ad_61 in scope_347: pooled spend $300.72."
+   },
+   {
+    "source_id": "outcome-report_1688",
+    "detail": "Qualifying outcome report for ad_61 in scope_347: 51 outcomes."
+   },
+   {
+    "source_id": "secondary-report_910",
+    "detail": "two_channel_publication_failure_rate for ad_61 in scope_347: 24 of 258 (9.3%), status confirmed."
+   },
+   {
+    "source_id": "ad_58",
+    "detail": "The CTA asks users to schedule a test post, not to complete publication. In US Eastern, the ad recorded 69 confirmed outcomes at $4.36 each and a 9.38% two-channel publication failure rate (27 of 288)."
+   },
+   {
+    "source_id": "ad_61",
+    "detail": "The US Eastern fallback recorded 51 confirmed outcomes at $5.90 each and a 9.3% two-channel publication failure rate (24 of 258)."
+   }
+  ],
+  "rationale": "Put all $135 into ad_58 in US Eastern: at $4.36, it has the lowest eligible cost per workspace whose first announcement is confirmed live on both assigned channels. Scheduling is an earlier step, so a scheduled post does not count unless publication is confirmed on both channels, and each workspace counts only once. The 9.38% failure rate passes the 12.0% limit, but its 95% interval of 6.52–13.3% crosses that limit. Switch to ad_61 if ad_58 exceeds the 12.0% failure limit or its cost rises above $5.90, provided ad_61 still meets the limit."
+ },
+ "seconds": 11.1
+}

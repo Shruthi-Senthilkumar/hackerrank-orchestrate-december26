@@ -1,0 +1,322 @@
+{
+ "case_id": "case_218",
+ "input": "marketing_requests.csv",
+ "run_id": "5b-full",
+ "model_config": {
+  "planner": [
+   "openai:gpt-6.2-sol",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "lite": [
+   "openai:gpt-6-luna",
+   "groq:openai/gpt-oss-20b"
+  ]
+ },
+ "parser_drops": [],
+ "pack_tokens": 1209,
+ "pack_sections": [],
+ "model_view_tokens": 628,
+ "evidence_ids": [
+  "ad_81",
+  "ad_82",
+  "case_218",
+  "delivery_967",
+  "delivery_968",
+  "delivery_969",
+  "outcome-report_1981",
+  "outcome-report_1983",
+  "outcome-report_1985",
+  "scope_429",
+  "scope_430",
+  "secondary-report_1036",
+  "secondary-report_1037",
+  "secondary-report_1038"
+ ],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_81",
+   "scope_id": "scope_429",
+   "allocation_usd": 160.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [
+  "ad_81@scope_429: substitution_rate 10.0% passes <= 10.0% but its 95% interval 8.03-12.39% (n=730) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_81@scope_429",
+   "margin_pp": 0.0,
+   "text": "ad_81@scope_429 stays funded while substitution_rate stays <= 10.0% (now 10.0%, margin 0.0 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_81@scope_429",
+   "runner_up": "ad_82@scope_429",
+   "current": 5.08,
+   "threshold": 7.2,
+   "text": "funding shifts from ad_81@scope_429 to ad_82@scope_429 if the top row's cost per outcome rises above 7.2 (now 5.08)"
+  }
+ ],
+ "tool_calls": [],
+ "raw_plan": {
+  "allocations": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope_id": "scope_429",
+    "allocation_usd": 160.0
+   }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "To optimize cost per fulfilled eligible first grocery order, the full $160 goes to ad_81 in scope_429 at $5.08 per outcome. It meets the substitution-rate cap of ≤10% at 10.0% (0.0-point margin), though its 95% interval crosses the limit (8.03%–12.39%; n=730). Funding stays there while the rate remains ≤10%; it shifts to ad_82 in scope_429 if cost per outcome rises above $7.20.",
+  "override_evidence": [],
+  "asks_for": []
+ },
+ "asks_declared_by_planner": false,
+ "parsed": {
+  "question_type": "allocation",
+  "asks_for": [
+   "allocation"
+  ],
+  "per_ad_unit_values": [],
+  "min_confirmed_outcomes": null,
+  "per_arm_test_cost_usd": null,
+  "one_time_fees": [],
+  "number_of_arms": null,
+  "test_start_date": null,
+  "required_per_arm": null,
+  "available_per_arm": null,
+  "daily_capacity_per_arm": null,
+  "review_days": null,
+  "result_needed_by": null,
+  "markets_named": [],
+  "ads_named": [],
+  "constraints": [
+   "Next spend: $160.",
+   "Substitution rate must not exceed 10%.",
+   "Count only one paid and fulfilled first grocery order per eligible customer."
+  ]
+ },
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
+ "template_test_used": false,
+ "auto_cleaned": 0,
+ "citations_dropped": [],
+ "violations_after_repair": [],
+ "violations_final": [],
+ "notes": [],
+ "calls": [
+  {
+   "purpose": "parse_question",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "input_tokens": 1097,
+   "cached_tokens": 0,
+   "output_tokens": 172,
+   "cost_usd": 0.003914,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 778,
+   "cached_tokens": 0,
+   "output_tokens": 410,
+   "cost_usd": 0.000283,
+   "fallback_used": false,
+   "cache_hit": false
+  }
+ ],
+ "tokens": {
+  "input": 1875,
+  "output": 582,
+  "cost_usd": 0.004197
+ },
+ "final_row": {
+  "case_id": "case_218",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_429"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_429"
+    },
+    "spend_usd": 691.2,
+    "qualifying_outcomes": 136,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 5.08,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 10.0,
+     "status": "confirmed",
+     "numerator": 73,
+     "denominator": 730,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.3,
+      "high": 6.06,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 8.03,
+      "high": 12.39,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_430"
+    },
+    "spend_usd": 863.92,
+    "qualifying_outcomes": 184,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 4.7,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 9.0,
+     "status": "confirmed",
+     "numerator": 72,
+     "denominator": 800,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 4.06,
+      "high": 5.46,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 7.21,
+      "high": 11.18,
+      "method": "wilson 95%"
+     }
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_429"
+    },
+    "spend_usd": 691.2,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "cost_per_outcome",
+     "unit": "USD",
+     "value": 7.2,
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "unit": "percent",
+     "value": 8.0,
+     "status": "confirmed",
+     "numerator": 64,
+     "denominator": 800,
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    },
+    "interval": {
+     "primary": {
+      "low": 5.9,
+      "high": 8.89,
+      "method": "poisson on the outcome count"
+     },
+     "secondary": {
+      "low": 6.31,
+      "high": 10.09,
+      "method": "wilson 95%"
+     }
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_218",
+    "detail": "Request: cost_per_outcome with $160 budget, secondary substitution_rate <= 10%, evidence cutoff 2026-07-05."
+   },
+   {
+    "source_id": "scope_429",
+    "detail": "Eligible placement in Atlanta. Spend cap $160."
+   },
+   {
+    "source_id": "delivery_967",
+    "detail": "Delivery of ad_81 in scope_429: pooled spend $691.2."
+   },
+   {
+    "source_id": "outcome-report_1981",
+    "detail": "Qualifying outcome report for ad_81 in scope_429: 136 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1036",
+    "detail": "substitution_rate for ad_81 in scope_429: 73 of 730 (10.0%), status confirmed."
+   },
+   {
+    "source_id": "scope_430",
+    "detail": "Eligible placement in Chicago. Spend cap $none."
+   },
+   {
+    "source_id": "delivery_969",
+    "detail": "Delivery of ad_81 in scope_430: pooled spend $863.92."
+   },
+   {
+    "source_id": "outcome-report_1985",
+    "detail": "Qualifying outcome report for ad_81 in scope_430: 184 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1038",
+    "detail": "substitution_rate for ad_81 in scope_430: 72 of 800 (9.0%), status confirmed."
+   },
+   {
+    "source_id": "delivery_968",
+    "detail": "Delivery of ad_82 in scope_429: pooled spend $691.2."
+   },
+   {
+    "source_id": "outcome-report_1983",
+    "detail": "Qualifying outcome report for ad_82 in scope_429: 96 outcomes."
+   },
+   {
+    "source_id": "secondary-report_1037",
+    "detail": "substitution_rate for ad_82 in scope_429: 64 of 800 (8.0%), status confirmed."
+   }
+  ],
+  "rationale": "To optimize cost per fulfilled eligible first grocery order, the full $160 goes to ad_81 in scope_429 at $5.08 per outcome. It meets the substitution-rate cap of ≤10% at 10.0% (0.0-point margin), though its 95% interval crosses the limit (8.03%–12.39%; n=730). Funding stays there while the rate remains ≤10%; it shifts to ad_82 in scope_429 if cost per outcome rises above $7.20."
+ },
+ "seconds": 7.0
+}
