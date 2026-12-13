@@ -77,10 +77,22 @@ def compute_metrics(case_id, unit_values=None):
     groups = {}
     for d in deliveries:
         groups.setdefault((d["ad_id"], d["scope_id"]), []).append(d)
+    terms = (tools.get_contribution_terms(case_id, as_of)
+             if req["objective"] == "net_value" and req["outcome_value_usd"] is None else {})
     rows = []
     for (ad_id, scope_id), ds in sorted(groups.items()):
         row = {"ad_variant_id": ad_id, "scope": {"scope_id": scope_id}}
         row.update(_pooled(req, ds, outcomes, secondary, (unit_values or {}).get(ad_id)))
+        term = terms.get((scope_id, ad_id))
+        if term and row["primary"]["status"] in ("confirmed", "unavailable") and row["qualifying_outcomes"]:
+            n, value = metrics.projected_net_value(req["budget_usd"], row["qualifying_outcomes"], row["spend_usd"],
+                                                   term["usd"], req["incentive_cost_usd"])
+            if value is not None:
+                row["primary"] = {"name": "net_value", "unit": "USD", "value": value, "status": "projected"}
+                row["projection"] = {"reservation_usd": req["budget_usd"], "projected_outcomes": n,
+                                     "contribution_per_outcome_usd": term["usd"],
+                                     "incentive_per_outcome_usd": req["incentive_cost_usd"] or 0.0,
+                                     "source_id": term["source_id"]}
         lim = tools.get_ad_limits(scope_id, ad_id, as_of)["current"]
         cap, why = metrics.fundable_cap(scopes[scope_id], lim, row["primary"]["value"]
                                         if row["primary"]["name"] == "cost_per_outcome" else None)

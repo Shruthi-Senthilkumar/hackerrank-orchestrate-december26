@@ -222,6 +222,8 @@ def _rank_key(req, r):
     if obj == "cost_per_outcome":
         return r["primary"]["value"]
     if obj == "net_value":
+        if r.get("projection"):           # a full-budget reservation: net value per reserved dollar
+            return -(r["primary"]["value"] / r["projection"]["reservation_usd"])
         return -(r["primary"]["value"] / r["spend_usd"]) if r["spend_usd"] else float("inf")
     return -r["primary"]["value"]
 
@@ -233,7 +235,8 @@ def candidate_rows(req, pack):
     for r in pack["metrics"]:
         sc = scopes.get(r["scope"]["scope_id"])
         if (sc is None or sc.get("eligible") is False or r["fundable_cap_usd"] == 0
-                or r["primary"]["status"] != "confirmed" or r["primary"]["value"] is None
+                or r["primary"]["status"] not in ("confirmed", "projected") or r["primary"]["value"] is None
+                or (r["primary"]["status"] == "projected" and r["primary"]["value"] <= 0)
                 or r["secondary"]["meets_limit"] is not True):
             continue
         out.append((_rank_key(req, r), r))
@@ -281,7 +284,7 @@ def lite_decision(req, pack, parsed, suggestion):
                 default=None)
     for r in pack["metrics"]:
         unsettled = (r["secondary"]["status"] in ("pending", "unavailable", "partial_window")
-                     or r["primary"]["status"] != "confirmed")
+                     or r["primary"]["status"] not in ("confirmed", "projected"))
         if unsettled and r["fundable_cap_usd"] != 0:
             if worst is None or r["primary"]["value"] is None or _rank_key(req, r) <= worst:
                 return False, "an unsettled row could outrank a funded row"

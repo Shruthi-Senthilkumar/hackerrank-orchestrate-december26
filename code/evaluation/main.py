@@ -112,6 +112,10 @@ def recompute_from_citations(req, row, parsed, ctx):
             problems.append(f"{key[0]}@{key[1]}: spend {m['spend_usd']} != cited deliveries {spend}")
         if req["objective"] == "cost_per_outcome":
             want = metrics.cost_per_outcome(spend, outcomes)
+        elif req["objective"] == "net_value" and m["primary"].get("status") == "projected":
+            term = tools.get_contribution_terms(req["case_id"], req["as_of"]).get((key[1], key[0]))
+            want = (metrics.projected_net_value(req["budget_usd"], outcomes, spend, term["usd"],
+                                                req["incentive_cost_usd"])[1] if term else None)
         elif req["objective"] == "net_value":
             uv = unit.get(key[0], req["outcome_value_usd"])
             want = metrics.net_value(outcomes, uv, spend, req["incentive_cost_usd"]) if uv is not None else m["primary"]["value"]

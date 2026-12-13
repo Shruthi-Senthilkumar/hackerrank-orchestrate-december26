@@ -38,7 +38,21 @@ def meets_limit(value, operator, limit):
         return value <= limit
     if operator == ">=":
         return value >= limit
+    if operator == "<":
+        return value < limit
+    if operator == ">":
+        return value > limit
     raise ValueError(f"unsupported operator: {operator}")
+
+
+def projected_net_value(reservation_usd, outcomes, spend, contribution, incentive_cost=0.0):
+    """Net value of booking `reservation_usd` under signed contribution terms, by the data's rule: projected whole
+    outcomes = floor(reservation x historical outcomes per historical dollar); net = outcomes x (contribution -
+    per-outcome incentive) - reservation. Returns (projected outcomes, net value) or (None, None)."""
+    if not outcomes or not spend or contribution is None or reservation_usd is None:
+        return None, None
+    n = math.floor(reservation_usd * outcomes / spend + 1e-9)
+    return n, r2(n * (contribution - (incentive_cost or 0.0)) - reservation_usd)
 
 
 def wilson(numerator, denominator, z=1.96):

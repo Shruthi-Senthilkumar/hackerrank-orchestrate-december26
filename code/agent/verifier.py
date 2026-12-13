@@ -72,7 +72,9 @@ def check_allocations(row_allocs, unallocated_value, ctx):
             cap = row["fundable_cap_usd"]
             if cap is not None and amt > cap + 1e-9:
                 v.append(Violation("alloc.over_cap", item, f"{amt} exceeds fundable cap {cap} ({row['cap_binding']})"))
-            if row["primary"]["status"] != "confirmed" or row["secondary"]["meets_limit"] is not True:
+            projected_ok = (row["primary"]["status"] == "projected" and row.get("projection")
+                            and (row["primary"]["value"] or 0) > 0)    # signed terms, positive projected net value
+            if (row["primary"]["status"] != "confirmed" and not projected_ok) or row["secondary"]["meets_limit"] is not True:
                 v.append(Violation("alloc.fails_limit", item, f"{ad}@{sid} is not confirmed and within the secondary limit"))
         per_scope[sid] = per_scope.get(sid, 0.0) + amt
         total += amt

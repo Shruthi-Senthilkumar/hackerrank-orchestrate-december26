@@ -35,6 +35,23 @@ def compact(value):
     return text
 
 
+def _with_null_keys(col, items):
+    """The field guide uses "comparison_id": null for a proposed test and "ad_variant_id": null for a new idea;
+    put those keys back (in the reference's position) when an earlier step dropped the nulls."""
+    out = []
+    for it in items:
+        if not isinstance(it, dict):
+            out.append(it)
+        elif col == "comparisons_json" and it.get("status") == "proposed" and "comparison_id" not in it:
+            out.append({k: v for k, v in [("status", it["status"]), ("comparison_id", None)]} |
+                       {k: v for k, v in it.items() if k != "status"})
+        elif col == "creative_recommendations_json" and "ad_variant_id" not in it:
+            out.append({"ad_variant_id": None} | it)
+        else:
+            out.append(it)
+    return out
+
+
 def format_row(row, columns):
     """Row dict -> list of cell strings in header order (JSON cells are single-line arrays)."""
     out = []
@@ -43,7 +60,7 @@ def format_row(row, columns):
         if col in JSON_COLUMNS:
             if not isinstance(v, list):
                 raise ValueError(f"{col} must be a JSON array")
-            v = compact(v)
+            v = compact(_with_null_keys(col, v))
         elif col == "unallocated_budget_usd":
             v = int(v) if float(v) == int(v) else round(float(v), 2)
         elif isinstance(v, str) and is_formula_like(v):

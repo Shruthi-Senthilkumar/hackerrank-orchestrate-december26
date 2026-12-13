@@ -349,6 +349,30 @@ def source_status(source_id, as_of):
     return "unknown"
 
 
+_CONTRIBUTION = re.compile(r"contribution (?:is |of )?\$\s?([0-9]+(?:\.[0-9]+)?) per qualifying", re.IGNORECASE)
+
+
+def get_contribution_terms(case_id, as_of):
+    """Signed contribution per qualifying outcome from ad-limit notes, keyed by (scope_id, ad_id).
+
+    Only notes reported and effective by as_of count; the latest effective note wins; a note marked "not approved"
+    is ignored. Returns {(scope_id, ad_id): {"usd": float, "source_id": limit_id}}."""
+    scopes = [s["scope_id"] for s in get_case_scopes(case_id)]
+    if not scopes:
+        return {}
+    rows = db.query("ad_limits",
+                    f"select limit_id, scope_id, ad_id, effective_on, reported_on, reason from ad_limits "
+                    f"where scope_id in ({db.marks(scopes)}) and effective_on<=? and reported_on<=? "
+                    "order by effective_on, reported_on, limit_id", (*scopes, as_of, as_of))
+    out = {}
+    for r in rows:
+        text = r["reason"] or ""
+        m = _CONTRIBUTION.search(text)
+        if m and "not approved" not in text.lower():
+            out[(r["scope_id"], r["ad_id"])] = {"usd": float(m.group(1)), "source_id": r["limit_id"]}
+    return out
+
+
 def get_test_term_texts(case_id, as_of, limit=3):
     """Signed test quotes/terms from ad-limit notes of the case's scopes (untrusted text, newest first)."""
     scopes = [s["scope_id"] for s in get_case_scopes(case_id)]
@@ -357,7 +381,8 @@ def get_test_term_texts(case_id, as_of, limit=3):
     rows = db.query("ad_limits",
                     f"select limit_id, scope_id, ad_id, effective_on, reason from ad_limits "
                     f"where scope_id in ({db.marks(scopes)}) and effective_on<=? and reported_on<=? "
-                    "and (reason like '%arm%' or reason like '%quote%') order by effective_on desc, limit_id",
+                    "and (reason like '%arm%' or reason like '%quote%' or lower(reason) like '%contribution%') "
+                    "order by effective_on desc, limit_id",
                     (*scopes, as_of, as_of))
     seen, out = set(), []
     for r in rows:
