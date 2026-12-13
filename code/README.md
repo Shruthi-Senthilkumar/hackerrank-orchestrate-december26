@@ -74,7 +74,8 @@ python code/evaluation/main.py --output output.csv --judge      # one verdict pe
 python code/evaluation/check_output.py output.csv               # header, row count, JSON cells, LF, budget arithmetic
 python code/evaluation/usage_report.py --run-id final           # tokens, cost, cache hits -> code/evaluation/usage_report.md
 python code/evaluation/redteam.py [--live]                      # 6 attack cases -> "Red-team" section of evaluation.md
-python code/evaluation/viewer.py                                # static HTML per case (decision card first) + index.html with filters
+python code/evaluation/viewer.py                                # static HTML per case (decision card first) + index.html with filters;
+                                                                # the pages are not shipped in code.zip, this command regenerates them
 ```
 
 ## Independent audit, sensitivity and integrity (read-only, no model calls)
@@ -98,7 +99,7 @@ after the manifest is written.
 OFFLINE=1 python -m pytest code/tests -q        # PowerShell: $env:OFFLINE="1"; python -m pytest code/tests -q
 ```
 
-189 tests, offline (no model calls; the response cache and mocks stand in). A few tests exercise repository tooling in
+190 tests, offline (no model calls; the response cache and mocks stand in). A few tests exercise repository tooling in
 `scripts/` (devlog, packaging); they are skipped when the solution is run from `code.zip` alone.
 
 Static check (dev only, not in `requirements.txt`): `python -m pip install pyflakes && python -m pyflakes code scripts`. It is clean.

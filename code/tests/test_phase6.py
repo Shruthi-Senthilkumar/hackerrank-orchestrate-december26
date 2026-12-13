@@ -297,9 +297,20 @@ def test_viewer_is_static_and_escapes_everything():
     assert page.count("<svg") == 1 and 'id="s6"' in page
 
 
+@pytest.mark.skipif(not (CODE / "evaluation" / "viewer").is_dir(),
+                    reason="generated pages are not shipped in code.zip; python code/evaluation/viewer.py makes them")
 def test_viewer_pages_exist_for_the_sample_cases():
     pages = sorted((CODE / "evaluation" / "viewer").glob("case_*.html"))
     assert len(pages) >= 8 and all("<script" not in p.read_text(encoding="utf-8").lower() for p in pages)
+
+
+def test_viewer_generator_writes_static_pages(tmp_path):
+    from evaluation import viewer
+    traces = sorted(config.TRACES_DIR.glob("case_*.json"))[:3]
+    one = {json.loads(t.read_text(encoding="utf-8"))["case_id"] for t in traces}
+    n = viewer.render_all(config.TRACES_DIR, tmp_path, only=one)
+    pages = sorted(tmp_path.glob("case_*.html"))
+    assert n == len(pages) == 3 and all("<script" not in p.read_text(encoding="utf-8").lower() for p in pages)
 
 
 # ------------------------------------------------------------------ nothing regressed

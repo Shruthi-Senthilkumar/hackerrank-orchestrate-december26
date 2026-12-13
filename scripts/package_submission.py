@@ -30,7 +30,8 @@ def scored_ids():
 
 
 def is_excluded(rel, scored):
-    """True for files that must not ship: caches, envs, bytecode, zips and traces of non-scored (sample) cases."""
+    """True for files that must not ship: caches, envs, bytecode, zips, traces of non-scored (sample) cases and the
+    generated viewer pages (evaluation/viewer/)."""
     parts = set(rel.parts)
     if parts & EXCLUDE_DIRS or rel.suffix in EXCLUDE_SUFFIX:
         return True
@@ -38,6 +39,8 @@ def is_excluded(rel, scored):
         return True
     if rel.parts[0] == "traces":
         return rel.suffix != ".json" or rel.stem not in scored
+    if rel.parts[:2] == ("evaluation", "viewer"):      # generated HTML (a build artifact): viewer.py regenerates it
+        return True
     return False
 
 
