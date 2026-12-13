@@ -293,12 +293,11 @@ def check_required(row, ctx):
     asks = set(ctx.parsed.asks_for)
     recs, comps = row["creative_recommendations_json"], row["comparisons_json"]
     proposed = [c for c in comps if c["status"] == "proposed"]
-    analyzed_arms = {a for c in comps if c["status"] == "analyzed" for a in c.get("arms", [])}
     if asks & {"creative_edit", "new_creative_brief"}:
         if not recs:
             v.append(Violation("required.creative", "creative_recommendations", "a creative edit or brief was asked for"))
-        elif not proposed and not analyzed_arms:
-            v.append(Violation("required.proposed_test", "comparisons", "a creative edit needs a proposed test (or an analyzed one covering it)"))
+        # a test of the edit is required only when the request asks for a test (checked below as wants_test);
+        # in the worked plans a proposed test appears exactly when it is asked for
     wants_test = ("ab_test_proposal" in asks or ctx.parsed.per_arm_test_cost_usd is not None
                   or ctx.parsed.result_needed_by is not None)
     if wants_test:
@@ -310,7 +309,8 @@ def check_required(row, ctx):
             if ctx.parsed.per_arm_test_cost_usd is not None and "fits_budget" not in c:
                 v.append(Violation("required.feasibility", f"comparisons[{i}]", "missing estimated_cost_usd/available_for_test_usd/fits_budget"))
     if "new_creative_brief" in asks:
-        briefs = [r for r in recs if not r.get("ad_variant_id")]
+        # a brief may also be written as an edit of an existing ad (the item then names that ad)
+        briefs = [r for r in recs if not r.get("ad_variant_id")] or list(recs)
         # a brief may be one item or split into Scene / Copy / CTA items: read the element names too
         text = " ".join(f"{r.get('element') or ''} {r.get('proposed_change') or ''}" for r in briefs).lower()
         if not briefs or not (re.search(r"scene|shot|image|video|visual|photo|frame|open(s|ing)? (on|with)", text)

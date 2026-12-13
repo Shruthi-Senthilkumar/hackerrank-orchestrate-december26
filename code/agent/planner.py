@@ -171,11 +171,11 @@ GUIDANCE = {
     "allocation": "Commit the best supported rows up to caps; leave the rest unallocated.",
     "claim_check": "State what the evidence supports (completed test, benchmark) and where it could be repeated; do not overclaim.",
     "test_followup": "Commit what is supported now, analyse the completed test, and propose the follow-up test.",
-    "creative_edit": "Decide which ad to fund, name the exact element to keep or edit with a cited reference, and add a proposed test of that edit.",
+    "creative_edit": "Decide which ad to fund and name the exact element to keep or edit with a cited reference; add a proposed test of that edit only if the request asks for a test.",
     "benchmark_check": "Decide whether the peer result is a comparable benchmark, then allocate from the client's own evidence.",
     "net_value": "Rank by net_value; apply the secondary limit; fill the winner up to its cap, then the next.",
     "ab_test_design": "FIRST allocate the best supported ad up to its cap (that is the rollout), THEN design the controlled test.",
-    "video_segment": "Use video_segments (playbacks, CTA clicks per window) and the timeline to pick the opening edit, cite timestamps, and add a proposed test of the edit.",
+    "video_segment": "Use video_segments (playbacks, CTA clicks per window) and the timeline to pick the opening edit and cite timestamps; add a proposed test of the edit only if the request asks for a test.",
     "capacity_check": "State exactly how much room each placement has left versus its cap or ceiling.",
     "other": "Follow the request text; allocate only supported rows.",
 }

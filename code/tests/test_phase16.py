@@ -74,3 +74,30 @@ def test_fill_never_overrides_parsed_values():
     p = parser.ParsedQuestion(test_start_date="2026-01-01", result_needed_by="2026-01-05", review_days=1)
     texts = [{"text": "Talent clearance begins 2026-02-02."}]
     assert parser.fill_test_terms_from_notes(p, texts) == p
+
+
+def _ctx(case_id, asks):
+    from agent import evidence, parser, planner, tools
+    req = tools.get_request(case_id)
+    pack = evidence.build_evidence_pack(case_id, sections=())
+    return planner.build_ctx(req, parser.ParsedQuestion(asks_for=asks), pack, planner.suggest_allocation(req, pack))
+
+
+def test_creative_edit_without_a_test_request_needs_no_test():
+    from agent import verifier
+    row = {"creative_recommendations_json": [{"ad_variant_id": "ad_13", "element": "opening", "proposed_change": "x"}],
+           "comparisons_json": [], "rationale": "x"}
+    assert not [v for v in verifier.check_required(row, _ctx("case_01", ["allocation", "creative_edit"]))
+                if v.rule == "required.proposed_test"]
+    assert [v for v in verifier.check_required(row, _ctx("case_01", ["allocation", "creative_edit", "ab_test_proposal"]))
+            if v.rule == "required.proposed_test"]
+
+
+def test_new_creative_brief_may_be_written_as_an_edit_of_an_existing_ad():
+    from agent import verifier
+    recs = [{"ad_variant_id": "ad_107", "element": "Scene", "proposed_change": "Keep the direct-to-camera opening."},
+            {"ad_variant_id": "ad_107", "element": "Copy", "proposed_change": "Lead with \\u201cCheck your link.\\u201d"},
+            {"ad_variant_id": "ad_107", "element": "CTA", "proposed_change": "Keep the \\u201cSign Up\\u201d CTA."}]
+    row = {"creative_recommendations_json": recs, "comparisons_json": [], "rationale": "x"}
+    assert not [v for v in verifier.check_required(row, _ctx("case_170", ["allocation", "new_creative_brief"]))
+                if v.rule == "required.brief_parts"]

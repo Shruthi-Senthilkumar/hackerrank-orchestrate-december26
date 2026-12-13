@@ -424,10 +424,10 @@ def test_template_test_only_for_an_explicit_test_ask(monkeypatch):
     bad = plan.model_copy(deep=True)
     bad.creative_recommendations = [planner.CreativeRec(ad_variant_id=sug[0].ad_variant_id, element="copy line",
                                                         proposed_change="x")]
-    # creative edit asked, no explicit test ask: no template test, the gap stays visible
+    # creative edit asked, no explicit test ask: no test is required (phase 11) and no template test is added
     row, trace, _ = _run_case_with(monkeypatch, [bad, bad], parser.ParsedQuestion(asks_for=["creative_edit"]))
     assert trace["template_test_used"] is False
-    assert any(v["rule"] == "required.proposed_test" for v in trace["violations_final"])
+    assert not any(v["rule"] == "required.proposed_test" for v in trace["violations_final"])
     assert not [c for c in row["comparisons_json"] if c["status"] == "proposed"]
     # an explicit test ask: the template is the last resort and the use is marked
     row, trace, _ = _run_case_with(monkeypatch, [bad, bad], parser.ParsedQuestion(asks_for=["creative_edit", "ab_test_proposal"]))
