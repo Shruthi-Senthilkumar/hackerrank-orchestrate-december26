@@ -1,7 +1,7 @@
 {
  "case_id": "case_626",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "fix14-nv",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -12,12 +12,21 @@
    "groq:openai/gpt-oss-20b"
   ]
  },
- "parser_drops": [],
- "pack_tokens": 1448,
+ "parser_drops": [
+  "unit value ad ad_81 not in text",
+  "unit value ad ad_82 not in text",
+  "ad 'ad_81' not valid",
+  "ad 'ad_82' not valid",
+  "after re-ask: unit value ad ad_81 not in text",
+  "after re-ask: unit value ad ad_82 not in text",
+  "after re-ask: ad 'ad_81' not valid",
+  "after re-ask: ad 'ad_82' not valid"
+ ],
+ "pack_tokens": 1406,
  "pack_sections": [
   "video"
  ],
- "model_view_tokens": 910,
+ "model_view_tokens": 788,
  "evidence_ids": [
   "ad-limit_758",
   "ad-limit_760",
@@ -34,41 +43,51 @@
   "scope_650",
   "secondary-report_1373",
   "secondary-report_1374",
-  "secondary-report_1375",
-  "video-segment_205",
-  "video-segment_206",
-  "video-segment_219",
-  "video-segment_220"
+  "secondary-report_1375"
  ],
- "suggested_allocations": [],
- "path": "full",
- "lite_reason": "an unsettled row could outrank a funded row",
- "risk_notes": [],
- "flip_thresholds": [],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_81",
+   "scope_id": "scope_649",
+   "allocation_usd": 160.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [
+  "ad_81@scope_649: substitution_rate 8.0% passes <= 10.0% but its 95% interval 6.31-10.09% (n=800) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_81@scope_649",
+   "margin_pp": 2.0,
+   "text": "ad_81@scope_649 stays funded while substitution_rate stays <= 10.0% (now 8.0%, margin 2.0 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_81@scope_649",
+   "runner_up": "ad_82@scope_649",
+   "current": 0.185,
+   "threshold": 0.046,
+   "text": "funding shifts from ad_81@scope_649 to ad_82@scope_649 if the top row's net value per dollar falls below 0.046 (now 0.185)"
+  }
+ ],
  "tool_calls": [],
  "raw_plan": {
-  "allocations": [],
-  "creative_recommendations": [],
-  "comparisons": [],
-  "evidence_refs": [
+  "allocations": [
    {
-    "source_id": "scope_649",
-    "detail": "Atlanta is the eligible market, with a $160 spend cap."
-   },
-   {
-    "source_id": "ad_81",
-    "detail": "Atlanta history: 96 qualifying orders on $589.60 in ad spend; confirmed substitution rate of 8.0%. Net value is unavailable."
-   },
-   {
-    "source_id": "ad_82",
-    "detail": "Atlanta history: 128 qualifying orders on $589.60 in ad spend; confirmed substitution rate of 7.23%. Net value is unavailable."
+    "ad_variant_id": "ad_81",
+    "scope_id": "scope_649",
+    "allocation_usd": 160.0
    }
   ],
-  "rationale": "Leave Atlanta’s $160 unallocated: the goal is positive net value on each eligible customer’s first paid and fulfilled grocery order after the $1.25 incentive and placement cost. Both placements meet the 10.0% substitution limit (8.0% and 7.23%), but the evidence lacks the signed pre-incentive contribution per qualifying order. Book only the eligible full placement with the highest positive projected net value once the signed contribution is available.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "The plan targets net value from fulfilled eligible first grocery orders, placing the full $160 budget on ad_81 in scope_649. It delivers $109.10 in primary value and has an 8.0% substitution rate against the <=10% limit, a 2.0-point margin. Its 95% interval reaches 10.09%, crossing the limit. Funding shifts to ad_82 in scope_649 if ad_81’s net value per dollar falls below 0.046 (currently 0.185).",
   "override_evidence": [],
-  "asks_for": [
-   "allocation"
-  ]
+  "asks_for": []
  },
  "asks_declared_by_planner": false,
  "parsed": {
@@ -92,10 +111,10 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Credit only the first paid and fulfilled grocery order per eligible customer.",
-   "Treat the reservations as full-budget alternatives and book at most one.",
+   "Each reservation is a full-budget alternative priced at $160; book at most one.",
    "Leave the budget unallocated if neither placement offers positive net value.",
-   "Project qualifying outcomes by multiplying each reservation price by its historical outcomes per historical ad dollar and rounding down to a whole outcome.",
+   "Credit only the first paid and fulfilled grocery order, once per eligible customer.",
+   "Project qualifying outcomes by multiplying the reservation price by historical outcomes per historical ad dollar and rounding down to a whole number.",
    "Subtract the per-order incentive from the signed contribution per qualifying order, then subtract the reservation price from total contribution."
   ]
  },
@@ -113,34 +132,53 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 1190,
+   "input_tokens": 1333,
    "cached_tokens": 0,
-   "output_tokens": 358,
-   "cost_usd": 0.00596,
+   "output_tokens": 323,
+   "cost_usd": 0.005896,
    "fallback_used": false,
    "cache_hit": false
   },
   {
-   "purpose": "plan",
+   "purpose": "parse_question/reask",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2791,
-   "cached_tokens": 1709,
-   "output_tokens": 301,
-   "cost_usd": 0.005345,
+   "input_tokens": 1574,
+   "cached_tokens": 1330,
+   "output_tokens": 340,
+   "cost_usd": 0.004021,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 803,
+   "cached_tokens": 0,
+   "output_tokens": 476,
+   "cost_usd": 0.000318,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3981,
-  "output": 659,
-  "cost_usd": 0.011305
+  "input": 3710,
+  "output": 1139,
+  "cost_usd": 0.010235
  },
  "final_row": {
   "case_id": "case_626",
-  "allocations_json": [],
-  "unallocated_budget_usd": 160,
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_649"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
   "decision_metrics_json": [
    {
     "ad_variant_id": "ad_81",
@@ -152,8 +190,8 @@
     "primary": {
      "name": "net_value",
      "unit": "USD",
-     "value": null,
-     "status": "unavailable"
+     "value": 109.1,
+     "status": "projected"
     },
     "secondary": {
      "name": "substitution_rate",
@@ -218,8 +256,8 @@
     "primary": {
      "name": "net_value",
      "unit": "USD",
-     "value": null,
-     "status": "unavailable"
+     "value": 27.0,
+     "status": "projected"
     },
     "secondary": {
      "name": "substitution_rate",
@@ -300,17 +338,9 @@
    {
     "source_id": "ad-limit_760",
     "detail": "Ad limit for ad_82 in scope_649: cap $160 (scope_max_spend)."
-   },
-   {
-    "source_id": "ad_81",
-    "detail": "Atlanta history: 96 qualifying orders on $589.60 in ad spend; confirmed substitution rate of 8.0%. Net value is unavailable."
-   },
-   {
-    "source_id": "ad_82",
-    "detail": "Atlanta history: 128 qualifying orders on $589.60 in ad spend; confirmed substitution rate of 7.23%. Net value is unavailable."
    }
   ],
-  "rationale": "Leave Atlanta’s $160 unallocated: the goal is positive net value on each eligible customer’s first paid and fulfilled grocery order after the $1.25 incentive and placement cost. Both placements meet the 10.0% substitution limit (8.0% and 7.23%), but the evidence lacks the signed pre-incentive contribution per qualifying order. Book only the eligible full placement with the highest positive projected net value once the signed contribution is available."
+  "rationale": "The plan targets net value from fulfilled eligible first grocery orders, placing the full $160 budget on ad_81 in scope_649. It delivers $109.10 in primary value and has an 8.0% substitution rate against the <=10% limit, a 2.0-point margin. Its 95% interval reaches 10.09%, crossing the limit. Funding shifts to ad_82 in scope_649 if ad_81’s net value per dollar falls below 0.046 (currently 0.185)."
  },
- "seconds": 9.9
+ "seconds": 15.3
 }

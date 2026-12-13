@@ -1,7 +1,7 @@
 {
  "case_id": "case_346",
  "input": "marketing_requests.csv",
- "run_id": "tune-500",
+ "run_id": "fix14-nv",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -12,8 +12,17 @@
    "groq:openai/gpt-oss-20b"
   ]
  },
- "parser_drops": [],
- "pack_tokens": 1318,
+ "parser_drops": [
+  "unit value ad ad_92 not in text",
+  "unit value ad ad_93 not in text",
+  "ad 'ad_92' not valid",
+  "ad 'ad_93' not valid",
+  "after re-ask: unit value ad ad_92 not in text",
+  "after re-ask: unit value ad ad_93 not in text",
+  "after re-ask: ad 'ad_92' not valid",
+  "after re-ask: ad 'ad_93' not valid"
+ ],
+ "pack_tokens": 1397,
  "pack_sections": [
   "video"
  ],
@@ -36,35 +45,49 @@
   "secondary-report_1151",
   "secondary-report_1152"
  ],
- "suggested_allocations": [],
- "path": "full",
- "lite_reason": "an unsettled row could outrank a funded row",
- "risk_notes": [],
- "flip_thresholds": [],
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_93",
+   "scope_id": "scope_504",
+   "allocation_usd": 125.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
+ "risk_notes": [
+  "ad_93@scope_504: eligible_air_monarch_iv_return_rate 7.0% passes <= 10.0% but its 95% interval 4.22-11.41% (n=200) crosses the limit"
+ ],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_93@scope_504",
+   "margin_pp": 3.0,
+   "text": "ad_93@scope_504 stays funded while eligible_air_monarch_iv_return_rate stays <= 10.0% (now 7.0%, margin 3.0 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_93@scope_504",
+   "runner_up": "ad_92@scope_504",
+   "current": 0.441,
+   "threshold": 0.322,
+   "text": "funding shifts from ad_93@scope_504 to ad_92@scope_504 if the top row's net value per dollar falls below 0.322 (now 0.441)"
+  }
+ ],
  "tool_calls": [],
  "raw_plan": {
-  "allocations": [],
-  "creative_recommendations": [],
-  "comparisons": [],
-  "evidence_refs": [
+  "allocations": [
    {
-    "source_id": "ad_92",
-    "detail": "California history: 207 retained qualifying orders on $899.19 in ad spend; the settled return rate was 7.14%. Net value is unavailable."
-   },
-   {
-    "source_id": "ad_93",
-    "detail": "California history: 153 retained qualifying orders on $899.19 in ad spend; the settled return rate was 7.0%. Net value is unavailable."
-   },
-   {
-    "source_id": "scope_504",
-    "detail": "California is eligible, and its $125 spend cap matches the request budget."
+    "ad_variant_id": "ad_93",
+    "scope_id": "scope_504",
+    "allocation_usd": 125.0
    }
   ],
-  "rationale": "Nike’s goal is to maximize net contribution from one California Air Monarch IV booking, so leave the $125 budget unallocated. Both ads pass the 10.0% settled return ceiling (7.14% for ad_92 and 7.0% for ad_93), but the signed contribution per qualifying order is missing, so neither booking is confirmed profitable after the $3 per-order incentive. Book only the eligible reservation with the highest positive net value once signed contribution and whole-order projections are verified.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "For Nike’s goal of maximizing retained eligible Air Monarch IV order value, the plan allocates the full $125 to ad_93 at scope_504, with net value 396.85 and a 7.0% return rate against the ≤10% limit (3.0 percentage points of margin). Funding shifts to ad_92 at scope_504 if ad_93’s net value per dollar falls below 0.322 from its current 0.441.",
   "override_evidence": [],
-  "asks_for": [
-   "allocation"
-  ]
+  "asks_for": []
  },
  "asks_declared_by_planner": false,
  "parsed": {
@@ -88,11 +111,11 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Count each retained qualifying paid and fulfilled Air Monarch IV order once, only after its returns window has settled.",
-   "Treat the reservations as full-budget alternatives: select at most one and leave the budget unallocated if neither has positive net value.",
-   "Project whole qualifying outcomes by multiplying the reservation price by historical qualifying outcomes per historical ad dollar and rounding down.",
-   "Subtract the per-order incentive from signed contribution per qualifying order before incentives, then subtract the reservation price from total contribution.",
-   "Check eligibility against the current return ceiling using the settled historical secondary rate."
+   "Each reservation is a full-budget $125 alternative. Select at most one and leave the budget unallocated if neither offers positive net value.",
+   "Count each retained qualifying paid and fulfilled Air Monarch IV order once, after its return window has settled.",
+   "Project whole qualifying outcomes by multiplying the reservation price by historical outcomes per historical ad dollar and rounding down.",
+   "Subtract the per-order incentive from the signed contribution per qualifying order, then subtract the reservation price from total contribution.",
+   "Check eligibility against the current return ceiling using the settled historical return rate."
   ]
  },
  "violations_initial": [],
@@ -109,34 +132,53 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 1202,
+   "input_tokens": 1345,
    "cached_tokens": 0,
-   "output_tokens": 254,
-   "cost_usd": 0.004944,
+   "output_tokens": 410,
+   "cost_usd": 0.00679,
    "fallback_used": false,
    "cache_hit": false
   },
   {
-   "purpose": "plan",
+   "purpose": "parse_question/reask",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2669,
-   "cached_tokens": 1733,
-   "output_tokens": 316,
-   "cost_usd": 0.005205,
+   "input_tokens": 1571,
+   "cached_tokens": 1342,
+   "output_tokens": 384,
+   "cost_usd": 0.004432,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 821,
+   "cached_tokens": 0,
+   "output_tokens": 439,
+   "cost_usd": 0.000302,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3871,
-  "output": 570,
-  "cost_usd": 0.010149
+  "input": 3737,
+  "output": 1233,
+  "cost_usd": 0.011524
  },
  "final_row": {
   "case_id": "case_346",
-  "allocations_json": [],
-  "unallocated_budget_usd": 125,
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_504"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0,
   "decision_metrics_json": [
    {
     "ad_variant_id": "ad_92",
@@ -148,8 +190,8 @@
     "primary": {
      "name": "net_value",
      "unit": "USD",
-     "value": null,
-     "status": "unavailable"
+     "value": 289.4,
+     "status": "projected"
     },
     "secondary": {
      "name": "eligible_air_monarch_iv_return_rate",
@@ -214,8 +256,8 @@
     "primary": {
      "name": "net_value",
      "unit": "USD",
-     "value": null,
-     "status": "unavailable"
+     "value": 396.85,
+     "status": "projected"
     },
     "secondary": {
      "name": "eligible_air_monarch_iv_return_rate",
@@ -296,17 +338,9 @@
    {
     "source_id": "ad-limit_754",
     "detail": "Ad limit for ad_93 in scope_504: cap $125 (scope_max_spend)."
-   },
-   {
-    "source_id": "ad_92",
-    "detail": "California history: 207 retained qualifying orders on $899.19 in ad spend; the settled return rate was 7.14%. Net value is unavailable."
-   },
-   {
-    "source_id": "ad_93",
-    "detail": "California history: 153 retained qualifying orders on $899.19 in ad spend; the settled return rate was 7.0%. Net value is unavailable."
    }
   ],
-  "rationale": "Nike’s goal is to maximize net contribution from one California Air Monarch IV booking, so leave the $125 budget unallocated. Both ads pass the 10.0% settled return ceiling (7.14% for ad_92 and 7.0% for ad_93), but the signed contribution per qualifying order is missing, so neither booking is confirmed profitable after the $3 per-order incentive. Book only the eligible reservation with the highest positive net value once signed contribution and whole-order projections are verified."
+  "rationale": "For Nike’s goal of maximizing retained eligible Air Monarch IV order value, the plan allocates the full $125 to ad_93 at scope_504, with net value 396.85 and a 7.0% return rate against the ≤10% limit (3.0 percentage points of margin). Funding shifts to ad_92 at scope_504 if ad_93’s net value per dollar falls below 0.322 from its current 0.441."
  },
- "seconds": 9.1
+ "seconds": 15.4
 }

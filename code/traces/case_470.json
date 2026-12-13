@@ -1,7 +1,7 @@
 {
  "case_id": "case_470",
  "input": "marketing_requests.csv",
- "run_id": "tune-500",
+ "run_id": "fix14-nv",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -12,8 +12,17 @@
    "groq:openai/gpt-oss-20b"
   ]
  },
- "parser_drops": [],
- "pack_tokens": 1360,
+ "parser_drops": [
+  "unit value ad ad_101 not in text",
+  "unit value ad ad_102 not in text",
+  "ad 'ad_101' not valid",
+  "ad 'ad_102' not valid",
+  "after re-ask: unit value ad ad_101 not in text",
+  "after re-ask: unit value ad ad_102 not in text",
+  "after re-ask: ad 'ad_101' not valid",
+  "after re-ask: ad 'ad_102' not valid"
+ ],
+ "pack_tokens": 1439,
  "pack_sections": [
   "video"
  ],
@@ -37,8 +46,8 @@
   "secondary-report_1243"
  ],
  "suggested_allocations": [],
- "path": "full",
- "lite_reason": "an unsettled row could outrank a funded row",
+ "path": "lite",
+ "lite_reason": "",
  "risk_notes": [],
  "flip_thresholds": [],
  "tool_calls": [],
@@ -46,25 +55,10 @@
   "allocations": [],
   "creative_recommendations": [],
   "comparisons": [],
-  "evidence_refs": [
-   {
-    "source_id": "ad_101",
-    "detail": "Los Angeles history: 144 qualifying orders on $988.47 of media spend; settled paid pickup cancellation rate was 6.19%. Signed net value is unavailable."
-   },
-   {
-    "source_id": "ad_102",
-    "detail": "Los Angeles history: 108 qualifying orders on $988.47 of media spend; settled paid pickup cancellation rate was 5.88%. Signed net value is unavailable."
-   },
-   {
-    "source_id": "scope_564",
-    "detail": "Los Angeles is the eligible market, with a $135 spend cap."
-   }
-  ],
-  "rationale": "To meet the Los Angeles campaign’s goal of paying back its media cost, leave the full $135 unallocated. Both bookings pass the 8.0% paid pickup cancellation limit (6.19% for ad_101 and 5.88% for ad_102), but the pack provides neither the whole-order projections nor the signed contribution per qualifying order needed to establish positive net value after the $0.60 incentive and media cost. Reserve at most one booking once those figures show which has the highest positive net value.",
+  "evidence_refs": [],
+  "rationale": "The goal is to maximize net value from fulfilled paid featured tiramisu drink orders, with a $135 budget and paid-pickup cancellation rate at or below 8%. Neither full-budget option is worthwhile: ad_101/scope_564 has net value −$35.25 and 6.19% cancellations, while ad_102/scope_564 has −$44.00 and 5.88%; leave the $135 unallocated. The plan would change if an approved option offered positive net value while meeting the 8% limit.",
   "override_evidence": [],
-  "asks_for": [
-   "allocation"
-  ]
+  "asks_for": []
  },
  "asks_declared_by_planner": false,
  "parsed": {
@@ -88,11 +82,11 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Compare only approved bookings.",
+   "Each reservation is a full-budget $135 booking; reserve at most one.",
+   "Leave the budget unallocated if neither booking offers positive net value.",
    "Credit one paid and fulfilled featured tiramisu drink order per order ID.",
-   "Treat the reservations as full-budget alternatives and reserve at most one.",
-   "Leave the budget unallocated if neither reservation offers positive net value.",
-   "Project whole qualifying outcomes by multiplying the reservation price by historical outcomes per historical ad dollar and rounding down."
+   "Project whole qualifying outcomes by multiplying the reservation price by historical outcomes per historical ad dollar and rounding down.",
+   "Use each signed contribution only for its corresponding reservation."
   ]
  },
  "violations_initial": [],
@@ -109,29 +103,40 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 1201,
+   "input_tokens": 1344,
    "cached_tokens": 0,
-   "output_tokens": 350,
-   "cost_usd": 0.005902,
+   "output_tokens": 324,
+   "cost_usd": 0.005928,
    "fallback_used": false,
    "cache_hit": false
   },
   {
-   "purpose": "plan",
+   "purpose": "parse_question/reask",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2714,
-   "cached_tokens": 1733,
-   "output_tokens": 353,
-   "cost_usd": 0.005665,
+   "input_tokens": 1586,
+   "cached_tokens": 1341,
+   "output_tokens": 345,
+   "cost_usd": 0.004074,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 673,
+   "cached_tokens": 0,
+   "output_tokens": 409,
+   "cost_usd": 0.000272,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3915,
-  "output": 703,
-  "cost_usd": 0.011567
+  "input": 3603,
+  "output": 1078,
+  "cost_usd": 0.010274
  },
  "final_row": {
   "case_id": "case_470",
@@ -148,8 +153,8 @@
     "primary": {
      "name": "net_value",
      "unit": "USD",
-     "value": null,
-     "status": "unavailable"
+     "value": -35.25,
+     "status": "projected"
     },
     "secondary": {
      "name": "paid_pickup_cancellation_rate",
@@ -181,8 +186,8 @@
     "primary": {
      "name": "net_value",
      "unit": "USD",
-     "value": null,
-     "status": "unavailable"
+     "value": -44.0,
+     "status": "projected"
     },
     "secondary": {
      "name": "paid_pickup_cancellation_rate",
@@ -296,17 +301,9 @@
    {
     "source_id": "secondary-report_1243",
     "detail": "paid_pickup_cancellation_rate for ad_102 in scope_565: 45 of 837 (5.38%), status confirmed."
-   },
-   {
-    "source_id": "ad_101",
-    "detail": "Los Angeles history: 144 qualifying orders on $988.47 of media spend; settled paid pickup cancellation rate was 6.19%. Signed net value is unavailable."
-   },
-   {
-    "source_id": "ad_102",
-    "detail": "Los Angeles history: 108 qualifying orders on $988.47 of media spend; settled paid pickup cancellation rate was 5.88%. Signed net value is unavailable."
    }
   ],
-  "rationale": "To meet the Los Angeles campaign’s goal of paying back its media cost, leave the full $135 unallocated. Both bookings pass the 8.0% paid pickup cancellation limit (6.19% for ad_101 and 5.88% for ad_102), but the pack provides neither the whole-order projections nor the signed contribution per qualifying order needed to establish positive net value after the $0.60 incentive and media cost. Reserve at most one booking once those figures show which has the highest positive net value."
+  "rationale": "The goal is to maximize net value from fulfilled paid featured tiramisu drink orders, with a $135 budget and paid-pickup cancellation rate at or below 8%. Neither full-budget option is worthwhile: ad_101/scope_564 has net value −$35.25 and 6.19% cancellations, while ad_102/scope_564 has −$44.00 and 5.88%; leave the $135 unallocated. The plan would change if an approved option offered positive net value while meeting the 8% limit."
  },
- "seconds": 10.8
+ "seconds": 13.4
 }

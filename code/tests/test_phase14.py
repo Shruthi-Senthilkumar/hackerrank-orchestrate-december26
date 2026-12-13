@@ -64,3 +64,12 @@ def test_writer_puts_back_null_ids_like_the_reference():
     row["comparisons_json"] = [done]
     cells = dict(zip(writer.header(), writer.format_row(row, writer.header())))
     assert json.loads(cells["comparisons_json"]) == [done]
+
+
+def test_change_facts_for_a_projected_booking_use_the_reservation_price():
+    # case_145 (live): the rationale quoted 343 / historical spend instead of 343 / 125 reserved dollars
+    req = tools.get_request("case_145")
+    pack = evidence.build_evidence_pack("case_145", sections=())
+    facts = planner.flip_thresholds(req, pack, planner.suggest_allocation(req, pack))
+    shift = [f for f in facts if f["kind"] == "primary_shift"][0]
+    assert shift["current"] == round(343.0 / 125, 3) and shift["threshold"] == round(259.0 / 125, 3)

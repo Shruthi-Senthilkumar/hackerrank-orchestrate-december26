@@ -1,7 +1,7 @@
 {
  "case_id": "case_291",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "fix14-nv",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -12,12 +12,21 @@
    "groq:openai/gpt-oss-20b"
   ]
  },
- "parser_drops": [],
- "pack_tokens": 1348,
+ "parser_drops": [
+  "unit value ad ad_127 not in text",
+  "unit value ad ad_128 not in text",
+  "ad 'ad_127' not valid",
+  "ad 'ad_128' not valid",
+  "after re-ask: unit value ad ad_127 not in text",
+  "after re-ask: unit value ad ad_128 not in text",
+  "after re-ask: ad 'ad_127' not valid",
+  "after re-ask: ad 'ad_128' not valid"
+ ],
+ "pack_tokens": 1426,
  "pack_sections": [
   "video"
  ],
- "model_view_tokens": 787,
+ "model_view_tokens": 786,
  "evidence_ids": [
   "ad-limit_761",
   "ad-limit_763",
@@ -36,35 +45,47 @@
   "secondary-report_1107",
   "secondary-report_1108"
  ],
- "suggested_allocations": [],
- "path": "full",
- "lite_reason": "an unsettled row could outrank a funded row",
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_128",
+   "scope_id": "scope_475",
+   "allocation_usd": 160.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
  "risk_notes": [],
- "flip_thresholds": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_128@scope_475",
+   "margin_pp": 2.54,
+   "text": "ad_128@scope_475 stays funded while featured_bar_substitution_rate stays <= 10.0% (now 7.46%, margin 2.54 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_128@scope_475",
+   "runner_up": "ad_127@scope_475",
+   "current": 0.083,
+   "threshold": 0.047,
+   "text": "funding shifts from ad_128@scope_475 to ad_127@scope_475 if the top row's net value per dollar falls below 0.047 (now 0.083)"
+  }
+ ],
  "tool_calls": [],
  "raw_plan": {
-  "allocations": [],
-  "creative_recommendations": [],
-  "comparisons": [],
-  "evidence_refs": [
+  "allocations": [
    {
-    "source_id": "ad_127",
-    "detail": "The Northeast row has 308 historical qualifying orders and a confirmed 7.69% substitution rate; net value is unavailable."
-   },
-   {
-    "source_id": "ad_128",
-    "detail": "The Northeast row has 242 historical qualifying orders and a confirmed 7.46% substitution rate; net value is unavailable."
-   },
-   {
-    "source_id": "scope_475",
-    "detail": "The eligible Northeast scope has a $160 spend cap."
+    "ad_variant_id": "ad_128",
+    "scope_id": "scope_475",
+    "allocation_usd": 160.0
    }
   ],
-  "rationale": "Leave the $160 Northeast budget unallocated: the goal is positive net value, but the evidence does not provide the signed contribution per qualifying order needed to establish it. Both ads pass the 10.0% featured-bar substitution limit, at 7.69% for ad_127 and 7.46% for ad_128. Reserve only the higher-net-value eligible option once the signed contribution establishes positive net value after the $0.65 per-order credit and media cost.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "For net value from retained orders with a featured Creme Bar, the full $160 budget is assigned to ad_128 in scope_475; its net value is 88.4 and featured-bar substitution is 7.46%, within the 10% limit. The plan shifts to ad_127 in scope_475 if ad_128’s net value per dollar falls below 0.047 (currently 0.083).",
   "override_evidence": [],
-  "asks_for": [
-   "allocation"
-  ]
+  "asks_for": []
  },
  "asks_declared_by_planner": false,
  "parsed": {
@@ -88,11 +109,11 @@
   ],
   "ads_named": [],
   "constraints": [
-   "The reservations are full-budget alternatives; reserve at most one.",
-   "Leave the budget unallocated if neither reservation offers positive net value.",
+   "Each reservation is a full-budget alternative priced at $160. Reserve at most one placement and leave the budget unallocated if neither offers positive net value.",
    "Count one qualifying outcome per paid and fulfilled order that retains a featured Creme Bar after returns and substitutions.",
    "Project whole qualifying outcomes by multiplying the reservation price by historical outcomes per historical ad dollar and rounding down.",
-   "Subtract the per-order offer credit from the signed contribution per qualifying order before incentives, then subtract the reservation price from total contribution."
+   "Subtract the per-order incentive from the signed contribution per qualifying order, then subtract the reservation price from total contribution.",
+   "Use the settled historical featured bar substitution rate to check eligibility."
   ]
  },
  "violations_initial": [],
@@ -109,34 +130,53 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 1204,
+   "input_tokens": 1347,
    "cached_tokens": 0,
-   "output_tokens": 367,
-   "cost_usd": 0.006078,
+   "output_tokens": 414,
+   "cost_usd": 0.006834,
    "fallback_used": false,
    "cache_hit": false
   },
   {
-   "purpose": "plan",
+   "purpose": "parse_question/reask",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2689,
-   "cached_tokens": 1709,
-   "output_tokens": 293,
-   "cost_usd": 0.005061,
+   "input_tokens": 1586,
+   "cached_tokens": 1344,
+   "output_tokens": 404,
+   "cost_usd": 0.004658,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 762,
+   "cached_tokens": 0,
+   "output_tokens": 363,
+   "cost_usd": 0.000258,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3893,
-  "output": 660,
-  "cost_usd": 0.011139
+  "input": 3695,
+  "output": 1181,
+  "cost_usd": 0.01175
  },
  "final_row": {
   "case_id": "case_291",
-  "allocations_json": [],
-  "unallocated_budget_usd": 160,
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_475"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0,
   "decision_metrics_json": [
    {
     "ad_variant_id": "ad_127",
@@ -148,8 +188,8 @@
     "primary": {
      "name": "net_value",
      "unit": "USD",
-     "value": null,
-     "status": "unavailable"
+     "value": 49.3,
+     "status": "projected"
     },
     "secondary": {
      "name": "featured_bar_substitution_rate",
@@ -214,8 +254,8 @@
     "primary": {
      "name": "net_value",
      "unit": "USD",
-     "value": null,
-     "status": "unavailable"
+     "value": 88.4,
+     "status": "projected"
     },
     "secondary": {
      "name": "featured_bar_substitution_rate",
@@ -296,17 +336,9 @@
    {
     "source_id": "ad-limit_763",
     "detail": "Ad limit for ad_128 in scope_475: cap $160 (scope_max_spend)."
-   },
-   {
-    "source_id": "ad_127",
-    "detail": "The Northeast row has 308 historical qualifying orders and a confirmed 7.69% substitution rate; net value is unavailable."
-   },
-   {
-    "source_id": "ad_128",
-    "detail": "The Northeast row has 242 historical qualifying orders and a confirmed 7.46% substitution rate; net value is unavailable."
    }
   ],
-  "rationale": "Leave the $160 Northeast budget unallocated: the goal is positive net value, but the evidence does not provide the signed contribution per qualifying order needed to establish it. Both ads pass the 10.0% featured-bar substitution limit, at 7.69% for ad_127 and 7.46% for ad_128. Reserve only the higher-net-value eligible option once the signed contribution establishes positive net value after the $0.65 per-order credit and media cost."
+  "rationale": "For net value from retained orders with a featured Creme Bar, the full $160 budget is assigned to ad_128 in scope_475; its net value is 88.4 and featured-bar substitution is 7.46%, within the 10% limit. The plan shifts to ad_127 in scope_475 if ad_128’s net value per dollar falls below 0.047 (currently 0.083)."
  },
- "seconds": 9.7
+ "seconds": 16.6
 }

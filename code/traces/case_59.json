@@ -1,7 +1,7 @@
 {
  "case_id": "case_59",
  "input": "marketing_requests.csv",
- "run_id": "tune-500",
+ "run_id": "fix14-nv",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -12,12 +12,21 @@
    "groq:openai/gpt-oss-20b"
   ]
  },
- "parser_drops": [],
- "pack_tokens": 1366,
+ "parser_drops": [
+  "unit value ad ad_101 not in text",
+  "unit value ad ad_102 not in text",
+  "ad 'ad_101' not valid",
+  "ad 'ad_102' not valid",
+  "after re-ask: unit value ad ad_101 not in text",
+  "after re-ask: unit value ad ad_102 not in text",
+  "after re-ask: ad 'ad_101' not valid",
+  "after re-ask: ad 'ad_102' not valid"
+ ],
+ "pack_tokens": 1444,
  "pack_sections": [
   "video"
  ],
- "model_view_tokens": 819,
+ "model_view_tokens": 818,
  "evidence_ids": [
   "ad-limit_737",
   "ad-limit_739",
@@ -36,35 +45,47 @@
   "secondary-report_901",
   "secondary-report_902"
  ],
- "suggested_allocations": [],
- "path": "full",
- "lite_reason": "an unsettled row could outrank a funded row",
+ "suggested_allocations": [
+  {
+   "ad_variant_id": "ad_101",
+   "scope_id": "scope_340",
+   "allocation_usd": 135.0
+  }
+ ],
+ "path": "lite",
+ "lite_reason": "",
  "risk_notes": [],
- "flip_thresholds": [],
+ "flip_thresholds": [
+  {
+   "kind": "secondary_margin",
+   "row": "ad_101@scope_340",
+   "margin_pp": 1.81,
+   "text": "ad_101@scope_340 stays funded while paid_pickup_cancellation_rate stays <= 8.0% (now 6.19%, margin 1.81 points)"
+  },
+  {
+   "kind": "primary_shift",
+   "row": "ad_101@scope_340",
+   "runner_up": "ad_102@scope_340",
+   "current": 0.046,
+   "threshold": 0.025,
+   "text": "funding shifts from ad_101@scope_340 to ad_102@scope_340 if the top row's net value per dollar falls below 0.025 (now 0.046)"
+  }
+ ],
  "tool_calls": [],
  "raw_plan": {
-  "allocations": [],
-  "creative_recommendations": [],
-  "comparisons": [],
-  "evidence_refs": [
+  "allocations": [
    {
-    "source_id": "scope_340",
-    "detail": "The eligible Los Angeles pickup placement has a $135 spend cap."
-   },
-   {
-    "source_id": "ad_101",
-    "detail": "Los Angeles recorded 160 qualifying orders on $1,024.20 in historical spend. The settled cancellation rate was 6.19%; net value is unavailable."
-   },
-   {
-    "source_id": "ad_102",
-    "detail": "Los Angeles recorded 220 qualifying orders on $1,024.20 in historical spend. The settled cancellation rate was 5.88%; net value is unavailable."
+    "ad_variant_id": "ad_101",
+    "scope_id": "scope_340",
+    "allocation_usd": 135.0
    }
   ],
-  "rationale": "Leave the $135 Los Angeles pickup budget unallocated: the goal is positive whole-basket net value, and the signed per-order contributions needed to establish it are missing. Both ads meet the 8.0% paid pickup cancellation ceiling, at 6.19% for ad_101 and 5.88% for ad_102. Book only the higher-net-value reservation if the signed terms establish a positive result after the $0.55 per-order incentive and the reservation price.",
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [],
+  "rationale": "CHAGEE’s goal is to maximize net value from fulfilled paid featured tiramisu drink orders; the $135 budget is fully allocated to ad_101 at scope_340. Its paid-pickup cancellation rate is 6.19%, within the 8% limit by 1.81 points. The plan stays on ad_101 unless its net value per dollar falls below 0.025 (currently 0.046), at which point funding shifts to ad_102 at scope_340.",
   "override_evidence": [],
-  "asks_for": [
-   "allocation"
-  ]
+  "asks_for": []
  },
  "asks_declared_by_planner": false,
  "parsed": {
@@ -88,11 +109,11 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Use the single Los Angeles pickup placement.",
+   "There is one Los Angeles pickup placement. Each reservation uses the full $135 budget; book at most one.",
+   "Leave the budget unallocated if neither eligible reservation has positive net value.",
    "Count each paid featured tiramisu drink order once, after fulfillment.",
-   "Treat the reservations as full-budget alternatives: book at most one and leave the budget unallocated if neither has positive net value.",
-   "Project qualifying orders by multiplying each reservation price by historical outcomes per historical ad dollar and rounding down to a whole number.",
-   "Subtract the per-order incentive from the signed whole-basket contribution per qualifying order before incentives, then subtract the reservation price from total contribution."
+   "Project whole qualifying outcomes by multiplying each reservation price by historical qualifying outcomes per historical ad dollar and rounding down.",
+   "Use the signed contribution per qualifying order before incentives, subtract the per-order incentive, then subtract the reservation price from total contribution."
   ]
  },
  "violations_initial": [],
@@ -109,34 +130,53 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 1202,
+   "input_tokens": 1345,
    "cached_tokens": 0,
-   "output_tokens": 386,
-   "cost_usd": 0.006264,
+   "output_tokens": 388,
+   "cost_usd": 0.00657,
    "fallback_used": false,
    "cache_hit": false
   },
   {
-   "purpose": "plan",
+   "purpose": "parse_question/reask",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 2749,
-   "cached_tokens": 1733,
-   "output_tokens": 312,
-   "cost_usd": 0.005325,
+   "input_tokens": 1585,
+   "cached_tokens": 1342,
+   "output_tokens": 333,
+   "cost_usd": 0.00395,
+   "fallback_used": false,
+   "cache_hit": false
+  },
+  {
+   "purpose": "lite",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "input_tokens": 765,
+   "cached_tokens": 0,
+   "output_tokens": 387,
+   "cost_usd": 0.00027,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 3951,
-  "output": 698,
-  "cost_usd": 0.011589
+  "input": 3695,
+  "output": 1108,
+  "cost_usd": 0.01079
  },
  "final_row": {
   "case_id": "case_59",
-  "allocations_json": [],
-  "unallocated_budget_usd": 135,
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_340"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0,
   "decision_metrics_json": [
    {
     "ad_variant_id": "ad_101",
@@ -148,8 +188,8 @@
     "primary": {
      "name": "net_value",
      "unit": "USD",
-     "value": null,
-     "status": "unavailable"
+     "value": 46.65,
+     "status": "projected"
     },
     "secondary": {
      "name": "paid_pickup_cancellation_rate",
@@ -181,8 +221,8 @@
     "primary": {
      "name": "net_value",
      "unit": "USD",
-     "value": null,
-     "status": "unavailable"
+     "value": 26.0,
+     "status": "projected"
     },
     "secondary": {
      "name": "paid_pickup_cancellation_rate",
@@ -296,17 +336,9 @@
    {
     "source_id": "secondary-report_902",
     "detail": "paid_pickup_cancellation_rate for ad_102 in scope_341: 50 of 930 (5.38%), status confirmed."
-   },
-   {
-    "source_id": "ad_101",
-    "detail": "Los Angeles recorded 160 qualifying orders on $1,024.20 in historical spend. The settled cancellation rate was 6.19%; net value is unavailable."
-   },
-   {
-    "source_id": "ad_102",
-    "detail": "Los Angeles recorded 220 qualifying orders on $1,024.20 in historical spend. The settled cancellation rate was 5.88%; net value is unavailable."
    }
   ],
-  "rationale": "Leave the $135 Los Angeles pickup budget unallocated: the goal is positive whole-basket net value, and the signed per-order contributions needed to establish it are missing. Both ads meet the 8.0% paid pickup cancellation ceiling, at 6.19% for ad_101 and 5.88% for ad_102. Book only the higher-net-value reservation if the signed terms establish a positive result after the $0.55 per-order incentive and the reservation price."
+  "rationale": "CHAGEE’s goal is to maximize net value from fulfilled paid featured tiramisu drink orders; the $135 budget is fully allocated to ad_101 at scope_340. Its paid-pickup cancellation rate is 6.19%, within the 8% limit by 1.81 points. The plan stays on ad_101 unless its net value per dollar falls below 0.025 (currently 0.046), at which point funding shifts to ad_102 at scope_340."
  },
- "seconds": 10.4
+ "seconds": 15.0
 }

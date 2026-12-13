@@ -366,7 +366,14 @@ def write_report(path, results, calib, args, usage_note=""):
               "failed the sample acceptance rule on creative presence, 33-34/36 against 35-36/36 for the baseline. "
               "A control run with only (b), which no sample question exercises, varied the same way (33/36). The "
               "creative field moves by about 3 cases between fresh runs, so two runs cannot show that these "
-              "changes are safe."]
+              "changes are safe.",
+              "- Phase 14 (from `review/redteam.md`): 10 net-value requests had signed contribution terms in "
+              "ad-limit notes that never reached the parser. The agent now reads them, keyed by scope and ad, and "
+              "applies the request's projection: floor(reservation x historical outcomes per dollar) x (contribution "
+              "- incentive) - reservation, with status `projected`. The secondary recompute check recomputes "
+              "projected rows the same way. The 10 cases were rerun as `fix14-nv`: 9 now fund the formula's best "
+              "booking and case_470 still holds. The writer now emits `\"comparison_id\": null` and "
+              "`\"ad_variant_id\": null` as in the worked plans; that is serialization only, applied on `--finalize`."]
     lines += ["", "## WARN triage", "",
               "WARN cases are grouped by the checks that were not ok. A group named \"judge only\" passed every "
               "deterministic check, and only the judge model scored it 2/5 or lower.", ""]

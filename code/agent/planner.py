@@ -329,8 +329,10 @@ def flip_thresholds(req, pack, allocs):
         top, nxt = cands[0][1], cands[1][1]
         name = top["primary"]["name"]
         if req["objective"] == "net_value":
-            cur = round(top["primary"]["value"] / top["spend_usd"], 3) if top["spend_usd"] else None
-            thr = round(nxt["primary"]["value"] / nxt["spend_usd"], 3) if nxt["spend_usd"] else None
+            def per_dollar(r):                # a projected booking is judged per reserved dollar, as it is ranked
+                base = r["projection"]["reservation_usd"] if r.get("projection") else r["spend_usd"]
+                return round(r["primary"]["value"] / base, 3) if base else None
+            cur, thr = per_dollar(top), per_dollar(nxt)
             how = "net value per dollar falls below"
         elif req["objective"] == "cost_per_outcome":
             cur, thr, how = top["primary"]["value"], nxt["primary"]["value"], "cost per outcome rises above"
