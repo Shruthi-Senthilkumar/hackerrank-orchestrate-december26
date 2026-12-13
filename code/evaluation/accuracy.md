@@ -62,10 +62,16 @@ metric or a limit check.
 - No field got worse because of a code change. The claim_check case went from 87.5% to 75% because of case_17's
   extra creative recommendation, which is model sampling.
 
-## Effect of the phase 9 fix on the submitted 500 rows (not rerun)
+## Effect of the phase 9 fix on the submitted 500 rows
 
 The same false positive caused 11 of the 12 verifier-fallback rows in the submitted `output.csv`: case_52, 58,
 107, 161, 219, 355, 412, 449, 457, 565 and 579. In each, the model's `varied` entry says that the full ads were
-compared. Because of the fallback, those rows use the rule-based allocation and lack the model's analyzed
-comparison. These rows were not rerun, by instruction. Rerunning these 11 cases with `--fresh` would apply the
-fix. The code change affects only the verifier, so no other row would change.
+compared. These 11 cases were rerun with `--fresh` as run id `5b-full-9b` ($0.22) and merged with `--finalize`.
+All 11 passed verification with no repair turn and no fallback, and every one now carries the model's analyzed
+comparison next to its proposed test. Allocations are unchanged.
+- Verifier-fallback rows in the submission went from 12 to 1. The one left is case_170, where the brief is written
+  as an edit of ad_107.
+- Evaluator (all 500, judge on): 463 PASS / 37 WARN / 0 FAIL, the same totals as before. The judge scores of the 11
+  moved both ways. case_579 went from 2/5 to 5/5 (WARN to PASS) and case_355 went from 3/5 to 2/5 (PASS to WARN).
+  All 11 pass every deterministic check.
+- `check_output` OK. `scripts/audit_output.py`: 0 issues over 7,424 citations, budgets, caps and ad limits.

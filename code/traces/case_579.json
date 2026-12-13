@@ -1,7 +1,7 @@
 {
  "case_id": "case_579",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "5b-full-9b",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -95,10 +95,10 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_210",
-    "element": "LinkedIn ad copy",
-    "proposed_change": "For the follow-up test only, try: “Planning an API governance review? Download Postman’s financial-services guide to managing API sprawl.”",
-    "reference": "Current copy: “Download the assigned Postman guide to managing API sprawl.” Approved cover cue: “Platform Engineering for Financial Services:”",
-    "reason": "Test whether a message tied to the audience’s upcoming governance review lowers cost per confirmed delivery without changing the advertised edition or its handoff.",
+    "element": "Primary ad copy",
+    "proposed_change": "For the follow-up test only, replace the current copy with: “Planning an API governance review? Download Postman’s financial-services guide to managing API sprawl.” Keep the approved cover, on-image cues, Download CTA, guide edition, and destination unchanged.",
+    "reference": "Current copy: “Download the assigned Postman guide to managing API sprawl.” Cover title: “Platform Engineering for Financial Services: From API Sprawl to Governed by Default.”",
+    "reason": "Test whether naming the audience’s upcoming governance review lowers the cost of confirmed downloads without changing the guide or its handoff.",
     "source_id": "ad_210"
    }
   ],
@@ -111,63 +111,65 @@
      "arm_02"
     ],
     "varied": [
-     "Full ad-and-handoff package: cover edition cue, advertised PDF edition, and edition-specific destination"
+     "Cover presentation",
+     "Advertised PDF edition",
+     "Edition-specific destination"
     ],
     "held_fixed": [
      "Eligible randomized audience",
      "Placement",
      "Delivery dates",
-     "Qualifying cohort",
-     "Ad copy",
-     "Download CTA"
+     "Qualifying cohort"
     ],
-    "finding": "arm_01 (ad_211), with the “API Platform Engineering:” cover and its matching guide handoff, recorded 68 confirmed intended-guide downloads at $8.21 each and a 5.56% failed guide delivery rate (20 of 360), meeting the 8.0% limit. arm_02 (ad_210), with the “Platform Engineering for Financial Services:” cover and its matching guide handoff, recorded 92 at $6.07 each and a 5.88% failed guide delivery rate (17 of 289), also meeting the limit. arm_02 was cheaper, but the comparison does not isolate the cover: the advertised PDF edition and destination changed with it."
+    "finding": "arm_01 (ad_211) advertised “API Platform Engineering: From API Sprawl to Governed by Default” and routed to that edition’s destination. It recorded 68 confirmed intended-guide downloads at $8.21 each and a 5.56% failed-delivery rate (20 of 360), meeting the 8.0% limit. arm_02 (ad_210) advertised “Platform Engineering for Financial Services: From API Sprawl to Governed by Default” and routed to its own edition-specific destination. It recorded 92 confirmed intended-guide downloads at $6.07 each and a 5.88% failed-delivery rate (17 of 289), also meeting the limit. The copy and CTA matched, but the cover, PDF edition, and destination changed together, so the lower cost supports the full ad and handoff, not the cover alone."
    },
    {
     "status": "proposed",
     "arms": [
-     "Control: ad_210 with current ad copy",
-     "Challenger: ad_210 with governance-review ad copy"
+     "Control — ad_210 with current primary copy",
+     "Challenger — ad_210 with governance-review primary copy"
     ],
     "varied": [
-     "Ad copy only: current generic message versus a governance-review message"
+     "Primary ad copy only"
     ],
     "held_fixed": [
-     "Approved “Platform Engineering for Financial Services:” cover cue and thumbnail",
-     "Same eligible US engineering-manager audience, randomized between arms",
+     "Approved cover and on-image cues",
+     "Eligible US engineering audience",
      "LinkedIn feed placement",
      "Financial-services guide offer and exact PDF edition",
-     "Current edition-specific destination and delivery handoff",
+     "Edition-specific destination and delivery handoff",
      "Download CTA",
-     "Measurement window and first-successful-delivery counting rule"
+     "Qualifying window",
+     "Credit only the first successful delivery of the exact advertised guide per eligible person"
     ],
-    "decision_rule": "Switch to the challenger only if it delivers a lower cost per unique confirmed intended-guide download than the concurrent control and its confirmed failed guide delivery rate is at or below 8.0%. Credit only the first successful delivery of the exact advertised PDF to each eligible person; duplicate deliveries and deliveries of another edition do not count."
+    "decision_rule": "Switch to the challenger only if it has a lower cost per unique confirmed intended-guide download than the concurrent control and a confirmed failed guide delivery rate at or below 8.0%; otherwise do not switch to the challenger."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "ad_210",
-    "detail": "The cover reads “Platform Engineering for Financial Services:” above “From API Sprawl to Governed by Default”; run it with the matching financial-services PDF handoff."
+    "detail": "The cover explicitly says “Platform Engineering for Financial Services:” and the completed handoff links this ad to the financial-services edition’s destination."
    },
    {
     "source_id": "ad_211",
-    "detail": "The lookalike cover reads “API Platform Engineering:” above the same subtitle, identifying the other edition."
+    "detail": "The cover instead says “API Platform Engineering:”; the primary copy and Download CTA match ad_210."
    },
    {
     "source_id": "ab-test_579",
-    "detail": "The completed comparison confirms that the advertised PDF edition and destination changed along with the cover presentation."
+    "detail": "Both arms met the delivery limit, but the edition and destination changed along with the cover, so the test did not isolate presentation."
    },
    {
     "source_id": "scope_1342",
-    "detail": "Eligible US LinkedIn feed placement for engineering managers planning an API governance review, with a $140 scope cap."
+    "detail": "Eligible US LinkedIn feed placement for engineering managers planning an API governance review."
    }
   ],
-  "rationale": "Put the full $140 US budget behind ad_210 today: it has the lowest eligible cost per confirmed intended-guide download ($6.07) and a 5.88% failed guide delivery rate against the 8.0% limit. Its 95% interval (3.7%–9.22%, n=289) crosses that limit. Keep ad_210 funded while it meets the delivery limit and remains cost-competitive; shift to ad_211 if ad_210 exceeds the limit or its cost rises above $8.21, provided ad_211 still meets the limit.",
+  "rationale": "Put the full $140 budget into ad_210 for the US placement: it had the lowest eligible cost per first confirmed delivery of the exact advertised guide, at $6.07. The financial-services cover identifies the edition that must be delivered. Its 5.88% failed guide delivery rate meets the 8.0% limit, but the 95% interval of 3.7%–9.22% crosses that limit (n=289). Keep ad_210 funded only while its failed guide delivery rate remains at or below 8.0%, and shift funding to ad_211 if ad_210’s cost rises above $8.21 and ad_211 still meets the limit.",
   "override_evidence": [],
   "asks_for": [
    "allocation",
    "completed_test_analysis",
-   "ab_test_proposal"
+   "ab_test_proposal",
+   "creative_edit"
   ]
  },
  "asks_declared_by_planner": false,
@@ -176,7 +178,8 @@
   "asks_for": [
    "allocation",
    "completed_test_analysis",
-   "ab_test_proposal"
+   "ab_test_proposal",
+   "creative_edit"
   ],
   "per_ad_unit_values": [],
   "min_confirmed_outcomes": null,
@@ -194,32 +197,20 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Select one guide placement for Postman's US engineering audience.",
-   "Inspect both thumbnail covers and the active handoff.",
+   "Use one guide placement for the US engineering audience.",
    "Credit only the first successful delivery of the exact guide advertised to each eligible person.",
-   "Decide what can go live today and support the decision with a specific timestamp, image detail, or line of copy.",
-   "Report both completed arms and what actually changed."
+   "Support the rollout decision with a specific timestamp, image detail, or line of copy.",
+   "Report both completed arms and what actually changed.",
+   "Propose one follow-up A/B test on the rollout-ready creative, varying only one element."
   ]
  },
- "violations_initial": [
-  {
-   "rule": "cmp.element_not_isolated",
-   "item": "comparisons[0]",
-   "message": "test does not isolate one element (held_fixed lacks audience/placement/offer); compare full ads"
-  }
- ],
- "repair_used": true,
- "fallback_used": true,
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
  "citations_dropped": [],
- "violations_after_repair": [
-  {
-   "rule": "cmp.element_not_isolated",
-   "item": "comparisons[0]",
-   "message": "test does not isolate one element (held_fixed lacks audience/placement/offer); compare full ads"
-  }
- ],
+ "violations_after_repair": [],
  "violations_final": [],
  "notes": [],
  "calls": [
@@ -227,21 +218,21 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
+   "input_tokens": 1191,
    "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "output_tokens": 635,
+   "cost_usd": 0.008732,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3122,
+   "input_tokens": 3126,
    "cached_tokens": 1709,
-   "output_tokens": 65,
-   "cost_usd": 0.003647,
+   "output_tokens": 88,
+   "cost_usd": 0.003885,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -249,29 +240,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3445,
-   "cached_tokens": 3119,
-   "output_tokens": 1145,
-   "cost_usd": 0.012414,
-   "fallback_used": false,
-   "cache_hit": false
-  },
-  {
-   "purpose": "repair",
-   "provider": "openai",
-   "model": "gpt-6.2-sol",
-   "input_tokens": 1624,
-   "cached_tokens": 0,
-   "output_tokens": 1056,
-   "cost_usd": 0.013808,
+   "input_tokens": 3449,
+   "cached_tokens": 3123,
+   "output_tokens": 1060,
+   "cost_usd": 0.011564,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 8191,
-  "output": 2266,
-  "cost_usd": 0.029869
+  "input": 7766,
+  "output": 1783,
+  "cost_usd": 0.024181
  },
  "final_row": {
   "case_id": "case_579",
@@ -401,33 +381,54 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_210",
-    "element": "LinkedIn ad copy",
-    "proposed_change": "For the follow-up test only, try: “Planning an API governance review? Download Postman’s financial-services guide to managing API sprawl.”",
-    "reference": "Current copy: “Download the assigned Postman guide to managing API sprawl.” Approved cover cue: “Platform Engineering for Financial Services:”",
-    "reason": "Test whether a message tied to the audience’s upcoming governance review lowers cost per confirmed delivery without changing the advertised edition or its handoff.",
+    "element": "Primary ad copy",
+    "proposed_change": "For the follow-up test only, replace the current copy with: “Planning an API governance review? Download Postman’s financial-services guide to managing API sprawl.” Keep the approved cover, on-image cues, Download CTA, guide edition, and destination unchanged.",
+    "reference": "Current copy: “Download the assigned Postman guide to managing API sprawl.” Cover title: “Platform Engineering for Financial Services: From API Sprawl to Governed by Default.”",
+    "reason": "Test whether naming the audience’s upcoming governance review lowers the cost of confirmed downloads without changing the guide or its handoff.",
     "source_id": "ad_210"
    }
   ],
   "comparisons_json": [
    {
-    "status": "proposed",
+    "status": "analyzed",
+    "comparison_id": "ab-test_579",
     "arms": [
-     "Control: ad_210 with current ad copy",
-     "Challenger: ad_210 with governance-review ad copy"
+     "arm_01",
+     "arm_02"
     ],
     "varied": [
-     "Ad copy only: current generic message versus a governance-review message"
+     "Cover presentation",
+     "Advertised PDF edition",
+     "Edition-specific destination"
     ],
     "held_fixed": [
-     "Approved “Platform Engineering for Financial Services:” cover cue and thumbnail",
-     "Same eligible US engineering-manager audience, randomized between arms",
+     "Eligible randomized audience",
+     "Placement",
+     "Delivery dates",
+     "Qualifying cohort"
+    ],
+    "finding": "arm_01 (ad_211) advertised “API Platform Engineering: From API Sprawl to Governed by Default” and routed to that edition’s destination. It recorded 68 confirmed intended-guide downloads at $8.21 each and a 5.56% failed-delivery rate (20 of 360), meeting the 8.0% limit. arm_02 (ad_210) advertised “Platform Engineering for Financial Services: From API Sprawl to Governed by Default” and routed to its own edition-specific destination. It recorded 92 confirmed intended-guide downloads at $6.07 each and a 5.88% failed-delivery rate (17 of 289), also meeting the limit. The copy and CTA matched, but the cover, PDF edition, and destination changed together, so the lower cost supports the full ad and handoff, not the cover alone."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control — ad_210 with current primary copy",
+     "Challenger — ad_210 with governance-review primary copy"
+    ],
+    "varied": [
+     "Primary ad copy only"
+    ],
+    "held_fixed": [
+     "Approved cover and on-image cues",
+     "Eligible US engineering audience",
      "LinkedIn feed placement",
      "Financial-services guide offer and exact PDF edition",
-     "Current edition-specific destination and delivery handoff",
+     "Edition-specific destination and delivery handoff",
      "Download CTA",
-     "Measurement window and first-successful-delivery counting rule"
+     "Qualifying window",
+     "Credit only the first successful delivery of the exact advertised guide per eligible person"
     ],
-    "decision_rule": "Switch to the challenger only if it delivers a lower cost per unique confirmed intended-guide download than the concurrent control and its confirmed failed guide delivery rate is at or below 8.0%. Credit only the first successful delivery of the exact advertised PDF to each eligible person; duplicate deliveries and deliveries of another edition do not count.",
+    "decision_rule": "Switch to the challenger only if it has a lower cost per unique confirmed intended-guide download than the concurrent control and a confirmed failed guide delivery rate at or below 8.0%; otherwise do not switch to the challenger.",
     "sample_size_per_arm": 416,
     "power_basis": "two-proportion test on outcomes per click (observed 0.083 vs 0.144), alpha 0.05, power 0.8"
    }
@@ -491,18 +492,18 @@
    },
    {
     "source_id": "ad_210",
-    "detail": "The cover reads “Platform Engineering for Financial Services:” above “From API Sprawl to Governed by Default”; run it with the matching financial-services PDF handoff."
+    "detail": "The cover explicitly says “Platform Engineering for Financial Services:” and the completed handoff links this ad to the financial-services edition’s destination."
    },
    {
     "source_id": "ad_211",
-    "detail": "The lookalike cover reads “API Platform Engineering:” above the same subtitle, identifying the other edition."
+    "detail": "The cover instead says “API Platform Engineering:”; the primary copy and Download CTA match ad_210."
    },
    {
     "source_id": "ab-test_579",
-    "detail": "The completed comparison confirms that the advertised PDF edition and destination changed along with the cover presentation."
+    "detail": "Both arms met the delivery limit, but the edition and destination changed along with the cover, so the test did not isolate presentation."
    }
   ],
-  "rationale": "Put the full $140 US budget behind ad_210 today: it has the lowest eligible cost per confirmed intended-guide download ($6.07) and a 5.88% failed guide delivery rate against the 8.0% limit. Its 95% interval (3.7%–9.22%, n=289) crosses that limit. Keep ad_210 funded while it meets the delivery limit and remains cost-competitive; shift to ad_211 if ad_210 exceeds the limit or its cost rises above $8.21, provided ad_211 still meets the limit. Note: 1 model-written item(s) failed verification and were removed."
+  "rationale": "Put the full $140 budget into ad_210 for the US placement: it had the lowest eligible cost per first confirmed delivery of the exact advertised guide, at $6.07. The financial-services cover identifies the edition that must be delivered. Its 5.88% failed guide delivery rate meets the 8.0% limit, but the 95% interval of 3.7%–9.22% crosses that limit (n=289). Keep ad_210 funded only while its failed guide delivery rate remains at or below 8.0%, and shift funding to ad_211 if ad_210’s cost rises above $8.21 and ad_211 still meets the limit."
  },
- "seconds": 29.3
+ "seconds": 23.9
 }

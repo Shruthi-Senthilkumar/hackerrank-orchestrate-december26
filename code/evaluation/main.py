@@ -328,7 +328,12 @@ def write_report(path, results, calib, args, usage_note=""):
               "- Phase 8b: two agent-verifier checks were too strict. A new-creative brief split into Scene / Copy / "
               "CTA items failed because element names were ignored. A quote from the cited source ad (a peer or "
               "test-arm ad) was checked only against the funded ad. Both are fixed. case_170, 176, 283, 384 and 528 "
-              "were rerun with the response cache bypassed (`--fresh`, run id `5b-full-8b`)."]
+              "were rerun with the response cache bypassed (`--fresh`, run id `5b-full-8b`).",
+              "- Phase 9: the agent-verifier rule `cmp.element_not_isolated` flagged a completed test with a single "
+              "`varied` entry even when that entry said the full ad changed. The fallback then dropped the model's "
+              "analyzed comparison. The rule now accepts full-ad wording. The 11 affected cases (case_52, 58, 107, 161, "
+              "219, 355, 412, 449, 457, 565, 579) were rerun with `--fresh` as run id `5b-full-9b`. All now carry "
+              "the analyzed comparison, and their allocations are unchanged."]
     lines += ["", "## Cases", ""]
     for r in results:
         bad = [s for s in r["steps"] if s.status != "ok"]

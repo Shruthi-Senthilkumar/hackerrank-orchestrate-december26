@@ -1,7 +1,7 @@
 {
  "case_id": "case_449",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "5b-full-9b",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -12,9 +12,7 @@
    "groq:openai/gpt-oss-20b"
   ]
  },
- "parser_drops": [
-  "ad 'Nike' not valid"
- ],
+ "parser_drops": [],
  "pack_tokens": 2132,
  "pack_sections": [
   "video"
@@ -83,10 +81,10 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_173",
-    "element": "Opening size message",
-    "proposed_change": "Keep the current opener live. In a follow-up test only, replace it with “Check available Air Monarch IV sizes and confirm your size before ordering.”",
+    "element": "Opening caption line",
+    "proposed_change": "Keep the current size reminder in the live ad. In one follow-up test, replace it with: “Select your Air Monarch IV size and confirm it’s available before ordering.”",
     "reference": "“Check available Air Monarch IV sizes before ordering.”",
-    "reason": "The current ad is the lowest-cost eligible California option in the latest review. Test whether prompting shoppers to confirm their size reduces returns without raising the cost per kept order.",
+    "reason": "The full ad had the lowest confirmed cost per kept eligible order in California and passed the latest returns review. Test whether a more explicit size-selection prompt lowers returns without sacrificing cost efficiency.",
     "source_id": "ad_173"
    }
   ],
@@ -99,60 +97,52 @@
      "arm_02"
     ],
     "varied": [
-     "Full ad variants, including their opening captions"
+     "Full ads: incumbent ad_92 versus size-reminder ad_173"
     ],
     "held_fixed": [
-     "Offer",
-     "CTA",
-     "Media",
-     "Original body copy",
-     "Market",
-     "Channel",
-     "Delivery dates",
-     "Mutually exclusive assignment",
-     "Matched audit window"
+     "Offer and CTA",
+     "Media and original body copy",
+     "Market, channel, and delivery dates",
+     "Mutually exclusive assignment and matched audit window"
     ],
-    "finding": "Arm_01 (ad_92) cost $9.83 per kept order and had a 9.35% return rate. Arm_02 (ad_173) had two reported entries: $12.78 per kept order with a 9.09% return rate, and $2.84 per kept order with a 9.3% return rate. Both arms met the 10.0% return limit in every reported entry. Arm_02 was cheaper in one entry and more expensive in the other; the test compares the full ads and does not isolate the effect of the size message."
+    "finding": "Arm arm_01 (ad_92) had 65 kept eligible orders at $9.83 each and a 9.35% return rate, passing the 10.0% limit. Arm arm_02 (ad_173) had two reported rows: 30 kept orders at $12.78 with 9.09% returns, and 90 at $2.84 with 9.3% returns; both passed. The latest California review reports 120 kept orders at $5.32 each and 9.17% returns for ad_173. The evidence favors ad_173 as a full ad, not the size reminder in isolation."
    },
    {
     "status": "proposed",
     "arms": [
-     "Control: ad_173 current opener",
-     "Challenger: ad_173 opener with a size-confirmation prompt"
+     "Control: ad_173 with the current size reminder",
+     "Challenger: ad_173 with the explicit size-selection prompt"
     ],
     "varied": [
-     "Opening caption only"
+     "Opening caption line only"
     ],
     "held_fixed": [
-     "Product image",
-     "Remaining caption",
-     "Offer",
-     "Shop Now CTA",
-     "California Instagram Feed audience and delivery settings",
-     "Outcome definition and return window"
+     "Product image, remaining copy, offer, and Shop Now CTA",
+     "California Instagram feed audience and delivery settings",
+     "Return window and kept eligible order definition"
     ],
-    "decision_rule": "Switch to the challenger only if, after the return window closes, it has a lower eligible Air Monarch IV return rate than the control, meets the 10.0% return-rate limit, and has no higher confirmed cost per kept eligible Air Monarch IV order."
+    "decision_rule": "Switch to the challenger if, after the return window closes, it has a lower confirmed cost per kept eligible Air Monarch IV order than the control and an eligible Air Monarch IV return rate of 10.0% or less. Otherwise retain the control only while it meets the same return-rate limit."
    }
   ],
   "evidence_refs": [
    {
+    "source_id": "scope_206",
+    "detail": "Eligible California scope with a $125 spending cap."
+   },
+   {
     "source_id": "ad_173",
-    "detail": "Live size-message reference and lowest confirmed cost per kept order in eligible California delivery."
+    "detail": "Current size reminder and the lowest confirmed California cost per kept eligible order: $5.32, with 9.17% returns."
    },
    {
     "source_id": "ad_92",
-    "detail": "California fallback at $9.83 per kept order and a 9.35% return rate."
-   },
-   {
-    "source_id": "scope_206",
-    "detail": "Eligible California Instagram Feed scope with a $125 spend cap."
+    "detail": "California fallback at $9.83 per kept eligible order and 9.35% returns."
    },
    {
     "source_id": "ab-test_449",
-    "detail": "Completed full-ad comparison with two reported entries for arm_02."
+    "detail": "Completed comparison supports a full-ad choice, not an isolated claim about the opening line."
    }
   ],
-  "rationale": "Put the $125 California budget behind ad_173 to minimize cost per kept eligible Air Monarch IV order after the return window: $5.32 versus $9.83 for ad_92. Its 9.17% return rate passes the 10.0% limit, but the 95% interval of 7.03–11.89% crosses it (n=545). Shift funding to ad_92 if ad_173 no longer meets the return limit or its cost per kept order rises above $9.83, provided ad_92 still meets the limit.",
+  "rationale": "Put the full $125 California budget into ad_173 to minimize cost per eligible Air Monarch IV order kept after the return window. It costs $5.32 per kept order and passes the 10.0% return-rate limit at 9.17%, though its 95% interval of 7.03–11.89% (n=545) crosses the limit. Stop funding ad_173 if it no longer meets the return-rate limit, or shift to ad_92 if ad_173’s cost rises above $9.83 and ad_92 still meets the limit.",
   "override_evidence": [],
   "asks_for": [
    "creative_edit",
@@ -184,31 +174,18 @@
   ],
   "ads_named": [],
   "constraints": [
+   "Use the latest returns review to decide what goes live.",
    "Count one kept eligible Air Monarch IV order after the return window.",
-   "Use the completed comparison and latest returns review to decide what goes live.",
-   "State what the completed test supports even if the better sales result cannot ship.",
    "If needed, propose one follow-up to reduce return risk."
   ]
  },
- "violations_initial": [
-  {
-   "rule": "cmp.element_not_isolated",
-   "item": "comparisons[0]",
-   "message": "test does not isolate one element (held_fixed lacks audience/placement/offer); compare full ads"
-  }
- ],
- "repair_used": true,
- "fallback_used": true,
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
  "citations_dropped": [],
- "violations_after_repair": [
-  {
-   "rule": "cmp.element_not_isolated",
-   "item": "comparisons[0]",
-   "message": "test does not isolate one element (held_fixed lacks audience/placement/offer); compare full ads"
-  }
- ],
+ "violations_after_repair": [],
  "violations_final": [],
  "notes": [],
  "calls": [
@@ -216,40 +193,29 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
-   "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "input_tokens": 1135,
+   "cached_tokens": 1132,
+   "output_tokens": 296,
+   "cost_usd": 0.003079,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3031,
+   "input_tokens": 3013,
    "cached_tokens": 1709,
-   "output_tokens": 979,
-   "cost_usd": 0.012605,
-   "fallback_used": false,
-   "cache_hit": false
-  },
-  {
-   "purpose": "repair",
-   "provider": "openai",
-   "model": "gpt-6.2-sol",
-   "input_tokens": 1496,
-   "cached_tokens": 0,
-   "output_tokens": 929,
-   "cost_usd": 0.012282,
+   "output_tokens": 1053,
+   "cost_usd": 0.013309,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4527,
-  "output": 1908,
-  "cost_usd": 0.024887
+  "input": 4148,
+  "output": 1349,
+  "cost_usd": 0.016388
  },
  "final_row": {
   "case_id": "case_449",
@@ -379,32 +345,47 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_173",
-    "element": "Opening size message",
-    "proposed_change": "Keep the current opener live. In a follow-up test only, replace it with “Check available Air Monarch IV sizes and confirm your size before ordering.”",
+    "element": "Opening caption line",
+    "proposed_change": "Keep the current size reminder in the live ad. In one follow-up test, replace it with: “Select your Air Monarch IV size and confirm it’s available before ordering.”",
     "reference": "“Check available Air Monarch IV sizes before ordering.”",
-    "reason": "The current ad is the lowest-cost eligible California option in the latest review. Test whether prompting shoppers to confirm their size reduces returns without raising the cost per kept order.",
+    "reason": "The full ad had the lowest confirmed cost per kept eligible order in California and passed the latest returns review. Test whether a more explicit size-selection prompt lowers returns without sacrificing cost efficiency.",
     "source_id": "ad_173"
    }
   ],
   "comparisons_json": [
    {
-    "status": "proposed",
+    "status": "analyzed",
+    "comparison_id": "ab-test_449",
     "arms": [
-     "Control: ad_173 current opener",
-     "Challenger: ad_173 opener with a size-confirmation prompt"
+     "arm_01",
+     "arm_02"
     ],
     "varied": [
-     "Opening caption only"
+     "Full ads: incumbent ad_92 versus size-reminder ad_173"
     ],
     "held_fixed": [
-     "Product image",
-     "Remaining caption",
-     "Offer",
-     "Shop Now CTA",
-     "California Instagram Feed audience and delivery settings",
-     "Outcome definition and return window"
+     "Offer and CTA",
+     "Media and original body copy",
+     "Market, channel, and delivery dates",
+     "Mutually exclusive assignment and matched audit window"
     ],
-    "decision_rule": "Switch to the challenger only if, after the return window closes, it has a lower eligible Air Monarch IV return rate than the control, meets the 10.0% return-rate limit, and has no higher confirmed cost per kept eligible Air Monarch IV order.",
+    "finding": "Arm arm_01 (ad_92) had 65 kept eligible orders at $9.83 each and a 9.35% return rate, passing the 10.0% limit. Arm arm_02 (ad_173) had two reported rows: 30 kept orders at $12.78 with 9.09% returns, and 90 at $2.84 with 9.3% returns; both passed. The latest California review reports 120 kept orders at $5.32 each and 9.17% returns for ad_173. The evidence favors ad_173 as a full ad, not the size reminder in isolation."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_173 with the current size reminder",
+     "Challenger: ad_173 with the explicit size-selection prompt"
+    ],
+    "varied": [
+     "Opening caption line only"
+    ],
+    "held_fixed": [
+     "Product image, remaining copy, offer, and Shop Now CTA",
+     "California Instagram feed audience and delivery settings",
+     "Return window and kept eligible order definition"
+    ],
+    "decision_rule": "Switch to the challenger if, after the return window closes, it has a lower confirmed cost per kept eligible Air Monarch IV order than the control and an eligible Air Monarch IV return rate of 10.0% or less. Otherwise retain the control only while it meets the same return-rate limit.",
     "sample_size_per_arm": 2982,
     "power_basis": "two-proportion test on outcomes per click (observed 0.025 vs 0.015), alpha 0.05, power 0.8"
    }
@@ -472,18 +453,18 @@
    },
    {
     "source_id": "ad_173",
-    "detail": "Live size-message reference and lowest confirmed cost per kept order in eligible California delivery."
+    "detail": "Current size reminder and the lowest confirmed California cost per kept eligible order: $5.32, with 9.17% returns."
    },
    {
     "source_id": "ad_92",
-    "detail": "California fallback at $9.83 per kept order and a 9.35% return rate."
+    "detail": "California fallback at $9.83 per kept eligible order and 9.35% returns."
    },
    {
     "source_id": "ab-test_449",
-    "detail": "Completed full-ad comparison with two reported entries for arm_02."
+    "detail": "Completed comparison supports a full-ad choice, not an isolated claim about the opening line."
    }
   ],
-  "rationale": "Put the $125 California budget behind ad_173 to minimize cost per kept eligible Air Monarch IV order after the return window: $5.32 versus $9.83 for ad_92. Its 9.17% return rate passes the 10.0% limit, but the 95% interval of 7.03–11.89% crosses it (n=545). Shift funding to ad_92 if ad_173 no longer meets the return limit or its cost per kept order rises above $9.83, provided ad_92 still meets the limit. Note: 1 model-written item(s) failed verification and were removed."
+  "rationale": "Put the full $125 California budget into ad_173 to minimize cost per eligible Air Monarch IV order kept after the return window. It costs $5.32 per kept order and passes the 10.0% return-rate limit at 9.17%, though its 95% interval of 7.03–11.89% (n=545) crosses the limit. Stop funding ad_173 if it no longer meets the return-rate limit, or shift to ad_92 if ad_173’s cost rises above $9.83 and ad_92 still meets the limit."
  },
- "seconds": 23.7
+ "seconds": 18.1
 }

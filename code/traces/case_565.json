@@ -1,7 +1,7 @@
 {
  "case_id": "case_565",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "5b-full-9b",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -80,12 +80,12 @@
   ],
   "creative_recommendations": [
    {
-    "ad_variant_id": "ad_131",
-    "element": "Opening caption",
-    "proposed_change": "For the follow-up test only, prepend “Create a draft in the sandbox, then publish your first test campaign.” to the incumbent caption without changing the rest of the ad.",
-    "reference": "“New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.”",
-    "reason": "A copy-only challenger would test whether the added opening sentence explains the newer ad's lower reported Texas cost. The completed comparison does not isolate that sentence.",
-    "source_id": "ad_131"
+    "ad_variant_id": "ad_184",
+    "element": "Opening caption sentence",
+    "proposed_change": "Test the original caption against an otherwise identical caption that adds only the draft-to-publish sentence before the original opening.",
+    "reference": "“Create a draft in the sandbox, then publish your first test campaign.”",
+    "reason": "The completed readout supports a full-ad comparison, not a claim that the added sentence caused the result.",
+    "source_id": "ad_184"
    }
   ],
   "comparisons": [
@@ -97,53 +97,53 @@
      "arm_02"
     ],
     "varied": [
-     "Full ad variants: incumbent ad_131 versus newer ad_184"
+     "Full ads: incumbent ad_131 versus newer ad_184; the test does not isolate the opening sentence."
     ],
     "held_fixed": [
      "Offer and CTA",
      "Media and original body copy",
-     "Texas market, LinkedIn channel, and delivery dates",
+     "Market, channel, and delivery dates",
      "Mutually exclusive assignment roster and matched audit window"
     ],
-    "finding": "Assigned arm_01 recorded 55 confirmed verified first publications at $11.20 each; 28/315 failed the first-publication check (8.89%), meeting the 10.0% ceiling. Assigned arm_02 appears in two reported rows: 25 confirmed verified first publications at $14.78 each with 30/355 failures (8.45%), and 85 at $2.90 each with 20/215 failures (9.3%); both met the ceiling. The separate Texas funding row for ad_184 reports 110 confirmed verified first publications at $5.60 each and 50/570 failures (8.77%), also meeting the ceiling. The confirmed outcomes are campaigns that passed publication verification, not drafts; this is a full-ad comparison, not evidence that the opening sentence caused the difference."
+    "finding": "Arm_01 (ad_131) recorded 55 confirmed verified first publications at $11.2 each, with 28 failures out of 315 (8.89%). Arm_02 (ad_184) is reported in two rows under the same assigned arm: 25 confirmed verified first publications at $14.78 each, with 30 failures out of 355 (8.45%), and 85 at $2.9 each, with 20 failures out of 215 (9.3%). Every reported row met the 10.0% failure-rate limit. Separately, the Texas delivery row for ad_184 confirms 110 verified first publications at $5.6 each, with 50 failures out of 570 (8.77%); this supports the spend decision but does not isolate a caption effect."
    },
    {
     "status": "proposed",
     "arms": [
-     "Control: ad_131 with its original caption",
-     "Challenger: ad_131 with the ad_184 opening sentence prepended"
+     "Control: original ad_131 caption",
+     "Treatment: original caption plus the draft-to-publish opening sentence"
     ],
     "varied": [
-     "Presence of the added opening sentence only"
+     "Presence of the draft-to-publish opening sentence only"
     ],
     "held_fixed": [
-     "Image, remaining caption, offer, CTA, and sandbox experience",
-     "Texas eligibility, LinkedIn feed placement, delivery dates, and audit window",
-     "Random assignment to mutually exclusive arms and the same publication verification rule: count one verified first sandbox campaign per eligible marketer"
+     "Texas eligibility, LinkedIn feed, offer, image, CTA, and remaining copy",
+     "Mutually exclusive marketer assignment, concurrent delivery, and a common audit window",
+     "Count one first sandbox campaign that passes publication verification per eligible marketer"
     ],
-    "finding": "Report one settled result per assigned arm rather than treating the repeated arm_02 rows as separate arms. If the copy-only challenger is not ready, keep the supported enrollment allocation and wait for the challenger, a reconciled assignment roster, and settled publication checks before drawing a conclusion about the sentence.",
-    "decision_rule": "Keep the added opener if its confirmed cost per verified first sandbox campaign published is lower than the control's and its first_sandbox_publish_failure_rate is <= 10.0%. Switch future funding to the original caption if it meets the same ceiling and has a lower confirmed cost, or if the challenger exceeds the ceiling; do not fund either arm on pending verification."
+    "finding": "If the edit is not ready, keep the current allocation and wait to judge the caption until the controlled comparison has settled publication-verification results reported once per assigned arm.",
+    "decision_rule": "Switch future Texas funding to the control if its confirmed cost per verified first sandbox publication is lower than the treatment's or the treatment fails the guardrail, provided the control's confirmed first sandbox publish failure rate is at or below 10.0%. Keep the treatment if it has the lower confirmed cost and meets the same 10.0% limit; fund neither if neither establishes that it meets the limit."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "scope_239",
-    "detail": "Texas is eligible and its next-enrollment spend cap is $120."
+    "detail": "Texas is eligible and capped at $120."
    },
    {
     "source_id": "ad_184",
-    "detail": "The newer ad has the lower confirmed Texas cost, $5.60 per verified first publication, and an 8.77% first-publication failure rate."
+    "detail": "The newer ad has the lowest confirmed Texas cost per verified first publication among options that meet the failure-rate limit."
    },
    {
     "source_id": "ad_131",
-    "detail": "The Texas incumbent is the funded alternative at $11.20 per verified first publication and an 8.89% failure rate."
+    "detail": "The eligible Texas fallback costs $11.2 per verified first publication and has an 8.89% failure rate."
    },
    {
     "source_id": "ab-test_565",
-    "detail": "The assigned-arm report lists arm_02 twice and does not isolate a creative element."
+    "detail": "The assigned-arm report has one incumbent row and two rows for the same newer-ad arm; it does not isolate a creative element."
    }
   ],
-  "rationale": "Put the $120 Texas enrollment budget behind ad_184 to minimize cost per verified first sandbox publication: $5.60 versus $11.20 for ad_131. Its 8.77% first-publication failure rate meets the 10.0% ceiling, but the 95% interval of 6.72–11.38% (n=570) crosses it. Switch to ad_131 if ad_184’s failure rate exceeds 10.0% or its cost rises above $11.20, provided ad_131 still meets the failure limit.",
+  "rationale": "Commit Texas’s $120 budget to ad_184 to minimize cost per verified first sandbox publication: $5.6 versus $11.2 for ad_131. Its 8.77% failure rate passes the 10.0% limit, but the 95% interval of 6.72–11.38% (n=570) crosses that limit. Shift funding to ad_131 if ad_184’s failure rate rises above 10.0% or its cost per verified publication rises above $11.2, provided ad_131 still qualifies.",
   "override_evidence": [],
   "asks_for": [
    "allocation",
@@ -175,29 +175,16 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Funding decision applies to the next enrollment.",
    "Count one first sandbox campaign that passes publication verification per eligible marketer."
   ]
  },
- "violations_initial": [
-  {
-   "rule": "cmp.element_not_isolated",
-   "item": "comparisons[0]",
-   "message": "test does not isolate one element (held_fixed lacks audience/placement/offer); compare full ads"
-  }
- ],
- "repair_used": true,
- "fallback_used": true,
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
  "citations_dropped": [],
- "violations_after_repair": [
-  {
-   "rule": "cmp.element_not_isolated",
-   "item": "comparisons[0]",
-   "message": "test does not isolate one element (held_fixed lacks audience/placement/offer); compare full ads"
-  }
- ],
+ "violations_after_repair": [],
  "violations_final": [],
  "notes": [],
  "calls": [
@@ -205,40 +192,29 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
-   "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "input_tokens": 1129,
+   "cached_tokens": 1126,
+   "output_tokens": 276,
+   "cost_usd": 0.002879,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3062,
+   "input_tokens": 3054,
    "cached_tokens": 1709,
-   "output_tokens": 1236,
-   "cost_usd": 0.015237,
-   "fallback_used": false,
-   "cache_hit": false
-  },
-  {
-   "purpose": "repair",
-   "provider": "openai",
-   "model": "gpt-6.2-sol",
-   "input_tokens": 1703,
-   "cached_tokens": 0,
-   "output_tokens": 1243,
-   "cost_usd": 0.015836,
+   "output_tokens": 1165,
+   "cost_usd": 0.014511,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4765,
-  "output": 2479,
-  "cost_usd": 0.031073
+  "input": 4183,
+  "output": 1441,
+  "cost_usd": 0.01739
  },
  "final_row": {
   "case_id": "case_565",
@@ -367,31 +343,49 @@
   ],
   "creative_recommendations_json": [
    {
-    "ad_variant_id": "ad_131",
-    "element": "Opening caption",
-    "proposed_change": "For the follow-up test only, prepend “Create a draft in the sandbox, then publish your first test campaign.” to the incumbent caption without changing the rest of the ad.",
-    "reference": "“New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.”",
-    "reason": "A copy-only challenger would test whether the added opening sentence explains the newer ad's lower reported Texas cost. The completed comparison does not isolate that sentence.",
-    "source_id": "ad_131"
+    "ad_variant_id": "ad_184",
+    "element": "Opening caption sentence",
+    "proposed_change": "Test the original caption against an otherwise identical caption that adds only the draft-to-publish sentence before the original opening.",
+    "reference": "“Create a draft in the sandbox, then publish your first test campaign.”",
+    "reason": "The completed readout supports a full-ad comparison, not a claim that the added sentence caused the result.",
+    "source_id": "ad_184"
    }
   ],
   "comparisons_json": [
    {
-    "status": "proposed",
+    "status": "analyzed",
+    "comparison_id": "ab-test_565",
     "arms": [
-     "Control: ad_131 with its original caption",
-     "Challenger: ad_131 with the ad_184 opening sentence prepended"
+     "arm_01",
+     "arm_02"
     ],
     "varied": [
-     "Presence of the added opening sentence only"
+     "Full ads: incumbent ad_131 versus newer ad_184; the test does not isolate the opening sentence."
     ],
     "held_fixed": [
-     "Image, remaining caption, offer, CTA, and sandbox experience",
-     "Texas eligibility, LinkedIn feed placement, delivery dates, and audit window",
-     "Random assignment to mutually exclusive arms and the same publication verification rule: count one verified first sandbox campaign per eligible marketer"
+     "Offer and CTA",
+     "Media and original body copy",
+     "Market, channel, and delivery dates",
+     "Mutually exclusive assignment roster and matched audit window"
     ],
-    "finding": "Report one settled result per assigned arm rather than treating the repeated arm_02 rows as separate arms. If the copy-only challenger is not ready, keep the supported enrollment allocation and wait for the challenger, a reconciled assignment roster, and settled publication checks before drawing a conclusion about the sentence.",
-    "decision_rule": "Keep the added opener if its confirmed cost per verified first sandbox campaign published is lower than the control's and its first_sandbox_publish_failure_rate is <= 10.0%. Switch future funding to the original caption if it meets the same ceiling and has a lower confirmed cost, or if the challenger exceeds the ceiling; do not fund either arm on pending verification.",
+    "finding": "Arm_01 (ad_131) recorded 55 confirmed verified first publications at $11.2 each, with 28 failures out of 315 (8.89%). Arm_02 (ad_184) is reported in two rows under the same assigned arm: 25 confirmed verified first publications at $14.78 each, with 30 failures out of 355 (8.45%), and 85 at $2.9 each, with 20 failures out of 215 (9.3%). Every reported row met the 10.0% failure-rate limit. Separately, the Texas delivery row for ad_184 confirms 110 verified first publications at $5.6 each, with 50 failures out of 570 (8.77%); this supports the spend decision but does not isolate a caption effect."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: original ad_131 caption",
+     "Treatment: original caption plus the draft-to-publish opening sentence"
+    ],
+    "varied": [
+     "Presence of the draft-to-publish opening sentence only"
+    ],
+    "held_fixed": [
+     "Texas eligibility, LinkedIn feed, offer, image, CTA, and remaining copy",
+     "Mutually exclusive marketer assignment, concurrent delivery, and a common audit window",
+     "Count one first sandbox campaign that passes publication verification per eligible marketer"
+    ],
+    "finding": "If the edit is not ready, keep the current allocation and wait to judge the caption until the controlled comparison has settled publication-verification results reported once per assigned arm.",
+    "decision_rule": "Switch future Texas funding to the control if its confirmed cost per verified first sandbox publication is lower than the treatment's or the treatment fails the guardrail, provided the control's confirmed first sandbox publish failure rate is at or below 10.0%. Keep the treatment if it has the lower confirmed cost and meets the same 10.0% limit; fund neither if neither establishes that it meets the limit.",
     "sample_size_per_arm": 1206,
     "power_basis": "two-proportion test on outcomes per click (observed 0.050 vs 0.028), alpha 0.05, power 0.8"
    }
@@ -459,18 +453,18 @@
    },
    {
     "source_id": "ad_184",
-    "detail": "The newer ad has the lower confirmed Texas cost, $5.60 per verified first publication, and an 8.77% first-publication failure rate."
+    "detail": "The newer ad has the lowest confirmed Texas cost per verified first publication among options that meet the failure-rate limit."
    },
    {
     "source_id": "ad_131",
-    "detail": "The Texas incumbent is the funded alternative at $11.20 per verified first publication and an 8.89% failure rate."
+    "detail": "The eligible Texas fallback costs $11.2 per verified first publication and has an 8.89% failure rate."
    },
    {
     "source_id": "ab-test_565",
-    "detail": "The assigned-arm report lists arm_02 twice and does not isolate a creative element."
+    "detail": "The assigned-arm report has one incumbent row and two rows for the same newer-ad arm; it does not isolate a creative element."
    }
   ],
-  "rationale": "Put the $120 Texas enrollment budget behind ad_184 to minimize cost per verified first sandbox publication: $5.60 versus $11.20 for ad_131. Its 8.77% first-publication failure rate meets the 10.0% ceiling, but the 95% interval of 6.72–11.38% (n=570) crosses it. Switch to ad_131 if ad_184’s failure rate exceeds 10.0% or its cost rises above $11.20, provided ad_131 still meets the failure limit. Note: 1 model-written item(s) failed verification and were removed."
+  "rationale": "Commit Texas’s $120 budget to ad_184 to minimize cost per verified first sandbox publication: $5.6 versus $11.2 for ad_131. Its 8.77% failure rate passes the 10.0% limit, but the 95% interval of 6.72–11.38% (n=570) crosses that limit. Shift funding to ad_131 if ad_184’s failure rate rises above 10.0% or its cost per verified publication rises above $11.2, provided ad_131 still qualifies."
  },
- "seconds": 30.1
+ "seconds": 18.8
 }

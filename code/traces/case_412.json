@@ -1,7 +1,7 @@
 {
  "case_id": "case_412",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "5b-full-9b",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -15,11 +15,11 @@
  "parser_drops": [
   "ad 'Starbucks pickup ad' not valid"
  ],
- "pack_tokens": 2278,
+ "pack_tokens": 2162,
  "pack_sections": [
   "video"
  ],
- "model_view_tokens": 1070,
+ "model_view_tokens": 954,
  "evidence_ids": [
   "ab-test_412",
   "ad_12",
@@ -41,11 +41,7 @@
   "secondary-report_625",
   "secondary-report_626",
   "secondary-report_627",
-  "secondary-report_628",
-  "video-segment_460",
-  "video-segment_461",
-  "video-segment_462",
-  "video-segment_499"
+  "secondary-report_628"
  ],
  "suggested_allocations": [
   {
@@ -84,7 +80,16 @@
     "allocation_usd": 130.0
    }
   ],
-  "creative_recommendations": [],
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "Opening caption",
+    "proposed_change": "For the follow-up test only, prepend “Choose a pickup time in the Starbucks app before you leave.” to the incumbent caption. Leave the original caption, video, and Install Now CTA unchanged. Run ad_146 unchanged for the next booking.",
+    "reference": "ad_146 opening line: “Choose a pickup time in the Starbucks app before you leave.”",
+    "reason": "Retesting the exact opening with randomized assignment within each delivery block can separate its effect from differences between blocks.",
+    "source_id": "ad_146"
+   }
+  ],
   "comparisons": [
    {
     "status": "analyzed",
@@ -94,61 +99,63 @@
      "arm_02"
     ],
     "varied": [
-     "Full delivered ad versions; the added opening line was not isolated from delivery-block effects."
+     "Full ad versions as delivered; the added opening was not isolated"
     ],
     "held_fixed": [
-     "Offer",
-     "CTA",
-     "Media",
-     "Original body copy",
-     "Market",
-     "Channel",
-     "Delivery dates",
-     "Mutually exclusive assignment roster",
-     "Matched audit window"
+     "Offer and CTA",
+     "Media and original body copy",
+     "Market, channel, and delivery dates",
+     "Mutually exclusive assignment roster and matched audit window"
     ],
-    "finding": "Incumbent arm_01 cost $8.46 per confirmed first fulfilled attributed app order, with 8.73% seven-day uninstall. Arm_02 cost $11.00 per order with 8.0% uninstall in one delivery block and $2.44 per order with 10.0% uninstall in the other. Both arms met the 10.0% limit in all reported results, but arm_02 was more expensive than the incumbent in one block and less expensive in the other. The pooled Seattle result supports booking ad_146 as a full ad, not crediting its opening line with the lift."
+    "finding": "Arm_01 (ad_13) cost $8.46 per confirmed outcome with 8.73% seven-day uninstall. Arm_02 (ad_146) cost $4.58 overall with 8.89% uninstall; its two delivery blocks cost $11.00 and $2.44 per outcome, with 8.0% and 10.0% uninstall, respectively. Both arms and both reported blocks met the ≤10.0% limit. The new version was cheaper overall, but one block was above the incumbent’s reported cost and the other was below it. No block-matched incumbent results are reported, so the full-ad result supports booking ad_146 but does not establish that the opening caused the lift."
    },
    {
     "status": "proposed",
     "arms": [
-     "Original opening (ad_13)",
-     "Pickup-time opening (ad_146)"
+     "Control: ad_13 original caption",
+     "Treatment: ad_13 with the exact ad_146 opening prepended"
     ],
     "varied": [
-     "Presence of the opening line “Choose a pickup time in the Starbucks app before you leave.”"
+     "Presence of the opening line only"
     ],
     "held_fixed": [
-     "Randomize eligible users to both arms concurrently within each Seattle delivery block and keep assignments mutually exclusive",
-     "Keep the audience, placements, delivery settings, video, original body copy, offer, and CTA the same",
-     "Use identical attribution and audit windows; count only the first paid app order from an attributed new install that a participating store fulfills"
+     "Video, original caption body, offer, and Install Now CTA",
+     "Seattle iOS Facebook Feed audience, placements, and schedule",
+     "Delivery settings and budget by arm within each block",
+     "Outcome attribution and seven-day uninstall measurement windows"
     ],
-    "decision_rule": "Switch the next Seattle booking to the original opening if it has a confirmed seven-day uninstall rate of 10.0% or less and either costs less per confirmed first fulfilled attributed app order than the pickup-time opening or the pickup-time opening fails to establish that it meets the uninstall limit. If neither arm establishes that it meets the limit, fund neither."
+    "finding": "Randomize eligible users to mutually exclusive arms within each Seattle delivery block rather than assigning by block. Run both arms concurrently and report results by block and overall.",
+    "decision_rule": "Keep the added opening only if its cost per confirmed first paid app order from an attributed new install fulfilled by a participating store is lower than the control’s and its confirmed seven-day uninstall rate is ≤10.0%. Switch to the original caption if it meets the uninstall limit and the treatment fails to establish compliance, or if both pass and the original has the lower cost per confirmed outcome. Fund neither if neither establishes compliance."
    }
   ],
   "evidence_refs": [
    {
-    "source_id": "scope_135",
-    "detail": "Eligible Seattle booking scope."
+    "source_id": "ab-test_412",
+    "detail": "The two treatment blocks give different cost results against the reported incumbent aggregate; the completed test does not isolate the opening."
    },
    {
     "source_id": "ad_146",
-    "detail": "Lowest observed Seattle cost per confirmed qualifying order; the observed uninstall rate passes, but its interval crosses the limit."
+    "detail": "The lowest-cost eligible Seattle version meeting the observed uninstall limit; its exact opening is the proposed test variable."
    },
    {
     "source_id": "ad_13",
-    "detail": "Seattle incumbent and fallback with a confirmed passing uninstall rate."
+    "detail": "Seattle incumbent and proposed control; $8.46 per confirmed outcome and 8.73% seven-day uninstall."
    },
    {
-    "source_id": "ab-test_412",
-    "detail": "The added-opening version performed differently across its two delivery blocks; the test did not isolate the opening."
+    "source_id": "scope_135",
+    "detail": "Eligible Seattle booking and the market for the randomized follow-up."
+   },
+   {
+    "source_id": "scope_136",
+    "detail": "Boston is ineligible for this booking and is not a comparable benchmark for the Seattle caption claim."
    }
   ],
-  "rationale": "Put Seattle’s $130 budget into ad_146 to minimize cost per confirmed first paid app order from an attributed new install fulfilled by a participating store: $4.58 versus $8.46 for ad_13. Its seven-day uninstall rate of 8.89% meets the 10.0% limit, but the 95% interval of 7.02–11.19% crosses it. Book the full ad without crediting the caption; repeat the test in Seattle with both versions randomized within each delivery block. Switch to ad_13 if ad_146’s cost per qualifying order rises above $8.46 or it no longer establishes that seven-day uninstall is at or below 10.0%, provided ad_13 still qualifies.",
+  "rationale": "Use Seattle’s $130 on ad_146 at $4.58 per confirmed first paid app order from an attributed new install fulfilled by a participating store. Its seven-day uninstall rate is 8.89% against the ≤10.0% limit, but the 95% interval of 7.02–11.19% crosses the limit. Keep ad_146 while it meets the limit and is the lowest-cost option; switch to ad_13 if it still qualifies and ad_146 no longer establishes compliance or rises above $8.46 per outcome.",
   "override_evidence": [],
   "asks_for": [
    "completed_test_analysis",
    "diagnosis",
+   "creative_edit",
    "ab_test_proposal"
   ]
  },
@@ -158,6 +165,7 @@
   "asks_for": [
    "completed_test_analysis",
    "diagnosis",
+   "creative_edit",
    "ab_test_proposal"
   ],
   "per_ad_unit_values": [],
@@ -176,29 +184,17 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Use one ad version for Seattle's next booking.",
+   "Use one ad version for the next Seattle booking.",
    "Count only the first paid app order from an attributed new install, and only if a participating store fulfills it."
   ]
  },
- "violations_initial": [
-  {
-   "rule": "cmp.element_not_isolated",
-   "item": "comparisons[0]",
-   "message": "test does not isolate one element (held_fixed lacks audience/placement/offer); compare full ads"
-  }
- ],
- "repair_used": true,
- "fallback_used": true,
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
  "citations_dropped": [],
- "violations_after_repair": [
-  {
-   "rule": "cmp.element_not_isolated",
-   "item": "comparisons[0]",
-   "message": "test does not isolate one element (held_fixed lacks audience/placement/offer); compare full ads"
-  }
- ],
+ "violations_after_repair": [],
  "violations_final": [],
  "notes": [],
  "calls": [
@@ -206,40 +202,29 @@
    "purpose": "parse_question",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 0,
-   "cached_tokens": 0,
-   "output_tokens": 0,
-   "cost_usd": 0.0,
+   "input_tokens": 1126,
+   "cached_tokens": 1123,
+   "output_tokens": 378,
+   "cost_usd": 0.003898,
    "fallback_used": false,
-   "cache_hit": true
+   "cache_hit": false
   },
   {
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3153,
+   "input_tokens": 3016,
    "cached_tokens": 1709,
-   "output_tokens": 935,
-   "cost_usd": 0.012409,
-   "fallback_used": false,
-   "cache_hit": false
-  },
-  {
-   "purpose": "repair",
-   "provider": "openai",
-   "model": "gpt-6.2-sol",
-   "input_tokens": 1503,
-   "cached_tokens": 0,
-   "output_tokens": 898,
-   "cost_usd": 0.011986,
+   "output_tokens": 1207,
+   "cost_usd": 0.014855,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 4656,
-  "output": 1833,
-  "cost_usd": 0.024395
+  "input": 4142,
+  "output": 1585,
+  "cost_usd": 0.018753
  },
  "final_row": {
   "case_id": "case_412",
@@ -366,23 +351,52 @@
     }
    }
   ],
-  "creative_recommendations_json": [],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "Opening caption",
+    "proposed_change": "For the follow-up test only, prepend “Choose a pickup time in the Starbucks app before you leave.” to the incumbent caption. Leave the original caption, video, and Install Now CTA unchanged. Run ad_146 unchanged for the next booking.",
+    "reference": "ad_146 opening line: “Choose a pickup time in the Starbucks app before you leave.”",
+    "reason": "Retesting the exact opening with randomized assignment within each delivery block can separate its effect from differences between blocks.",
+    "source_id": "ad_146"
+   }
+  ],
   "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_412",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Full ad versions as delivered; the added opening was not isolated"
+    ],
+    "held_fixed": [
+     "Offer and CTA",
+     "Media and original body copy",
+     "Market, channel, and delivery dates",
+     "Mutually exclusive assignment roster and matched audit window"
+    ],
+    "finding": "Arm_01 (ad_13) cost $8.46 per confirmed outcome with 8.73% seven-day uninstall. Arm_02 (ad_146) cost $4.58 overall with 8.89% uninstall; its two delivery blocks cost $11.00 and $2.44 per outcome, with 8.0% and 10.0% uninstall, respectively. Both arms and both reported blocks met the ≤10.0% limit. The new version was cheaper overall, but one block was above the incumbent’s reported cost and the other was below it. No block-matched incumbent results are reported, so the full-ad result supports booking ad_146 but does not establish that the opening caused the lift."
+   },
    {
     "status": "proposed",
     "arms": [
-     "Original opening (ad_13)",
-     "Pickup-time opening (ad_146)"
+     "Control: ad_13 original caption",
+     "Treatment: ad_13 with the exact ad_146 opening prepended"
     ],
     "varied": [
-     "Presence of the opening line “Choose a pickup time in the Starbucks app before you leave.”"
+     "Presence of the opening line only"
     ],
     "held_fixed": [
-     "Randomize eligible users to both arms concurrently within each Seattle delivery block and keep assignments mutually exclusive",
-     "Keep the audience, placements, delivery settings, video, original body copy, offer, and CTA the same",
-     "Use identical attribution and audit windows; count only the first paid app order from an attributed new install that a participating store fulfills"
+     "Video, original caption body, offer, and Install Now CTA",
+     "Seattle iOS Facebook Feed audience, placements, and schedule",
+     "Delivery settings and budget by arm within each block",
+     "Outcome attribution and seven-day uninstall measurement windows"
     ],
-    "decision_rule": "Switch the next Seattle booking to the original opening if it has a confirmed seven-day uninstall rate of 10.0% or less and either costs less per confirmed first fulfilled attributed app order than the pickup-time opening or the pickup-time opening fails to establish that it meets the uninstall limit. If neither arm establishes that it meets the limit, fund neither.",
+    "finding": "Randomize eligible users to mutually exclusive arms within each Seattle delivery block rather than assigning by block. Run both arms concurrently and report results by block and overall.",
+    "decision_rule": "Keep the added opening only if its cost per confirmed first paid app order from an attributed new install fulfilled by a participating store is lower than the control’s and its confirmed seven-day uninstall rate is ≤10.0%. Switch to the original caption if it meets the uninstall limit and the treatment fails to establish compliance, or if both pass and the original has the lower cost per confirmed outcome. Fund neither if neither establishes compliance.",
     "sample_size_per_arm": 3417,
     "power_basis": "two-proportion test on outcomes per click (observed 0.033 vs 0.022), alpha 0.05, power 0.8"
    }
@@ -449,19 +463,19 @@
     "detail": "seven_day_uninstall_rate for ad_146 in scope_135: 64 of 720 (8.89%), status confirmed."
    },
    {
+    "source_id": "ab-test_412",
+    "detail": "The two treatment blocks give different cost results against the reported incumbent aggregate; the completed test does not isolate the opening."
+   },
+   {
     "source_id": "ad_146",
-    "detail": "Lowest observed Seattle cost per confirmed qualifying order; the observed uninstall rate passes, but its interval crosses the limit."
+    "detail": "The lowest-cost eligible Seattle version meeting the observed uninstall limit; its exact opening is the proposed test variable."
    },
    {
     "source_id": "ad_13",
-    "detail": "Seattle incumbent and fallback with a confirmed passing uninstall rate."
-   },
-   {
-    "source_id": "ab-test_412",
-    "detail": "The added-opening version performed differently across its two delivery blocks; the test did not isolate the opening."
+    "detail": "Seattle incumbent and proposed control; $8.46 per confirmed outcome and 8.73% seven-day uninstall."
    }
   ],
-  "rationale": "Put Seattle’s $130 budget into ad_146 to minimize cost per confirmed first paid app order from an attributed new install fulfilled by a participating store: $4.58 versus $8.46 for ad_13. Its seven-day uninstall rate of 8.89% meets the 10.0% limit, but the 95% interval of 7.02–11.19% crosses it. Book the full ad without crediting the caption; repeat the test in Seattle with both versions randomized within each delivery block. Switch to ad_13 if ad_146’s cost per qualifying order rises above $8.46 or it no longer establishes that seven-day uninstall is at or below 10.0%, provided ad_13 still qualifies. Note: 1 model-written item(s) failed verification and were removed."
+  "rationale": "Use Seattle’s $130 on ad_146 at $4.58 per confirmed first paid app order from an attributed new install fulfilled by a participating store. Its seven-day uninstall rate is 8.89% against the ≤10.0% limit, but the 95% interval of 7.02–11.19% crosses the limit. Keep ad_146 while it meets the limit and is the lowest-cost option; switch to ad_13 if it still qualifies and ad_146 no longer establishes compliance or rises above $8.46 per outcome."
  },
- "seconds": 23.4
+ "seconds": 20.3
 }

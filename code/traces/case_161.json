@@ -1,7 +1,7 @@
 {
  "case_id": "case_161",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "5b-full-9b",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -12,9 +12,7 @@
    "groq:openai/gpt-oss-20b"
   ]
  },
- "parser_drops": [
-  "ad 'Nike' not valid"
- ],
+ "parser_drops": [],
  "pack_tokens": 2196,
  "pack_sections": [
   "video"
@@ -83,10 +81,10 @@
   "creative_recommendations": [
    {
     "ad_variant_id": "ad_92",
-    "element": "Opening caption line",
-    "proposed_change": "Keep the original opening line live. In the follow-up only, add “Between sizes? Check the Nike size guide before choosing your Air Monarch IV size.” before the original line.",
-    "reference": "ad_92 opens with “A trainer for days on and off the field.”",
-    "reason": "The incumbent passes the latest returns review. Test fit guidance rather than availability alone to see whether it lowers return risk while improving cost per kept order.",
+    "element": "Opening caption sentence",
+    "proposed_change": "Keep the current opening live. In a follow-up only, test adding “Compare your foot measurements with the Nike size guide before choosing your Air Monarch IV size.” before the current opening.",
+    "reference": "“A trainer for days on and off the field.”",
+    "reason": "The incumbent meets the return-rate limit. The tested availability reminder is part of a lower-cost ad that fails the limit overall; a size-guide prompt is an untested way to address fit before purchase.",
     "source_id": "ad_92"
    }
   ],
@@ -99,53 +97,52 @@
      "arm_02"
     ],
     "varied": [
-     "Full ad variants: original caption versus a caption with an added size-availability opener"
+     "Full ad variants: incumbent ad_92 versus ad_173 with the added size-availability opener; the comparison does not isolate the opener."
     ],
     "held_fixed": [
      "Offer and CTA",
      "Media and original body copy",
-     "Market, channel, and delivery dates",
-     "Mutually exclusive assignment and matched audit window"
+     "Market, channel and delivery dates",
+     "Mutually exclusive assignment roster and matched audit window"
     ],
-    "finding": "The completed comparison supports a better overall sales result for the full ad_173 variant, not an isolated effect of the added line. In the latest California review, arm_01 (ad_92) had 65 kept eligible orders at $9.83 each and a 9.35% return rate (50/535), passing the 10.0% limit. Arm_02 (ad_173) had 113 at $5.65 each overall but a 10.46% return rate (57/545), failing the limit. Its reported slices differed: 30 kept orders at $12.78 each and 9.09% returns (30/330), which passed, versus 83 at $3.08 each and 12.56% returns (27/215), which failed."
+    "finding": "arm_01 (ad_92) recorded 65 kept eligible orders at $9.83 each and a 9.35% return rate (50/535), meeting the 10.0% limit. arm_02 (ad_173) recorded 113 kept eligible orders at $5.65 each overall, but its 10.46% return rate (57/545) failed the limit. Its two reported rows were 30 kept orders at $12.78 each with 9.09% returns (30/330, passed) and 83 at $3.08 each with 12.56% returns (27/215, failed). The comparison supports the lower cost of the full ad_173 variant overall, not a causal claim about the opener or a decision to ship it."
    },
    {
     "status": "proposed",
     "arms": [
-     "Control: ad_92 unchanged",
-     "Challenger: ad_92 with the fit-guidance opener"
+     "Control: unchanged ad_92",
+     "Challenger: ad_92 with the size-guide prompt before the current opening"
     ],
     "varied": [
-     "Addition of the fit-guidance sentence before the original opening line"
+     "Presence of the size-guide prompt at the start of the caption"
     ],
     "held_fixed": [
-     "Original caption after the added line",
-     "Product image, offer, and Shop Now CTA",
-     "California Instagram Feed audience and placement",
-     "Concurrent delivery, mutually exclusive assignment, and matched return windows"
+     "Image, original caption, offer and Shop Now CTA",
+     "California Instagram Feed audience and delivery window",
+     "Mutually exclusive assignment and the same settled return window and eligibility rules"
     ],
-    "decision_rule": "Switch to the challenger only if, after the return window closes, it has a lower confirmed cost per kept eligible Air Monarch IV order than the concurrent control and a confirmed eligible Air Monarch IV return rate of 10.0% or less."
+    "decision_rule": "Switch to the challenger only if, after the return window closes, its confirmed cost per kept eligible Air Monarch IV order is lower than the concurrent control’s and its eligible Air Monarch IV return rate is at or below 10.0%. Count one kept eligible order once."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "scope_208",
-    "detail": "Eligible California Instagram Feed scope with a $125 spending cap."
+    "detail": "Eligible California Instagram Feed placement with a $125 spend cap."
    },
    {
     "source_id": "ad_92",
-    "detail": "Incumbent with the original opening line; passes the latest returns limit."
+    "detail": "Funded incumbent and source of the opening line retained for launch."
    },
    {
     "source_id": "ad_173",
-    "detail": "Size-availability variant with lower cost per kept order but a return rate above the limit."
+    "detail": "Lower overall cost per kept order, but the settled return rate exceeds the limit."
    },
    {
     "source_id": "ab-test_161",
-    "detail": "Completed full-ad comparison; the two reported challenger slices fall on opposite sides of the return limit."
+    "detail": "Completed full-ad comparison, including both reported rows for arm_02."
    }
   ],
-  "rationale": "Put the full $125 California budget behind ad_92 to minimize cost per kept eligible Air Monarch IV order after the return window: $9.83 at a 9.35% return rate, within the 10.0% limit. Its 95% return-rate interval of 7.16%–12.11% crosses the limit (n=535). Keep ad_92 funded while it stays at or below 10.0%, but switch to ad_173 if its return rate falls from 10.46% to 10.0% or less and it retains its $5.65 cost advantage.",
+  "rationale": "Put California’s $125 budget into ad_92 to minimize cost per kept eligible Air Monarch IV order after the return window: $9.83 at a 9.35% return rate, below the 10.0% limit. Its 95% return-rate interval of 7.16–12.11% crosses the limit, while ad_173 is cheaper at $5.65 but fails at 10.46%. Keep ad_92 funded while it stays at or below 10.0%; switch to ad_173 if its confirmed return rate reaches 10.0% or lower and it retains the cost advantage.",
   "override_evidence": [],
   "asks_for": [
    "creative_edit",
@@ -178,30 +175,16 @@
   "ads_named": [],
   "constraints": [
    "Count one kept eligible Air Monarch IV order after the return window.",
-   "Use the completed comparison and latest returns review to decide what goes live.",
-   "State what the completed test supports even if the better sales result cannot ship.",
    "If needed, propose one follow-up to reduce return risk."
   ]
  },
- "violations_initial": [
-  {
-   "rule": "cmp.element_not_isolated",
-   "item": "comparisons[0]",
-   "message": "test does not isolate one element (held_fixed lacks audience/placement/offer); compare full ads"
-  }
- ],
- "repair_used": true,
- "fallback_used": true,
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
  "citations_dropped": [],
- "violations_after_repair": [
-  {
-   "rule": "cmp.element_not_isolated",
-   "item": "comparisons[0]",
-   "message": "test does not isolate one element (held_fixed lacks audience/placement/offer); compare full ads"
-  }
- ],
+ "violations_after_repair": [],
  "violations_final": [],
  "notes": [],
  "calls": [
@@ -211,8 +194,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1135,
    "cached_tokens": 0,
-   "output_tokens": 430,
-   "cost_usd": 0.00657,
+   "output_tokens": 249,
+   "cost_usd": 0.00476,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -220,29 +203,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3094,
+   "input_tokens": 3065,
    "cached_tokens": 1709,
-   "output_tokens": 974,
-   "cost_usd": 0.012681,
-   "fallback_used": false,
-   "cache_hit": false
-  },
-  {
-   "purpose": "repair",
-   "provider": "openai",
-   "model": "gpt-6.2-sol",
-   "input_tokens": 1580,
-   "cached_tokens": 0,
-   "output_tokens": 1005,
-   "cost_usd": 0.01321,
+   "output_tokens": 990,
+   "cost_usd": 0.012783,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 5809,
-  "output": 2409,
-  "cost_usd": 0.032461
+  "input": 4200,
+  "output": 1239,
+  "cost_usd": 0.017543
  },
  "final_row": {
   "case_id": "case_161",
@@ -372,30 +344,47 @@
   "creative_recommendations_json": [
    {
     "ad_variant_id": "ad_92",
-    "element": "Opening caption line",
-    "proposed_change": "Keep the original opening line live. In the follow-up only, add “Between sizes? Check the Nike size guide before choosing your Air Monarch IV size.” before the original line.",
-    "reference": "ad_92 opens with “A trainer for days on and off the field.”",
-    "reason": "The incumbent passes the latest returns review. Test fit guidance rather than availability alone to see whether it lowers return risk while improving cost per kept order.",
+    "element": "Opening caption sentence",
+    "proposed_change": "Keep the current opening live. In a follow-up only, test adding “Compare your foot measurements with the Nike size guide before choosing your Air Monarch IV size.” before the current opening.",
+    "reference": "“A trainer for days on and off the field.”",
+    "reason": "The incumbent meets the return-rate limit. The tested availability reminder is part of a lower-cost ad that fails the limit overall; a size-guide prompt is an untested way to address fit before purchase.",
     "source_id": "ad_92"
    }
   ],
   "comparisons_json": [
    {
-    "status": "proposed",
+    "status": "analyzed",
+    "comparison_id": "ab-test_161",
     "arms": [
-     "Control: ad_92 unchanged",
-     "Challenger: ad_92 with the fit-guidance opener"
+     "arm_01",
+     "arm_02"
     ],
     "varied": [
-     "Addition of the fit-guidance sentence before the original opening line"
+     "Full ad variants: incumbent ad_92 versus ad_173 with the added size-availability opener; the comparison does not isolate the opener."
     ],
     "held_fixed": [
-     "Original caption after the added line",
-     "Product image, offer, and Shop Now CTA",
-     "California Instagram Feed audience and placement",
-     "Concurrent delivery, mutually exclusive assignment, and matched return windows"
+     "Offer and CTA",
+     "Media and original body copy",
+     "Market, channel and delivery dates",
+     "Mutually exclusive assignment roster and matched audit window"
     ],
-    "decision_rule": "Switch to the challenger only if, after the return window closes, it has a lower confirmed cost per kept eligible Air Monarch IV order than the concurrent control and a confirmed eligible Air Monarch IV return rate of 10.0% or less.",
+    "finding": "arm_01 (ad_92) recorded 65 kept eligible orders at $9.83 each and a 9.35% return rate (50/535), meeting the 10.0% limit. arm_02 (ad_173) recorded 113 kept eligible orders at $5.65 each overall, but its 10.46% return rate (57/545) failed the limit. Its two reported rows were 30 kept orders at $12.78 each with 9.09% returns (30/330, passed) and 83 at $3.08 each with 12.56% returns (27/215, failed). The comparison supports the lower cost of the full ad_173 variant overall, not a causal claim about the opener or a decision to ship it."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: unchanged ad_92",
+     "Challenger: ad_92 with the size-guide prompt before the current opening"
+    ],
+    "varied": [
+     "Presence of the size-guide prompt at the start of the caption"
+    ],
+    "held_fixed": [
+     "Image, original caption, offer and Shop Now CTA",
+     "California Instagram Feed audience and delivery window",
+     "Mutually exclusive assignment and the same settled return window and eligibility rules"
+    ],
+    "decision_rule": "Switch to the challenger only if, after the return window closes, its confirmed cost per kept eligible Air Monarch IV order is lower than the concurrent control’s and its eligible Air Monarch IV return rate is at or below 10.0%. Count one kept eligible order once.",
     "sample_size_per_arm": 2982,
     "power_basis": "two-proportion test on outcomes per click (observed 0.025 vs 0.015), alpha 0.05, power 0.8"
    }
@@ -463,18 +452,18 @@
    },
    {
     "source_id": "ad_92",
-    "detail": "Incumbent with the original opening line; passes the latest returns limit."
+    "detail": "Funded incumbent and source of the opening line retained for launch."
    },
    {
     "source_id": "ad_173",
-    "detail": "Size-availability variant with lower cost per kept order but a return rate above the limit."
+    "detail": "Lower overall cost per kept order, but the settled return rate exceeds the limit."
    },
    {
     "source_id": "ab-test_161",
-    "detail": "Completed full-ad comparison; the two reported challenger slices fall on opposite sides of the return limit."
+    "detail": "Completed full-ad comparison, including both reported rows for arm_02."
    }
   ],
-  "rationale": "Put the full $125 California budget behind ad_92 to minimize cost per kept eligible Air Monarch IV order after the return window: $9.83 at a 9.35% return rate, within the 10.0% limit. Its 95% return-rate interval of 7.16%–12.11% crosses the limit (n=535). Keep ad_92 funded while it stays at or below 10.0%, but switch to ad_173 if its return rate falls from 10.46% to 10.0% or less and it retains its $5.65 cost advantage. Note: 1 model-written item(s) failed verification and were removed."
+  "rationale": "Put California’s $125 budget into ad_92 to minimize cost per kept eligible Air Monarch IV order after the return window: $9.83 at a 9.35% return rate, below the 10.0% limit. Its 95% return-rate interval of 7.16–12.11% crosses the limit, while ad_173 is cheaper at $5.65 but fails at 10.46%. Keep ad_92 funded while it stays at or below 10.0%; switch to ad_173 if its confirmed return rate reaches 10.0% or lower and it retains the cost advantage."
  },
- "seconds": 31.1
+ "seconds": 18.1
 }

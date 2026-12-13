@@ -1,7 +1,7 @@
 {
  "case_id": "case_219",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "5b-full-9b",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -15,11 +15,11 @@
  "parser_drops": [
   "ad 'Starbucks pickup ad' not valid"
  ],
- "pack_tokens": 2499,
+ "pack_tokens": 2383,
  "pack_sections": [
   "video"
  ],
- "model_view_tokens": 1130,
+ "model_view_tokens": 1014,
  "evidence_ids": [
   "ab-test_219",
   "ad_12",
@@ -42,11 +42,7 @@
   "secondary-report_629",
   "secondary-report_630",
   "secondary-report_631",
-  "secondary-report_632",
-  "video-segment_460",
-  "video-segment_461",
-  "video-segment_462",
-  "video-segment_499"
+  "secondary-report_632"
  ],
  "suggested_allocations": [
   {
@@ -95,58 +91,66 @@
      "arm_02"
     ],
     "varied": [
-     "Full ad versions as delivered: opening caption and audience assignment"
+     "Full ad version",
+     "Eligibility cohort assignment"
     ],
     "held_fixed": [
      "Offer",
      "CTA",
-     "Media",
+     "Video",
      "Original body copy",
      "Market",
      "Channel",
      "Delivery dates"
     ],
-    "finding": "In eligible Seattle delivery (scope_137), arm_01 (ad_13) cost $8.46 per confirmed first fulfilled attributed app order with 8.73% seven-day uninstalls, while arm_02 (ad_146) cost $11.00 with 8.0%; both met the <= 10.0% limit. In the ineligible open-prospecting block (scope_139), arm_02 cost $2.44 with 10.0% seven-day uninstalls, meeting the rate limit, but arm_01 had no delivery there. The lower cost in that block does not establish caption lift: the completed test compared the ads as delivered and did not isolate the opening."
+    "finding": "In eligible Seattle delivery (scope_137), arm_01 (ad_13) cost $8.46 per confirmed order and had an 8.73% seven-day uninstall rate; arm_02 (ad_146) cost $11.00 and had an 8.0% rate. Both met the 10.0% limit. In the separate, ineligible Seattle prospecting block (scope_139), arm_02 cost $2.44 per confirmed order and had a 10.0% uninstall rate, meeting the limit exactly, but arm_01 did not run there. The incumbent was cheaper in the shared eligible cohort, and the uneven assignment means the reported lift cannot be credited to the new opening."
    },
    {
     "status": "proposed",
     "arms": [
-     "Original opening (ad_13)",
-     "Pickup-time opening (ad_146)"
+     "ad_13: original caption",
+     "ad_146: pickup-time opening"
     ],
     "varied": [
-     "Opening caption only: add “Choose a pickup time in the Starbucks app before you leave.” before the original first sentence"
+     "Presence of the opening sentence “Choose a pickup time in the Starbucks app before you leave.”"
     ],
     "held_fixed": [
-     "Randomize both arms within the same eligible Seattle iPhone pickup audience (scope_137), with neither arm assigned to open prospecting",
-     "Facebook Feed placement and delivery window",
-     "Media, original body copy, offer and Install Now CTA",
-     "Attribution and fulfillment rules: count only the first paid app order from an attributed new install, fulfilled by a participating store"
+     "Eligible Seattle iPhone pickup audience (scope_137), randomly split into mutually exclusive arms",
+     "Facebook Feed placement",
+     "Delivery window",
+     "Budget and bidding settings",
+     "Video",
+     "Original body copy",
+     "Offer",
+     "Install Now CTA",
+     "Attribution and fulfillment rules"
     ],
-    "decision_rule": "Switch to the pickup-time opening if the randomized Seattle test shows a lower confirmed cost per first fulfilled attributed app order than the original opening and the pickup-time arm establishes a seven-day uninstall rate of <= 10.0%; pending or unavailable results do not qualify."
+    "finding": "Randomly assign both versions within the same eligible Seattle audience rather than giving either version a separate prospecting block. Count only the first paid app order from an attributed new install when a participating store fulfills it, and wait for confirmed seven-day uninstall results.",
+    "decision_rule": "Switch the Seattle booking to ad_146 if its confirmed seven-day uninstall rate is at or below 10.0% and its cost per confirmed first fulfilled attributed app order is lower than ad_13's, or if ad_146 passes the limit with a confirmed cost and ad_13 fails it. Do not promote a version with a pending or unavailable uninstall rate."
    }
   ],
   "evidence_refs": [
    {
-    "source_id": "ab-test_219",
-    "detail": "Both versions ran in the eligible Seattle block, but only the pickup-time version ran in open prospecting, so the reported lift cannot be credited to the caption."
-   },
-   {
     "source_id": "scope_137",
-    "detail": "Eligible Seattle iPhone pickup audience for the next booking and the randomized retest."
+    "detail": "The eligible Seattle booking scope supports the full $130 allocation to one version."
    },
    {
     "source_id": "scope_139",
-    "detail": "Ineligible Seattle open-prospecting audience; its result does not support the booking decision."
+    "detail": "The open-prospecting block is outside the eligible cohort and ran only the challenger in the completed test."
    },
    {
-    "source_id": "ad_13",
-    "detail": "Lowest confirmed cost per qualifying order among eligible Seattle versions that meet the observed uninstall limit."
+    "source_id": "ab-test_219",
+    "detail": "The shared eligible block favors the incumbent on cost; the unmatched prospecting block prevents attributing the reported lift to the caption opening."
+   },
+   {
+    "source_id": "ad_146",
+    "detail": "The challenger adds a pickup-time sentence before the original caption."
    }
   ],
-  "rationale": "Put Seattle’s full $130 booking into ad_13, which has the lowest eligible cost per first fulfilled attributed app order at $8.46. Its 8.73% seven-day uninstall rate passes the <= 10.0% limit, but the 95% interval of 7.14–10.63% (n=1008) crosses it. Keep ad_13 while it meets the uninstall limit; if its cost rises above $11.00 while ad_146 still qualifies, switch funding to ad_146.",
+  "rationale": "Book only ad_13 for the $130 Seattle budget: it has the lowest eligible cost per confirmed first fulfilled attributed app order at $8.46. Its seven-day uninstall rate of 8.73% passes the 10.0% limit, but the 95% interval of 7.14–10.63% crosses that limit. Keep ad_13 while it passes the uninstall limit and remains the lowest-cost eligible version; at current challenger results, shift to ad_146 if ad_13 exceeds the limit or its cost rises above $11.00.",
   "override_evidence": [],
   "asks_for": [
+   "allocation",
    "completed_test_analysis",
    "diagnosis",
    "ab_test_proposal"
@@ -154,8 +158,9 @@
  },
  "asks_declared_by_planner": false,
  "parsed": {
-  "question_type": "claim_check",
+  "question_type": "test_followup",
   "asks_for": [
+   "allocation",
    "completed_test_analysis",
    "diagnosis",
    "ab_test_proposal"
@@ -176,29 +181,17 @@
   ],
   "ads_named": [],
   "constraints": [
-   "Use one ad version for Seattle's next booking.",
+   "Use one ad version for the next Seattle booking.",
    "Count only the first paid app order from an attributed new install, and only if a participating store fulfills it."
   ]
  },
- "violations_initial": [
-  {
-   "rule": "cmp.element_not_isolated",
-   "item": "comparisons[0]",
-   "message": "test does not isolate one element (held_fixed lacks audience/placement/offer); compare full ads"
-  }
- ],
- "repair_used": true,
- "fallback_used": true,
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
  "citations_dropped": [],
- "violations_after_repair": [
-  {
-   "rule": "cmp.element_not_isolated",
-   "item": "comparisons[0]",
-   "message": "test does not isolate one element (held_fixed lacks audience/placement/offer); compare full ads"
-  }
- ],
+ "violations_after_repair": [],
  "violations_final": [],
  "notes": [],
  "calls": [
@@ -208,8 +201,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1126,
    "cached_tokens": 0,
-   "output_tokens": 342,
-   "cost_usd": 0.005672,
+   "output_tokens": 425,
+   "cost_usd": 0.006502,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -217,29 +210,18 @@
    "purpose": "plan",
    "provider": "openai",
    "model": "gpt-6.2-sol",
-   "input_tokens": 3231,
+   "input_tokens": 3089,
    "cached_tokens": 1709,
-   "output_tokens": 855,
-   "cost_usd": 0.011765,
-   "fallback_used": false,
-   "cache_hit": false
-  },
-  {
-   "purpose": "repair",
-   "provider": "openai",
-   "model": "gpt-6.2-sol",
-   "input_tokens": 1482,
-   "cached_tokens": 0,
-   "output_tokens": 909,
-   "cost_usd": 0.012054,
+   "output_tokens": 901,
+   "cost_usd": 0.011941,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 5839,
-  "output": 2106,
-  "cost_usd": 0.029491
+  "input": 4215,
+  "output": 1326,
+  "cost_usd": 0.018443
  },
  "final_row": {
   "case_id": "case_219",
@@ -406,21 +388,49 @@
   "creative_recommendations_json": [],
   "comparisons_json": [
    {
-    "status": "proposed",
+    "status": "analyzed",
+    "comparison_id": "ab-test_219",
     "arms": [
-     "Original opening (ad_13)",
-     "Pickup-time opening (ad_146)"
+     "arm_01",
+     "arm_02"
     ],
     "varied": [
-     "Opening caption only: add “Choose a pickup time in the Starbucks app before you leave.” before the original first sentence"
+     "Full ad version",
+     "Eligibility cohort assignment"
     ],
     "held_fixed": [
-     "Randomize both arms within the same eligible Seattle iPhone pickup audience (scope_137), with neither arm assigned to open prospecting",
-     "Facebook Feed placement and delivery window",
-     "Media, original body copy, offer and Install Now CTA",
-     "Attribution and fulfillment rules: count only the first paid app order from an attributed new install, fulfilled by a participating store"
+     "Offer",
+     "CTA",
+     "Video",
+     "Original body copy",
+     "Market",
+     "Channel",
+     "Delivery dates"
     ],
-    "decision_rule": "Switch to the pickup-time opening if the randomized Seattle test shows a lower confirmed cost per first fulfilled attributed app order than the original opening and the pickup-time arm establishes a seven-day uninstall rate of <= 10.0%; pending or unavailable results do not qualify.",
+    "finding": "In eligible Seattle delivery (scope_137), arm_01 (ad_13) cost $8.46 per confirmed order and had an 8.73% seven-day uninstall rate; arm_02 (ad_146) cost $11.00 and had an 8.0% rate. Both met the 10.0% limit. In the separate, ineligible Seattle prospecting block (scope_139), arm_02 cost $2.44 per confirmed order and had a 10.0% uninstall rate, meeting the limit exactly, but arm_01 did not run there. The incumbent was cheaper in the shared eligible cohort, and the uneven assignment means the reported lift cannot be credited to the new opening."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "ad_13: original caption",
+     "ad_146: pickup-time opening"
+    ],
+    "varied": [
+     "Presence of the opening sentence “Choose a pickup time in the Starbucks app before you leave.”"
+    ],
+    "held_fixed": [
+     "Eligible Seattle iPhone pickup audience (scope_137), randomly split into mutually exclusive arms",
+     "Facebook Feed placement",
+     "Delivery window",
+     "Budget and bidding settings",
+     "Video",
+     "Original body copy",
+     "Offer",
+     "Install Now CTA",
+     "Attribution and fulfillment rules"
+    ],
+    "finding": "Randomly assign both versions within the same eligible Seattle audience rather than giving either version a separate prospecting block. Count only the first paid app order from an attributed new install when a participating store fulfills it, and wait for confirmed seven-day uninstall results.",
+    "decision_rule": "Switch the Seattle booking to ad_146 if its confirmed seven-day uninstall rate is at or below 10.0% and its cost per confirmed first fulfilled attributed app order is lower than ad_13's, or if ad_146 passes the limit with a confirmed cost and ad_13 fails it. Do not promote a version with a pending or unavailable uninstall rate.",
     "sample_size_per_arm": 3417,
     "power_basis": "two-proportion test on outcomes per click (observed 0.033 vs 0.022), alpha 0.05, power 0.8"
    }
@@ -492,14 +502,14 @@
    },
    {
     "source_id": "ab-test_219",
-    "detail": "Both versions ran in the eligible Seattle block, but only the pickup-time version ran in open prospecting, so the reported lift cannot be credited to the caption."
+    "detail": "The shared eligible block favors the incumbent on cost; the unmatched prospecting block prevents attributing the reported lift to the caption opening."
    },
    {
-    "source_id": "ad_13",
-    "detail": "Lowest confirmed cost per qualifying order among eligible Seattle versions that meet the observed uninstall limit."
+    "source_id": "ad_146",
+    "detail": "The challenger adds a pickup-time sentence before the original caption."
    }
   ],
-  "rationale": "Put Seattle’s full $130 booking into ad_13, which has the lowest eligible cost per first fulfilled attributed app order at $8.46. Its 8.73% seven-day uninstall rate passes the <= 10.0% limit, but the 95% interval of 7.14–10.63% (n=1008) crosses it. Keep ad_13 while it meets the uninstall limit; if its cost rises above $11.00 while ad_146 still qualifies, switch funding to ad_146. Note: 1 model-written item(s) failed verification and were removed."
+  "rationale": "Book only ad_13 for the $130 Seattle budget: it has the lowest eligible cost per confirmed first fulfilled attributed app order at $8.46. Its seven-day uninstall rate of 8.73% passes the 10.0% limit, but the 95% interval of 7.14–10.63% crosses that limit. Keep ad_13 while it passes the uninstall limit and remains the lowest-cost eligible version; at current challenger results, shift to ad_146 if ad_13 exceeds the limit or its cost rises above $11.00."
  },
- "seconds": 27.9
+ "seconds": 19.6
 }

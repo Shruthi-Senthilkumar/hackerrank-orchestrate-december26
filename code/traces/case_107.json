@@ -1,7 +1,7 @@
 {
  "case_id": "case_107",
  "input": "marketing_requests.csv",
- "run_id": "5b-full",
+ "run_id": "5b-full-9b",
  "model_config": {
   "planner": [
    "openai:gpt-6.2-sol",
@@ -12,7 +12,9 @@
    "groq:openai/gpt-oss-20b"
   ]
  },
- "parser_drops": [],
+ "parser_drops": [
+  "ad 'Fold8 challenger' not valid"
+ ],
  "pack_tokens": 2190,
  "pack_sections": [],
  "model_view_tokens": 1019,
@@ -86,54 +88,53 @@
      "arm_02"
     ],
     "varied": [
-     "Full incumbent versus full challenger as delivered; the challenger caption added a lead sentence, but the test did not isolate that change."
+     "Full delivered ads: ad_156 added a group-chat opener before the original first sentence; the comparison did not isolate that opener."
     ],
     "held_fixed": [
-     "Offer and CTA",
+     "Offer and Learn More CTA",
      "Media and original body copy",
-     "Market, channel, and delivery dates",
+     "California market, channel, and delivery dates",
      "Mutually exclusive assignment roster and matched audit window"
     ],
-    "finding": "The incumbent arm_01 cost $7.28 per retained eligible order (80 confirmed), with an 8.7% return rate (48/552). The challenger arm_02 cost $3.47 overall (168 confirmed), with an 8.55% return rate (80/936), but its delivery rows differed: $8.74 per retained order (40 confirmed) at an 8.0% return rate (48/600), and $1.82 (128 confirmed) at 9.52% (32/336). Both arms and both challenger rows met the 10.0% limit. The full challenger earns the booking, but the gain cannot be credited to the added sentence alone."
+    "finding": "Incumbent arm_01 (ad_41) cost $7.28 per retained eligible order and passed the 10.0% return-rate limit at 8.7% (48/552). Challenger arm_02 (ad_156) cost $3.47 overall and passed at 8.55% (80/936), but its reported delivery rows differed: $8.74 at 8.0% (48/600) and $1.82 at 9.52% (32/336), both passing. The pooled result supports booking the full challenger now, not crediting the added opener on its own: one challenger row cost more than the incumbent and the other cost less."
    },
    {
     "status": "proposed",
     "arms": [
-     "Incumbent caption: original opening",
-     "Challenger caption: added lead sentence before the original opening"
+     "Control: ad_41 with the original caption",
+     "Challenger: same ad with “See what happens to your group chats when you switch to the Fold8.” prepended to the original caption"
     ],
     "varied": [
-     "Presence of the lead sentence: “See what happens to your group chats when you switch to the Fold8.”"
+     "Presence of the added first sentence only"
     ],
     "held_fixed": [
-     "Same video, remaining body copy, offer, and Learn More CTA",
-     "Same eligible California Facebook Feed iOS audience, delivery dates, and delivery settings; balance assignment within delivery cohorts",
-     "Random assignment by eligible household to mutually exclusive arms; audit delivery and roster overlap by arm and cohort",
-     "Same eligibility rules and matched return-window follow-up; count only the first paid and fulfilled switcher order still kept after the return window, once per eligible household"
+     "Same video, remaining caption, offer, and Learn More CTA",
+     "California Facebook Feed on iOS, en-US; same dates, delivery settings, and placement mix",
+     "Use the audited eligible-household roster for mutually exclusive household randomization; balance assignment across the audited delivery groups and report each group separately alongside the pooled result",
+     "Apply identical eligibility checks and matched, completed return windows; count only the first paid and fulfilled Fold8 switcher order still kept after the return window, once per eligible household"
     ],
-    "finding": "Report the audited results by delivery cohort as well as overall so the caption decision does not rely on a pooled result that hides differences between cohorts.",
-    "decision_rule": "Carry forward the added sentence only if it lowers audited cost per retained eligible Fold8 switcher order versus the original opening and its eligible Fold8 return rate is confirmed at or below 10.0%. Switch the booking to the original opening if it has the lower audited cost and meets the limit, or if it meets the limit and the challenger fails to establish it. If neither arm establishes the limit, fund neither based on the rerun."
+    "decision_rule": "Carry the opener forward only if the delivery-balanced rerun confirms a lower cost per retained eligible Fold8 switcher order than the control and an eligible Fold8 return rate at or below 10.0%. Switch the booking to the control if it has lower confirmed cost and passes the limit, or if the challenger fails or cannot establish the limit and the control passes; fund neither if neither establishes the limit."
    }
   ],
   "evidence_refs": [
    {
     "source_id": "scope_160",
-    "detail": "Eligible California Facebook Feed iOS scope, capped at $160."
+    "detail": "Eligible California scope with a $160 spend cap."
    },
    {
     "source_id": "ad_156",
-    "detail": "The full California challenger has the lowest eligible cost at $3.47 per confirmed retained order and an 8.55% return rate."
+    "detail": "Lowest confirmed California cost per retained eligible order; the return-rate point estimate passes."
    },
    {
     "source_id": "ad_41",
-    "detail": "The California incumbent costs $7.28 per confirmed retained order and passes the return-rate limit at 8.7%."
+    "detail": "California incumbent and passing fallback."
    },
    {
     "source_id": "ab-test_107",
-    "detail": "The challenger delivery rows fall on opposite sides of the incumbent cost, and the test does not isolate the caption change."
+    "detail": "The two challenger delivery rows differ in cost, and the completed test does not isolate the added opener."
    }
   ],
-  "rationale": "Book the full $160 California budget on ad_156 to minimize cost per retained eligible Fold8 switcher order: $3.47 versus $7.28 for ad_41. Its 8.55% eligible return rate passes the 10.0% limit, but the 95% interval of 6.92–10.51% (n=936) crosses it. Keep ad_156 funded while its confirmed return rate stays at or below 10.0%, and switch to ad_41 if the challenger no longer clears the limit or its cost rises above $7.28 while ad_41 still qualifies.",
+  "rationale": "Book the $160 California budget on ad_156 to minimize cost per retained eligible switcher order: $3.47 versus $7.28 for ad_41. Its 8.55% eligible Fold8 return rate passes the 10.0% limit, but the 95% interval of 6.92%–10.51% crosses it (n=936). Switch to ad_41 if ad_156 exceeds the return-rate limit or its cost rises above $7.28, provided ad_41 still passes.",
   "override_evidence": [],
   "asks_for": [
    "allocation",
@@ -169,25 +170,13 @@
    "Count the first paid and fulfilled switcher order still kept after the return window, once per eligible household."
   ]
  },
- "violations_initial": [
-  {
-   "rule": "cmp.element_not_isolated",
-   "item": "comparisons[0]",
-   "message": "test does not isolate one element (held_fixed lacks audience/placement/offer); compare full ads"
-  }
- ],
- "repair_used": true,
- "fallback_used": true,
+ "violations_initial": [],
+ "repair_used": false,
+ "fallback_used": false,
  "template_test_used": false,
  "auto_cleaned": 0,
  "citations_dropped": [],
- "violations_after_repair": [
-  {
-   "rule": "cmp.element_not_isolated",
-   "item": "comparisons[0]",
-   "message": "test does not isolate one element (held_fixed lacks audience/placement/offer); compare full ads"
-  }
- ],
+ "violations_after_repair": [],
  "violations_final": [],
  "notes": [],
  "calls": [
@@ -197,8 +186,8 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 1126,
    "cached_tokens": 0,
-   "output_tokens": 301,
-   "cost_usd": 0.005262,
+   "output_tokens": 340,
+   "cost_usd": 0.005652,
    "fallback_used": false,
    "cache_hit": false
   },
@@ -208,27 +197,16 @@
    "model": "gpt-6.2-sol",
    "input_tokens": 3066,
    "cached_tokens": 1709,
-   "output_tokens": 1065,
-   "cost_usd": 0.013535,
-   "fallback_used": false,
-   "cache_hit": false
-  },
-  {
-   "purpose": "repair",
-   "provider": "openai",
-   "model": "gpt-6.2-sol",
-   "input_tokens": 1615,
-   "cached_tokens": 0,
-   "output_tokens": 1020,
-   "cost_usd": 0.01343,
+   "output_tokens": 1054,
+   "cost_usd": 0.013425,
    "fallback_used": false,
    "cache_hit": false
   }
  ],
  "tokens": {
-  "input": 5807,
-  "output": 2386,
-  "cost_usd": 0.032227
+  "input": 4192,
+  "output": 1394,
+  "cost_usd": 0.019077
  },
  "final_row": {
   "case_id": "case_107",
@@ -358,22 +336,39 @@
   "creative_recommendations_json": [],
   "comparisons_json": [
    {
-    "status": "proposed",
+    "status": "analyzed",
+    "comparison_id": "ab-test_107",
     "arms": [
-     "Incumbent caption: original opening",
-     "Challenger caption: added lead sentence before the original opening"
+     "arm_01",
+     "arm_02"
     ],
     "varied": [
-     "Presence of the lead sentence: “See what happens to your group chats when you switch to the Fold8.”"
+     "Full delivered ads: ad_156 added a group-chat opener before the original first sentence; the comparison did not isolate that opener."
     ],
     "held_fixed": [
-     "Same video, remaining body copy, offer, and Learn More CTA",
-     "Same eligible California Facebook Feed iOS audience, delivery dates, and delivery settings; balance assignment within delivery cohorts",
-     "Random assignment by eligible household to mutually exclusive arms; audit delivery and roster overlap by arm and cohort",
-     "Same eligibility rules and matched return-window follow-up; count only the first paid and fulfilled switcher order still kept after the return window, once per eligible household"
+     "Offer and Learn More CTA",
+     "Media and original body copy",
+     "California market, channel, and delivery dates",
+     "Mutually exclusive assignment roster and matched audit window"
     ],
-    "finding": "Report the audited results by delivery cohort as well as overall so the caption decision does not rely on a pooled result that hides differences between cohorts.",
-    "decision_rule": "Carry forward the added sentence only if it lowers audited cost per retained eligible Fold8 switcher order versus the original opening and its eligible Fold8 return rate is confirmed at or below 10.0%. Switch the booking to the original opening if it has the lower audited cost and meets the limit, or if it meets the limit and the challenger fails to establish it. If neither arm establishes the limit, fund neither based on the rerun.",
+    "finding": "Incumbent arm_01 (ad_41) cost $7.28 per retained eligible order and passed the 10.0% return-rate limit at 8.7% (48/552). Challenger arm_02 (ad_156) cost $3.47 overall and passed at 8.55% (80/936), but its reported delivery rows differed: $8.74 at 8.0% (48/600) and $1.82 at 9.52% (32/336), both passing. The pooled result supports booking the full challenger now, not crediting the added opener on its own: one challenger row cost more than the incumbent and the other cost less."
+   },
+   {
+    "status": "proposed",
+    "arms": [
+     "Control: ad_41 with the original caption",
+     "Challenger: same ad with “See what happens to your group chats when you switch to the Fold8.” prepended to the original caption"
+    ],
+    "varied": [
+     "Presence of the added first sentence only"
+    ],
+    "held_fixed": [
+     "Same video, remaining caption, offer, and Learn More CTA",
+     "California Facebook Feed on iOS, en-US; same dates, delivery settings, and placement mix",
+     "Use the audited eligible-household roster for mutually exclusive household randomization; balance assignment across the audited delivery groups and report each group separately alongside the pooled result",
+     "Apply identical eligibility checks and matched, completed return windows; count only the first paid and fulfilled Fold8 switcher order still kept after the return window, once per eligible household"
+    ],
+    "decision_rule": "Carry the opener forward only if the delivery-balanced rerun confirms a lower cost per retained eligible Fold8 switcher order than the control and an eligible Fold8 return rate at or below 10.0%. Switch the booking to the control if it has lower confirmed cost and passes the limit, or if the challenger fails or cannot establish the limit and the control passes; fund neither if neither establishes the limit.",
     "sample_size_per_arm": 1491,
     "power_basis": "two-proportion test on outcomes per click (observed 0.049 vs 0.029), alpha 0.05, power 0.8"
    }
@@ -441,18 +436,18 @@
    },
    {
     "source_id": "ad_156",
-    "detail": "The full California challenger has the lowest eligible cost at $3.47 per confirmed retained order and an 8.55% return rate."
+    "detail": "Lowest confirmed California cost per retained eligible order; the return-rate point estimate passes."
    },
    {
     "source_id": "ad_41",
-    "detail": "The California incumbent costs $7.28 per confirmed retained order and passes the return-rate limit at 8.7%."
+    "detail": "California incumbent and passing fallback."
    },
    {
     "source_id": "ab-test_107",
-    "detail": "The challenger delivery rows fall on opposite sides of the incumbent cost, and the test does not isolate the caption change."
+    "detail": "The two challenger delivery rows differ in cost, and the completed test does not isolate the added opener."
    }
   ],
-  "rationale": "Book the full $160 California budget on ad_156 to minimize cost per retained eligible Fold8 switcher order: $3.47 versus $7.28 for ad_41. Its 8.55% eligible return rate passes the 10.0% limit, but the 95% interval of 6.92–10.51% (n=936) crosses it. Keep ad_156 funded while its confirmed return rate stays at or below 10.0%, and switch to ad_41 if the challenger no longer clears the limit or its cost rises above $7.28 while ad_41 still qualifies. Note: 1 model-written item(s) failed verification and were removed."
+  "rationale": "Book the $160 California budget on ad_156 to minimize cost per retained eligible switcher order: $3.47 versus $7.28 for ad_41. Its 8.55% eligible Fold8 return rate passes the 10.0% limit, but the 95% interval of 6.92%–10.51% crosses it (n=936). Switch to ad_41 if ad_156 exceeds the return-rate limit or its cost rises above $7.28, provided ad_41 still passes."
  },
- "seconds": 30.8
+ "seconds": 19.7
 }
