@@ -117,3 +117,13 @@ def test_full_ad_comparison_with_one_varied_entry_is_not_flagged():
     one = [v for v in verifier.check_comparisons([dict(base, varied=["single-cup framing"])], ctx)
            if v.rule == "cmp.element_not_isolated"]
     assert one, "crediting one element of a test that changed two must still be flagged"
+
+
+def test_planner_prompt_proposes_tests_only_when_asked():
+    # phase 10: in the 37 worked plans a proposed test appears exactly when the request asks for one
+    # (ab_test_proposal); the old "or when more evidence would change the decision" clause added 20 unrequested tests
+    from agent import planner
+    assert "more evidence would change the decision" not in planner.SYSTEM
+    assert "ONLY when the request asks for a test" in planner.SYSTEM
+    assert "never add an unrequested one" in planner.SYSTEM
+    assert "creative edit always comes with a proposed test" not in planner.SYSTEM
