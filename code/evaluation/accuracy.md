@@ -182,3 +182,26 @@ for projected bookings, and the 10 cases were rerun again under the same run id.
 - Evaluator (judge on): 466 PASS / 34 WARN / 0 FAIL, against 467 / 33 / 0 before. 9 of the 10 rows PASS.
 - `check_output` OK. `audit_output` and `independent_audit` found 0 issues.
 - 179 other rows changed only by the added null keys, applied on `--finalize` with no rerun.
+
+## Phase 16: guarded fixes, judged on 4-run means (kept)
+
+The rule: 4 fresh sample runs for the baseline, using same-behaviour runs tune-37a/b and fix14-37/b, and 4 for the
+change. Accept only if the mean of every field is equal or better, creative presence is no worse than 1, and there
+are 0 final violations. case_09 is excluded and reported separately.
+
+| Field (36 cases) | Baseline runs | Baseline mean | Change runs (b12-37a..d) | Change mean |
+| --- | --- | --- | --- | --- |
+| Allocations, unallocated, metrics, secondary, comparisons, citations | 36 × 4 | 36.00 | 36 × 4 | 36.00 |
+| Creative present when the reference has one | 35, 36, 32, 35 | 34.50 | 36, 34, 36, 33 | 34.75 |
+| case_09 (reported separately) | ad_38 in all 4 | | ad_38 in all 4 | |
+
+- **B1 + B2 accepted.** A creative edit needs a test only when one is asked for, and a brief may be written as an
+  edit of an existing ad.
+- **B3.** It changes only the 4 scored timing cases (no sample input), so it is accepted by construction, with tests.
+- **B4.** Analysis only; see `docs/EXCEPTIONS.md`.
+
+62 scored rows were rerun with `--fresh` as `top5-b`:
+- Rows with an unrequested test went from 55 to 0, and verifier-fallback rows from 1 to 0.
+- All 4 dated tests report `fits_deadline`.
+- 2 allocations changed, both to the code suggestion (case_75, case_89).
+- Evaluator: 466 PASS / 34 WARN / 0 FAIL before, 469 / 31 / 0 after. All 31 WARNs are judge-only.

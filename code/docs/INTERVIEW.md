@@ -11,9 +11,9 @@ verifier checks every row against about 30 rules. One repair turn is allowed, th
 
 - **Sample accuracy:** 99.7% of scored fields (36 cases; case_09 is excluded as ambiguous). Phase 5b scored 90.9% and
   phase 9 scored 93.0%.
-- **500 scored rows:** 466 PASS / 34 WARN / 0 FAIL from my evaluator. 0 violations in 10,398 independent audit
+- **500 scored rows:** 469 PASS / 31 WARN / 0 FAIL from my evaluator. 0 violations in 10,395 independent audit
   checks.
-- **Cost:** about $9.73 for all agent runs (about $0.019 per request), plus $0.40 for judge runs.
+- **Cost:** about $10.74 for all agent runs (about $0.021 per request), plus about $0.45 for judge runs.
 
 ## Architecture
 
@@ -86,7 +86,7 @@ CSV row → parser (model + code guard) → evidence (code, as_of cut) → sugge
 12. **How did you find the net-value bug so late?** My evaluator rebuilt evidence with the agent's own tools, so it
     shared the blind spot. A strict outside-view review found it. Lesson: independent checks must not import the
     agent; hence `independent_audit.py` and `recompute_check.py`.
-13. **What did a run cost?** About $0.012 per request on the full run; $9.73 over all agent runs; judge runs $0.40.
+13. **What did a run cost?** About $0.012 per request on the full run; $10.74 over all agent runs; judge runs about $0.45.
 14. **Is the output reproducible?** Exactly, from the traces (`--finalize`, verified by hash). A fresh rerun
     re-samples the model, so wording and a few borderline choices can differ. Amounts and metrics are code.
 15. **What would you do with one more day?** One clean full run on the final code, a code rule for optional creative
